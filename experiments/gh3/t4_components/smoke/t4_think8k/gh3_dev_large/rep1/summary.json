@@ -1,0 +1,216 @@
+{
+  "harness": "t4_think8k",
+  "harness_config": {
+    "version": 1,
+    "name": "t4_think8k",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use `adj` and `edge_list` directly; never infer edges or distances from node ids.",
+      "Implement BFS, DFS or union-find yourself; NetworkX is not installed and imports fail.",
+      "For maximum clique, enumerate only on small graphs; on large graphs use a heuristic and verify pairwise adjacency.",
+      "Check feasibility before answering: path endpoints and edges, one representative per component, cycle closure, or clique pairwise adjacency.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, run BFS/DFS and return one node per component.",
+      "For diameter, run BFS from each node, find a farthest pair, and return a shortest path between them.",
+      "Always call print(...) on the value you need.",
+      "For maximum clique on small graphs, use branch and bound and verify the result.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary.",
+      "Do not mutate `adj` while iterating it; copy neighbour lists if needed."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T4 one-factor variant of baseline_c_scale_nolib: {\"enable_thinking\": true, \"max_tokens\": 8192}",
+    "context_guard": true,
+    "answer_file": true,
+    "size_aware": true,
+    "never_empty": true,
+    "verify_helpers": true,
+    "max_tokens": 8192,
+    "enable_thinking": true
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "started_at": "2026-11-24T20:56:35.536078+00:00",
+  "finished_at": "2026-11-24T21:05:49.988849+00:00",
+  "duration_s": 554.452772536315,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 10,
+  "overall": {
+    "split": "gh3_dev_large",
+    "task": "ALL",
+    "n": 10,
+    "parsed": 1.0,
+    "feasible": 0.9,
+    "accuracy": 0.7,
+    "mean_nodes": 733.9
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 2,
+      "mean_nodes": 823.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 2,
+      "mean_nodes": 698.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 2,
+      "mean_nodes": 719.0,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "max_clique",
+      "n": 2,
+      "mean_nodes": 714.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 2,
+      "mean_nodes": 715.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 10,
+      "mean_nodes": 733.9,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.7
+    }
+  ],
+  "tokens": {
+    "prompt": 26753,
+    "completion": 60203,
+    "total": 86956,
+    "mean_total_per_problem": 8695.6
+  },
+  "tool_calls": 11,
+  "mean_agent_duration_s": 270.1945757910609,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "diameter/gh3_dev_large/00001",
+      "task": "diameter",
+      "n_nodes": 875,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2181 and 4750"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00000",
+      "task": "max_clique",
+      "n_nodes": 852,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 4"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00001",
+      "task": "max_clique",
+      "n_nodes": 576,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_dev_large",
+      "task": "connected_components",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 823.5
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "cycle_detection",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 698.0
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "diameter",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 719.0
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "max_clique",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.0,
+      "mean_nodes": 714.0
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "shortest_path",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 715.0
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "ALL",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.7,
+      "mean_nodes": 733.9
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 10,
+    "view_used": {
+      "summary": 10
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 0,
+    "prompt_tokens_est_max": 1536,
+    "prompt_tokens_est_mean": 1517.4,
+    "thinking_chars_mean": 24503.4
+  }
+}

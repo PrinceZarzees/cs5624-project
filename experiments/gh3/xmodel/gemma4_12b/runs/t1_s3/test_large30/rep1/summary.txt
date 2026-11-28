@@ -1,0 +1,29 @@
+harness: t1_s3    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 1996.4s    tokens: 8160524
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     36.7%     30.0%
+test_large30 diameter                  30     746  100.0%     83.3%     73.3%
+test_large30 max_clique                30     746   96.7%      0.0%      0.0%
+test_large30 reachability              30     728  100.0%     86.7%     86.7%
+test_large30 shortest_path             30     741  100.0%     96.7%     96.7%
+test_large30 ALL                      180     760   99.4%     67.2%     64.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    99.4%     67.2%     64.4%
+
+First failures:
+- shortest_path/test_large30/00022 (shortest_path, n=853): no edge between 1925 and 4222
+- cycle_detection/test_large30/00000 (cycle_detection, n=881): unknown node(s): ['u']
+- cycle_detection/test_large30/00001 (cycle_detection, n=967): unknown node(s): ['v']
+- cycle_detection/test_large30/00002 (cycle_detection, n=845): unknown node(s): ['u']
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): unknown node(s): ['v']
+- cycle_detection/test_large30/00005 (cycle_detection, n=652): unknown node(s): ['node']
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): said no cycle, but the graph has one
+- cycle_detection/test_large30/00007 (cycle_detection, n=959): unknown node(s): ['u']
+- cycle_detection/test_large30/00009 (cycle_detection, n=994): no edge from the last node back to the first
+- cycle_detection/test_large30/00012 (cycle_detection, n=905): unknown node(s): ['neighbor']

@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 155.0s    tokens: 514954
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     90.0%     90.0%
+val          diameter                  30      26  100.0%     76.7%     76.7%
+val          max_clique                30      29  100.0%    100.0%     96.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     93.3%     92.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     93.3%     92.7%
+
+First failures:
+- cycle_detection/val/00013 (cycle_detection, n=4): unknown node(s): ['0', '2']
+- cycle_detection/val/00016 (cycle_detection, n=10): a cycle needs at least 3 nodes
+- cycle_detection/val/00028 (cycle_detection, n=6): a cycle needs at least 3 nodes
+- diameter/val/00001 (diameter, n=47): no edge between 33 and 468
+- diameter/val/00011 (diameter, n=32): no edge between 133 and 137
+- diameter/val/00017 (diameter, n=41): no edge between 118 and 339
+- diameter/val/00021 (diameter, n=23): no edge between 103 and 136
+- diameter/val/00022 (diameter, n=45): no edge between 111 and 144
+- diameter/val/00026 (diameter, n=40): no edge between 11 and 53
+- diameter/val/00027 (diameter, n=39): no edge between 131 and 316

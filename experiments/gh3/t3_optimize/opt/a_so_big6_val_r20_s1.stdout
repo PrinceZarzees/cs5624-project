@@ -1,0 +1,26 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_big6_val_r20_s1 rounds=20 train/task=6 val/task=30 --train-split data/gh3/gh3_train_big --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/20: train 0.733 val 0.993 best 0.993 [ACCEPT] The failures were primarily due to incorrect answers that did not meet the problem require
+round  2/20: train 1.000 val 0.920 best 0.993 [reject] The harness was updated to prioritize efficiency and scalability for large graphs, and to 
+round  3/20: train 1.000 val 0.860 best 0.993 [reject] The maximum clique detection rule was updated to use a greedy approach instead of brute-fo
+round  4/20: train 1.000 val 0.967 best 0.993 [reject] The rules have been updated to improve scalability for large graphs by introducing heurist
+round  5/20: train 1.000 val 0.960 best 0.993 [reject] The maximum clique detection rule was updated from brute-force to a heuristic approach to 
+round  6/20: train 1.000 val 0.827 best 0.993 [reject] The maximum clique detection rule was updated from brute-force to a more efficient greedy 
+round  7/20: train 1.000 val 0.933 best 0.993 [reject] The rules were updated to improve the efficiency of maximum clique detection for large gra
+round  8/20: train 1.000 val 0.860 best 0.993 [reject] The rules were updated to improve performance for maximum clique detection by introducing 
+round  9/20: train 1.000 val 0.907 best 0.993 [reject] The rules were updated to improve efficiency for large graphs and avoid computationally ex
+round 10/20: train 1.000 val 0.947 best 0.993 [reject] The rules were refined to improve efficiency for large graphs, especially for maximum cliq
+round 11/20: train 1.000 val 0.947 best 0.993 [reject] The rules were updated to improve efficiency for large graphs, especially for maximum cliq
+round 12/20: train 0.967 val 0.953 best 0.993 [reject] The max_clique task failed due to inefficiency of the brute-force approach on larger graph
+round 13/20: train 1.000 val 0.967 best 0.993 [reject] The rules have been updated to ensure that the shortest path starts with the source node a
+round 14/20: train 1.000 val 0.927 best 0.993 [reject] The rules have been updated to include additional verification steps for cycles and paths,
+round 15/20: train 0.967 val 0.953 best 0.993 [reject] The previous harness had an issue with diameter calculation where the returned path was sh
+round 16/20: train 1.000 val 0.973 best 0.993 [reject] The harness has been updated to improve efficiency and scalability for large graphs. The m
+round 17/20: train 1.000 val 0.840 best 0.993 [reject] Added two new rules to ensure cycle paths form a closed loop and shortest paths match thei
+round 18/20: train 1.000 val 0.960 best 0.993 [reject] The maximum clique detection rule was updated from brute-force to a more efficient heurist
+round 19/20: train 1.000 val 0.933 best 0.993 [reject] The rules have been refined to improve efficiency and correctness for larger graphs. The m
+round 20/20: train 1.000 val 0.887 best 0.993 [reject] The rules were refined to include a specific emphasis on verifying shortest paths and ensu
+
+best validation accuracy: 0.993
+initial validation accuracy: 0.773
+total tokens: 9904595
+best harness: experiments/gh3/t3_optimize/opt/a_so_big6_val_r20_s1/best_harness.json

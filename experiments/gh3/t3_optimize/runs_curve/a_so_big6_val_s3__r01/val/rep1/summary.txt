@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 159.0s    tokens: 498351
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     66.7%     56.7%
+val          diameter                  30      26  100.0%    100.0%    100.0%
+val          max_clique                30      29  100.0%    100.0%    100.0%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     93.3%     91.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     93.3%     91.3%
+
+First failures:
+- cycle_detection/val/00000 (cycle_detection, n=29): a cycle needs at least 3 nodes
+- cycle_detection/val/00005 (cycle_detection, n=44): a cycle needs at least 3 nodes
+- cycle_detection/val/00006 (cycle_detection, n=10): a cycle needs at least 3 nodes
+- cycle_detection/val/00010 (cycle_detection, n=13): said no cycle, but the graph has one
+- cycle_detection/val/00011 (cycle_detection, n=39): a cycle needs at least 3 nodes
+- cycle_detection/val/00015 (cycle_detection, n=38): a cycle needs at least 3 nodes
+- cycle_detection/val/00016 (cycle_detection, n=10): a cycle needs at least 3 nodes
+- cycle_detection/val/00018 (cycle_detection, n=44): a cycle needs at least 3 nodes
+- cycle_detection/val/00019 (cycle_detection, n=6): a cycle needs at least 3 nodes
+- cycle_detection/val/00021 (cycle_detection, n=31): said no cycle, but the graph has one

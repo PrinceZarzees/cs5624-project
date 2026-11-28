@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: test_small_fresh
+problems: 150    errors: 0    duration: 566.4s    tokens: 1710384
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     80.0%     80.0%
+test_small_fresh diameter                  30      30  100.0%     36.7%     36.7%
+test_small_fresh max_clique                30      27  100.0%     80.0%     80.0%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     79.3%     79.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     79.3%     79.3%
+
+First failures:
+- cycle_detection/test_small_fresh/00001 (cycle_detection, n=36): no edge between 233 and 131
+- cycle_detection/test_small_fresh/00002 (cycle_detection, n=8): unknown node(s): ['u']
+- cycle_detection/test_small_fresh/00010 (cycle_detection, n=7): unknown node(s): ['0', '1']
+- cycle_detection/test_small_fresh/00013 (cycle_detection, n=10): unknown node(s): ['0', '2', '3', '4']
+- cycle_detection/test_small_fresh/00017 (cycle_detection, n=39): a cycle needs at least 3 nodes
+- cycle_detection/test_small_fresh/00020 (cycle_detection, n=15): no edge from the last node back to the first
+- diameter/test_small_fresh/00000 (diameter, n=44): unknown node(s): ['10', '33', '38', '12', '30']
+- diameter/test_small_fresh/00002 (diameter, n=40): unknown node(s): ['10', '31', '38', '34', '28']
+- diameter/test_small_fresh/00003 (diameter, n=11): unknown node(s): ['1', '2', '4']
+- diameter/test_small_fresh/00006 (diameter, n=20): unknown node(s): ['1', '2', '4', '5']

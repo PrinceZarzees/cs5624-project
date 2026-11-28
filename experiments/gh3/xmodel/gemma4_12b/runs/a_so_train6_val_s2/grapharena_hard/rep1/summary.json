@@ -1,0 +1,323 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python, without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` to reason about the graph structure. When needed, implement BFS, DFS, union-find, or other algorithms manually. Always ensure your answer is a valid subset of the given nodes and adheres to the problem constraints. For cycle detection, return the actual cycle as a list of nodes, not a boolean. For maximum cliques, ensure the subset is fully connected and of maximum size. For diameter calculation, ensure the path returned is the shortest path between two nodes that are the farthest apart.",
+    "rules": [
+      "Implement BFS or DFS to find shortest paths or connected components.",
+      "For cycle detection, use DFS to track back edges and return the actual cycle as a list of nodes.",
+      "For maximum cliques, iteratively test subsets of nodes for mutual connectivity and ensure the subset is of maximum size.",
+      "Ensure all nodes in the answer are valid and exist in the `nodes` list.",
+      "Verify that the output format matches the task requirements exactly.",
+      "When finding cliques, check that all pairs of nodes in the subset are connected.",
+      "For connected components, use union-find or BFS/DFS to group nodes.",
+      "For graph diameter, find the longest shortest path between any two nodes and return the full path.",
+      "Avoid assuming node IDs or graph properties not explicitly provided.",
+      "Validate the correctness of your algorithm against the problem constraints.",
+      "Use the `adj` dictionary to check neighbor relationships efficiently.",
+      "Use the `edge_list` to verify direct connections between nodes.",
+      "Use the `params` dictionary to access task-specific inputs such as source or target nodes.",
+      "Ensure your code runs efficiently even on large graphs (100\u20132000 nodes).",
+      "For cycle detection, return an empty list if no cycle is found, not a boolean.",
+      "For maximum cliques, return the full list of nodes in the clique, not just one node."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failure in the max_clique task suggests that the agent may not be finding the maximum clique correctly. The rules already instruct to return the full list of nodes in the clique, so we focus on ensuring the algorithm is robust and efficient for larger graphs, without introducing new methods that could fail."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_hard",
+  "started_at": "2026-11-27T22:57:46.334630+00:00",
+  "finished_at": "2026-11-27T23:05:11.854469+00:00",
+  "duration_s": 445.51983667491004,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_hard",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.865,
+    "accuracy": 0.865,
+    "mean_nodes": 25.435
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 19.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 31.57,
+      "parsed": 1.0,
+      "feasible": 0.73,
+      "accuracy": 0.73
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 25.435,
+      "parsed": 1.0,
+      "feasible": 0.865,
+      "accuracy": 0.865
+    }
+  ],
+  "tokens": {
+    "prompt": 1441736,
+    "completion": 196922,
+    "total": 1638658,
+    "mean_total_per_problem": 8193.29
+  },
+  "tool_calls": 599,
+  "mean_agent_duration_s": 58.48810343517165,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_hard/00001",
+      "task": "shortest_path",
+      "n_nodes": 21,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Bob Chiarelli and United States"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00002",
+      "task": "shortest_path",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Senate ( Netherlands)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00017",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Great Gatsby']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00019",
+      "task": "shortest_path",
+      "n_nodes": 50,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00021",
+      "task": "shortest_path",
+      "n_nodes": 25,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Solenopsis invicta']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00024",
+      "task": "shortest_path",
+      "n_nodes": 24,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Amas de Casa Desesperadas ( Argentine TV series)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00027",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Danny Brocklehurst and Drama (genre)"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00029",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Province of Limburg']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00030",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Deep House']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00034",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Central District (Iranshahr County) and Iran Standard Time"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00035",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Philadelphia Eagles and New York Giants"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00038",
+      "task": "shortest_path",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Svetlana']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00043",
+      "task": "shortest_path",
+      "n_nodes": 25,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Dynamo Kyiv', 'Shakhtar Donetsk', 'FC Kharkiv']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00046",
+      "task": "shortest_path",
+      "n_nodes": 42,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2011 Cupa Rom\u00e2niei Final and Cornel Ene"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00052",
+      "task": "shortest_path",
+      "n_nodes": 40,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Verdal and Tr\u00f8ndelag"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00058",
+      "task": "shortest_path",
+      "n_nodes": 36,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Harrogate ( borough)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00060",
+      "task": "shortest_path",
+      "n_nodes": 28,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): [\"That's the Way Love Goes ( Janet Jackson song)\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00061",
+      "task": "shortest_path",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Stuart Webster and Heidelberg United"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00065",
+      "task": "shortest_path",
+      "n_nodes": 45,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00070",
+      "task": "shortest_path",
+      "n_nodes": 21,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Austria-Hungary and Italy"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00071",
+      "task": "shortest_path",
+      "n_nodes": 47,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Heliaster microbrachius and Heliaster solaris"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00074",
+      "task": "shortest_path",
+      "n_nodes": 34,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Josef Bitangcol']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00075",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['David Winters ( choreographer)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00079",
+      "task": "shortest_path",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Beatles']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00088",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between List of ethnic groups of Africa and Geography of Seychelles"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_hard",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 19.3
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.73,
+      "accuracy": 0.73,
+      "mean_nodes": 31.57
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.865,
+      "accuracy": 0.865,
+      "mean_nodes": 25.435
+    }
+  ]
+}

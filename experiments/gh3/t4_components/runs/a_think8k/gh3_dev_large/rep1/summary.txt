@@ -1,0 +1,24 @@
+harness: a_think8k    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 1600.3s    tokens: 348604
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     80.0%     80.0%
+gh3_dev_large diameter                  10     809  100.0%    100.0%     90.0%
+gh3_dev_large max_clique                10     693  100.0%     90.0%     70.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%     94.0%     88.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     94.0%     88.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): no edge from the last node back to the first
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): a cycle needs at least 3 nodes
+- diameter/gh3_dev_large/00009 (diameter, n=726): distance 133, diameter is 134
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): clique of size 3, maximum is 4
+- max_clique/gh3_dev_large/00002 (max_clique, n=934): clique of size 4, maximum is 10
+- max_clique/gh3_dev_large/00007 (max_clique, n=619): unknown node(s): ['a', 'b']

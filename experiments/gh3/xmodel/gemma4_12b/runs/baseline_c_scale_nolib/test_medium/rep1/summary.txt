@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: test_medium
+problems: 150    errors: 0    duration: 739.0s    tokens: 2161852
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     93.3%     80.0%
+test_medium  diameter                  30     182   96.7%     50.0%     46.7%
+test_medium  max_clique                30     194   96.7%     23.3%     23.3%
+test_medium  shortest_path             30     189   90.0%     63.3%     63.3%
+test_medium  ALL                      150     191   96.7%     66.0%     62.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    96.7%     66.0%     62.7%
+
+First failures:
+- shortest_path/test_medium/00003 (shortest_path, n=135): unknown node(s): ['100', '110', '121']
+- shortest_path/test_medium/00005 (shortest_path, n=224): no prediction
+- shortest_path/test_medium/00006 (shortest_path, n=107): no prediction
+- shortest_path/test_medium/00007 (shortest_path, n=128): unknown node(s): ['100', '111', '120']
+- shortest_path/test_medium/00008 (shortest_path, n=127): unknown node(s): ['110', '100']
+- shortest_path/test_medium/00011 (shortest_path, n=114): unknown node(s): ['100', '11', '103']
+- shortest_path/test_medium/00014 (shortest_path, n=101): unknown node(s): ['10', '11', '12']
+- shortest_path/test_medium/00022 (shortest_path, n=146): unknown node(s): ['110', '113', '120', '131', '140']
+- shortest_path/test_medium/00024 (shortest_path, n=189): unknown node(s): ['100', '110', '120']
+- shortest_path/test_medium/00025 (shortest_path, n=264): no prediction

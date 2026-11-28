@@ -1,0 +1,28 @@
+harness: a_think8k    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 3113.6s    tokens: 1066413
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     96.7%     93.3%
+val          diameter                  30      26  100.0%     83.3%     83.3%
+val          max_clique                30      29  100.0%     90.0%     83.3%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     94.0%     92.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     94.0%     92.0%
+
+First failures:
+- cycle_detection/val/00010 (cycle_detection, n=13): said no cycle, but the graph has one
+- cycle_detection/val/00011 (cycle_detection, n=39): unknown node(s): ['(start_node', 'None)']
+- diameter/val/00012 (diameter, n=7): unknown node(s): ['a', 'b', 'c', 'd']
+- diameter/val/00016 (diameter, n=4): unknown node(s): ['B', 'A', 'C']
+- diameter/val/00017 (diameter, n=41): unknown node(s): ['a', 'b', 'c', 'd', 'e']
+- diameter/val/00018 (diameter, n=14): unknown node(s): ['a', 'b', 'c', 'd', 'e']
+- diameter/val/00027 (diameter, n=39): unknown node(s): ['node_12', 'node_15', 'node_23', 'node_27', 'node_31']
+- max_clique/val/00005 (max_clique, n=32): unknown node(s): ['neighbor']
+- max_clique/val/00012 (max_clique, n=25): clique of size 3, maximum is 6
+- max_clique/val/00013 (max_clique, n=25): unknown node(s): ['a', 'b']

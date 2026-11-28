@@ -1,0 +1,28 @@
+harness: t4_no_size_aware    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 132.0s    tokens: 434127
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809   30.0%     10.0%     10.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%     20.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   86.0%     82.0%     66.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    86.0%     82.0%     66.0%
+
+First failures:
+- diameter/gh3_dev_large/00000 (diameter, n=563): no prediction
+- diameter/gh3_dev_large/00001 (diameter, n=875): no prediction
+- diameter/gh3_dev_large/00003 (diameter, n=882): no prediction
+- diameter/gh3_dev_large/00004 (diameter, n=994): empty answer
+- diameter/gh3_dev_large/00005 (diameter, n=952): no prediction
+- diameter/gh3_dev_large/00006 (diameter, n=601): no prediction
+- diameter/gh3_dev_large/00007 (diameter, n=862): no prediction
+- diameter/gh3_dev_large/00008 (diameter, n=680): empty answer
+- diameter/gh3_dev_large/00009 (diameter, n=726): no prediction
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): clique of size 2, maximum is 4

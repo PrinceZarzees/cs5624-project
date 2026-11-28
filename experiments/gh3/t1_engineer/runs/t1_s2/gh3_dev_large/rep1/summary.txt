@@ -1,0 +1,28 @@
+harness: t1_s2    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 395.1s    tokens: 973362
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     90.0%     60.0%
+gh3_dev_large diameter                  10     809   50.0%     50.0%     50.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%    100.0%
+gh3_dev_large shortest_path             10     709   10.0%      0.0%      0.0%
+gh3_dev_large ALL                       50     742   72.0%     68.0%     62.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    72.0%     68.0%     62.0%
+
+First failures:
+- shortest_path/gh3_dev_large/00000 (shortest_path, n=886): no prediction
+- shortest_path/gh3_dev_large/00001 (shortest_path, n=544): empty answer
+- shortest_path/gh3_dev_large/00002 (shortest_path, n=794): no prediction
+- shortest_path/gh3_dev_large/00003 (shortest_path, n=720): no prediction
+- shortest_path/gh3_dev_large/00004 (shortest_path, n=647): no prediction
+- shortest_path/gh3_dev_large/00005 (shortest_path, n=720): no prediction
+- shortest_path/gh3_dev_large/00006 (shortest_path, n=569): no prediction
+- shortest_path/gh3_dev_large/00007 (shortest_path, n=830): no prediction
+- shortest_path/gh3_dev_large/00008 (shortest_path, n=812): no prediction
+- shortest_path/gh3_dev_large/00009 (shortest_path, n=570): no prediction

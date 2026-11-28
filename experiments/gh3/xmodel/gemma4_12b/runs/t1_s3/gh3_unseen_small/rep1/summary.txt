@@ -1,0 +1,33 @@
+harness: t1_s3    model: gemma-4-12b-it    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 395.7s    tokens: 2527069
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%    100.0%    100.0%
+gh3_unseen_small disconnected_nodes        20      25  100.0%    100.0%     35.0%
+gh3_unseen_small edge_count                19      31   94.7%     94.7%     94.7%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%    100.0%
+gh3_unseen_small hamiltonian_path          20      26  100.0%     80.0%     75.0%
+gh3_unseen_small max_independent_set       16      28  100.0%     43.8%      6.2%
+gh3_unseen_small min_vertex_cover          20      29  100.0%      0.0%      0.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%    100.0%
+gh3_unseen_small reachability              20      23  100.0%     90.0%     90.0%
+gh3_unseen_small triangle_counting         19      29   94.7%     94.7%     89.5%
+gh3_unseen_small ALL                      189      28   98.9%     80.4%     69.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28    98.9%     80.4%     69.3%
+
+First failures:
+- reachability/gh3_unseen_small/00011 (reachability, n=9): no edge between 54 and 2
+- reachability/gh3_unseen_small/00014 (reachability, n=9): no edge between 20 and 34
+- triangle_counting/gh3_unseen_small/00002 (triangle_counting, n=15): answered 3, graph has 1 triangles
+- triangle_counting/gh3_unseen_small/00007 (triangle_counting, n=44): could not parse number answer
+- edge_count/gh3_unseen_small/00003 (edge_count, n=44): could not parse number answer
+- disconnected_nodes/gh3_unseen_small/00000 (disconnected_nodes, n=44): gave 0 nodes, expected 41
+- disconnected_nodes/gh3_unseen_small/00001 (disconnected_nodes, n=40): gave 0 nodes, expected 32
+- disconnected_nodes/gh3_unseen_small/00003 (disconnected_nodes, n=43): gave 0 nodes, expected 39
+- disconnected_nodes/gh3_unseen_small/00005 (disconnected_nodes, n=15): gave 1 nodes, expected 12
+- disconnected_nodes/gh3_unseen_small/00006 (disconnected_nodes, n=16): gave 0 nodes, expected 11

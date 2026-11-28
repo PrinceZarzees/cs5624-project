@@ -1,0 +1,27 @@
+harness: ref_fullnx_c_scale    model: qwen3-14b    split: gh3_unseen_np_medium
+problems: 60    errors: 0    duration: 395.1s    tokens: 1190465
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79   35.0%     30.0%     15.0%
+gh3_unseen_np_medium max_independent_set       20      82   95.0%     90.0%     50.0%
+gh3_unseen_np_medium min_vertex_cover          20      76   85.0%     75.0%      5.0%
+gh3_unseen_np_medium ALL                       60      79   71.7%     65.0%     23.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78    70.7%     63.8%     20.7%
+100-300        2      100   100.0%    100.0%    100.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): independent set of size 28, maximum is 31
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): no prediction
+- max_independent_set/gh3_unseen_np_medium/00002 (max_independent_set, n=80): independent set of size 40, maximum is 44
+- max_independent_set/gh3_unseen_np_medium/00003 (max_independent_set, n=65): independent set of size 28, maximum is 36
+- max_independent_set/gh3_unseen_np_medium/00005 (max_independent_set, n=77): independent set of size 37, maximum is 41
+- max_independent_set/gh3_unseen_np_medium/00006 (max_independent_set, n=65): 317 and 85 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00007 (max_independent_set, n=71): independent set of size 34, maximum is 38
+- max_independent_set/gh3_unseen_np_medium/00008 (max_independent_set, n=89): independent set of size 45, maximum is 48
+- max_independent_set/gh3_unseen_np_medium/00009 (max_independent_set, n=75): independent set of size 33, maximum is 41
+- max_independent_set/gh3_unseen_np_medium/00012 (max_independent_set, n=86): independent set of size 23, maximum is 27

@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_big6_vmed_s2 rounds=10 train/task=6 val/task=20 --train-split data/gh3/gh3_train_big --val-split val_medium --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.767 val 0.980 best 0.980 [ACCEPT] The failures were due to incorrect cycle detection (e.g., returning single-node cycles), i
+round  2/10: train 1.000 val 0.980 best 0.980 [reject] The harness is already performing well with all tasks completed correctly. No changes are 
+round  3/10: train 0.967 val 0.980 best 0.980 [reject] The harness already contains comprehensive rules for standard graph algorithms. The failur
+round  4/10: train 1.000 val 0.970 best 0.980 [reject] The current harness is performing well across all tasks, with all examples being correct. 
+round  5/10: train 0.967 val 0.980 best 0.980 [reject] The failure in the diameter task was due to the model returning node identifiers that did 
+round  6/10: train 1.000 val 0.980 best 0.980 [reject] The current harness has been successful across multiple tasks and does not require changes
+round  7/10: train 1.000 val 0.980 best 0.980 [reject] The current harness is already performing well with all tasks completed correctly. No chan
+round  8/10: train 1.000 val 0.980 best 0.980 [reject] The current harness is effective and has no failures in the training set. No changes are n
+round  9/10: train 1.000 val 0.980 best 0.980 [reject] The current harness already shows high accuracy across all tasks. The rules are comprehens
+round 10/10: train 0.967 val 0.970 best 0.980 [reject] The failure was due to the agent returning node identifiers that did not match those in th
+
+best validation accuracy: 0.980
+initial validation accuracy: 0.760
+total tokens: 4101825
+best harness: experiments/gh3/t3_optimize/opt/a_so_big6_vmed_s2/best_harness.json

@@ -1,0 +1,28 @@
+harness: t1_s2    model: qwen3-14b    split: gh3_train_big
+problems: 150    errors: 0    duration: 669.7s    tokens: 3337403
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_big connected_components      30      27  100.0%    100.0%    100.0%
+gh3_train_big cycle_detection           30      30   96.7%     76.7%     63.3%
+gh3_train_big diameter                  30      26   40.0%     40.0%     40.0%
+gh3_train_big max_clique                30      24  100.0%    100.0%    100.0%
+gh3_train_big shortest_path             30      32   13.3%      3.3%      3.3%
+gh3_train_big ALL                      150      28   70.0%     64.0%     61.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       28    70.0%     64.0%     61.3%
+
+First failures:
+- shortest_path/gh3_train_big/00000 (shortest_path, n=20): no prediction
+- shortest_path/gh3_train_big/00001 (shortest_path, n=20): no prediction
+- shortest_path/gh3_train_big/00002 (shortest_path, n=34): no prediction
+- shortest_path/gh3_train_big/00003 (shortest_path, n=16): no prediction
+- shortest_path/gh3_train_big/00004 (shortest_path, n=21): no prediction
+- shortest_path/gh3_train_big/00005 (shortest_path, n=48): no prediction
+- shortest_path/gh3_train_big/00007 (shortest_path, n=47): no prediction
+- shortest_path/gh3_train_big/00008 (shortest_path, n=48): no prediction
+- shortest_path/gh3_train_big/00009 (shortest_path, n=40): no prediction
+- shortest_path/gh3_train_big/00010 (shortest_path, n=49): no prediction

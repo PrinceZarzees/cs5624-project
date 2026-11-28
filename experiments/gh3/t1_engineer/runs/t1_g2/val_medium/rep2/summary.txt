@@ -1,0 +1,27 @@
+harness: t1_g2    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 127.2s    tokens: 827990
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196   70.0%     70.0%     55.0%
+val_medium   diameter                  20     210  100.0%    100.0%    100.0%
+val_medium   max_clique                20     176  100.0%    100.0%    100.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193   94.0%     94.0%     91.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    94.0%     94.0%     91.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): no prediction
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): no [ ... ] answer found
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): no [ ... ] answer found
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): said no cycle, but the graph has one
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): no [ ... ] answer found
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): no [ ... ] answer found
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): said no cycle, but the graph has one
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): no [ ... ] answer found
+- cycle_detection/val_medium/00018 (cycle_detection, n=136): said no cycle, but the graph has one

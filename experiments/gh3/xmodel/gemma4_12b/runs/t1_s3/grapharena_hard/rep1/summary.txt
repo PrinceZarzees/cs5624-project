@@ -1,0 +1,25 @@
+harness: t1_s3    model: gemma-4-12b-it    split: grapharena_hard
+problems: 200    errors: 0    duration: 1777.5s    tokens: 7606866
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%     99.0%     99.0%
+grapharena_hard shortest_path            100      32  100.0%     79.0%     78.0%
+grapharena_hard ALL                      200      25  100.0%     89.0%     88.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25   100.0%     89.0%     88.5%
+
+First failures:
+- shortest_path/grapharena_hard/00005 (shortest_path, n=27): no edge between Henry IV of France and Aisne
+- shortest_path/grapharena_hard/00009 (shortest_path, n=50): empty answer
+- shortest_path/grapharena_hard/00012 (shortest_path, n=21): path has 2 edges, shortest is 1
+- shortest_path/grapharena_hard/00013 (shortest_path, n=45): no edge between Noctuidae and Lepidoptera
+- shortest_path/grapharena_hard/00031 (shortest_path, n=43): no edge between Can the Can and Alternative rock
+- shortest_path/grapharena_hard/00040 (shortest_path, n=21): empty answer
+- shortest_path/grapharena_hard/00042 (shortest_path, n=38): no edge between When I Was Your Man and Album
+- shortest_path/grapharena_hard/00043 (shortest_path, n=25): no edge between 2012–13 FC Karpaty Lviv season and 2015–16 FC Karpaty Lviv season
+- shortest_path/grapharena_hard/00044 (shortest_path, n=33): empty answer
+- shortest_path/grapharena_hard/00052 (shortest_path, n=40): empty answer

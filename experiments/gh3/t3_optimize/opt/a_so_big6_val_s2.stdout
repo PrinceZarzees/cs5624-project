@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_big6_val_s2 rounds=10 train/task=6 val/task=30 --train-split data/gh3/gh3_train_big --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.733 val 0.900 best 0.900 [ACCEPT] The failures were due to incorrect cycle paths, incomplete diameter paths, and invalid cli
+round  2/10: train 0.967 val 0.947 best 0.947 [ACCEPT] The failure in the cycle detection task was due to using invalid node identifiers in the o
+round  3/10: train 0.967 val 0.967 best 0.967 [ACCEPT] The harness remains unchanged as it already includes comprehensive rules for handling grap
+round  4/10: train 0.933 val 0.913 best 0.967 [reject] The max_clique task failed due to timeout, indicating the need for a more efficient algori
+round  5/10: train 0.933 val 0.960 best 0.967 [reject] The failures occurred due to incorrect path lengths and missing edges in the diameter task
+round  6/10: train 0.933 val 0.987 best 0.987 [ACCEPT] The failures in the diameter task were due to incorrect paths being returned without verif
+round  7/10: train 0.933 val 0.960 best 0.987 [reject] The failures in cycle detection were due to paths containing repeated nodes or incorrect c
+round  8/10: train 1.000 val 0.987 best 0.987 [reject] The current rules are effective and have been validated across multiple tasks, so no chang
+round  9/10: train 0.967 val 0.987 best 0.987 [reject] The failure in the max_clique task indicates that the agent may not be correctly identifyi
+round 10/10: train 1.000 val 0.980 best 0.987 [reject] The current harness has proven effective for the training tasks, with all tasks completed 
+
+best validation accuracy: 0.987
+initial validation accuracy: 0.813
+total tokens: 5748318
+best harness: experiments/gh3/t3_optimize/opt/a_so_big6_val_s2/best_harness.json

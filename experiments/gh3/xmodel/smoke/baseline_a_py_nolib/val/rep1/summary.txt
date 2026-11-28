@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: val
+problems: 20    errors: 0    duration: 188.9s    tokens: 155512
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components       4      25  100.0%    100.0%    100.0%
+val          cycle_detection            4      36  100.0%     75.0%     75.0%
+val          diameter                   4      22  100.0%     25.0%     25.0%
+val          max_clique                 4      30  100.0%     25.0%     25.0%
+val          shortest_path              4      27  100.0%    100.0%    100.0%
+val          ALL                       20      28  100.0%     65.0%     65.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50          20       28   100.0%     65.0%     65.0%
+
+First failures:
+- cycle_detection/val/00001 (cycle_detection, n=42): a cycle needs at least 3 nodes
+- diameter/val/00001 (diameter, n=47): unknown node(s): ['10', '21', '32', '43', '54']
+- diameter/val/00002 (diameter, n=11): unknown node(s): ['2', '5', '8', '9', '7']
+- diameter/val/00003 (diameter, n=26): no edge between 138 and 175
+- max_clique/val/00000 (max_clique, n=29): unknown node(s): ['v']
+- max_clique/val/00001 (max_clique, n=38): unknown node(s): ['v']
+- max_clique/val/00003 (max_clique, n=9): 12 and 23 are not connected, not a clique

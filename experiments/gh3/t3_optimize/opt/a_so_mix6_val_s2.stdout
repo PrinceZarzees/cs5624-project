@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_mix6_val_s2 rounds=10 train/task=6 val/task=30 --train-split data/gh3/gh3_train_big,data/gh3/gh3_train_medium --balance-sources --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.900 val 0.887 best 0.887 [ACCEPT] The failures occurred due to incorrect cycle detection (missing edge validation), invalid 
+round  2/10: train 0.900 val 0.960 best 0.960 [ACCEPT] The failures in the diameter task were due to returning only a pair of nodes instead of th
+round  3/10: train 0.933 val 0.927 best 0.960 [reject] The failures occurred due to incorrect cycle detection (KeyError and invalid node IDs). Th
+round  4/10: train 0.933 val 0.920 best 0.960 [reject] The failures occurred due to incorrect node IDs and suboptimal maximum clique detection. T
+round  5/10: train 0.967 val 0.927 best 0.960 [reject] The failure in cycle detection was due to an incorrect handling of the parent node during 
+round  6/10: train 0.933 val 0.933 best 0.960 [reject] The failures in cycle detection were due to incorrect cycle reconstruction and invalid nod
+round  7/10: train 1.000 val 0.920 best 0.960 [reject] The harness has been updated to emphasize time efficiency for large graphs and include add
+round  8/10: train 1.000 val 0.973 best 0.973 [ACCEPT] The rules have been expanded to include optimization strategies for large graphs and more 
+round  9/10: train 0.867 val 0.947 best 0.973 [reject] The failures were due to incomplete cycles and suboptimal cliques. The revised rules ensur
+round 10/10: train 0.933 val 0.927 best 0.973 [reject] The failures in cycle detection occurred because the cycle was not properly closed (last n
+
+best validation accuracy: 0.973
+initial validation accuracy: 0.807
+total tokens: 5838820
+best harness: experiments/gh3/t3_optimize/opt/a_so_mix6_val_s2/best_harness.json

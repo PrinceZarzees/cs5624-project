@@ -1,0 +1,298 @@
+{
+  "harness": "t1_g2",
+  "harness_config": {
+    "version": 1,
+    "name": "t1_g2",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running correct, efficient Python, never by guessing. Graphs have from 4 to a few thousand nodes and are usually sparse.\n\nSolve every problem with this workflow:\n1. Understand: what must the answer be (a path, a cycle, a set of nodes, one node per group, a number, yes/no)? What makes it valid? Must it be optimal (shortest, largest, smallest, all of them) or is any valid one enough? What is the answer when no solution exists?\n2. Plan: note n and m from the task text, pick the algorithm family from the rules and check its cost: O(n+m) or O(n*(n+m)) work is fine for a few thousand nodes; exponential search is fine only with the pruning in the rules.\n3. Compute: in ONE code block build `N = {v: set(adj[v]) for v in adj}`, compute the exact answer, verify it independently in the same run (validity, and optimality where cheap: e.g. a bound), call `save_answer(ans)` and print only the size/value, the check result and a short preview.\n4. Answer: if the check passed, reply exactly <answer>file</answer>. If it failed or the code errored or timed out, find the bug or use a faster algorithm and run again.\nYour replies are cut off after about 700 tokens: reply with a single compact code block (no comments, no explanation).",
+    "rules": [
+      "Data: iterate nodes with `for v in adj` (`edge_list` misses isolated nodes). Node ids are arbitrary labels: never sort, filter or index nodes by numeric value, and never assume ids are 0..n-1. Use `collections.deque` for queues (never list.pop(0)), sets/dicts for membership, and iterative DFS (recursion depth limit).",
+      "Paths and distances (unweighted): BFS from the source with a parent dict gives shortest paths to every node; rebuild a path by walking parents back from the target and reversing. A node not reached by BFS is in another component (no path). Eccentricity of v = largest BFS distance from v. For the largest (or smallest) distance over all pairs, BFS from EVERY node (n*(n+m) steps, a few seconds for n <= 2000) and keep the triple (distance, source, target) together; then rebuild the path for that exact pair and assert its length equals the distance. Never shortcut with two sweeps or a sample of sources.",
+      "Connectivity: loop over every node; each BFS/DFS started from an unvisited node discovers exactly one connected component (isolated nodes are components of size 1). Union-find with path compression answers 'same component?' for many pairs.",
+      "Cycles (undirected): peel leaves: repeatedly delete nodes with <= 1 remaining neighbour (a deque of degree counts). If nothing remains the graph is a forest (no cycle). Otherwise every remaining node has >= 2 remaining neighbours, so a walk inside the remaining nodes that never steps straight back to the previous node must revisit a node; the part of the walk from the first visit of that node to the end is a cycle (>= 3 distinct nodes, consecutive nodes adjacent, last adjacent to first). The remaining nodes are exactly those on or between cycles.",
+      "Counting: count each object once by fixing an order (e.g. only count u < v < w by position in `nodes`, or divide by the number of times each object is seen). Count from the adjacency sets (len(N[v]), N[u] & N[v]) instead of enumerating paths.",
+      "Exact search for hard subset problems (largest/smallest set of nodes with a pairwise or covering property, or an ordering that visits nodes): use branch and bound, not a greedy guess. Keep the best solution found so far; at each node of the search compute an optimistic bound (e.g. current size + candidates left) and prune when it cannot beat the best; branch on the most constrained node first. Shrink first: split into connected components and solve each; a set in which every pair is adjacent and has size k lies inside the (k-1)-core (repeatedly drop nodes of degree < k-1), and degeneracy + 1 bounds its size. Bron-Kerbosch with pivoting on Python sets lists maximal pairwise-adjacent sets fast on sparse graphs. Swapping 'adjacent' and 'non-adjacent' (the complement graph) or taking the complement of a node set turns one such problem into another.",
+      "Verify independently: rebuild the answer's defining property from `adj` (every consecutive pair is an edge, no repeats, end points right, pairwise conditions, every group represented exactly once, counts recomputed a second way), and assert the answer agrees with the value you computed (e.g. len(path)-1 == distance found, len(answer) == size found).",
+      "Answer format: node-list answers list node ids (not edge pairs); a negative answer for a node-list task is []; numbers and yes/no go inside <answer> tags as the task shows. Save every answer with save_answer(ans) and reply <answer>file</answer>; never type long lists. Print only sizes, check results and at most 10 nodes.",
+      "If a run times out, the algorithm is too slow or never terminates: fix it, do not rerun it unchanged. Once a verified result is printed, stop and answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 12,
+    "tool_timeout_s": 60.0,
+    "memory_mb": 4096,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T1 general v2 (g1b flags): no two-sweep, (d,s,t) triple + assert, cycles by leaf peeling + walk, assert answer agrees with computed value.",
+    "answer_file": true
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_train_big",
+  "started_at": "2026-11-24T23:41:04.249732+00:00",
+  "finished_at": "2026-11-24T23:44:20.219951+00:00",
+  "duration_s": 195.9702158998698,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 150,
+  "overall": {
+    "split": "gh3_train_big",
+    "task": "ALL",
+    "n": 150,
+    "parsed": 0.9333333333333333,
+    "feasible": 0.92,
+    "accuracy": 0.9,
+    "mean_nodes": 28.026666666666667
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 26.966666666666665,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 30.3,
+      "parsed": 0.6666666666666666,
+      "feasible": 0.6,
+      "accuracy": 0.6
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 26.4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 24.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 31.966666666666665,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 150,
+      "mean_nodes": 28.026666666666667,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.92,
+      "accuracy": 0.9
+    }
+  ],
+  "tokens": {
+    "prompt": 1225120,
+    "completion": 84067,
+    "total": 1309187,
+    "mean_total_per_problem": 8727.913333333334
+  },
+  "tool_calls": 300,
+  "mean_agent_duration_s": 20.415443494468928,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/gh3_train_big/00001",
+      "task": "cycle_detection",
+      "n_nodes": 17,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00002",
+      "task": "cycle_detection",
+      "n_nodes": 30,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00005",
+      "task": "cycle_detection",
+      "n_nodes": 44,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00008",
+      "task": "cycle_detection",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00012",
+      "task": "cycle_detection",
+      "n_nodes": 26,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00017",
+      "task": "cycle_detection",
+      "n_nodes": 39,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00018",
+      "task": "cycle_detection",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00020",
+      "task": "cycle_detection",
+      "n_nodes": 37,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00022",
+      "task": "cycle_detection",
+      "n_nodes": 26,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00023",
+      "task": "cycle_detection",
+      "n_nodes": 28,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00028",
+      "task": "cycle_detection",
+      "n_nodes": 28,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "cycle_detection/gh3_train_big/00029",
+      "task": "cycle_detection",
+      "n_nodes": 33,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "diameter/gh3_train_big/00002",
+      "task": "diameter",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 1, diameter is 4"
+    },
+    {
+      "id": "diameter/gh3_train_big/00005",
+      "task": "diameter",
+      "n_nodes": 19,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 1, diameter is 11"
+    },
+    {
+      "id": "diameter/gh3_train_big/00017",
+      "task": "diameter",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 1, diameter is 2"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_train_big",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 26.966666666666665
+    },
+    {
+      "split": "gh3_train_big",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 0.6666666666666666,
+      "feasible": 0.6,
+      "accuracy": 0.6,
+      "mean_nodes": 30.3
+    },
+    {
+      "split": "gh3_train_big",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9,
+      "mean_nodes": 26.4
+    },
+    {
+      "split": "gh3_train_big",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 24.5
+    },
+    {
+      "split": "gh3_train_big",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 31.966666666666665
+    },
+    {
+      "split": "gh3_train_big",
+      "task": "ALL",
+      "n": 150,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.92,
+      "accuracy": 0.9,
+      "mean_nodes": 28.026666666666667
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 128,
+    "answer_source": {
+      "file": 128
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 0
+  }
+}

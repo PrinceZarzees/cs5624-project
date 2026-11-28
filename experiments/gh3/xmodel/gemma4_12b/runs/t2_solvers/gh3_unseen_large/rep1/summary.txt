@@ -1,0 +1,30 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: gh3_unseen_large
+problems: 70    errors: 0    duration: 327.8s    tokens: 708485
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_large common_neighbors          10     750  100.0%     60.0%     40.0%
+gh3_unseen_large disconnected_nodes        10     738  100.0%     40.0%      0.0%
+gh3_unseen_large edge_count                10     750  100.0%    100.0%    100.0%
+gh3_unseen_large edge_existence            10     741  100.0%    100.0%    100.0%
+gh3_unseen_large node_degree               10     670  100.0%    100.0%     40.0%
+gh3_unseen_large reachability              10     730  100.0%     70.0%     70.0%
+gh3_unseen_large triangle_counting         10     808   90.0%     90.0%     90.0%
+gh3_unseen_large ALL                       70     741   98.6%     80.0%     62.9%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      70      741    98.6%     80.0%     62.9%
+
+First failures:
+- reachability/gh3_unseen_large/00006 (reachability, n=868): unknown node(s): ['3301', '3900']
+- reachability/gh3_unseen_large/00007 (reachability, n=959): unknown node(s): ['1304', '3301']
+- reachability/gh3_unseen_large/00008 (reachability, n=677): unknown node(s): ['1100', '3401', '4110']
+- common_neighbors/gh3_unseen_large/00001 (common_neighbors, n=622): gave 0 common neighbors, graph has 1
+- common_neighbors/gh3_unseen_large/00002 (common_neighbors, n=629): gave 0 common neighbors, graph has 1
+- common_neighbors/gh3_unseen_large/00003 (common_neighbors, n=780): unknown node(s): ['1001', '3011']
+- common_neighbors/gh3_unseen_large/00004 (common_neighbors, n=627): unknown node(s): ['1010']
+- common_neighbors/gh3_unseen_large/00005 (common_neighbors, n=863): unknown node(s): ['1001', '2010']
+- common_neighbors/gh3_unseen_large/00008 (common_neighbors, n=969): unknown node(s): ['1100', '1200']
+- triangle_counting/gh3_unseen_large/00000 (triangle_counting, n=926): could not parse number answer

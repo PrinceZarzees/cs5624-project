@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the correctness of your final answer before outputting it, including checking that cycles close properly and that answers are non-empty when required.",
+  "rules": [
+    "For cycle detection, use DFS and track parent nodes to detect back edges. A valid cycle must contain at least 3 distinct nodes and form a closed loop.",
+    "For diameter, use BFS from multiple nodes to find the longest shortest path in the graph and return the corresponding path.",
+    "For maximum clique, use a backtracking or branch-and-bound approach to explore subsets of nodes and verify all pairwise connections in the clique.",
+    "For connected components, use BFS or DFS to traverse the graph and collect one representative from each component.",
+    "For shortest path, use BFS for unweighted graphs to find the shortest path in terms of edges.",
+    "Always verify that the final answer satisfies the problem's constraints, including ensuring paths form valid sequences of connected nodes and that cycles close properly."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The previous rules lacked explicit validation for cycle closure and non-empty answers, which led to failures in cycle detection and diameter computation. These additions ensure correctness for large-scale graphs without relying on external libraries."
+}

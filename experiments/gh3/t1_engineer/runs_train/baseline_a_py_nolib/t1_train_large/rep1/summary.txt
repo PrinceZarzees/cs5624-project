@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib    model: qwen3-14b    split: t1_train_large
+problems: 60    errors: 0    duration: 139.4s    tokens: 167422
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+t1_train_large connected_components      12    1257  100.0%    100.0%    100.0%
+t1_train_large cycle_detection           12    1360  100.0%     66.7%     66.7%
+t1_train_large diameter                  12    1148   91.7%     91.7%     91.7%
+t1_train_large max_clique                12    1056  100.0%     41.7%     16.7%
+t1_train_large shortest_path             12    1345  100.0%    100.0%    100.0%
+t1_train_large ALL                       60    1233   98.3%     80.0%     75.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      763    96.0%     76.0%     72.0%
+1000+         35     1569   100.0%     82.9%     77.1%
+
+First failures:
+- cycle_detection/t1_train_large/00024 (cycle_detection, n=1615): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00025 (cycle_detection, n=1431): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00029 (cycle_detection, n=1254): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00030 (cycle_detection, n=527): no edge between 2977 and 988
+- diameter/t1_train_large/00043 (diameter, n=917): no prediction
+- max_clique/t1_train_large/00048 (max_clique, n=844): clique of size 2, maximum is 6
+- max_clique/t1_train_large/00049 (max_clique, n=770): empty answer
+- max_clique/t1_train_large/00051 (max_clique, n=639): empty answer
+- max_clique/t1_train_large/00052 (max_clique, n=1896): empty answer
+- max_clique/t1_train_large/00053 (max_clique, n=1399): clique of size 2, maximum is 7

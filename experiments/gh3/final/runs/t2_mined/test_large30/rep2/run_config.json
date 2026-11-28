@@ -1,0 +1,26 @@
+{
+  "harness": "t2_mined",
+  "harness_hash": "f9d985c84a2988e6",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_mined",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Functions mined from your own earlier correct solutions, already imported (tested on\n# held-out problems); use them instead of re-writing these algorithms.\n# has_cycle(adj)                        # returns True if the graph has a cycle\n# bfs_shortest_path(start, adj)         # returns {node: hop distance from the start node}\n# max_clique(adj, nodes)                # returns a maximum clique as a node list\n# bfs_shortest_path_2(adj, start, end)  # returns a shortest path [source, ..., target] as a node list\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_mined_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 mined skills: baseline_a_py_nolib + functions mined automatically from the model's own correct code on gh3_train_big/gh3_train_medium (t2_mined_v1)."
+  },
+  "model": "qwen3-14b",
+  "split": "test_large30",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

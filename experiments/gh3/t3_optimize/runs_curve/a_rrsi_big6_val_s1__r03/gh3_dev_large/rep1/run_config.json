@@ -1,0 +1,28 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "179521df6b1e8bf8",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "When finding a cycle, ensure the cycle contains at least three nodes and that each consecutive pair of nodes in the list is connected by an edge, with the last node also connected to the first."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures in cycle detection occurred because the agent returned lists of only two nodes, which do not constitute a cycle. This rule ensures the agent produces valid cycles with at least three nodes and checks for edge connectivity."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

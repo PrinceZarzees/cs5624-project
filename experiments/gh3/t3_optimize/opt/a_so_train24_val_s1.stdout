@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_train24_val_s1 rounds=10 train/task=24 val/task=30 --train-split train --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.792 val 0.933 best 0.933 [ACCEPT] The failures occurred due to invalid paths (e.g., missing edges), incorrect path lengths, 
+round  2/10: train 0.925 val 0.980 best 0.980 [ACCEPT] The failures were due to invalid paths (e.g., no edge between first and last node in a cyc
+round  3/10: train 0.967 val 0.953 best 0.980 [reject] The failures were due to incorrect path lengths for diameter and incomplete cliques. The r
+round  4/10: train 0.967 val 0.920 best 0.980 [reject] The failures indicate that the agent sometimes returns a path that is not the longest shor
+round  5/10: train 0.967 val nan best 0.980 [reject] rejected proposal: too many rules (17 > 16)
+round  6/10: train 0.958 val 0.953 best 0.980 [reject] The failures were due to returning incorrect paths, cliques, or empty answers. The rules w
+round  7/10: train 0.967 val 0.940 best 0.980 [reject] The failures occurred due to returning incomplete paths for diameter and maximum cliques. 
+round  8/10: train 0.975 val 0.987 best 0.987 [ACCEPT] The failures were primarily due to incomplete maximum cliques or incorrect diameter paths.
+round  9/10: train 0.975 val nan best 0.987 [reject] rejected proposal: too many rules (17 > 16)
+round 10/10: train 0.983 val 0.960 best 0.987 [reject] The failures occurred due to returning an empty list when a valid answer was expected. The
+
+best validation accuracy: 0.987
+initial validation accuracy: 0.773
+total tokens: 6841863
+best harness: experiments/gh3/t3_optimize/opt/a_so_train24_val_s1/best_harness.json

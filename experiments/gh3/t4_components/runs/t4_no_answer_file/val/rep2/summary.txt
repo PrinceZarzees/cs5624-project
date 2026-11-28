@@ -1,0 +1,28 @@
+harness: t4_no_answer_file    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 239.8s    tokens: 1033147
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%     96.7%
+val          cycle_detection           30      27  100.0%     93.3%     93.3%
+val          diameter                  30      26  100.0%     53.3%     20.0%
+val          max_clique                30      29  100.0%     93.3%     73.3%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     88.0%     76.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     88.0%     76.7%
+
+First failures:
+- connected_components/val/00021 (connected_components, n=31): gave 9 components, graph has 10
+- cycle_detection/val/00004 (cycle_detection, n=32): no edge between 12 and 114
+- cycle_detection/val/00025 (cycle_detection, n=40): no edge from the last node back to the first
+- diameter/val/00001 (diameter, n=47): empty answer
+- diameter/val/00002 (diameter, n=11): distance 4, diameter is 5
+- diameter/val/00003 (diameter, n=26): distance 0, diameter is 5
+- diameter/val/00004 (diameter, n=20): empty answer
+- diameter/val/00006 (diameter, n=35): distance 4, diameter is 16
+- diameter/val/00007 (diameter, n=37): empty answer
+- diameter/val/00008 (diameter, n=49): distance 0, diameter is 10

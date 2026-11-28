@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_c_scale_nolib.json out=experiments/gh3/t3_optimize/opt/so_big6_val_s1 rounds=10 train/task=6 val/task=30 --train-split data/gh3/gh3_train_big --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.633 val 0.620 best 0.667 [reject] The failures occurred due to incomplete component lists, incorrect cycle detection, subopt
+round  2/10: train 0.467 val 0.767 best 0.767 [ACCEPT] The failures were primarily due to incomplete component lists, invalid cycles, and subopti
+round  3/10: train 0.700 val nan best 0.767 [reject] rejected proposal: too many rules (18 > 16)
+round  4/10: train 0.733 val 0.773 best 0.773 [ACCEPT] The failures were primarily due to incorrect path lengths or incomplete cliques. The rules
+round  5/10: train 0.767 val nan best 0.773 [reject] rejected proposal: too many rules (20 > 16)
+round  6/10: train 0.800 val 0.700 best 0.773 [reject] The failures in diameter tasks were due to returning paths that were not the longest short
+round  7/10: train 0.733 val 0.573 best 0.773 [reject] The failures occurred due to incomplete answers (e.g., not returning enough components, in
+round  8/10: train 0.733 val 0.667 best 0.773 [reject] The failures for diameter tasks were due to returning invalid or incomplete paths. The rev
+round  9/10: train 0.867 val 0.693 best 0.773 [reject] The failures occurred because the agent was not finding the longest shortest path for the 
+round 10/10: train 0.733 val nan best 0.773 [reject] rejected proposal: too many rules (18 > 16)
+
+best validation accuracy: 0.773
+initial validation accuracy: 0.667
+total tokens: 14390374
+best harness: experiments/gh3/t3_optimize/opt/so_big6_val_s1/best_harness.json

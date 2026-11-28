@@ -1,0 +1,37 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate",
+  "harness_hash": "d1974c1c71746a7b",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure that your answers are valid and consistent with the graph structure. For cycle detection, ensure cycles have at least three nodes. For maximum clique detection, ensure the clique is as large as possible.",
+    "rules": [
+      "For cycle detection, use DFS to find a back edge that forms a cycle, ensuring the cycle contains at least three nodes.",
+      "For diameter calculation, use BFS to find the shortest path between all pairs of nodes, then select the longest shortest path.",
+      "For maximum clique detection, ensure every pair of nodes in the proposed clique is connected by an edge, and that the clique is as large as possible.",
+      "Always verify that the answer adheres to the problem requirements, such as minimum cycle size or path length.",
+      "When providing a path, ensure that each consecutive pair of nodes in the list is connected by an edge.",
+      "Avoid returning invalid paths or cliques by checking all required edges explicitly.",
+      "Use adjacency lists to verify edge existence between any two nodes in the answer.",
+      "For cycle detection, avoid returning paths with fewer than three nodes as valid cycles.",
+      "For maximum clique detection, avoid returning cliques smaller than the maximum possible size.",
+      "When implementing DFS or BFS, ensure that you handle edge cases, such as node types or recursion depth, to avoid errors."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were due to cycles with fewer than three nodes and suboptimal cliques. The revised rules ensure cycles have at least three nodes and cliques are as large as possible, while also addressing implementation errors like incorrect data types."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

@@ -1,0 +1,374 @@
+{
+  "harness": "t2_mined",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_mined",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Functions mined from your own earlier correct solutions, already imported (tested on\n# held-out problems); use them instead of re-writing these algorithms.\n# has_cycle(adj)                        # returns True if the graph has a cycle\n# bfs_shortest_path(start, adj)         # returns {node: hop distance from the start node}\n# max_clique(adj, nodes)                # returns a maximum clique as a node list\n# bfs_shortest_path_2(adj, start, end)  # returns a shortest path [source, ..., target] as a node list\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_mined_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 mined skills: baseline_a_py_nolib + functions mined automatically from the model's own correct code on gh3_train_big/gh3_train_medium (t2_mined_v1)."
+  },
+  "model": "qwen3-14b",
+  "split": "test_stress30",
+  "started_at": "2026-11-26T01:05:55.918292+00:00",
+  "finished_at": "2026-11-26T01:13:27.792172+00:00",
+  "duration_s": 451.8738818131387,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 180,
+  "overall": {
+    "split": "test_stress30",
+    "task": "ALL",
+    "n": 180,
+    "parsed": 0.9444444444444444,
+    "feasible": 0.9444444444444444,
+    "accuracy": 0.8444444444444444,
+    "mean_nodes": 2000.0
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.4666666666666667
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.7666666666666667,
+      "feasible": 0.7666666666666667,
+      "accuracy": 0.7
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "reachability",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "1000+",
+      "n": 180,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9444444444444444,
+      "feasible": 0.9444444444444444,
+      "accuracy": 0.8444444444444444
+    }
+  ],
+  "tokens": {
+    "prompt": 780333,
+    "completion": 105203,
+    "total": 885536,
+    "mean_total_per_problem": 4919.644444444444
+  },
+  "tool_calls": 219,
+  "mean_agent_duration_s": 36.02762053874839,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/test_stress30/00018",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/test_stress30/00019",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00000",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00001",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00003",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00006",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00007",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00009",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00011",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00014",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00015",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00021",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00023",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00024",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00025",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00026",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00027",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00029",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "diameter/test_stress30/00000",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00003",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00005",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00008",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00014",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 6, diameter is 8"
+    },
+    {
+      "id": "diameter/test_stress30/00015",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00017",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_stress30",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.4666666666666667,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 0.7666666666666667,
+      "feasible": 0.7666666666666667,
+      "accuracy": 0.7,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "reachability",
+      "n": 30,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "ALL",
+      "n": 180,
+      "parsed": 0.9444444444444444,
+      "feasible": 0.9444444444444444,
+      "accuracy": 0.8444444444444444,
+      "mean_nodes": 2000.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+harness: a_plan_first    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 74.2s    tokens: 110604
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     80.0%     80.0%
+gh3_dev_large diameter                  10     809  100.0%     10.0%     10.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%     90.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%     78.0%     76.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     78.0%     76.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): a cycle needs at least 3 nodes
+- diameter/gh3_dev_large/00000 (diameter, n=563): path repeats a node
+- diameter/gh3_dev_large/00001 (diameter, n=875): no edge between 6344 and 6683
+- diameter/gh3_dev_large/00002 (diameter, n=957): no edge between 1131 and 4824
+- diameter/gh3_dev_large/00003 (diameter, n=882): no edge between 248 and 8479
+- diameter/gh3_dev_large/00005 (diameter, n=952): no edge between 1266 and 5881
+- diameter/gh3_dev_large/00006 (diameter, n=601): no edge between 1517 and 5272
+- diameter/gh3_dev_large/00007 (diameter, n=862): no edge between 1045 and 6096
+- diameter/gh3_dev_large/00008 (diameter, n=680): no edge between 2109 and 4348

@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 135.3s    tokens: 447494
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%     60.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809  100.0%     70.0%     10.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%     20.0%
+gh3_dev_large shortest_path             10     709  100.0%     60.0%     60.0%
+gh3_dev_large ALL                       50     742  100.0%     86.0%     50.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     86.0%     50.0%
+
+First failures:
+- shortest_path/gh3_dev_large/00000 (shortest_path, n=886): no edge between 2410 and 2012
+- shortest_path/gh3_dev_large/00004 (shortest_path, n=647): no edge between 5734 and 4397
+- shortest_path/gh3_dev_large/00005 (shortest_path, n=720): no edge between 1753 and 5375
+- shortest_path/gh3_dev_large/00009 (shortest_path, n=570): path does not start/end at the given nodes
+- connected_components/gh3_dev_large/00002 (connected_components, n=723): gave 5 components, graph has 9
+- connected_components/gh3_dev_large/00006 (connected_components, n=808): gave 5 components, graph has 11
+- connected_components/gh3_dev_large/00008 (connected_components, n=609): gave 5 components, graph has 12
+- connected_components/gh3_dev_large/00009 (connected_components, n=727): gave 5 components, graph has 11
+- diameter/gh3_dev_large/00000 (diameter, n=563): no edge between 1006 and 1015
+- diameter/gh3_dev_large/00001 (diameter, n=875): empty answer

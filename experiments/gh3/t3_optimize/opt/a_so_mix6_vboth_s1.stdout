@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_mix6_vboth_s1 rounds=10 train/task=6 val/task=50 --train-split data/gh3/gh3_train_big,data/gh3/gh3_train_medium --balance-sources --val-split val,val_medium --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.667 val 0.844 best 0.844 [ACCEPT] The failures were due to incorrect cycle detection (incomplete paths), invalid cliques (no
+round  2/10: train 0.767 val 0.868 best 0.868 [ACCEPT] The failures were due to incorrect cycle detection (e.g., returning cycles with fewer than
+round  3/10: train 0.933 val 0.872 best 0.872 [ACCEPT] The max_clique task failed due to returning a smaller clique than the maximum. This sugges
+round  4/10: train 0.867 val 0.864 best 0.872 [reject] The failures were due to incorrect paths for diameter and insufficient clique sizes. The r
+round  5/10: train 0.800 val 0.948 best 0.948 [ACCEPT] The failures were due to incorrect node selections and invalid paths. The revised rules en
+round  6/10: train 0.933 val 0.980 best 0.980 [ACCEPT] The edits focus on reinforcing the need for validating maximum clique sizes and ensuring t
+round  7/10: train 1.000 val 0.980 best 0.980 [reject] The current harness performs well across all tested tasks, including connected components,
+round  8/10: train 0.967 val 0.984 best 0.984 [ACCEPT] The existing rules are already comprehensive and effective for most tasks. The only failur
+round  9/10: train 1.000 val 0.976 best 0.984 [reject] The current harness has been successful across a variety of tasks, including connected com
+round 10/10: train 0.900 val 0.980 best 0.984 [reject] The failures in the diameter task suggest that the agent may not be correctly identifying 
+
+best validation accuracy: 0.984
+initial validation accuracy: 0.792
+total tokens: 10325594
+best harness: experiments/gh3/t3_optimize/opt/a_so_mix6_vboth_s1/best_harness.json

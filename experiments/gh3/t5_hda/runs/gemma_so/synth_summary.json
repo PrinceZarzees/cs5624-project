@@ -1,0 +1,232 @@
+{
+  "mode": "statement_only",
+  "model": "gemma-4-12b-it",
+  "thinking": 1,
+  "wall_s": 2540,
+  "tokens": {
+    "prompt": 29080,
+    "completion": 357383,
+    "calls": 18
+  },
+  "tasks": {
+    "shortest_path": {
+      "task": "shortest_path",
+      "mode": "statement_only",
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "train_correct": 60,
+          "train_n": 60,
+          "probe_ok": 4,
+          "score": 1.0
+        }
+      ],
+      "best_round": 1,
+      "best_score": 1.0,
+      "tokens": {
+        "prompt": 844,
+        "completion": 24000,
+        "thinking_chars": 0,
+        "calls": 1
+      },
+      "statement": "Find a shortest path (the fewest edges) from node params['source'] to node params['target']. Give the path as a list of nodes that starts with params['source'] and ends with params['target'], for example: [params['source'], ..., params['target']].\nInputs: params['source'] (a node id), params['target'] (a node id).\nsolve(...) must return a Python list of node ids (use [] for an empty answer)."
+    },
+    "connected_components": {
+      "task": "connected_components",
+      "mode": "statement_only",
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "train_correct": 60,
+          "train_n": 60,
+          "probe_ok": 4,
+          "score": 1.0
+        }
+      ],
+      "best_round": 2,
+      "best_score": 1.0,
+      "tokens": {
+        "prompt": 2759,
+        "completion": 28589,
+        "thinking_chars": 0,
+        "calls": 2
+      },
+      "statement": "Find all connected components of the graph and give exactly one node from each component. Give the answer as a list of nodes, for example: [a, b, c].\nInputs: none (params is an empty dict).\nsolve(...) must return a Python list of node ids (use [] for an empty answer)."
+    },
+    "cycle_detection": {
+      "task": "cycle_detection",
+      "mode": "statement_only",
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "train_correct": 32,
+          "train_n": 60,
+          "probe_ok": 4,
+          "score": 0.5625
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 5,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        }
+      ],
+      "best_round": 1,
+      "best_score": 0.5625,
+      "tokens": {
+        "prompt": 8850,
+        "completion": 82184,
+        "thinking_chars": 0,
+        "calls": 5
+      },
+      "statement": "Does the graph contain a cycle? If it does, give one cycle as a list of nodes in the order you visit them, for example: [a, b, c] (the edge from the last node back to the first is implied). If the graph has no cycle, answer with an empty list: [].\nInputs: none (params is an empty dict).\nsolve(...) must return a Python list of node ids (use [] for an empty answer)."
+    },
+    "diameter": {
+      "task": "diameter",
+      "mode": "statement_only",
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 5,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        }
+      ],
+      "best_round": 5,
+      "best_score": 0.0,
+      "tokens": {
+        "prompt": 8188,
+        "completion": 109990,
+        "thinking_chars": 0,
+        "calls": 5
+      },
+      "statement": "The graph is connected. Find its diameter: the largest shortest-path distance between any two nodes. Give a shortest path between two nodes that are this far apart, as a list of nodes, for example: [a, ..., b].\nInputs: none (params is an empty dict).\nsolve(...) must return a Python list of node ids (use [] for an empty answer)."
+    },
+    "max_clique": {
+      "task": "max_clique",
+      "mode": "statement_only",
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 4,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        },
+        {
+          "round": 5,
+          "ok": true,
+          "train_correct": 0,
+          "train_n": 60,
+          "probe_ok": 0,
+          "score": 0.0
+        }
+      ],
+      "best_round": 5,
+      "best_score": 0.0,
+      "tokens": {
+        "prompt": 8439,
+        "completion": 112620,
+        "thinking_chars": 0,
+        "calls": 5
+      },
+      "statement": "Find a maximum clique: the largest set of nodes in which every pair of nodes is connected by an edge. Give the clique as a list of nodes, for example: [a, b, c].\nInputs: none (params is an empty dict).\nsolve(...) must return a Python list of node ids (use [] for an empty answer)."
+    }
+  }
+}

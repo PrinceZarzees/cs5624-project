@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 185.4s    tokens: 392589
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     90.0%     90.0%
+val_medium   diameter                  20     210  100.0%     65.0%     65.0%
+val_medium   max_clique                20     176  100.0%    100.0%     95.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193  100.0%     91.0%     90.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193   100.0%     91.0%     90.0%
+
+First failures:
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00014 (cycle_detection, n=146): no edge from the last node back to the first
+- diameter/val_medium/00004 (diameter, n=148): no edge between 1228 and 689
+- diameter/val_medium/00008 (diameter, n=166): no edge between 656 and 949
+- diameter/val_medium/00011 (diameter, n=146): no edge between 1024 and 1126
+- diameter/val_medium/00014 (diameter, n=257): no edge between 1235 and 615
+- diameter/val_medium/00017 (diameter, n=295): no edge between 2769 and 2932
+- diameter/val_medium/00018 (diameter, n=285): no edge between 2629 and 686
+- diameter/val_medium/00019 (diameter, n=295): no edge between 1721 and 547
+- max_clique/val_medium/00007 (max_clique, n=114): clique of size 2, maximum is 3

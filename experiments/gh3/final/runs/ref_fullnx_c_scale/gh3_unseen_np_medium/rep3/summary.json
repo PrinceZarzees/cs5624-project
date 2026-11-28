@@ -1,0 +1,366 @@
+{
+  "harness": "ref_fullnx_c_scale",
+  "harness_config": {
+    "version": 1,
+    "name": "ref_fullnx_c_scale",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, print `list(nx.connected_components(G))` and return one node from each component.",
+      "For diameter, find a pair of nodes whose shortest-path distance equals the diameter (for example with nx.all_pairs_shortest_path_length), then return nx.shortest_path between that pair. Do not index the node list by distance.",
+      "Always call print(...) on the value you need. The sandbox also echoes a bare final expression, but explicit output is safer.",
+      "For maximum clique on small graphs, print `nx.max_weight_clique(G, weight=None)` and return the clique; on large graphs use a verified heuristic.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags; do not rerun identical code.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary and may be larger than the graph size.",
+      "Materialize NetworkX generators with list(...) or dict(...) before iterating them more than once; exhausted generators silently produce empty results."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "baseline_b_v2 + scale components (answer_file, size_aware, never_empty, verify_helpers) + context guard; flip one flag to ablate a component.",
+    "context_guard": true,
+    "answer_file": true,
+    "size_aware": true,
+    "never_empty": true,
+    "verify_helpers": true
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_unseen_np_medium",
+  "started_at": "2026-11-26T00:35:13.572454+00:00",
+  "finished_at": "2026-11-26T00:41:31.155056+00:00",
+  "duration_s": 377.5826014392078,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 60,
+  "overall": {
+    "split": "gh3_unseen_np_medium",
+    "task": "ALL",
+    "n": 60,
+    "parsed": 0.7333333333333333,
+    "feasible": 0.6666666666666666,
+    "accuracy": 0.3,
+    "mean_nodes": 78.7
+  },
+  "by_task": [
+    {
+      "task": "hamiltonian_path",
+      "n": 20,
+      "mean_nodes": 78.7,
+      "parsed": 0.5,
+      "feasible": 0.5,
+      "accuracy": 0.35
+    },
+    {
+      "task": "max_independent_set",
+      "n": 20,
+      "mean_nodes": 81.7,
+      "parsed": 1.0,
+      "feasible": 0.95,
+      "accuracy": 0.5
+    },
+    {
+      "task": "min_vertex_cover",
+      "n": 20,
+      "mean_nodes": 75.7,
+      "parsed": 0.7,
+      "feasible": 0.55,
+      "accuracy": 0.05
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "51-99",
+      "n": 58,
+      "mean_nodes": 77.96551724137932,
+      "parsed": 0.7413793103448276,
+      "feasible": 0.6724137931034483,
+      "accuracy": 0.29310344827586204
+    },
+    {
+      "size_bin": "100-300",
+      "n": 2,
+      "mean_nodes": 100.0,
+      "parsed": 0.5,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    }
+  ],
+  "tokens": {
+    "prompt": 970128,
+    "completion": 92188,
+    "total": 1062316,
+    "mean_total_per_problem": 17705.266666666666
+  },
+  "tool_calls": 115,
+  "mean_agent_duration_s": 89.6678370179298,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00000",
+      "task": "max_independent_set",
+      "n_nodes": 96,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 28, maximum is 31"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00002",
+      "task": "max_independent_set",
+      "n_nodes": 80,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 40, maximum is 44"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00003",
+      "task": "max_independent_set",
+      "n_nodes": 65,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 28, maximum is 36"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00004",
+      "task": "max_independent_set",
+      "n_nodes": 64,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 26, maximum is 31"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00005",
+      "task": "max_independent_set",
+      "n_nodes": 77,
+      "parsed": true,
+      "feasible": false,
+      "note": "402 and 111 are adjacent"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00007",
+      "task": "max_independent_set",
+      "n_nodes": 71,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 34, maximum is 38"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00008",
+      "task": "max_independent_set",
+      "n_nodes": 89,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 45, maximum is 48"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00015",
+      "task": "max_independent_set",
+      "n_nodes": 97,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 45, maximum is 51"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00016",
+      "task": "max_independent_set",
+      "n_nodes": 85,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 39, maximum is 43"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00017",
+      "task": "max_independent_set",
+      "n_nodes": 70,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 29, maximum is 33"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00000",
+      "task": "min_vertex_cover",
+      "n_nodes": 95,
+      "parsed": true,
+      "feasible": false,
+      "note": "edge 112-633 is not covered"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00001",
+      "task": "min_vertex_cover",
+      "n_nodes": 85,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 69, minimum is 53"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00002",
+      "task": "min_vertex_cover",
+      "n_nodes": 95,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 76, minimum is 47"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00003",
+      "task": "min_vertex_cover",
+      "n_nodes": 71,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00004",
+      "task": "min_vertex_cover",
+      "n_nodes": 69,
+      "parsed": true,
+      "feasible": false,
+      "note": "edge 13-547 is not covered"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00005",
+      "task": "min_vertex_cover",
+      "n_nodes": 61,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00006",
+      "task": "min_vertex_cover",
+      "n_nodes": 64,
+      "parsed": true,
+      "feasible": false,
+      "note": "edge 111-300 is not covered"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00007",
+      "task": "min_vertex_cover",
+      "n_nodes": 99,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 54, minimum is 48"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00008",
+      "task": "min_vertex_cover",
+      "n_nodes": 68,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 60, minimum is 34"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00009",
+      "task": "min_vertex_cover",
+      "n_nodes": 82,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00010",
+      "task": "min_vertex_cover",
+      "n_nodes": 87,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 49, minimum is 41"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00011",
+      "task": "min_vertex_cover",
+      "n_nodes": 68,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 58, minimum is 34"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00012",
+      "task": "min_vertex_cover",
+      "n_nodes": 62,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 52, minimum is 32"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00013",
+      "task": "min_vertex_cover",
+      "n_nodes": 75,
+      "parsed": true,
+      "feasible": true,
+      "note": "vertex cover of size 58, minimum is 36"
+    },
+    {
+      "id": "min_vertex_cover/gh3_unseen_np_medium/00014",
+      "task": "min_vertex_cover",
+      "n_nodes": 66,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_unseen_np_medium",
+      "task": "hamiltonian_path",
+      "n": 20,
+      "parsed": 0.5,
+      "feasible": 0.5,
+      "accuracy": 0.35,
+      "mean_nodes": 78.7
+    },
+    {
+      "split": "gh3_unseen_np_medium",
+      "task": "max_independent_set",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.95,
+      "accuracy": 0.5,
+      "mean_nodes": 81.7
+    },
+    {
+      "split": "gh3_unseen_np_medium",
+      "task": "min_vertex_cover",
+      "n": 20,
+      "parsed": 0.7,
+      "feasible": 0.55,
+      "accuracy": 0.05,
+      "mean_nodes": 75.7
+    },
+    {
+      "split": "gh3_unseen_np_medium",
+      "task": "ALL",
+      "n": 60,
+      "parsed": 0.7333333333333333,
+      "feasible": 0.6666666666666666,
+      "accuracy": 0.3,
+      "mean_nodes": 78.7
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 60,
+    "view_used": {
+      "summary": 60
+    },
+    "answer_source": {
+      "file": 7
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 0,
+    "prompt_tokens_est_max": 2154,
+    "prompt_tokens_est_mean": 2147.2833333333333
+  }
+}

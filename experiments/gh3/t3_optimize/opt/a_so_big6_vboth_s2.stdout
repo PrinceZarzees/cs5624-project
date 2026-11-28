@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_big6_vboth_s2 rounds=10 train/task=6 val/task=50 --train-split data/gh3/gh3_train_big --val-split val,val_medium --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.767 val 0.896 best 0.896 [ACCEPT] The failures were due to incorrect cycle paths (missing edges or too few nodes), incorrect
+round  2/10: train 0.967 val 0.936 best 0.936 [ACCEPT] The previous failure in max_clique detection suggests that the agent may have generated a 
+round  3/10: train 0.967 val 0.900 best 0.936 [reject] The previous harness had a failure in cycle detection for a graph that contained a cycle b
+round  4/10: train 1.000 val 0.912 best 0.936 [reject] The revised system prompt and rules emphasize efficiency, correctness, and scalability for
+round  5/10: train 0.933 val 0.880 best 0.936 [reject] The failures occurred due to invalid cycles (e.g., fewer than 3 nodes or repeated nodes) a
+round  6/10: train 0.933 val 0.888 best 0.936 [reject] The failures were due to the agent returning invalid cycles (e.g., single-node cycles) and
+round  7/10: train 0.933 val 0.904 best 0.936 [reject] The failures in cycle detection and maximum clique tasks indicate the need for stricter ru
+round  8/10: train 0.933 val 0.880 best 0.936 [reject] The failures suggest that the agent may not have been thorough in checking for cycles or f
+round  9/10: train 0.933 val 0.876 best 0.936 [reject] The failures were due to incorrect answers and syntax errors. Adding a rule to ensure corr
+round 10/10: train 0.967 val 0.924 best 0.936 [reject] The failure in the cycle detection task suggests that the current algorithm may not be rob
+
+best validation accuracy: 0.936
+initial validation accuracy: 0.776
+total tokens: 11354439
+best harness: experiments/gh3/t3_optimize/opt/a_so_big6_vboth_s2/best_harness.json

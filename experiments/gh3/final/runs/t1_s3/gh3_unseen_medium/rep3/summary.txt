@@ -1,0 +1,30 @@
+harness: t1_s3    model: qwen3-14b    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 89.5s    tokens: 712222
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%    100.0%    100.0%
+gh3_unseen_medium disconnected_nodes        20     200  100.0%    100.0%     75.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%    100.0%
+gh3_unseen_medium reachability              20     198  100.0%     85.0%     85.0%
+gh3_unseen_medium triangle_counting         20     216  100.0%    100.0%     80.0%
+gh3_unseen_medium ALL                      140     205  100.0%     97.9%     91.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205   100.0%     97.9%     91.4%
+
+First failures:
+- reachability/gh3_unseen_medium/00007 (reachability, n=190): empty answer
+- reachability/gh3_unseen_medium/00011 (reachability, n=218): empty answer
+- reachability/gh3_unseen_medium/00012 (reachability, n=150): empty answer
+- triangle_counting/gh3_unseen_medium/00004 (triangle_counting, n=102): answered 6, graph has 2 triangles
+- triangle_counting/gh3_unseen_medium/00005 (triangle_counting, n=202): answered 3, graph has 1 triangles
+- triangle_counting/gh3_unseen_medium/00008 (triangle_counting, n=188): answered 9, graph has 3 triangles
+- triangle_counting/gh3_unseen_medium/00018 (triangle_counting, n=160): answered 1221, graph has 407 triangles
+- disconnected_nodes/gh3_unseen_medium/00011 (disconnected_nodes, n=257): gave 5 nodes, expected 246
+- disconnected_nodes/gh3_unseen_medium/00014 (disconnected_nodes, n=148): gave 0 nodes, expected 145
+- disconnected_nodes/gh3_unseen_medium/00015 (disconnected_nodes, n=262): gave 0 nodes, expected 255

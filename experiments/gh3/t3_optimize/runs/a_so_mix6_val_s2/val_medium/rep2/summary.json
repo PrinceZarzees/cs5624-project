@@ -1,0 +1,202 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by writing efficient Python code in the sandbox (standard library only; NetworkX is not installed). Use BFS, DFS, or other graph algorithms as needed. Verify your answers carefully before outputting the final answer in the required format. For tasks like diameter, ensure you find the longest shortest path between any two nodes and provide the full path, not just a pair.",
+    "rules": [
+      "For cycle detection, use DFS to track back edges and identify cycles.",
+      "For connected components, use BFS or DFS to explore and group nodes.",
+      "For shortest paths, use BFS for unweighted graphs to find the shortest path.",
+      "For maximum cliques, iteratively check subsets of nodes to ensure all pairs are connected.",
+      "Always verify your answer by checking that all required edges exist in the graph.",
+      "Ensure that your final answer adheres strictly to the problem's format requirements.",
+      "Avoid making assumptions about the structure of the graph; always validate against the provided adjacency information.",
+      "For diameter, compute the shortest path between all pairs of nodes and find the longest one, then return the full path.",
+      "When returning a path, ensure it starts and ends with the correct nodes and includes all intermediate nodes in the shortest path.",
+      "Use BFS or DFS to find the shortest path between two nodes, and ensure the path is reconstructed correctly.",
+      "For large graphs, optimize BFS/DFS by using sets and avoiding redundant checks.",
+      "When finding maximum cliques, prioritize efficient subset checks and prune invalid candidates early."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The rules have been expanded to include optimization strategies for large graphs and more efficient clique detection, ensuring performance at scale without relying on external libraries."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "started_at": "2026-11-25T00:33:45.683634+00:00",
+  "finished_at": "2026-11-25T00:38:57.921652+00:00",
+  "duration_s": 312.23801687173545,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 100,
+  "overall": {
+    "split": "val_medium",
+    "task": "ALL",
+    "n": 100,
+    "parsed": 0.99,
+    "feasible": 0.97,
+    "accuracy": 0.96,
+    "mean_nodes": 193.11
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 20,
+      "mean_nodes": 188.35,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 20,
+      "mean_nodes": 195.6,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.9
+    },
+    {
+      "task": "diameter",
+      "n": 20,
+      "mean_nodes": 210.35,
+      "parsed": 0.95,
+      "feasible": 0.95,
+      "accuracy": 0.95
+    },
+    {
+      "task": "max_clique",
+      "n": 20,
+      "mean_nodes": 175.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.95
+    },
+    {
+      "task": "shortest_path",
+      "n": 20,
+      "mean_nodes": 195.55,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "100-300",
+      "n": 100,
+      "mean_nodes": 193.11,
+      "parsed": 0.99,
+      "feasible": 0.97,
+      "accuracy": 0.96
+    }
+  ],
+  "tokens": {
+    "prompt": 322705,
+    "completion": 54443,
+    "total": 377148,
+    "mean_total_per_problem": 3771.48
+  },
+  "tool_calls": 170,
+  "mean_agent_duration_s": 33.44471705863252,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/val_medium/00001",
+      "task": "cycle_detection",
+      "n_nodes": 197,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge from the last node back to the first"
+    },
+    {
+      "id": "cycle_detection/val_medium/00016",
+      "task": "cycle_detection",
+      "n_nodes": 254,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge from the last node back to the first"
+    },
+    {
+      "id": "diameter/val_medium/00017",
+      "task": "diameter",
+      "n_nodes": 295,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/val_medium/00007",
+      "task": "max_clique",
+      "n_nodes": 114,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    }
+  ],
+  "rows": [
+    {
+      "split": "val_medium",
+      "task": "connected_components",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 188.35
+    },
+    {
+      "split": "val_medium",
+      "task": "cycle_detection",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.9,
+      "mean_nodes": 195.6
+    },
+    {
+      "split": "val_medium",
+      "task": "diameter",
+      "n": 20,
+      "parsed": 0.95,
+      "feasible": 0.95,
+      "accuracy": 0.95,
+      "mean_nodes": 210.35
+    },
+    {
+      "split": "val_medium",
+      "task": "max_clique",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.95,
+      "mean_nodes": 175.7
+    },
+    {
+      "split": "val_medium",
+      "task": "shortest_path",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 195.55
+    },
+    {
+      "split": "val_medium",
+      "task": "ALL",
+      "n": 100,
+      "parsed": 0.99,
+      "feasible": 0.97,
+      "accuracy": 0.96,
+      "mean_nodes": 193.11
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "harness": "t2_solvers",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_solvers",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Graph helper functions, already imported (tested, fast on 2000-node graphs); use them\n# instead of re-writing these algorithms. Pass `adj` first; they never modify it.\n# path = shortest_path(adj, s, t)  # fewest-edge path [s, ..., t]; [] if t is unreachable\n# reps = component_reps(adj)       # one node from every connected component\n# cyc = find_cycle(adj)            # one simple cycle [a, b, c, ...]; [] if there is none\n# dpath = diameter_path(adj)       # exact: shortest path between two farthest-apart nodes\n#                                  # (connected graphs; len(dpath) - 1 = diameter)\n# clique = max_clique(adj)         # exact maximum clique (branch and bound, 20 s cap)\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_solvers_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 solvers (upper-bound reference): baseline_a_py_nolib + full solvers for the 5 seen tasks (t2_solvers_v1)."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_hard",
+  "started_at": "2026-11-27T22:25:44.483980+00:00",
+  "finished_at": "2026-11-27T22:34:22.116321+00:00",
+  "duration_s": 517.6323298541829,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_hard",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.59,
+    "accuracy": 0.59,
+    "mean_nodes": 25.435
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 19.3,
+      "parsed": 1.0,
+      "feasible": 0.58,
+      "accuracy": 0.58
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 31.57,
+      "parsed": 1.0,
+      "feasible": 0.6,
+      "accuracy": 0.6
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 25.435,
+      "parsed": 1.0,
+      "feasible": 0.59,
+      "accuracy": 0.59
+    }
+  ],
+  "tokens": {
+    "prompt": 2297773,
+    "completion": 419512,
+    "total": 2717285,
+    "mean_total_per_problem": 13586.425
+  },
+  "tool_calls": 883,
+  "mean_agent_duration_s": 70.22547276341822,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_hard/00002",
+      "task": "shortest_path",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Senate ( Netherlands)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00009",
+      "task": "shortest_path",
+      "n_nodes": 50,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00010",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1963 Australian Grand Prix']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00011",
+      "task": "shortest_path",
+      "n_nodes": 49,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Santiaguito', 'Pueblo Viejo', 'San Jos\u00e9']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00016",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['neighbor']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00017",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Great Gatsby']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00020",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sand rock']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00022",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Palazzo Pitti', \"Cosimo de\\\\' Medici\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00023",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Scleractiniae', 'Lepidopteridae']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00024",
+      "task": "shortest_path",
+      "n_nodes": 24,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Amas de Casa Desesperadas ( Argentine TV series)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00025",
+      "task": "shortest_path",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between FC Volendam and Central European Summer Time"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00027",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Danny Brocklehurst and Drama (genre)"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00030",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00031",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Nigel']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00033",
+      "task": "shortest_path",
+      "n_nodes": 24,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Giacomo De Luca']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00035",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Philadelphia Eagles and New York Giants"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00036",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00037",
+      "task": "shortest_path",
+      "n_nodes": 27,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Siti Nurhaliza']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00038",
+      "task": "shortest_path",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Nika']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00041",
+      "task": "shortest_path",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Gilan']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00046",
+      "task": "shortest_path",
+      "n_nodes": 42,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Theodore']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00047",
+      "task": "shortest_path",
+      "n_nodes": 49,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Actress and S\u00e3o Paulo (state)"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00056",
+      "task": "shortest_path",
+      "n_nodes": 30,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between United States Air Force and Distinguished Service Medal (U.S. Army)"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00058",
+      "task": "shortest_path",
+      "n_nodes": 36,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00060",
+      "task": "shortest_path",
+      "n_nodes": 28,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): [\"That's the Way Love Goes ( Janet Jackson song)\"]"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_hard",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.58,
+      "accuracy": 0.58,
+      "mean_nodes": 19.3
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.6,
+      "accuracy": 0.6,
+      "mean_nodes": 31.57
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.59,
+      "accuracy": 0.59,
+      "mean_nodes": 25.435
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "harness": "ref_fullnx_c_scale",
+  "harness_config": {
+    "version": 1,
+    "name": "ref_fullnx_c_scale",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, print `list(nx.connected_components(G))` and return one node from each component.",
+      "For diameter, find a pair of nodes whose shortest-path distance equals the diameter (for example with nx.all_pairs_shortest_path_length), then return nx.shortest_path between that pair. Do not index the node list by distance.",
+      "Always call print(...) on the value you need. The sandbox also echoes a bare final expression, but explicit output is safer.",
+      "For maximum clique on small graphs, print `nx.max_weight_clique(G, weight=None)` and return the clique; on large graphs use a verified heuristic.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags; do not rerun identical code.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary and may be larger than the graph size.",
+      "Materialize NetworkX generators with list(...) or dict(...) before iterating them more than once; exhausted generators silently produce empty results."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "baseline_b_v2 + scale components (answer_file, size_aware, never_empty, verify_helpers) + context guard; flip one flag to ablate a component.",
+    "context_guard": true,
+    "answer_file": true,
+    "size_aware": true,
+    "never_empty": true,
+    "verify_helpers": true
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_easy",
+  "started_at": "2026-11-27T22:06:08.978621+00:00",
+  "finished_at": "2026-11-27T22:12:40.428373+00:00",
+  "duration_s": 391.44975518248975,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_easy",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 0.99,
+    "feasible": 0.585,
+    "accuracy": 0.58,
+    "mean_nodes": 8.395
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 6.93,
+      "parsed": 1.0,
+      "feasible": 0.61,
+      "accuracy": 0.6
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 9.86,
+      "parsed": 0.98,
+      "feasible": 0.56,
+      "accuracy": 0.56
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 8.395,
+      "parsed": 0.99,
+      "feasible": 0.585,
+      "accuracy": 0.58
+    }
+  ],
+  "tokens": {
+    "prompt": 2240172,
+    "completion": 287089,
+    "total": 2527261,
+    "mean_total_per_problem": 12636.305
+  },
+  "tool_calls": 473,
+  "mean_agent_duration_s": 51.28458302184939,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_easy/00003",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Mastodon (band) and Doppler Studios"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00005",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00007",
+      "task": "shortest_path",
+      "n_nodes": 16,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00009",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00010",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00016",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Republican Party (United States) and Topeka  Kansas"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00019",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['50th Battalion ( Calgary)  CEF']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00022",
+      "task": "shortest_path",
+      "n_nodes": 17,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00024",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Walt Disney Animation Studios and Entertainment industry"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00027",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between List of Japanese football transfers winter 2014\u201315 and Kashima Antlers"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00029",
+      "task": "shortest_path",
+      "n_nodes": 10,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): [\"Let\\\\'s Go (Pharoahe Monch song)\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00030",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00032",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Lepidoptera']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00033",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "path does not start/end at the given nodes"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00036",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Florida and Mixed-sex education"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00037",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Joel Robinson and Benjamin Melniker"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00038",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['France']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00041",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00042",
+      "task": "shortest_path",
+      "n_nodes": 12,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Saint-Laurent-du-Pont']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00046",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Siddharth']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00047",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00048",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00051",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Salinas']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00052",
+      "task": "shortest_path",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00055",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_easy",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.61,
+      "accuracy": 0.6,
+      "mean_nodes": 6.93
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 0.98,
+      "feasible": 0.56,
+      "accuracy": 0.56,
+      "mean_nodes": 9.86
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 0.99,
+      "feasible": 0.585,
+      "accuracy": 0.58,
+      "mean_nodes": 8.395
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 200,
+    "view_used": {
+      "summary": 200
+    },
+    "answer_source": {
+      "stdout_fallback": 1,
+      "file_fallback": 1,
+      "file": 34
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 45,
+    "prompt_tokens_est_max": 2227,
+    "prompt_tokens_est_mean": 2149.095
+  }
+}

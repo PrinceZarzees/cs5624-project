@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 293.8s    tokens: 330763
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     55.0%     55.0%
+val_medium   diameter                  20     210   95.0%     95.0%     95.0%
+val_medium   max_clique                20     176  100.0%    100.0%     95.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193   99.0%     90.0%     89.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    99.0%     90.0%     89.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): unknown node(s): ['1', '2']
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): unknown node(s): ['1', '2', '3']
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): unknown node(s): ['1', '2', '3']
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): unknown node(s): ['True']
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): unknown node(s): ['1', '2', '3']
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): unknown node(s): ['1', '2', '3']
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): unknown node(s): ['1', '2', '3']
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): unknown node(s): ['1', '2', '3']
+- cycle_detection/val_medium/00018 (cycle_detection, n=136): unknown node(s): ['True']
+- diameter/val_medium/00017 (diameter, n=295): no prediction

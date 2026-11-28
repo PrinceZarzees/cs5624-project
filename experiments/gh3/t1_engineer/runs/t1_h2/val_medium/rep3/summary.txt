@@ -1,0 +1,28 @@
+harness: t1_h2    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 663.4s    tokens: 2101469
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     60.0%     55.0%
+val_medium   diameter                  20     210   10.0%     10.0%     10.0%
+val_medium   max_clique                20     176   70.0%     65.0%     65.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193   76.0%     67.0%     66.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    76.0%     67.0%     66.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): said no cycle, but the graph has one
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00018 (cycle_detection, n=136): a cycle needs at least 3 nodes
+- diameter/val_medium/00001 (diameter, n=164): no prediction

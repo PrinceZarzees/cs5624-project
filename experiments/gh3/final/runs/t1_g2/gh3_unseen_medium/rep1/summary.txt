@@ -1,0 +1,30 @@
+harness: t1_g2    model: qwen3-14b    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 38.4s    tokens: 491960
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%    100.0%    100.0%
+gh3_unseen_medium disconnected_nodes        20     200  100.0%    100.0%      0.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%    100.0%
+gh3_unseen_medium reachability              20     198  100.0%    100.0%    100.0%
+gh3_unseen_medium triangle_counting         20     216  100.0%    100.0%     50.0%
+gh3_unseen_medium ALL                      140     205  100.0%    100.0%     78.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205   100.0%    100.0%     78.6%
+
+First failures:
+- triangle_counting/gh3_unseen_medium/00000 (triangle_counting, n=298): answered 405, graph has 135 triangles
+- triangle_counting/gh3_unseen_medium/00002 (triangle_counting, n=193): answered 27, graph has 9 triangles
+- triangle_counting/gh3_unseen_medium/00003 (triangle_counting, n=147): answered 24, graph has 8 triangles
+- triangle_counting/gh3_unseen_medium/00008 (triangle_counting, n=188): answered 9, graph has 3 triangles
+- triangle_counting/gh3_unseen_medium/00012 (triangle_counting, n=100): answered 354, graph has 118 triangles
+- triangle_counting/gh3_unseen_medium/00013 (triangle_counting, n=218): answered 123, graph has 41 triangles
+- triangle_counting/gh3_unseen_medium/00014 (triangle_counting, n=248): answered 345, graph has 115 triangles
+- triangle_counting/gh3_unseen_medium/00017 (triangle_counting, n=177): answered 297, graph has 99 triangles
+- triangle_counting/gh3_unseen_medium/00018 (triangle_counting, n=160): answered 1221, graph has 407 triangles
+- triangle_counting/gh3_unseen_medium/00019 (triangle_counting, n=219): answered 15, graph has 5 triangles

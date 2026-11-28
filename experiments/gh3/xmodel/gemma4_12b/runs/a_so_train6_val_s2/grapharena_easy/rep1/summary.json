@@ -1,0 +1,227 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python, without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` to reason about the graph structure. When needed, implement BFS, DFS, union-find, or other algorithms manually. Always ensure your answer is a valid subset of the given nodes and adheres to the problem constraints. For cycle detection, return the actual cycle as a list of nodes, not a boolean. For maximum cliques, ensure the subset is fully connected and of maximum size. For diameter calculation, ensure the path returned is the shortest path between two nodes that are the farthest apart.",
+    "rules": [
+      "Implement BFS or DFS to find shortest paths or connected components.",
+      "For cycle detection, use DFS to track back edges and return the actual cycle as a list of nodes.",
+      "For maximum cliques, iteratively test subsets of nodes for mutual connectivity and ensure the subset is of maximum size.",
+      "Ensure all nodes in the answer are valid and exist in the `nodes` list.",
+      "Verify that the output format matches the task requirements exactly.",
+      "When finding cliques, check that all pairs of nodes in the subset are connected.",
+      "For connected components, use union-find or BFS/DFS to group nodes.",
+      "For graph diameter, find the longest shortest path between any two nodes and return the full path.",
+      "Avoid assuming node IDs or graph properties not explicitly provided.",
+      "Validate the correctness of your algorithm against the problem constraints.",
+      "Use the `adj` dictionary to check neighbor relationships efficiently.",
+      "Use the `edge_list` to verify direct connections between nodes.",
+      "Use the `params` dictionary to access task-specific inputs such as source or target nodes.",
+      "Ensure your code runs efficiently even on large graphs (100\u20132000 nodes).",
+      "For cycle detection, return an empty list if no cycle is found, not a boolean.",
+      "For maximum cliques, return the full list of nodes in the clique, not just one node."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failure in the max_clique task suggests that the agent may not be finding the maximum clique correctly. The rules already instruct to return the full list of nodes in the clique, so we focus on ensuring the algorithm is robust and efficient for larger graphs, without introducing new methods that could fail."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_easy",
+  "started_at": "2026-11-27T22:52:33.759563+00:00",
+  "finished_at": "2026-11-27T22:57:45.702020+00:00",
+  "duration_s": 311.94245863193646,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_easy",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.935,
+    "accuracy": 0.935,
+    "mean_nodes": 8.395
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 6.93,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 9.86,
+      "parsed": 1.0,
+      "feasible": 0.87,
+      "accuracy": 0.87
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 8.395,
+      "parsed": 1.0,
+      "feasible": 0.935,
+      "accuracy": 0.935
+    }
+  ],
+  "tokens": {
+    "prompt": 1213013,
+    "completion": 159515,
+    "total": 1372528,
+    "mean_total_per_problem": 6862.64
+  },
+  "tool_calls": 545,
+  "mean_agent_duration_s": 46.013507261097544,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_easy/00004",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Californie State University  Los Angeles']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00019",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['50th Battalion ( Calgary)  CEF']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00024",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Pixar Animation Studios']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00027",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between List of Japanese football transfers winter 2014\u201315 and Kashima Antlers"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00037",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Joel Robinson and Benjamin Melniker"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00041",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Peru nacional football team']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00048",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Wall']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00052",
+      "task": "shortest_path",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Consejo Mundial de Lucha Libre and Professional wrestling"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00070",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Jose Prakash and Padmarajan"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00072",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Northern Region  Uganda and Innocent Oula"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00091",
+      "task": "shortest_path",
+      "n_nodes": 14,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Tom Barrett (politician) and Chicago"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00094",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Hip hop music and Asylum Records"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00095",
+      "task": "shortest_path",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between United States and Aurora  Ontario"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_easy",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 6.93
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.87,
+      "accuracy": 0.87,
+      "mean_nodes": 9.86
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.935,
+      "accuracy": 0.935,
+      "mean_nodes": 8.395
+    }
+  ]
+}

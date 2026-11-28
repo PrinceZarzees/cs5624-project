@@ -1,0 +1,27 @@
+{
+  "harness": "a_example",
+  "harness_hash": "c2c8c5c29ec6fff5",
+  "harness_config": {
+    "version": 1,
+    "name": "a_example",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T4 one-factor variant of baseline_a_py_nolib: {\"example_trajectory\": \"<example text>\"}",
+    "example_trajectory": "Problem (training graph, 109 nodes, 121 edges): \"The graph is connected. Find its diameter: the largest shortest-path distance between any two nodes. Give a shortest path between two nodes that are this far apart.\"\n\nAssistant:\n```python\nfrom collections import deque\n\ndef bfs(src):\n    dist, parent = {src: 0}, {src: None}\n    q = deque([src])\n    while q:\n        u = q.popleft()\n        for w in adj[u]:\n            if w not in dist:\n                dist[w] = dist[u] + 1\n                parent[w] = u\n                q.append(w)\n    return dist, parent\n\nbest = (-1, None, None)\nfor s in nodes:                      # n BFS runs: O(n*(n+m)), fine for this size\n    dist, _ = bfs(s)\n    t = max(dist, key=dist.get)\n    if dist[t] > best[0]:\n        best = (dist[t], s, t)\nd, s, t = best\n_, parent = bfs(s)\npath = [t]\nwhile path[-1] != s:\n    path.append(parent[path[-1]])\npath.reverse()\nok = all(b in adj[a] for a, b in zip(path, path[1:])) and len(set(path)) == len(path)\nprint(\"diameter\", d, \"valid path:\", ok, \"nodes:\", len(path))\nprint(path)\n```\n\nTool output:\ndiameter 28 valid path: True nodes: 29\n[1, 665, 326, 885, 495, 58, 422, 842, 581, 375, 321, 401, 387, 914, 130, 856, 657, 537, 852, 166, 890, 482, 350, 944, 274, 30, 892, 468, 671]\n\nAssistant:\n<answer>[1, 665, 326, 885, 495, 58, 422, 842, 581, 375, 321, 401, 387, 914, 130, 856, 657, 537, 852, 166, 890, 482, 350, 944, 274, 30, 892, 468, 671]</answer>\n\nNote how the example works: one complete script per run (variables do not survive between runs), the answer is computed and checked in code, and the reply copies the printed result exactly instead of guessing."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

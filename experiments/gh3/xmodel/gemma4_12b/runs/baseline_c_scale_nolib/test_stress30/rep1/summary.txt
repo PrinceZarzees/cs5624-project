@@ -1,0 +1,29 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 951.1s    tokens: 2671716
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000  100.0%     86.7%     60.0%
+test_stress30 diameter                  30    2000  100.0%     73.3%     36.7%
+test_stress30 max_clique                30    2000  100.0%     26.7%     26.7%
+test_stress30 reachability              30    2000  100.0%     90.0%     90.0%
+test_stress30 shortest_path             30    2000  100.0%     73.3%     73.3%
+test_stress30 ALL                      180    2000  100.0%     75.0%     64.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000   100.0%     75.0%     64.4%
+
+First failures:
+- shortest_path/test_stress30/00000 (shortest_path, n=2000): unknown node(s): ['1100', '1510', '1001', '1200']
+- shortest_path/test_stress30/00003 (shortest_path, n=2000): empty answer
+- shortest_path/test_stress30/00009 (shortest_path, n=2000): unknown node(s): ['10031', '10010', '10011', '10012', '10013']
+- shortest_path/test_stress30/00014 (shortest_path, n=2000): unknown node(s): ['1100', '1401']
+- shortest_path/test_stress30/00015 (shortest_path, n=2000): unknown node(s): ['1100', '1501']
+- shortest_path/test_stress30/00021 (shortest_path, n=2000): unknown node(s): ['1401', '1100', '1580', '1001', '1110']
+- shortest_path/test_stress30/00026 (shortest_path, n=2000): unknown node(s): ['15401', '15110', '15301']
+- shortest_path/test_stress30/00027 (shortest_path, n=2000): unknown node(s): ['1490', '1100', '1000']
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00003 (cycle_detection, n=2000): said no cycle, but the graph has one

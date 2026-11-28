@@ -1,0 +1,24 @@
+harness: t4_plan_first    model: qwen3-14b    split: gh3_dev_large
+problems: 10    errors: 0    duration: 82.2s    tokens: 63207
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components       2     824  100.0%    100.0%     50.0%
+gh3_dev_large cycle_detection            2     698  100.0%      0.0%      0.0%
+gh3_dev_large diameter                   2     719  100.0%    100.0%      0.0%
+gh3_dev_large max_clique                 2     714  100.0%     50.0%     50.0%
+gh3_dev_large shortest_path              2     715  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       10     734  100.0%     70.0%     40.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      10      734   100.0%     70.0%     40.0%
+
+First failures:
+- connected_components/gh3_dev_large/00000 (connected_components, n=876): gave 5 components, graph has 12
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): no edge from the last node back to the first
+- diameter/gh3_dev_large/00000 (diameter, n=563): distance 0, diameter is 18
+- diameter/gh3_dev_large/00001 (diameter, n=875): distance 0, diameter is 159
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): empty answer

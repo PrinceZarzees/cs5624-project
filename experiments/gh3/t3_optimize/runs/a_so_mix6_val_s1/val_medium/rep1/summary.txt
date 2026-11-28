@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 316.5s    tokens: 424477
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%    100.0%     95.0%
+val_medium   diameter                  20     210  100.0%     55.0%     55.0%
+val_medium   max_clique                20     176   95.0%     90.0%     85.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193   99.0%     89.0%     87.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    99.0%     89.0%     87.0%
+
+First failures:
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): said no cycle, but the graph has one
+- diameter/val_medium/00001 (diameter, n=164): no edge between 1069 and 597
+- diameter/val_medium/00002 (diameter, n=226): no edge between 1008 and 585
+- diameter/val_medium/00003 (diameter, n=103): no edge between 133 and 178
+- diameter/val_medium/00006 (diameter, n=219): no edge between 5 and 982
+- diameter/val_medium/00009 (diameter, n=279): no edge between 1247 and 88
+- diameter/val_medium/00013 (diameter, n=276): no edge between 1066 and 1247
+- diameter/val_medium/00016 (diameter, n=214): no edge between 1077 and 1186
+- diameter/val_medium/00017 (diameter, n=295): no edge between 2769 and 2932
+- diameter/val_medium/00019 (diameter, n=295): no edge between 1721 and 547

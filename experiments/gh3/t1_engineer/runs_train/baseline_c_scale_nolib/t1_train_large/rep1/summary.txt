@@ -1,0 +1,29 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: t1_train_large
+problems: 60    errors: 0    duration: 58.6s    tokens: 368176
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+t1_train_large connected_components      12    1257  100.0%    100.0%     91.7%
+t1_train_large cycle_detection           12    1360  100.0%     66.7%     66.7%
+t1_train_large diameter                  12    1148  100.0%    100.0%      8.3%
+t1_train_large max_clique                12    1056   91.7%     91.7%     33.3%
+t1_train_large shortest_path             12    1345  100.0%     50.0%     50.0%
+t1_train_large ALL                       60    1233   98.3%     81.7%     50.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      763   100.0%     84.0%     44.0%
+1000+         35     1569    97.1%     80.0%     54.3%
+
+First failures:
+- shortest_path/t1_train_large/00003 (shortest_path, n=1889): no edge between 8915 and 12706
+- shortest_path/t1_train_large/00004 (shortest_path, n=867): no edge between 5297 and 805
+- shortest_path/t1_train_large/00006 (shortest_path, n=1658): no edge between 16363 and 6810
+- shortest_path/t1_train_large/00009 (shortest_path, n=884): no edge between 6583 and 7047
+- shortest_path/t1_train_large/00010 (shortest_path, n=690): no edge between 4484 and 1865
+- shortest_path/t1_train_large/00011 (shortest_path, n=1795): no edge between 2486 and 16177
+- connected_components/t1_train_large/00012 (connected_components, n=1089): gave 5 components, graph has 6
+- cycle_detection/t1_train_large/00024 (cycle_detection, n=1615): no edge from the last node back to the first
+- cycle_detection/t1_train_large/00025 (cycle_detection, n=1431): no edge from the last node back to the first
+- cycle_detection/t1_train_large/00029 (cycle_detection, n=1254): no edge from the last node back to the first

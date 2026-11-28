@@ -1,0 +1,33 @@
+harness: t1_g1b    model: qwen3-14b    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 787.5s    tokens: 805417
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%    100.0%    100.0%
+gh3_unseen_small disconnected_nodes        20      25  100.0%    100.0%     10.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%    100.0%
+gh3_unseen_small hamiltonian_path          20      26  100.0%    100.0%    100.0%
+gh3_unseen_small max_independent_set       16      28   75.0%     68.8%     12.5%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     90.0%      5.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%    100.0%
+gh3_unseen_small reachability              20      23  100.0%    100.0%    100.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%     57.9%
+gh3_unseen_small ALL                      189      28   97.9%     96.3%     68.8%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28    97.9%     96.3%     68.8%
+
+First failures:
+- triangle_counting/gh3_unseen_small/00002 (triangle_counting, n=15): answered 3, graph has 1 triangles
+- triangle_counting/gh3_unseen_small/00003 (triangle_counting, n=38): answered 9, graph has 3 triangles
+- triangle_counting/gh3_unseen_small/00005 (triangle_counting, n=36): answered 3, graph has 1 triangles
+- triangle_counting/gh3_unseen_small/00008 (triangle_counting, n=17): answered 6, graph has 2 triangles
+- triangle_counting/gh3_unseen_small/00013 (triangle_counting, n=23): answered 39, graph has 13 triangles
+- triangle_counting/gh3_unseen_small/00015 (triangle_counting, n=19): answered 144, graph has 48 triangles
+- triangle_counting/gh3_unseen_small/00017 (triangle_counting, n=21): answered 45, graph has 15 triangles
+- triangle_counting/gh3_unseen_small/00019 (triangle_counting, n=9): answered 15, graph has 5 triangles
+- disconnected_nodes/gh3_unseen_small/00000 (disconnected_nodes, n=44): gave 0 nodes, expected 41
+- disconnected_nodes/gh3_unseen_small/00001 (disconnected_nodes, n=40): gave 0 nodes, expected 32

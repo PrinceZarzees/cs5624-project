@@ -1,0 +1,20 @@
+[
+  {
+    "path": "experiments/gh3/t5_hda/programs/qwen_so",
+    "tier": "program",
+    "dev": {"val": "100.0", "val_medium": "100.0", "gh3_dev_large": "100.0"},
+    "reason": "HDA statement-only programs (Qwen3-14B, thinking): one frozen Python program per task for all 15 tasks, written from the task statement with NO labelled data (self-tests on harness-built tiny graphs + timing probes), chosen per task by self-test score. No LLM at test time. 100% on all 3 dev splits for the 5 seen tasks, max solve time 0.4 s. Score with scripts/gh3/hda/score_programs.py (or score_test.sbatch). Known weak spots (no dev data, from fresh synthetic graphs only): MIS/MVC/Hamiltonian-path programs are exact searches with no time cap; they time out on many 60-100-node graphs."
+  },
+  {
+    "path": "experiments/gh3/t5_hda/harnesses/t5_hda_skills.json",
+    "tier": "code",
+    "dev": {"val": "100.0+-0.0", "val_medium": "99.0+-0.0", "gh3_dev_large": "92.0+-0.0"},
+    "reason": "Same as t2_solvers (baseline_a_py_nolib + identical helper doc) but the 5 solvers are the model-written programs from programs/qwen_lab (labelled HDA, 1 round each). Ties t2_solvers exactly on every split and task (3 reps, sd 0), same tokens (1415/1893/4914 per problem). Model-written skills are as good as hand-written ones here; the remaining misses are the same diameter answer-transport failures."
+  },
+  {
+    "path": "experiments/gh3/t5_hda/harnesses/t5_hda_skills_all.json",
+    "tier": "code",
+    "dev": {"val": "98.4+-0.4", "val_medium": "99.0+-0.0", "gh3_dev_large": "90.0+-0.0"},
+    "reason": "baseline_a_py_nolib + one dispatcher hda_solve(task, adj, params) over all 15 statement-only programs (programs/qwen_so); the doc lists task names with the first sentence of each statement (generated, not hand-written). The only T5 agent harness that carries code for the unseen tasks, so it tests whether HDA skills transfer the code-tier gain to unseen tasks. Slightly below t5_hda_skills on dev (on some cycle_detection problems the agent skips the tool and answers by hand; one more long diameter path lost), +1000 prompt tokens/problem. Caveat: its code is task-specific for unseen tasks (synthesized automatically from statements only, never tested on unseen data)."
+  }
+]

@@ -1,0 +1,20 @@
+harness: t5_hda_skills_all    model: qwen3-14b    split: grapharena_easy
+problems: 200    errors: 0    duration: 43.0s    tokens: 504944
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%    100.0%    100.0%
+grapharena_easy shortest_path            100      10   99.0%     95.0%     95.0%
+grapharena_easy ALL                      200       8   99.5%     97.5%     97.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8    99.5%     97.5%     97.5%
+
+First failures:
+- shortest_path/grapharena_easy/00045 (shortest_path, n=13): empty answer
+- shortest_path/grapharena_easy/00051 (shortest_path, n=9): unknown node(s): ['Oakhurst California']
+- shortest_path/grapharena_easy/00061 (shortest_path, n=9): empty answer
+- shortest_path/grapharena_easy/00087 (shortest_path, n=12): no [ ... ] answer found
+- shortest_path/grapharena_easy/00095 (shortest_path, n=8): empty answer

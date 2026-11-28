@@ -1,0 +1,28 @@
+harness: t2_prim_small    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 147.0s    tokens: 308327
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     45.0%     45.0%
+val_medium   diameter                  20     210   95.0%     95.0%     95.0%
+val_medium   max_clique                20     176  100.0%     85.0%     60.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193   99.0%     85.0%     80.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    99.0%     85.0%     80.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): unknown node(s): ['1', '2', '4', '5', '6']
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): unknown node(s): ['10', '11', '12', '13', '14']
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): unknown node(s): ['12', '13', '14', '15', '16']
+- cycle_detection/val_medium/00007 (cycle_detection, n=267): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): no edge from the last node back to the first
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): unknown node(s): ['1', '2', '3', '4', '5']
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): unknown node(s): ['12', '13', '14', '15', '16']
+- cycle_detection/val_medium/00014 (cycle_detection, n=146): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): unknown node(s): ['10', '11', '12', '13', '14']
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): unknown node(s): ['12', '13', '14', '15', '16']

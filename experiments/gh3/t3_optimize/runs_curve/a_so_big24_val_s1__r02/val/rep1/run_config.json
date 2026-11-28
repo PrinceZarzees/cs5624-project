@@ -1,0 +1,34 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "7d584e9cce05e129",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure that your answers are valid and consistent with the graph structure.",
+    "rules": [
+      "For cycle detection, use DFS to find a back edge that forms a cycle, ensuring all edges in the cycle are present.",
+      "For diameter calculation, use BFS to find the shortest path between all pairs of nodes, then select the longest shortest path.",
+      "For maximum clique detection, ensure every pair of nodes in the proposed clique is connected by an edge.",
+      "Always verify that the answer adheres to the problem requirements, such as minimum cycle size or path length.",
+      "When providing a path, ensure that each consecutive pair of nodes in the list is connected by an edge.",
+      "Avoid returning invalid paths or cliques by checking all required edges explicitly.",
+      "Use adjacency lists to verify edge existence between any two nodes in the answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were due to incomplete verification of paths, cliques, and cycles. The rules now enforce stricter checks on edge existence and answer validity, ensuring correctness for graphs of any size."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

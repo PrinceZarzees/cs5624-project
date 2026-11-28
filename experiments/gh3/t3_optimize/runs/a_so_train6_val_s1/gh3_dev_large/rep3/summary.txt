@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 180.0s    tokens: 205416
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809  100.0%     70.0%     30.0%
+gh3_dev_large max_clique                10     693  100.0%     90.0%     70.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%     92.0%     80.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     92.0%     80.0%
+
+First failures:
+- diameter/gh3_dev_large/00000 (diameter, n=563): distance 17, diameter is 18
+- diameter/gh3_dev_large/00001 (diameter, n=875): no edge between 6344 and 6683
+- diameter/gh3_dev_large/00002 (diameter, n=957): no edge between 1131 and 4824
+- diameter/gh3_dev_large/00004 (diameter, n=994): distance 1, diameter is 21
+- diameter/gh3_dev_large/00006 (diameter, n=601): distance 59, diameter is 143
+- diameter/gh3_dev_large/00008 (diameter, n=680): distance 4, diameter is 6
+- diameter/gh3_dev_large/00009 (diameter, n=726): no edge between 3164 and 6771
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): clique of size 2, maximum is 4
+- max_clique/gh3_dev_large/00001 (max_clique, n=576): 1016 and 2048 are not connected, not a clique
+- max_clique/gh3_dev_large/00006 (max_clique, n=725): clique of size 1, maximum is 3

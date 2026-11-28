@@ -1,0 +1,28 @@
+harness: a_verify    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 244.1s    tokens: 577471
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     80.0%     76.7%
+val          diameter                  30      26  100.0%     96.7%     93.3%
+val          max_clique                30      29  100.0%     80.0%     66.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     91.3%     87.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     91.3%     87.3%
+
+First failures:
+- cycle_detection/val/00002 (cycle_detection, n=47): no edge from the last node back to the first
+- cycle_detection/val/00004 (cycle_detection, n=32): path repeats a node
+- cycle_detection/val/00010 (cycle_detection, n=13): a cycle needs at least 3 nodes
+- cycle_detection/val/00013 (cycle_detection, n=4): unknown node(s): ['a', 'b', 'c', 'd']
+- cycle_detection/val/00016 (cycle_detection, n=10): no edge from the last node back to the first
+- cycle_detection/val/00018 (cycle_detection, n=44): said no cycle, but the graph has one
+- cycle_detection/val/00028 (cycle_detection, n=6): unknown node(s): ['2', '3', '4', '5', '6']
+- diameter/val/00015 (diameter, n=8): no edge between 26 and 37
+- diameter/val/00025 (diameter, n=23): distance 12, diameter is 13
+- max_clique/val/00005 (max_clique, n=32): clique of size 2, maximum is 4

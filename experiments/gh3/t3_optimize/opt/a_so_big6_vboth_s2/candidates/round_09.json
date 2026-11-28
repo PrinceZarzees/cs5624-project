@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing your own graph algorithms (BFS, DFS, etc.) without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` as needed. When giving answers, ensure they are valid and follow the required format. Focus on correctness and efficiency for graphs with 100 to 2000 nodes. Always ensure your output adheres to the expected format and avoids syntax errors.",
+  "rules": [
+    "For cycle detection, ensure the cycle has at least 3 nodes and that each consecutive pair of nodes in the cycle is connected by an edge, with the last node also connected to the first.",
+    "For diameter calculation, find the longest shortest path between any two nodes. Ensure the path is valid and reflects the actual shortest path distance.",
+    "For maximum clique detection, ensure every pair of nodes in the clique is connected by an edge. Avoid including nodes that are not fully connected to all others in the set. Start with a small subset and iteratively expand it.",
+    "Always validate the correctness of your answer by checking the required conditions (e.g., edge existence, path validity) before submitting.",
+    "Use BFS or DFS to explore paths, and implement union-find for connected components when needed.",
+    "For shortest paths, ensure the path starts at the source and ends at the target, and that each step is a valid edge in the graph.",
+    "When generating a maximum clique, ensure the subset is fully connected and consider using a greedy approach to build the set incrementally.",
+    "Avoid returning a list of nodes that contains disconnected pairs, as this will invalidate the clique.",
+    "Ensure your answer strictly follows the required format and avoids syntax errors, such as invalid brackets or misplaced commas."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures were due to incorrect answers and syntax errors. Adding a rule to ensure correct formatting and avoid syntax issues will help prevent these errors while maintaining the correctness of the algorithmic logic."
+}

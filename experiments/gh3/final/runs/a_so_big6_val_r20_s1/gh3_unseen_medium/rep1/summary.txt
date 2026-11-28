@@ -1,0 +1,30 @@
+harness: baseline_a_py_nolib-candidate    model: qwen3-14b    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 148.0s    tokens: 397866
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%    100.0%    100.0%
+gh3_unseen_medium disconnected_nodes        20     200   80.0%     80.0%      0.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%    100.0%
+gh3_unseen_medium reachability              20     198  100.0%    100.0%    100.0%
+gh3_unseen_medium triangle_counting         20     216  100.0%    100.0%    100.0%
+gh3_unseen_medium ALL                      140     205   97.1%     97.1%     85.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205    97.1%     97.1%     85.7%
+
+First failures:
+- disconnected_nodes/gh3_unseen_medium/00000 (disconnected_nodes, n=171): no prediction
+- disconnected_nodes/gh3_unseen_medium/00001 (disconnected_nodes, n=195): no prediction
+- disconnected_nodes/gh3_unseen_medium/00002 (disconnected_nodes, n=290): gave 8 nodes, expected 286
+- disconnected_nodes/gh3_unseen_medium/00003 (disconnected_nodes, n=149): gave 0 nodes, expected 147
+- disconnected_nodes/gh3_unseen_medium/00004 (disconnected_nodes, n=135): gave 0 nodes, expected 129
+- disconnected_nodes/gh3_unseen_medium/00005 (disconnected_nodes, n=146): gave 6 nodes, expected 143
+- disconnected_nodes/gh3_unseen_medium/00006 (disconnected_nodes, n=202): no prediction
+- disconnected_nodes/gh3_unseen_medium/00007 (disconnected_nodes, n=269): gave 0 nodes, expected 267
+- disconnected_nodes/gh3_unseen_medium/00008 (disconnected_nodes, n=219): gave 0 nodes, expected 216
+- disconnected_nodes/gh3_unseen_medium/00009 (disconnected_nodes, n=126): gave 0 nodes, expected 121

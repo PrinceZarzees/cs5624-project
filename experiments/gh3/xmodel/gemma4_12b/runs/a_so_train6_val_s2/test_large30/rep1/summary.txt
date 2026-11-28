@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 747.9s    tokens: 2170963
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   93.3%     90.0%     63.3%
+test_large30 max_clique                30     746  100.0%     26.7%     26.7%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%     96.7%     96.7%
+test_large30 ALL                      180     760   98.9%     85.6%     81.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     85.6%     81.1%
+
+First failures:
+- shortest_path/test_large30/00007 (shortest_path, n=710): unknown node(s): ['neighbor']
+- diameter/test_large30/00000 (diameter, n=513): distance 5, diameter is 6
+- diameter/test_large30/00005 (diameter, n=618): distance 10, diameter is 11
+- diameter/test_large30/00006 (diameter, n=880): distance 12, diameter is 13
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00008 (diameter, n=749): distance 7, diameter is 8
+- diameter/test_large30/00009 (diameter, n=597): distance 6, diameter is 7
+- diameter/test_large30/00010 (diameter, n=559): distance 5, diameter is 6
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- diameter/test_large30/00022 (diameter, n=794): unknown node(s): ['110', '101', '113', '112', '111']

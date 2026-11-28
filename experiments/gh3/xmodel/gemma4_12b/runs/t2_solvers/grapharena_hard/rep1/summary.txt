@@ -1,0 +1,25 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: grapharena_hard
+problems: 200    errors: 0    duration: 517.6s    tokens: 2717285
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%     58.0%     58.0%
+grapharena_hard shortest_path            100      32  100.0%     60.0%     60.0%
+grapharena_hard ALL                      200      25  100.0%     59.0%     59.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25   100.0%     59.0%     59.0%
+
+First failures:
+- shortest_path/grapharena_hard/00002 (shortest_path, n=37): unknown node(s): ['Senate ( Netherlands)']
+- shortest_path/grapharena_hard/00009 (shortest_path, n=50): empty answer
+- shortest_path/grapharena_hard/00010 (shortest_path, n=20): unknown node(s): ['1963 Australian Grand Prix']
+- shortest_path/grapharena_hard/00011 (shortest_path, n=49): unknown node(s): ['Santiaguito', 'Pueblo Viejo', 'San José']
+- shortest_path/grapharena_hard/00016 (shortest_path, n=43): unknown node(s): ['neighbor']
+- shortest_path/grapharena_hard/00017 (shortest_path, n=23): unknown node(s): ['The Great Gatsby']
+- shortest_path/grapharena_hard/00020 (shortest_path, n=20): unknown node(s): ['Sand rock']
+- shortest_path/grapharena_hard/00022 (shortest_path, n=23): unknown node(s): ['Palazzo Pitti', "Cosimo de\\' Medici"]
+- shortest_path/grapharena_hard/00023 (shortest_path, n=31): unknown node(s): ['Scleractiniae', 'Lepidopteridae']
+- shortest_path/grapharena_hard/00024 (shortest_path, n=24): unknown node(s): ['Amas de Casa Desesperadas ( Argentine TV series)']

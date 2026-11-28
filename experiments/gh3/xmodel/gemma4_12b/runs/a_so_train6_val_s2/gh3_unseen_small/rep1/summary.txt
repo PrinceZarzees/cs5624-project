@@ -1,0 +1,33 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 306.8s    tokens: 1529604
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%    100.0%    100.0%
+gh3_unseen_small disconnected_nodes        20      25  100.0%     90.0%     40.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%     89.5%
+gh3_unseen_small hamiltonian_path          20      26  100.0%     95.0%     95.0%
+gh3_unseen_small max_independent_set       16      28  100.0%     87.5%     68.8%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     15.0%     15.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%     94.4%
+gh3_unseen_small reachability              20      23  100.0%     90.0%     90.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%     73.7%
+gh3_unseen_small ALL                      189      28  100.0%     87.3%     76.2%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28   100.0%     87.3%     76.2%
+
+First failures:
+- reachability/gh3_unseen_small/00008 (reachability, n=10): unknown node(s): ['10', '3']
+- reachability/gh3_unseen_small/00010 (reachability, n=35): unknown node(s): ['10', '13', '24']
+- triangle_counting/gh3_unseen_small/00002 (triangle_counting, n=15): answered 3, graph has 1 triangles
+- triangle_counting/gh3_unseen_small/00005 (triangle_counting, n=36): answered 10, graph has 1 triangles
+- triangle_counting/gh3_unseen_small/00013 (triangle_counting, n=23): answered 24, graph has 13 triangles
+- triangle_counting/gh3_unseen_small/00014 (triangle_counting, n=28): answered 12, graph has 24 triangles
+- triangle_counting/gh3_unseen_small/00017 (triangle_counting, n=21): answered 12, graph has 15 triangles
+- node_degree/gh3_unseen_small/00009 (node_degree, n=24): answered 4, degree is 5
+- edge_existence/gh3_unseen_small/00003 (edge_existence, n=43): answered True, correct is False
+- edge_existence/gh3_unseen_small/00007 (edge_existence, n=48): answered True, correct is False

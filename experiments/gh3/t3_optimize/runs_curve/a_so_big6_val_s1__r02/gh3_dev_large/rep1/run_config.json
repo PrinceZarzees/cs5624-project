@@ -1,0 +1,35 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "021aa24fc2d044c8",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure that your answers adhere to the problem constraints and verify your results before finalizing.",
+    "rules": [
+      "For cycle detection, ensure the cycle has at least three nodes and that each consecutive pair in the list is connected by an edge, with the last node connecting back to the first.",
+      "For diameter calculation, find the longest shortest path between any two nodes and ensure the path length matches the diameter.",
+      "For maximum clique detection, verify that every pair of nodes in the list is directly connected by an edge.",
+      "For connected components, ensure that each representative node belongs to a distinct connected component.",
+      "Always validate your results by checking the graph structure using the provided `adj`, `edge_list`, and `nodes` data.",
+      "Implement your own BFS or DFS for shortest paths, connected components, or cycle detection when needed.",
+      "Use the `params` dictionary for task-specific inputs such as source and target nodes.",
+      "Ensure your final answer is in the required format, using <answer>...</answer> tags."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were due to incomplete cycle detection, incorrect diameter paths, and invalid cliques. Adding rules to validate answers and ensure correct use of graph structures will improve reliability."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

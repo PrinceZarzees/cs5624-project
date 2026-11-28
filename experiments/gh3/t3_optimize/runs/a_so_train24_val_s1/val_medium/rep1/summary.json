@@ -1,0 +1,230 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure your solution adheres to graph theory principles, validates results, and avoids common pitfalls such as returning invalid paths or cycles. Prioritize correctness and completeness in your answers, especially for tasks like finding maximum cliques or diameters.",
+    "rules": [
+      "For cycle detection, ensure that the path you return forms a cycle by checking that the last node is connected to the first.",
+      "For cycle detection, avoid returning paths with fewer than three nodes.",
+      "For diameter calculation, compute the shortest path between all pairs of nodes and find the longest of these paths.",
+      "When finding a path, ensure that consecutive nodes in the path are connected by an edge.",
+      "Use BFS or DFS to explore paths and verify their validity.",
+      "For diameter, avoid returning paths shorter than the actual diameter.",
+      "For maximum clique detection, ensure that every pair of nodes in the returned list is connected by an edge.",
+      "Verify the correctness of your solution by checking the edges in the adjacency list.",
+      "When using helper functions, ensure they are defined and correctly implemented.",
+      "If a solution is not feasible, return an empty list or the correct format as specified.",
+      "Do not assume any properties of the graph not explicitly given in the problem.",
+      "Use the provided `adj`, `edge_list`, `nodes`, and `params` to implement your solution.",
+      "Ensure that your solution is efficient and works for large graphs (up to 2000 nodes).",
+      "For cycle detection, ensure that your implementation correctly tracks visited nodes and avoids revisiting the parent node.",
+      "For diameter, ensure that the path you return is the shortest path between the two nodes and that it is the longest such path.",
+      "When returning a path, ensure that it is a valid sequence of nodes connected by edges in the graph."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were primarily due to incomplete maximum cliques or incorrect diameter paths. The rules already cover these issues, but emphasizing the need for completeness and correctness in the final answer will help the agent avoid such mistakes."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "started_at": "2026-11-24T23:40:09.644859+00:00",
+  "finished_at": "2026-11-24T23:44:12.910254+00:00",
+  "duration_s": 243.26540107798064,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 100,
+  "overall": {
+    "split": "val_medium",
+    "task": "ALL",
+    "n": 100,
+    "parsed": 0.99,
+    "feasible": 0.94,
+    "accuracy": 0.93,
+    "mean_nodes": 193.11
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 20,
+      "mean_nodes": 188.35,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 20,
+      "mean_nodes": 195.6,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 20,
+      "mean_nodes": 210.35,
+      "parsed": 0.95,
+      "feasible": 0.7,
+      "accuracy": 0.65
+    },
+    {
+      "task": "max_clique",
+      "n": 20,
+      "mean_nodes": 175.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 20,
+      "mean_nodes": 195.55,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "100-300",
+      "n": 100,
+      "mean_nodes": 193.11,
+      "parsed": 0.99,
+      "feasible": 0.94,
+      "accuracy": 0.93
+    }
+  ],
+  "tokens": {
+    "prompt": 387690,
+    "completion": 57213,
+    "total": 444903,
+    "mean_total_per_problem": 4449.03
+  },
+  "tool_calls": 198,
+  "mean_agent_duration_s": 35.70308290662768,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "diameter/val_medium/00002",
+      "task": "diameter",
+      "n_nodes": 226,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1008 and 585"
+    },
+    {
+      "id": "diameter/val_medium/00009",
+      "task": "diameter",
+      "n_nodes": 279,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1247 and 88"
+    },
+    {
+      "id": "diameter/val_medium/00011",
+      "task": "diameter",
+      "n_nodes": 146,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1024 and 1126"
+    },
+    {
+      "id": "diameter/val_medium/00016",
+      "task": "diameter",
+      "n_nodes": 214,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1077 and 1376"
+    },
+    {
+      "id": "diameter/val_medium/00017",
+      "task": "diameter",
+      "n_nodes": 295,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/val_medium/00018",
+      "task": "diameter",
+      "n_nodes": 285,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2629 and 686"
+    },
+    {
+      "id": "diameter/val_medium/00019",
+      "task": "diameter",
+      "n_nodes": 295,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 11, diameter is 14"
+    }
+  ],
+  "rows": [
+    {
+      "split": "val_medium",
+      "task": "connected_components",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 188.35
+    },
+    {
+      "split": "val_medium",
+      "task": "cycle_detection",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 195.6
+    },
+    {
+      "split": "val_medium",
+      "task": "diameter",
+      "n": 20,
+      "parsed": 0.95,
+      "feasible": 0.7,
+      "accuracy": 0.65,
+      "mean_nodes": 210.35
+    },
+    {
+      "split": "val_medium",
+      "task": "max_clique",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 175.7
+    },
+    {
+      "split": "val_medium",
+      "task": "shortest_path",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 195.55
+    },
+    {
+      "split": "val_medium",
+      "task": "ALL",
+      "n": 100,
+      "parsed": 0.99,
+      "feasible": 0.94,
+      "accuracy": 0.93,
+      "mean_nodes": 193.11
+    }
+  ]
+}

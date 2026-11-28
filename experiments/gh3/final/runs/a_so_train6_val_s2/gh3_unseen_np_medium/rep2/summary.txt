@@ -1,0 +1,27 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: qwen3-14b    split: gh3_unseen_np_medium
+problems: 60    errors: 0    duration: 101.8s    tokens: 202952
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79  100.0%    100.0%    100.0%
+gh3_unseen_np_medium max_independent_set       20      82  100.0%    100.0%     10.0%
+gh3_unseen_np_medium min_vertex_cover          20      76  100.0%     80.0%      5.0%
+gh3_unseen_np_medium ALL                       60      79  100.0%     93.3%     38.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78   100.0%     93.1%     36.2%
+100-300        2      100   100.0%    100.0%    100.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): independent set of size 27, maximum is 31
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): independent set of size 24, maximum is 28
+- max_independent_set/gh3_unseen_np_medium/00002 (max_independent_set, n=80): independent set of size 43, maximum is 44
+- max_independent_set/gh3_unseen_np_medium/00003 (max_independent_set, n=65): independent set of size 33, maximum is 36
+- max_independent_set/gh3_unseen_np_medium/00005 (max_independent_set, n=77): independent set of size 38, maximum is 41
+- max_independent_set/gh3_unseen_np_medium/00006 (max_independent_set, n=65): independent set of size 22, maximum is 24
+- max_independent_set/gh3_unseen_np_medium/00007 (max_independent_set, n=71): independent set of size 37, maximum is 38
+- max_independent_set/gh3_unseen_np_medium/00008 (max_independent_set, n=89): independent set of size 46, maximum is 48
+- max_independent_set/gh3_unseen_np_medium/00009 (max_independent_set, n=75): independent set of size 33, maximum is 41
+- max_independent_set/gh3_unseen_np_medium/00010 (max_independent_set, n=72): independent set of size 33, maximum is 37

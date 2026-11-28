@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the correctness of your final answer before outputting it, ensuring that cycles are closed and paths are valid according to the graph's adjacency structure.",
+  "rules": [
+    "For cycle detection, use DFS and track the recursion stack to identify cycles. Ensure the cycle starts and ends at the same node.",
+    "For diameter, find the shortest path between all pairs of nodes and select the longest one using BFS or Dijkstra's algorithm.",
+    "For maximum clique, use a backtracking approach to explore subsets of nodes and verify all pairwise connections exist.",
+    "For connected components, use BFS or DFS to traverse the graph and collect one representative node from each component.",
+    "For shortest path, use BFS for unweighted graphs or Dijkstra's algorithm for weighted graphs to find the shortest path in terms of edges or weights.",
+    "Always verify that the final answer satisfies the problem's constraints (e.g., for cliques, all nodes must be connected to each other; for cycles, the first and last node must be the same).",
+    "When building a cycle, ensure the last node is connected back to the first node to form a closed loop.",
+    "When building a path, ensure each consecutive node is connected by an edge in the graph."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The previous cycle detection rule did not ensure the cycle is closed, leading to invalid cycles. This edit adds explicit requirements for validating that the path forms a cycle and adds a general rule about path validity to avoid similar errors in other tasks."
+}

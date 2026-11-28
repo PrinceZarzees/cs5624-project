@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 181.7s    tokens: 515675
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%    100.0%     86.7%
+val          diameter                  30      26  100.0%     83.3%     83.3%
+val          max_clique                30      29  100.0%    100.0%     83.3%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     96.7%     90.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.7%     90.7%
+
+First failures:
+- cycle_detection/val/00000 (cycle_detection, n=29): said no cycle, but the graph has one
+- cycle_detection/val/00010 (cycle_detection, n=13): said no cycle, but the graph has one
+- cycle_detection/val/00015 (cycle_detection, n=38): said no cycle, but the graph has one
+- cycle_detection/val/00016 (cycle_detection, n=10): said no cycle, but the graph has one
+- diameter/val/00001 (diameter, n=47): unknown node(s): ['current']
+- diameter/val/00006 (diameter, n=35): no edge between 217 and 294
+- diameter/val/00017 (diameter, n=41): no edge between 118 and 339
+- diameter/val/00022 (diameter, n=45): no edge between 111 and 144
+- diameter/val/00026 (diameter, n=40): no edge between 11 and 53
+- max_clique/val/00004 (max_clique, n=22): clique of size 2, maximum is 3

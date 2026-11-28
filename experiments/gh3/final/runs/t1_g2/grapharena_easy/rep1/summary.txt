@@ -1,0 +1,22 @@
+harness: t1_g2    model: qwen3-14b    split: grapharena_easy
+problems: 200    errors: 0    duration: 686.7s    tokens: 895898
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%    100.0%    100.0%
+grapharena_easy shortest_path            100      10   97.0%     93.0%     93.0%
+grapharena_easy ALL                      200       8   98.5%     96.5%     96.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8    98.5%     96.5%     96.5%
+
+First failures:
+- shortest_path/grapharena_easy/00004 (shortest_path, n=15): empty answer
+- shortest_path/grapharena_easy/00019 (shortest_path, n=7): empty answer
+- shortest_path/grapharena_easy/00051 (shortest_path, n=9): empty answer
+- shortest_path/grapharena_easy/00052 (shortest_path, n=4): no prediction
+- shortest_path/grapharena_easy/00077 (shortest_path, n=9): no prediction
+- shortest_path/grapharena_easy/00095 (shortest_path, n=8): empty answer
+- shortest_path/grapharena_easy/00096 (shortest_path, n=4): no prediction

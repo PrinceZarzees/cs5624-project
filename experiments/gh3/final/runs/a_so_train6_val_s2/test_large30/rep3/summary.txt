@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 175.2s    tokens: 564162
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     90.0%     90.0%
+test_large30 diameter                  30     746   93.3%     93.3%     93.3%
+test_large30 max_clique                30     746  100.0%    100.0%     96.7%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.9%     97.2%     96.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     97.2%     96.7%
+
+First failures:
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): path repeats a node
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): path repeats a node
+- cycle_detection/test_large30/00014 (cycle_detection, n=649): path repeats a node
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- max_clique/test_large30/00001 (max_clique, n=614): clique of size 2, maximum is 3

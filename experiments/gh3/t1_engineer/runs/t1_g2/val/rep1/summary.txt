@@ -1,0 +1,28 @@
+harness: t1_g2    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 139.6s    tokens: 1293725
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27   70.0%     63.3%     63.3%
+val          diameter                  30      26  100.0%    100.0%     96.7%
+val          max_clique                30      29  100.0%    100.0%    100.0%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27   94.0%     92.7%     92.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    94.0%     92.7%     92.0%
+
+First failures:
+- cycle_detection/val/00000 (cycle_detection, n=29): no [ ... ] answer found
+- cycle_detection/val/00002 (cycle_detection, n=47): no [ ... ] answer found
+- cycle_detection/val/00004 (cycle_detection, n=32): no [ ... ] answer found
+- cycle_detection/val/00010 (cycle_detection, n=13): no [ ... ] answer found
+- cycle_detection/val/00013 (cycle_detection, n=4): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/val/00015 (cycle_detection, n=38): no [ ... ] answer found
+- cycle_detection/val/00016 (cycle_detection, n=10): path repeats a node
+- cycle_detection/val/00018 (cycle_detection, n=44): no [ ... ] answer found
+- cycle_detection/val/00021 (cycle_detection, n=31): no [ ... ] answer found
+- cycle_detection/val/00025 (cycle_detection, n=40): no [ ... ] answer found

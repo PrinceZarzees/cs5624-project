@@ -1,0 +1,26 @@
+harness: t1_s3    model: qwen3-14b    split: graphqa_test
+problems: 300    errors: 0    duration: 469.6s    tokens: 3270921
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%    100.0%     83.0%
+graphqa_test reachability             100      12  100.0%     86.0%     86.0%
+graphqa_test shortest_path            100      12  100.0%     97.0%     97.0%
+graphqa_test ALL                      300      12  100.0%     94.3%     88.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     94.3%     88.7%
+
+First failures:
+- shortest_path/graphqa_test/00009 (shortest_path, n=5): empty answer
+- shortest_path/graphqa_test/00045 (shortest_path, n=9): empty answer
+- shortest_path/graphqa_test/00066 (shortest_path, n=9): empty answer
+- cycle_detection/graphqa_test/00006 (cycle_detection, n=19): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00009 (cycle_detection, n=5): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00010 (cycle_detection, n=9): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00013 (cycle_detection, n=17): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00020 (cycle_detection, n=14): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00022 (cycle_detection, n=14): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00031 (cycle_detection, n=16): said no cycle, but the graph has one

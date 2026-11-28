@@ -1,0 +1,25 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: grapharena_hard
+problems: 200    errors: 0    duration: 423.3s    tokens: 2626503
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%     99.0%     97.0%
+grapharena_hard shortest_path            100      32   99.0%     56.0%     56.0%
+grapharena_hard ALL                      200      25   99.5%     77.5%     76.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25    99.5%     77.5%     76.5%
+
+First failures:
+- shortest_path/grapharena_hard/00000 (shortest_path, n=31): unknown node(s): ['n for n in nodes_list if "Lund" in n']
+- shortest_path/grapharena_hard/00001 (shortest_path, n=21): no edge between Bob Chiarelli and United States
+- shortest_path/grapharena_hard/00003 (shortest_path, n=43): no edge between Jocelyn Roux and Martín Prest
+- shortest_path/grapharena_hard/00004 (shortest_path, n=32): empty answer
+- shortest_path/grapharena_hard/00006 (shortest_path, n=30): empty answer
+- shortest_path/grapharena_hard/00007 (shortest_path, n=33): empty answer
+- shortest_path/grapharena_hard/00012 (shortest_path, n=21): empty answer
+- shortest_path/grapharena_hard/00013 (shortest_path, n=45): empty answer
+- shortest_path/grapharena_hard/00014 (shortest_path, n=23): unknown node(s): ['Friedrich Nietzsche']
+- shortest_path/grapharena_hard/00018 (shortest_path, n=39): unknown node(s): ['Sutton']

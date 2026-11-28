@@ -1,0 +1,29 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 503.8s    tokens: 2314167
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%     93.3%     93.3%
+test_large30 cycle_detection           30     812  100.0%     93.3%     93.3%
+test_large30 diameter                  30     746  100.0%     73.3%     73.3%
+test_large30 max_clique                30     746  100.0%     83.3%     83.3%
+test_large30 reachability              30     728  100.0%     83.3%     83.3%
+test_large30 shortest_path             30     741  100.0%     50.0%     50.0%
+test_large30 ALL                      180     760  100.0%     79.4%     79.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     79.4%     79.4%
+
+First failures:
+- shortest_path/test_large30/00002 (shortest_path, n=646): unknown node(s): ['3910', '400']
+- shortest_path/test_large30/00003 (shortest_path, n=500): unknown node(s): ['1401', '3901']
+- shortest_path/test_large30/00004 (shortest_path, n=758): empty answer
+- shortest_path/test_large30/00005 (shortest_path, n=848): unknown node(s): ['104']
+- shortest_path/test_large30/00008 (shortest_path, n=744): unknown node(s): ['3901', '4301']
+- shortest_path/test_large30/00010 (shortest_path, n=618): unknown node(s): ['301', '4501']
+- shortest_path/test_large30/00012 (shortest_path, n=937): unknown node(s): ['1100']
+- shortest_path/test_large30/00013 (shortest_path, n=1000): unknown node(s): ['100', '140']
+- shortest_path/test_large30/00014 (shortest_path, n=559): unknown node(s): ['4910']
+- shortest_path/test_large30/00016 (shortest_path, n=982): unknown node(s): ['8111']

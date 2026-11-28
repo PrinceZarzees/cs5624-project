@@ -1,0 +1,306 @@
+{
+  "harness": "baseline_a_py_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "E15 tool ladder level 1: derived from baseline_a_tools.json"
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_easy",
+  "started_at": "2026-11-27T22:03:45.448385+00:00",
+  "finished_at": "2026-11-27T22:12:31.055035+00:00",
+  "duration_s": 525.6066475668922,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_easy",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.4,
+    "accuracy": 0.4,
+    "mean_nodes": 8.395
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 6.93,
+      "parsed": 1.0,
+      "feasible": 0.39,
+      "accuracy": 0.39
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 9.86,
+      "parsed": 1.0,
+      "feasible": 0.41,
+      "accuracy": 0.41
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 8.395,
+      "parsed": 1.0,
+      "feasible": 0.4,
+      "accuracy": 0.4
+    }
+  ],
+  "tokens": {
+    "prompt": 2508757,
+    "completion": 422460,
+    "total": 2931217,
+    "mean_total_per_problem": 14656.085
+  },
+  "tool_calls": 1077,
+  "mean_agent_duration_s": 71.05423230547923,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_easy/00000",
+      "task": "shortest_path",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): [\"Nuku\\\\'\u0101l\u0101lofa\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00001",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['University of Vermont', 'University of Kentucky', 'University of Delaware']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00004",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Californie State University  Los Angeles']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00006",
+      "task": "shortest_path",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Spotify']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00007",
+      "task": "shortest_path",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Lori Cohen']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00009",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['United Kingdom']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00010",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Mexico']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00011",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sings']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00012",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Captured Live at Carnegie Hall and Music manager"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00013",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Great Gatsby']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00014",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Abiy']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00015",
+      "task": "shortest_path",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Defender (association football) and SC Rheindorf Altach"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00016",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Lilly']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00019",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['50th Battalion ( Calgary)  CEF', \"L' Ordres\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00022",
+      "task": "shortest_path",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Barry Allen']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00024",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Walt Disney Animation Studios and Pixar"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00025",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Union Army and New York (state)"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00027",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['J.League']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00029",
+      "task": "shortest_path",
+      "n_nodes": 10,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): [\"The Joker's Mask\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00030",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Lorimar Productions and CBS"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00031",
+      "task": "shortest_path",
+      "n_nodes": 12,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['FC Dynamo Kursk', 'FC Dynamo Rostov', 'FC Dynamo Volgograd', 'FC Dynamo Sochi']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00034",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Udine']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00036",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Florida and Mixed-sex education"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00038",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['France', 'Belgium']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00039",
+      "task": "shortest_path",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['South West England']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_easy",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.39,
+      "accuracy": 0.39,
+      "mean_nodes": 6.93
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.41,
+      "accuracy": 0.41,
+      "mean_nodes": 9.86
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.4,
+      "accuracy": 0.4,
+      "mean_nodes": 8.395
+    }
+  ]
+}

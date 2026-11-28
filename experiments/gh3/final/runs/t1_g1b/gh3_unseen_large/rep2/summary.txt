@@ -1,0 +1,30 @@
+harness: t1_g1b    model: qwen3-14b    split: gh3_unseen_large
+problems: 70    errors: 0    duration: 11.8s    tokens: 236336
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_large common_neighbors          10     750  100.0%    100.0%    100.0%
+gh3_unseen_large disconnected_nodes        10     738  100.0%    100.0%      0.0%
+gh3_unseen_large edge_count                10     750  100.0%    100.0%    100.0%
+gh3_unseen_large edge_existence            10     741  100.0%    100.0%    100.0%
+gh3_unseen_large node_degree               10     670  100.0%    100.0%    100.0%
+gh3_unseen_large reachability              10     730  100.0%    100.0%    100.0%
+gh3_unseen_large triangle_counting         10     808  100.0%    100.0%    100.0%
+gh3_unseen_large ALL                       70     741  100.0%    100.0%     85.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      70      741   100.0%    100.0%     85.7%
+
+First failures:
+- disconnected_nodes/gh3_unseen_large/00000 (disconnected_nodes, n=722): gave 23 nodes, expected 716
+- disconnected_nodes/gh3_unseen_large/00001 (disconnected_nodes, n=588): gave 0 nodes, expected 580
+- disconnected_nodes/gh3_unseen_large/00002 (disconnected_nodes, n=760): gave 0 nodes, expected 758
+- disconnected_nodes/gh3_unseen_large/00003 (disconnected_nodes, n=656): gave 0 nodes, expected 654
+- disconnected_nodes/gh3_unseen_large/00004 (disconnected_nodes, n=790): gave 0 nodes, expected 785
+- disconnected_nodes/gh3_unseen_large/00005 (disconnected_nodes, n=971): gave 0 nodes, expected 966
+- disconnected_nodes/gh3_unseen_large/00006 (disconnected_nodes, n=974): gave 38 nodes, expected 970
+- disconnected_nodes/gh3_unseen_large/00007 (disconnected_nodes, n=724): gave 45 nodes, expected 717
+- disconnected_nodes/gh3_unseen_large/00008 (disconnected_nodes, n=633): gave 0 nodes, expected 630
+- disconnected_nodes/gh3_unseen_large/00009 (disconnected_nodes, n=565): gave 0 nodes, expected 558

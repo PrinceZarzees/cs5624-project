@@ -1,0 +1,27 @@
+harness: a_never_empty    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 368.6s    tokens: 384661
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     80.0%     80.0%
+gh3_dev_large diameter                  10     809  100.0%    100.0%    100.0%
+gh3_dev_large max_clique                10     693  100.0%     80.0%     30.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%     92.0%     82.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     92.0%     82.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): path repeats a node
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): no edge between 5778 and 4330
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): clique of size 2, maximum is 4
+- max_clique/gh3_dev_large/00001 (max_clique, n=576): clique of size 2, maximum is 3
+- max_clique/gh3_dev_large/00002 (max_clique, n=934): clique of size 1, maximum is 10
+- max_clique/gh3_dev_large/00003 (max_clique, n=797): clique of size 2, maximum is 3
+- max_clique/gh3_dev_large/00005 (max_clique, n=559): clique of size 4, maximum is 9
+- max_clique/gh3_dev_large/00008 (max_clique, n=571): empty answer
+- max_clique/gh3_dev_large/00009 (max_clique, n=704): 6196 and 4643 are not connected, not a clique

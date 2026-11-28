@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure that your answers follow the problem constraints, such as requiring at least three nodes for a cycle and ensuring all pairs in a clique are connected.",
+  "rules": [
+    "For cycle detection, ensure the cycle has at least three nodes and that each consecutive pair in the list is connected by an edge, with the last node connected back to the first.",
+    "For maximum clique detection, verify that every pair of nodes in the list is connected by an edge.",
+    "For diameter calculation, ensure the path provided is the longest shortest path between any two nodes in the graph.",
+    "Always use proper graph traversal algorithms (BFS, DFS) when necessary and verify the correctness of the results.",
+    "When using a tool, ensure it is relevant to the task and will not result in incorrect or incomplete answers.",
+    "Avoid providing answers that do not meet the problem constraints, such as a cycle with fewer than three nodes or a clique with unconnected pairs.",
+    "Always double-check the final answer against the problem requirements before submitting."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures were primarily due to incorrect cycle detection (e.g., single-node or two-node answers), invalid cliques (e.g., unconnected nodes), and incorrect diameter paths (e.g., too short). The rules now emphasize checking for these constraints and using proper algorithms."
+}

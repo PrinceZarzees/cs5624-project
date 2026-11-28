@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib    model: qwen3-14b    split: gh3_train_medium
+problems: 150    errors: 0    duration: 90.8s    tokens: 294159
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_medium connected_components      30     215  100.0%    100.0%    100.0%
+gh3_train_medium cycle_detection           30     213  100.0%     56.7%     56.7%
+gh3_train_medium diameter                  30     219  100.0%    100.0%    100.0%
+gh3_train_medium max_clique                30     204   96.7%     30.0%     30.0%
+gh3_train_medium shortest_path             30     180  100.0%    100.0%    100.0%
+gh3_train_medium ALL                      150     206   99.3%     77.3%     77.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      206    99.3%     77.3%     77.3%
+
+First failures:
+- cycle_detection/gh3_train_medium/00001 (cycle_detection, n=242): no edge between 2328 and 80
+- cycle_detection/gh3_train_medium/00002 (cycle_detection, n=131): no edge between 746 and 456
+- cycle_detection/gh3_train_medium/00004 (cycle_detection, n=102): no edge between 822 and 459
+- cycle_detection/gh3_train_medium/00006 (cycle_detection, n=221): no edge between 826 and 967
+- cycle_detection/gh3_train_medium/00008 (cycle_detection, n=282): no edge between 967 and 1
+- cycle_detection/gh3_train_medium/00012 (cycle_detection, n=236): no edge between 1975 and 10
+- cycle_detection/gh3_train_medium/00013 (cycle_detection, n=256): no edge between 1613 and 1285
+- cycle_detection/gh3_train_medium/00016 (cycle_detection, n=241): no edge between 1815 and 854
+- cycle_detection/gh3_train_medium/00017 (cycle_detection, n=131): no edge between 583 and 623
+- cycle_detection/gh3_train_medium/00023 (cycle_detection, n=263): no edge between 1434 and 1792

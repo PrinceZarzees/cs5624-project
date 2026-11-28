@@ -1,0 +1,23 @@
+{
+  "task": "reachability",
+  "mode": "statement_only",
+  "rounds": [
+    {
+      "round": 1,
+      "ok": true,
+      "train_correct": 60,
+      "train_n": 60,
+      "probe_ok": 4,
+      "score": 1.0
+    }
+  ],
+  "best_round": 1,
+  "best_score": 1.0,
+  "tokens": {
+    "prompt": 822,
+    "completion": 5140,
+    "thinking_chars": 20878,
+    "calls": 1
+  },
+  "statement": "Is node params['target'] reachable from node params['source']? The graph may have several connected components. If there is a path, give one path as a list of nodes that starts with params['source'] and ends with params['target'], for example: [params['source'], ..., params['target']]. If there is no path, answer with an empty list: [].\nInputs: params['source'] (a node id), params['target'] (a node id).\nsolve(...) must return a Python list of node ids (use [] for an empty answer)."
+}

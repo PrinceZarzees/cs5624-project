@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the correctness of your final answer before outputting it, and ensure it satisfies the problem's constraints and uses valid node identifiers.",
+  "rules": [
+    "For cycle detection, use DFS and track parent nodes to detect back edges. Ensure the cycle contains at least 3 distinct nodes and does not repeat any nodes except the first and last.",
+    "For diameter, use BFS from each node to find the farthest node, then BFS again from that node to find the longest shortest path. Return the path as a list of distinct nodes.",
+    "For maximum clique, use a backtracking approach to explore subsets of nodes and verify all pairwise connections. Stop as soon as a maximum clique is found.",
+    "For connected components, use BFS or DFS to traverse the graph and collect one representative from each component. Avoid duplicate or invalid node identifiers.",
+    "For shortest path, use BFS for unweighted graphs to find the shortest path in terms of edges. Ensure the path starts with the source and ends with the target.",
+    "Always verify that the final answer satisfies the problem's constraints (e.g., for cliques, all nodes must be connected to each other; for cycles, no node should appear more than once except the first and last)."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "Added constraints to ensure answers do not repeat nodes (except for cycles) and use valid identifiers. Improved cycle detection and diameter rules to avoid incorrect paths. Emphasized validation of final answers to reduce errors."
+}

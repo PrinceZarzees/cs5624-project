@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure your solution adheres to graph theory principles and validates results before outputting.",
+  "rules": [
+    "For cycle detection, ensure that the path you return forms a cycle by checking that the last node is connected to the first.",
+    "For diameter calculation, compute the shortest path between all pairs of nodes and find the longest of these paths.",
+    "For maximum clique detection, ensure that every pair of nodes in the returned list is connected by an edge.",
+    "When finding a path, ensure that consecutive nodes in the path are connected by an edge.",
+    "Use BFS or DFS to explore paths and verify their validity.",
+    "For cycle detection, avoid returning paths with fewer than three nodes.",
+    "For diameter, avoid returning paths shorter than the actual diameter.",
+    "For maximum clique, avoid returning lists where any pair of nodes is not connected.",
+    "Verify the correctness of your solution by checking the edges in the adjacency list.",
+    "When using helper functions, ensure they are defined and correctly implemented.",
+    "If a solution is not feasible, return an empty list or the correct format as specified.",
+    "Do not assume any properties of the graph not explicitly given in the problem.",
+    "Use the provided `adj`, `edge_list`, `nodes`, and `params` to implement your solution.",
+    "Ensure that your solution is efficient and works for large graphs (up to 2000 nodes)."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures occurred due to invalid paths (e.g., missing edges), incorrect path lengths, and non-clique lists. The rules now emphasize validation of paths and cliques, efficiency for large graphs, and correct use of graph theory principles."
+}

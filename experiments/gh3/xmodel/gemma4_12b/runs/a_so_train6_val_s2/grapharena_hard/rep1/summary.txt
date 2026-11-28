@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: grapharena_hard
+problems: 200    errors: 0    duration: 445.5s    tokens: 1638658
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%    100.0%    100.0%
+grapharena_hard shortest_path            100      32  100.0%     73.0%     73.0%
+grapharena_hard ALL                      200      25  100.0%     86.5%     86.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25   100.0%     86.5%     86.5%
+
+First failures:
+- shortest_path/grapharena_hard/00001 (shortest_path, n=21): no edge between Bob Chiarelli and United States
+- shortest_path/grapharena_hard/00002 (shortest_path, n=37): unknown node(s): ['Senate ( Netherlands)']
+- shortest_path/grapharena_hard/00017 (shortest_path, n=23): unknown node(s): ['The Great Gatsby']
+- shortest_path/grapharena_hard/00019 (shortest_path, n=50): empty answer
+- shortest_path/grapharena_hard/00021 (shortest_path, n=25): unknown node(s): ['Solenopsis invicta']
+- shortest_path/grapharena_hard/00024 (shortest_path, n=24): unknown node(s): ['Amas de Casa Desesperadas ( Argentine TV series)']
+- shortest_path/grapharena_hard/00027 (shortest_path, n=20): no edge between Danny Brocklehurst and Drama (genre)
+- shortest_path/grapharena_hard/00029 (shortest_path, n=22): unknown node(s): ['Province of Limburg']
+- shortest_path/grapharena_hard/00030 (shortest_path, n=23): unknown node(s): ['Deep House']
+- shortest_path/grapharena_hard/00034 (shortest_path, n=22): no edge between Central District (Iranshahr County) and Iran Standard Time

@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: gh3_train_medium
+problems: 150    errors: 0    duration: 129.3s    tokens: 1318258
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_medium connected_components      30     215  100.0%    100.0%     73.3%
+gh3_train_medium cycle_detection           30     213  100.0%     53.3%     53.3%
+gh3_train_medium diameter                  30     219   93.3%     56.7%      0.0%
+gh3_train_medium max_clique                30     204   83.3%     66.7%     13.3%
+gh3_train_medium shortest_path             30     180  100.0%     96.7%     96.7%
+gh3_train_medium ALL                      150     206   95.3%     74.7%     47.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      206    95.3%     74.7%     47.3%
+
+First failures:
+- shortest_path/gh3_train_medium/00027 (shortest_path, n=197): no edge between 357 and 824
+- connected_components/gh3_train_medium/00000 (connected_components, n=257): gave 5 components, graph has 12
+- connected_components/gh3_train_medium/00002 (connected_components, n=242): gave 5 components, graph has 8
+- connected_components/gh3_train_medium/00005 (connected_components, n=111): gave 5 components, graph has 7
+- connected_components/gh3_train_medium/00011 (connected_components, n=271): gave 5 components, graph has 10
+- connected_components/gh3_train_medium/00013 (connected_components, n=273): gave 5 components, graph has 8
+- connected_components/gh3_train_medium/00014 (connected_components, n=190): gave 5 components, graph has 11
+- connected_components/gh3_train_medium/00024 (connected_components, n=197): gave 5 components, graph has 9
+- connected_components/gh3_train_medium/00027 (connected_components, n=267): gave 5 components, graph has 11
+- cycle_detection/gh3_train_medium/00000 (cycle_detection, n=135): no edge from the last node back to the first

@@ -1,0 +1,27 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: gh3_unseen_np_medium
+problems: 60    errors: 0    duration: 205.2s    tokens: 221334
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79  100.0%     75.0%     50.0%
+gh3_unseen_np_medium max_independent_set       20      82  100.0%     35.0%      5.0%
+gh3_unseen_np_medium min_vertex_cover          20      76  100.0%      0.0%      0.0%
+gh3_unseen_np_medium ALL                       60      79  100.0%     36.7%     18.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78   100.0%     36.2%     17.2%
+100-300        2      100   100.0%     50.0%     50.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): unknown node(s): ['v']
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): unknown node(s): ['c']
+- max_independent_set/gh3_unseen_np_medium/00002 (max_independent_set, n=80): unknown node(s): ['node']
+- max_independent_set/gh3_unseen_np_medium/00003 (max_independent_set, n=65): unknown node(s): ['best_v']
+- max_independent_set/gh3_unseen_np_medium/00004 (max_independent_set, n=64): independent set of size 0, maximum is 31
+- max_independent_set/gh3_unseen_np_medium/00005 (max_independent_set, n=77): unknown node(s): ['1']
+- max_independent_set/gh3_unseen_np_medium/00007 (max_independent_set, n=71): independent set of size 0, maximum is 38
+- max_independent_set/gh3_unseen_np_medium/00008 (max_independent_set, n=89): unknown node(s): ['x']
+- max_independent_set/gh3_unseen_np_medium/00009 (max_independent_set, n=75): unknown node(s): ['n for n in remaining_nodes if n != v']
+- max_independent_set/gh3_unseen_np_medium/00010 (max_independent_set, n=72): independent set of size 0, maximum is 37

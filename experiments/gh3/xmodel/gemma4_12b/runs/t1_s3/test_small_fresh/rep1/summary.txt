@@ -1,0 +1,28 @@
+harness: t1_s3    model: gemma-4-12b-it    split: test_small_fresh
+problems: 150    errors: 0    duration: 1394.0s    tokens: 5642319
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     96.7%
+test_small_fresh cycle_detection           30      28  100.0%     36.7%     30.0%
+test_small_fresh diameter                  30      30  100.0%    100.0%     96.7%
+test_small_fresh max_clique                30      27   96.7%      6.7%      6.7%
+test_small_fresh shortest_path             30      24  100.0%     96.7%     93.3%
+test_small_fresh ALL                      150      27   99.3%     67.3%     64.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    99.3%     67.3%     64.7%
+
+First failures:
+- shortest_path/test_small_fresh/00007 (shortest_path, n=22): path has 4 edges, shortest is 3
+- shortest_path/test_small_fresh/00025 (shortest_path, n=6): empty answer
+- connected_components/test_small_fresh/00006 (connected_components, n=16): two answer nodes are in the same component (e.g. 102)
+- cycle_detection/test_small_fresh/00000 (cycle_detection, n=12): unknown node(s): ['-1']
+- cycle_detection/test_small_fresh/00001 (cycle_detection, n=36): unknown node(s): ['v']
+- cycle_detection/test_small_fresh/00002 (cycle_detection, n=8): unknown node(s): ['u']
+- cycle_detection/test_small_fresh/00006 (cycle_detection, n=4): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00007 (cycle_detection, n=16): unknown node(s): ['root_i']
+- cycle_detection/test_small_fresh/00009 (cycle_detection, n=8): unknown node(s): ['curr']
+- cycle_detection/test_small_fresh/00010 (cycle_detection, n=7): unknown node(s): ['curr']

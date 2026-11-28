@@ -1,0 +1,30 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 185.3s    tokens: 905530
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%    100.0%    100.0%
+gh3_unseen_medium disconnected_nodes        20     200  100.0%    100.0%      0.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%     95.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%    100.0%
+gh3_unseen_medium reachability              20     198  100.0%    100.0%    100.0%
+gh3_unseen_medium triangle_counting         20     216   90.0%     90.0%     70.0%
+gh3_unseen_medium ALL                      140     205   98.6%     98.6%     80.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205    98.6%     98.6%     80.7%
+
+First failures:
+- triangle_counting/gh3_unseen_medium/00003 (triangle_counting, n=147): could not parse number answer
+- triangle_counting/gh3_unseen_medium/00006 (triangle_counting, n=289): answered 14, graph has 0 triangles
+- triangle_counting/gh3_unseen_medium/00013 (triangle_counting, n=218): answered 82, graph has 41 triangles
+- triangle_counting/gh3_unseen_medium/00014 (triangle_counting, n=248): answered 154, graph has 115 triangles
+- triangle_counting/gh3_unseen_medium/00018 (triangle_counting, n=160): answered 114, graph has 407 triangles
+- triangle_counting/gh3_unseen_medium/00019 (triangle_counting, n=219): could not parse number answer
+- edge_existence/gh3_unseen_medium/00001 (edge_existence, n=208): answered False, correct is True
+- disconnected_nodes/gh3_unseen_medium/00000 (disconnected_nodes, n=171): gave 23 nodes, expected 169
+- disconnected_nodes/gh3_unseen_medium/00001 (disconnected_nodes, n=195): gave 82 nodes, expected 191
+- disconnected_nodes/gh3_unseen_medium/00002 (disconnected_nodes, n=290): gave 8 nodes, expected 286

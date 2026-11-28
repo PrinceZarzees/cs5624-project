@@ -1,0 +1,28 @@
+harness: t1_s1a    model: qwen3-14b    split: gh3_train_big
+problems: 150    errors: 0    duration: 158.6s    tokens: 1385051
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_big connected_components      30      27  100.0%    100.0%    100.0%
+gh3_train_big cycle_detection           30      30  100.0%     93.3%     80.0%
+gh3_train_big diameter                  30      26  100.0%     90.0%     70.0%
+gh3_train_big max_clique                30      24  100.0%    100.0%    100.0%
+gh3_train_big shortest_path             30      32  100.0%    100.0%    100.0%
+gh3_train_big ALL                      150      28  100.0%     96.7%     90.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       28   100.0%     96.7%     90.0%
+
+First failures:
+- cycle_detection/gh3_train_big/00002 (cycle_detection, n=30): said no cycle, but the graph has one
+- cycle_detection/gh3_train_big/00005 (cycle_detection, n=44): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_big/00008 (cycle_detection, n=11): said no cycle, but the graph has one
+- cycle_detection/gh3_train_big/00017 (cycle_detection, n=39): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_big/00022 (cycle_detection, n=26): said no cycle, but the graph has one
+- cycle_detection/gh3_train_big/00028 (cycle_detection, n=28): said no cycle, but the graph has one
+- diameter/gh3_train_big/00001 (diameter, n=10): empty answer
+- diameter/gh3_train_big/00002 (diameter, n=18): distance 3, diameter is 4
+- diameter/gh3_train_big/00004 (diameter, n=48): empty answer
+- diameter/gh3_train_big/00009 (diameter, n=43): distance 5, diameter is 6

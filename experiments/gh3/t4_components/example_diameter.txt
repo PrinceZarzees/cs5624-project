@@ -1,0 +1,44 @@
+Problem (training graph, 109 nodes, 121 edges): "The graph is connected. Find its diameter: the largest shortest-path distance between any two nodes. Give a shortest path between two nodes that are this far apart."
+
+Assistant:
+```python
+from collections import deque
+
+def bfs(src):
+    dist, parent = {src: 0}, {src: None}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for w in adj[u]:
+            if w not in dist:
+                dist[w] = dist[u] + 1
+                parent[w] = u
+                q.append(w)
+    return dist, parent
+
+best = (-1, None, None)
+for s in nodes:                      # n BFS runs: O(n*(n+m)), fine for this size
+    dist, _ = bfs(s)
+    t = max(dist, key=dist.get)
+    if dist[t] > best[0]:
+        best = (dist[t], s, t)
+d, s, t = best
+_, parent = bfs(s)
+path = [t]
+while path[-1] != s:
+    path.append(parent[path[-1]])
+path.reverse()
+print("diameter", d, "path length", len(path) - 1, "preview", path[:4], "...")
+print(check_diameter_path(path))
+save_answer(path)
+```
+
+Tool output:
+diameter 28 path length 28 preview [1, 665, 326, 885] ...
+ok: a shortest path between its end points, 28 edges (whether that is the diameter is not checked)
+saved answer.json (a list of 29 items)
+
+Assistant:
+<answer>file</answer>
+
+Note how the example works: one complete script per run (variables do not survive between runs), the full answer is built in code and saved with save_answer, only a short preview is printed, the matching check is printed, and the reply is <answer>file</answer> instead of retyping a preview.

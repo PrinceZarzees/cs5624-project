@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using only standard Python in the sandbox (NetworkX is not installed). Implement your own BFS, DFS, or other algorithms as needed. Always ensure the correctness of the output and its compliance with the graph structure. Be precise, efficient, and scalable for graphs with up to 2000 nodes. Avoid making assumptions about node identifiers or using external graph libraries.",
+  "rules": [
+    "For cycle detection, use DFS to track visited nodes and parent relationships; a cycle requires at least 3 nodes and a back edge to a non-parent.",
+    "When finding a diameter, use BFS from each node to compute shortest paths and return the longest one between any two nodes.",
+    "For maximum clique, use a backtracking or branch-and-bound approach to explore subsets of nodes and ensure complete connectivity.",
+    "Ensure that all node identifiers in the answer exist in the `nodes` list and form a valid solution (path, cycle, clique, etc.).",
+    "For connected components, use BFS or DFS to traverse and group all reachable nodes; select one representative per component.",
+    "When computing shortest paths, use BFS or Dijkstra's algorithm (if weighted) and ensure the path is minimal in edge count or weight.",
+    "For large graphs, avoid recomputation by storing visited flags and path traces efficiently.",
+    "Validate the correctness of the final answer by confirming that all nodes in the output are part of the given graph and satisfy the task constraints.",
+    "When generating a cycle, ensure the path forms a closed loop and that each consecutive pair of nodes in the list is connected by an edge.",
+    "When returning a maximum clique, ensure the set of nodes is fully connected and that no larger fully connected set exists."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The model often returned invalid node identifiers or suboptimal answers for cycle detection and maximum clique tasks. Adding explicit rules about cycle structure and clique maximality will help the model produce correct and valid outputs."
+}

@@ -1,0 +1,30 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: gh3_unseen_large
+problems: 70    errors: 0    duration: 364.3s    tokens: 1074523
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_large common_neighbors          10     750  100.0%     90.0%     90.0%
+gh3_unseen_large disconnected_nodes        10     738  100.0%    100.0%      0.0%
+gh3_unseen_large edge_count                10     750  100.0%    100.0%    100.0%
+gh3_unseen_large edge_existence            10     741  100.0%    100.0%    100.0%
+gh3_unseen_large node_degree               10     670  100.0%    100.0%    100.0%
+gh3_unseen_large reachability              10     730  100.0%     80.0%     80.0%
+gh3_unseen_large triangle_counting         10     808  100.0%    100.0%     20.0%
+gh3_unseen_large ALL                       70     741  100.0%     95.7%     70.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      70      741   100.0%     95.7%     70.0%
+
+First failures:
+- reachability/gh3_unseen_large/00001 (reachability, n=551): unknown node(s): ['100', '440']
+- reachability/gh3_unseen_large/00004 (reachability, n=520): unknown node(s): ['100', '350', '110']
+- common_neighbors/gh3_unseen_large/00002 (common_neighbors, n=629): unknown node(s): ['1000', '3100']
+- triangle_counting/gh3_unseen_large/00000 (triangle_counting, n=926): answered 1101, graph has 262 triangles
+- triangle_counting/gh3_unseen_large/00002 (triangle_counting, n=754): answered 114, graph has 1 triangles
+- triangle_counting/gh3_unseen_large/00003 (triangle_counting, n=941): answered 6, graph has 0 triangles
+- triangle_counting/gh3_unseen_large/00004 (triangle_counting, n=507): answered 102, graph has 0 triangles
+- triangle_counting/gh3_unseen_large/00005 (triangle_counting, n=983): answered 1038, graph has 77 triangles
+- triangle_counting/gh3_unseen_large/00006 (triangle_counting, n=634): answered 6, graph has 0 triangles
+- triangle_counting/gh3_unseen_large/00007 (triangle_counting, n=502): answered 4, graph has 0 triangles

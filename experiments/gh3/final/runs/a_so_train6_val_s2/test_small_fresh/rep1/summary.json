@@ -1,0 +1,198 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python, without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` to reason about the graph structure. When needed, implement BFS, DFS, union-find, or other algorithms manually. Always ensure your answer is a valid subset of the given nodes and adheres to the problem constraints. For cycle detection, return the actual cycle as a list of nodes, not a boolean. For maximum cliques, ensure the subset is fully connected and of maximum size. For diameter calculation, ensure the path returned is the shortest path between two nodes that are the farthest apart.",
+    "rules": [
+      "Implement BFS or DFS to find shortest paths or connected components.",
+      "For cycle detection, use DFS to track back edges and return the actual cycle as a list of nodes.",
+      "For maximum cliques, iteratively test subsets of nodes for mutual connectivity and ensure the subset is of maximum size.",
+      "Ensure all nodes in the answer are valid and exist in the `nodes` list.",
+      "Verify that the output format matches the task requirements exactly.",
+      "When finding cliques, check that all pairs of nodes in the subset are connected.",
+      "For connected components, use union-find or BFS/DFS to group nodes.",
+      "For graph diameter, find the longest shortest path between any two nodes and return the full path.",
+      "Avoid assuming node IDs or graph properties not explicitly provided.",
+      "Validate the correctness of your algorithm against the problem constraints.",
+      "Use the `adj` dictionary to check neighbor relationships efficiently.",
+      "Use the `edge_list` to verify direct connections between nodes.",
+      "Use the `params` dictionary to access task-specific inputs such as source or target nodes.",
+      "Ensure your code runs efficiently even on large graphs (100\u20132000 nodes).",
+      "For cycle detection, return an empty list if no cycle is found, not a boolean.",
+      "For maximum cliques, return the full list of nodes in the clique, not just one node."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failure in the max_clique task suggests that the agent may not be finding the maximum clique correctly. The rules already instruct to return the full list of nodes in the clique, so we focus on ensuring the algorithm is robust and efficient for larger graphs, without introducing new methods that could fail."
+  },
+  "model": "qwen3-14b",
+  "split": "test_small_fresh",
+  "started_at": "2026-11-26T00:09:43.861914+00:00",
+  "finished_at": "2026-11-26T00:11:39.731157+00:00",
+  "duration_s": 115.8692447822541,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 150,
+  "overall": {
+    "split": "test_small_fresh",
+    "task": "ALL",
+    "n": 150,
+    "parsed": 1.0,
+    "feasible": 1.0,
+    "accuracy": 0.98,
+    "mean_nodes": 26.866666666666667
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 26.9,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 27.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 29.566666666666666,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 26.833333333333332,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 23.533333333333335,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 150,
+      "mean_nodes": 26.866666666666667,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.98
+    }
+  ],
+  "tokens": {
+    "prompt": 424097,
+    "completion": 50896,
+    "total": 474993,
+    "mean_total_per_problem": 3166.62
+  },
+  "tool_calls": 227,
+  "mean_agent_duration_s": 13.515479238567252,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "max_clique/test_small_fresh/00005",
+      "task": "max_clique",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    },
+    {
+      "id": "max_clique/test_small_fresh/00009",
+      "task": "max_clique",
+      "n_nodes": 29,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 4"
+    },
+    {
+      "id": "max_clique/test_small_fresh/00024",
+      "task": "max_clique",
+      "n_nodes": 28,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 1, maximum is 3"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_small_fresh",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 26.9
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 27.5
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 29.566666666666666
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9,
+      "mean_nodes": 26.833333333333332
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 23.533333333333335
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "ALL",
+      "n": 150,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.98,
+      "mean_nodes": 26.866666666666667
+    }
+  ]
+}

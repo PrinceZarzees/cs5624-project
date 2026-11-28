@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 518.5s    tokens: 2374995
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785   93.3%     56.7%     23.3%
+test_large30 cycle_detection           30     812  100.0%     93.3%     80.0%
+test_large30 diameter                  30     746  100.0%     13.3%     10.0%
+test_large30 max_clique                30     746  100.0%     46.7%     43.3%
+test_large30 reachability              30     728  100.0%     76.7%     76.7%
+test_large30 shortest_path             30     741   96.7%     76.7%     76.7%
+test_large30 ALL                      180     760   98.3%     60.6%     51.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.3%     60.6%     51.7%
+
+First failures:
+- shortest_path/test_large30/00001 (shortest_path, n=729): unknown node(s): ['100', '110']
+- shortest_path/test_large30/00003 (shortest_path, n=500): unknown node(s): ['1100', '3401']
+- shortest_path/test_large30/00007 (shortest_path, n=710): no prediction
+- shortest_path/test_large30/00008 (shortest_path, n=744): unknown node(s): ['3401', '4001']
+- shortest_path/test_large30/00016 (shortest_path, n=982): unknown node(s): ['neighbor']
+- shortest_path/test_large30/00018 (shortest_path, n=919): unknown node(s): ['390']
+- shortest_path/test_large30/00021 (shortest_path, n=738): unknown node(s): ['1000', '3100']
+- connected_components/test_large30/00001 (connected_components, n=746): unknown node(s): ['0']
+- connected_components/test_large30/00002 (connected_components, n=686): unknown node(s): ['1']
+- connected_components/test_large30/00003 (connected_components, n=894): unknown node(s): ['1']

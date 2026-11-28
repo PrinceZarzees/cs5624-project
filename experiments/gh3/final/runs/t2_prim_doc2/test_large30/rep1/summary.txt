@@ -1,0 +1,29 @@
+harness: t2_prim_doc2    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 172.8s    tokens: 615031
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     43.3%     43.3%
+test_large30 diameter                  30     746   93.3%     93.3%     93.3%
+test_large30 max_clique                30     746  100.0%    100.0%     73.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.9%     89.4%     85.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     89.4%     85.0%
+
+First failures:
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): unknown node(s): ['2', '3']
+- cycle_detection/test_large30/00005 (cycle_detection, n=652): unknown node(s): ['1', '2', '3']
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): unknown node(s): ['112', '113', '115', '112']
+- cycle_detection/test_large30/00007 (cycle_detection, n=959): unknown node(s): ['114']
+- cycle_detection/test_large30/00009 (cycle_detection, n=994): unknown node(s): ['112', '113', '114', '115', '112']
+- cycle_detection/test_large30/00010 (cycle_detection, n=592): unknown node(s): ['123', '456']
+- cycle_detection/test_large30/00011 (cycle_detection, n=529): unknown node(s): ['1', '2', '3']
+- cycle_detection/test_large30/00013 (cycle_detection, n=890): unknown node(s): ['123', '456', '789', '123']
+- cycle_detection/test_large30/00014 (cycle_detection, n=649): unknown node(s): ['2', '3']
+- cycle_detection/test_large30/00015 (cycle_detection, n=966): unknown node(s): ['112', '113', '114', '115', '112']

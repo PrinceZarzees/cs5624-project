@@ -1,0 +1,24 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: val
+problems: 20    errors: 0    duration: 167.0s    tokens: 227376
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components       4      25  100.0%     75.0%     75.0%
+val          cycle_detection            4      36  100.0%     50.0%     50.0%
+val          diameter                   4      22  100.0%     75.0%     75.0%
+val          max_clique                 4      30  100.0%     75.0%     75.0%
+val          shortest_path              4      27  100.0%     75.0%     75.0%
+val          ALL                       20      28  100.0%     70.0%     70.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50          20       28   100.0%     70.0%     70.0%
+
+First failures:
+- shortest_path/val/00002 (shortest_path, n=10): unknown node(s): ['10']
+- connected_components/val/00002 (connected_components, n=9): unknown node(s): ['0']
+- cycle_detection/val/00000 (cycle_detection, n=29): unknown node(s): ['2', '3', '4']
+- cycle_detection/val/00001 (cycle_detection, n=42): unknown node(s): ['10', '11', '12']
+- diameter/val/00000 (diameter, n=4): unknown node(s): ['0', '1', '2', '3']
+- max_clique/val/00000 (max_clique, n=29): unknown node(s): ['1', '2', '3', '5']

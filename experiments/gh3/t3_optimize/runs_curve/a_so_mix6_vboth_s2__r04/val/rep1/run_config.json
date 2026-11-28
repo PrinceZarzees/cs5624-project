@@ -1,0 +1,43 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "harness_hash": "ba6e6bc6d00eb47a",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Always validate your solution by checking the correctness of the output before finalizing. Prioritize correctness and ensure the solution aligns with the problem requirements. Return only the list of nodes in the required format, ensuring it matches the expected output structure.",
+    "rules": [
+      "For cycle detection, use DFS to track back edges and detect cycles. Ensure the cycle has at least three nodes.",
+      "For connected components, use BFS or DFS to explore each component and track visited nodes.",
+      "For maximum clique detection, use a brute-force approach with pruning to check subsets of nodes.",
+      "Ensure that all nodes in a clique are fully connected to each other.",
+      "For diameter calculation, find the longest shortest path using BFS for each node. Return the actual shortest path between the two farthest nodes.",
+      "Always validate the output against the problem constraints before finalizing.",
+      "Avoid returning empty lists unless the problem explicitly requires it.",
+      "Use the provided `adj`, `edge_list`, `nodes`, and `params` to access graph data.",
+      "Do not assume any properties of the graph that are not explicitly given.",
+      "When detecting cycles, ensure that the cycle is a valid closed path with at least three nodes.",
+      "For maximum clique problems, avoid returning invalid cliques by checking all pairs of nodes.",
+      "Use efficient traversal algorithms for large graphs to avoid timeouts.",
+      "Avoid syntax errors by ensuring that your final answer is properly formatted with <answer> tags.",
+      "Always print the final answer as a list of nodes in the required format.",
+      "For diameter calculation, ensure the path returned is a valid shortest path between the two farthest nodes.",
+      "For maximum clique detection, prioritize finding the largest possible clique and verify its validity."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were due to incorrect cycle detection (returning a single node or a boolean), incorrect path formatting, and memory errors. The revised rules clarify that cycles must have at least three nodes, paths must be valid and properly formatted, and the output must strictly match the expected format."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

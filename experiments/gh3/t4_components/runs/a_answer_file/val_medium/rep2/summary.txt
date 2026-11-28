@@ -1,0 +1,28 @@
+harness: a_answer_file    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 85.6s    tokens: 263633
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     75.0%     75.0%
+val_medium   diameter                  20     210  100.0%    100.0%    100.0%
+val_medium   max_clique                20     176   80.0%     15.0%      5.0%
+val_medium   shortest_path             20     196  100.0%     85.0%     85.0%
+val_medium   ALL                      100     193   96.0%     75.0%     73.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    96.0%     75.0%     73.0%
+
+First failures:
+- shortest_path/val_medium/00003 (shortest_path, n=209): no edge between 682 and 1078
+- shortest_path/val_medium/00011 (shortest_path, n=132): no edge between 142 and 101
+- shortest_path/val_medium/00016 (shortest_path, n=133): no edge between 60 and 1289
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): no edge from the last node back to the first
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): no edge from the last node back to the first
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): no edge between 1153 and 130
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): path repeats a node
+- max_clique/val_medium/00000 (max_clique, n=245): clique of size 3, maximum is 4
+- max_clique/val_medium/00001 (max_clique, n=107): empty answer

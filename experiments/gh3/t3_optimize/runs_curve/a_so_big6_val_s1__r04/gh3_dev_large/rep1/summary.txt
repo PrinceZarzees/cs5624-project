@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 323.7s    tokens: 459069
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     90.0%     70.0%
+gh3_dev_large diameter                  10     809   70.0%     50.0%     40.0%
+gh3_dev_large max_clique                10     693  100.0%     90.0%     50.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   94.0%     86.0%     72.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    94.0%     86.0%     72.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): a cycle needs at least 3 nodes
+- diameter/gh3_dev_large/00000 (diameter, n=563): no edge between 1900 and 2724
+- diameter/gh3_dev_large/00001 (diameter, n=875): no prediction
+- diameter/gh3_dev_large/00002 (diameter, n=957): no prediction
+- diameter/gh3_dev_large/00006 (diameter, n=601): no prediction
+- diameter/gh3_dev_large/00008 (diameter, n=680): distance 0, diameter is 6
+- diameter/gh3_dev_large/00009 (diameter, n=726): no edge between 3164 and 6771
+- max_clique/gh3_dev_large/00001 (max_clique, n=576): empty answer

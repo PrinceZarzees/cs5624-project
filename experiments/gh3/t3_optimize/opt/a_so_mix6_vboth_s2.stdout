@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_mix6_vboth_s2 rounds=10 train/task=6 val/task=50 --train-split data/gh3/gh3_train_big,data/gh3/gh3_train_medium --balance-sources --val-split val,val_medium --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.833 val 0.832 best 0.832 [ACCEPT] The failures were due to incorrect clique detection, invalid cycle detection, and formatti
+round  2/10: train 0.933 val 0.896 best 0.896 [ACCEPT] The previous harness failed in tasks like diameter calculation and maximum clique detectio
+round  3/10: train 0.833 val 0.888 best 0.896 [reject] The failures occurred because the agent did not properly validate that the cycle path form
+round  4/10: train 0.867 val 0.920 best 0.920 [ACCEPT] The failures were due to incorrect cycle detection (returning a single node or a boolean),
+round  5/10: train 0.900 val 0.916 best 0.920 [reject] The failures in cycle detection occurred due to the agent returning invalid node lists tha
+round  6/10: train 0.900 val 0.944 best 0.944 [ACCEPT] The failures occurred because the agent was returning incorrect node lists (e.g., [1, 2, 3
+round  7/10: train 0.933 val 0.944 best 0.944 [reject] The failures occurred because the agent returned node lists that contained invalid or non-
+round  8/10: train 0.967 val 0.936 best 0.944 [reject] The harness already has comprehensive rules for all graph tasks, and the provided examples
+round  9/10: train 0.967 val 0.944 best 0.944 [reject] The existing rules are correct and efficient for the given tasks. No changes are needed as
+round 10/10: train 0.867 val 0.940 best 0.944 [reject] The failures occurred because the agent returned node lists with invalid or non-existent n
+
+best validation accuracy: 0.944
+initial validation accuracy: 0.784
+total tokens: 9495565
+best harness: experiments/gh3/t3_optimize/opt/a_so_mix6_vboth_s2/best_harness.json

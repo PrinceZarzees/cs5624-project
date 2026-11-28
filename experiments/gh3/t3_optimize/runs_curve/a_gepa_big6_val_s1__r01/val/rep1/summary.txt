@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-gepa-1-0    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 212.5s    tokens: 376170
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     96.7%     96.7%
+val          diameter                  30      26  100.0%     86.7%     66.7%
+val          max_clique                30      29  100.0%     96.7%     96.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     96.0%     92.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.0%     92.0%
+
+First failures:
+- cycle_detection/val/00025 (cycle_detection, n=40): unknown node(s): ['1', '2', '3']
+- diameter/val/00000 (diameter, n=4): distance 1, diameter is 2
+- diameter/val/00005 (diameter, n=4): distance 1, diameter is 2
+- diameter/val/00006 (diameter, n=35): distance 14, diameter is 16
+- diameter/val/00017 (diameter, n=41): no edge between 118 and 339
+- diameter/val/00020 (diameter, n=17): distance 2, diameter is 3
+- diameter/val/00022 (diameter, n=45): no edge between 111 and 320
+- diameter/val/00025 (diameter, n=23): distance 10, diameter is 13
+- diameter/val/00026 (diameter, n=40): no edge between 11 and 53
+- diameter/val/00028 (diameter, n=36): no edge between 13 and 242

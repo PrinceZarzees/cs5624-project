@@ -1,0 +1,35 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "aae5c1a8434dae5a",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Be precise and efficient, especially for large graphs with up to 2000 nodes.",
+    "rules": [
+      "For cycle detection, use DFS to track visited nodes and parent relationships; a back edge to a non-parent node implies a cycle.",
+      "When finding a diameter, compute the shortest paths between all pairs of nodes and return the longest shortest path.",
+      "For maximum clique, use a backtracking or branch-and-bound algorithm to explore subsets of nodes and verify complete connectivity.",
+      "Ensure that all node identifiers in the answer exist in the `nodes` list and are valid for the given graph.",
+      "For connected components, use BFS or DFS to identify all nodes in a component, and select one representative per component.",
+      "When computing shortest paths, use BFS or Dijkstra's algorithm (if weighted) to find the minimum-length path between nodes.",
+      "Always verify the correctness of the output by checking if the nodes in the answer form a valid path, cycle, or clique.",
+      "For large graphs, optimize memory and runtime by avoiding unnecessary recomputation or storage of redundant information."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures occurred due to incorrect cycle detection (single-node answer), incorrect diameter estimation (shorter path), and invalid cliques. These rules guide the agent to implement correct algorithms for each task, validate answers, and ensure efficiency for larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

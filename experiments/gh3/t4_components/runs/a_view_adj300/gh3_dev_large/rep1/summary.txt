@@ -1,0 +1,28 @@
+harness: a_view_adj300    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 308.1s    tokens: 266121
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     50.0%     50.0%
+gh3_dev_large diameter                  10     809   60.0%     60.0%     60.0%
+gh3_dev_large max_clique                10     693  100.0%     70.0%     40.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   92.0%     76.0%     70.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    92.0%     76.0%     70.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): no edge between 3181 and 1307
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): no edge between 5778 and 4330
+- cycle_detection/gh3_dev_large/00002 (cycle_detection, n=702): path repeats a node
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): no edge between 2829 and 2674
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): path repeats a node
+- diameter/gh3_dev_large/00001 (diameter, n=875): no prediction
+- diameter/gh3_dev_large/00002 (diameter, n=957): no prediction
+- diameter/gh3_dev_large/00006 (diameter, n=601): no prediction
+- diameter/gh3_dev_large/00009 (diameter, n=726): no prediction
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): clique of size 2, maximum is 4

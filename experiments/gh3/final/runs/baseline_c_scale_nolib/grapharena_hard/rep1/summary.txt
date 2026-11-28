@@ -1,0 +1,25 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: grapharena_hard
+problems: 200    errors: 0    duration: 80.8s    tokens: 592247
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%    100.0%     84.0%
+grapharena_hard shortest_path            100      32  100.0%    100.0%    100.0%
+grapharena_hard ALL                      200      25  100.0%    100.0%     92.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25   100.0%    100.0%     92.0%
+
+First failures:
+- connected_components/grapharena_hard/00004 (connected_components, n=16): gave 5 components, graph has 6
+- connected_components/grapharena_hard/00006 (connected_components, n=17): gave 5 components, graph has 6
+- connected_components/grapharena_hard/00014 (connected_components, n=18): gave 5 components, graph has 7
+- connected_components/grapharena_hard/00025 (connected_components, n=20): gave 5 components, graph has 11
+- connected_components/grapharena_hard/00040 (connected_components, n=26): gave 5 components, graph has 7
+- connected_components/grapharena_hard/00048 (connected_components, n=21): gave 5 components, graph has 6
+- connected_components/grapharena_hard/00049 (connected_components, n=22): gave 5 components, graph has 11
+- connected_components/grapharena_hard/00058 (connected_components, n=23): gave 5 components, graph has 6
+- connected_components/grapharena_hard/00063 (connected_components, n=16): gave 5 components, graph has 6
+- connected_components/grapharena_hard/00066 (connected_components, n=20): gave 5 components, graph has 15

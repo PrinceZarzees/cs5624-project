@@ -1,0 +1,29 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 194.1s    tokens: 1018952
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%     70.0%
+test_large30 cycle_detection           30     812  100.0%     43.3%     43.3%
+test_large30 diameter                  30     746   86.7%     83.3%      6.7%
+test_large30 max_clique                30     746  100.0%     80.0%     23.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%     90.0%     90.0%
+test_large30 ALL                      180     760   97.8%     82.8%     55.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    97.8%     82.8%     55.6%
+
+First failures:
+- shortest_path/test_large30/00002 (shortest_path, n=646): no edge between 1867 and 469
+- shortest_path/test_large30/00011 (shortest_path, n=900): no edge between 6864 and 8600
+- shortest_path/test_large30/00015 (shortest_path, n=533): no edge between 3341 and 3909
+- connected_components/test_large30/00005 (connected_components, n=838): gave 5 components, graph has 9
+- connected_components/test_large30/00009 (connected_components, n=844): gave 5 components, graph has 10
+- connected_components/test_large30/00010 (connected_components, n=943): gave 5 components, graph has 12
+- connected_components/test_large30/00011 (connected_components, n=787): gave 5 components, graph has 7
+- connected_components/test_large30/00014 (connected_components, n=557): gave 5 components, graph has 8
+- connected_components/test_large30/00018 (connected_components, n=702): gave 5 components, graph has 11
+- connected_components/test_large30/00021 (connected_components, n=988): gave 5 components, graph has 6

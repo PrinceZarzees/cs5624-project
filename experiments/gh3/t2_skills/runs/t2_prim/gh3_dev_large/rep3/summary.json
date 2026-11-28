@@ -1,0 +1,301 @@
+{
+  "harness": "t2_prim",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_prim",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Graph helper functions, already imported (tested, fast on 2000-node graphs); use them\n# instead of re-writing these algorithms. Pass `adj` first; they never modify it.\n# A = adj_sets(adj)                   # {node: set of neighbours}; edge test: v in A[u]\n# dist = bfs_dist(adj, s)             # {node: hop distance from s}, reachable nodes only\n# dist, parent = bfs_parents(adj, s)  # BFS distances + BFS-tree parents (parent[s] is None)\n# path = path_to(parent, t)           # [s, ..., t] from a parent dict; [] if t was not reached\n# order, parent, depth = dfs_parents(adj, s)  # iterative DFS: preorder, tree parents, depths\n# label = component_labels(adj)       # {node: component id 0, 1, ...}\n# comps = components(adj)             # list of components, each a list of nodes\n# uf = UnionFind(nodes)               # uf.union(u, v) -> True if merged; uf.find(v);\n#                                     # uf.same(u, v); uf.groups(); len(uf) = number of sets\n# deg = degrees(adj)                  # {node: degree}\n# core = core_numbers(adj)            # {node: k-core number}; max(core.values()) = degeneracy\n# order = degeneracy_order(adj)       # smallest-last order: each node has <= degeneracy\n#                                     # neighbours later in the order\n# sub = induced(adj, keep)            # {v: set(neighbours in keep)} for v in keep\n# comp = complement(adj, keep=None)   # {v: set(non-neighbours)}; only for <= 3000 nodes\n# b = Budget(20)                      # b.left() seconds remaining, b.expired(); stop long\n#                                     # searches before the time limit, keep the best so far\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_prim_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 primitives: baseline_a_py_nolib + generic building blocks (t2_prim_v1)."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "started_at": "2026-11-24T21:21:11.379008+00:00",
+  "finished_at": "2026-11-24T21:23:37.351978+00:00",
+  "duration_s": 145.97297162294853,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 50,
+  "overall": {
+    "split": "gh3_dev_large",
+    "task": "ALL",
+    "n": 50,
+    "parsed": 0.94,
+    "feasible": 0.74,
+    "accuracy": 0.64,
+    "mean_nodes": 741.66
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 10,
+      "mean_nodes": 757.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 10,
+      "mean_nodes": 739.4,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "diameter",
+      "n": 10,
+      "mean_nodes": 809.2,
+      "parsed": 0.7,
+      "feasible": 0.3,
+      "accuracy": 0.3
+    },
+    {
+      "task": "max_clique",
+      "n": 10,
+      "mean_nodes": 692.8,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.4
+    },
+    {
+      "task": "shortest_path",
+      "n": 10,
+      "mean_nodes": 709.2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 50,
+      "mean_nodes": 741.66,
+      "parsed": 0.94,
+      "feasible": 0.74,
+      "accuracy": 0.64
+    }
+  ],
+  "tokens": {
+    "prompt": 235972,
+    "completion": 34992,
+    "total": 270964,
+    "mean_total_per_problem": 5419.28
+  },
+  "tool_calls": 59,
+  "mean_agent_duration_s": 17.946449710524174,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/gh3_dev_large/00000",
+      "task": "cycle_detection",
+      "n_nodes": 683,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['115', '117']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00001",
+      "task": "cycle_detection",
+      "n_nodes": 713,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['112', '113', '114']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00002",
+      "task": "cycle_detection",
+      "n_nodes": 702,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['113', '114']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00003",
+      "task": "cycle_detection",
+      "n_nodes": 821,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['11', '12', '13', '14', '15']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00004",
+      "task": "cycle_detection",
+      "n_nodes": 962,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['11', '12', '13', '14', '15']"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00001",
+      "task": "diameter",
+      "n_nodes": 875,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00002",
+      "task": "diameter",
+      "n_nodes": 957,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1131 and 4824"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00004",
+      "task": "diameter",
+      "n_nodes": 994,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1107 and 2863"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00005",
+      "task": "diameter",
+      "n_nodes": 952,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1266 and 5881"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00006",
+      "task": "diameter",
+      "n_nodes": 601,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00007",
+      "task": "diameter",
+      "n_nodes": 862,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1045 and 3426"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00009",
+      "task": "diameter",
+      "n_nodes": 726,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00000",
+      "task": "max_clique",
+      "n_nodes": 852,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 4"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00001",
+      "task": "max_clique",
+      "n_nodes": 576,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00006",
+      "task": "max_clique",
+      "n_nodes": 725,
+      "parsed": true,
+      "feasible": false,
+      "note": "1006 and 844 are not connected, not a clique"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00007",
+      "task": "max_clique",
+      "n_nodes": 619,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00008",
+      "task": "max_clique",
+      "n_nodes": 571,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 6"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00009",
+      "task": "max_clique",
+      "n_nodes": 704,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_dev_large",
+      "task": "connected_components",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 757.7
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "cycle_detection",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 739.4
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "diameter",
+      "n": 10,
+      "parsed": 0.7,
+      "feasible": 0.3,
+      "accuracy": 0.3,
+      "mean_nodes": 809.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "max_clique",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.4,
+      "mean_nodes": 692.8
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "shortest_path",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 709.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "ALL",
+      "n": 50,
+      "parsed": 0.94,
+      "feasible": 0.74,
+      "accuracy": 0.64,
+      "mean_nodes": 741.66
+    }
+  ]
+}

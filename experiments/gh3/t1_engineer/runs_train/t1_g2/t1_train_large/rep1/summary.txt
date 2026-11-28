@@ -1,0 +1,26 @@
+harness: t1_g2    model: qwen3-14b    split: t1_train_large
+problems: 60    errors: 0    duration: 97.8s    tokens: 328186
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+t1_train_large connected_components      12    1257  100.0%    100.0%    100.0%
+t1_train_large cycle_detection           12    1360   91.7%     66.7%     66.7%
+t1_train_large diameter                  12    1148  100.0%    100.0%    100.0%
+t1_train_large max_clique                12    1056  100.0%    100.0%     75.0%
+t1_train_large shortest_path             12    1345  100.0%    100.0%    100.0%
+t1_train_large ALL                       60    1233   98.3%     93.3%     88.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      763   100.0%     96.0%     92.0%
+1000+         35     1569    97.1%     91.4%     85.7%
+
+First failures:
+- cycle_detection/t1_train_large/00024 (cycle_detection, n=1615): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00025 (cycle_detection, n=1431): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00029 (cycle_detection, n=1254): no [ ... ] answer found
+- cycle_detection/t1_train_large/00030 (cycle_detection, n=527): path repeats a node
+- max_clique/t1_train_large/00049 (max_clique, n=770): clique of size 2, maximum is 3
+- max_clique/t1_train_large/00057 (max_clique, n=1311): clique of size 2, maximum is 3
+- max_clique/t1_train_large/00058 (max_clique, n=1203): clique of size 2, maximum is 3

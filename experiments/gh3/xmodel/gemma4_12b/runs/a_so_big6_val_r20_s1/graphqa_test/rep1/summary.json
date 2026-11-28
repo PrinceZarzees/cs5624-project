@@ -1,0 +1,338 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python. You may use the standard library only; NetworkX is not installed. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For cycle detection, use DFS to track visited nodes and recursion stack. A cycle exists if a node is revisited during the current DFS traversal.",
+      "For diameter calculation, compute shortest paths between all pairs of nodes using BFS. The diameter is the longest shortest path.",
+      "For maximum clique detection, use a brute-force approach to test subsets of nodes and verify if all pairs are connected.",
+      "Ensure that the answer format matches the task requirements precisely, including the structure and content of the output.",
+      "Validate that the nodes in your answer are valid and exist in the graph.",
+      "For connected components, use BFS or DFS to explore each component and collect one representative node from each.",
+      "Avoid using any graph libraries; implement algorithms manually using the given `adj`, `edge_list`, `nodes`, and `params`.",
+      "When reporting a cycle, ensure it contains at least three nodes and that the edges between consecutive nodes exist.",
+      "When reporting a path, ensure it is a valid shortest path between the two nodes with the largest distance.",
+      "When reporting a clique, ensure that every pair of nodes in the list is connected by an edge.",
+      "For tasks with expected lists, ensure that the output list is non-empty and contains only valid node identifiers.",
+      "Do not assume the graph is connected unless explicitly stated in the task.",
+      "For large graphs, use efficient implementations of algorithms to avoid timeouts or memory issues.",
+      "Verify your answer using the provided `adj` structure to ensure correctness."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were primarily due to incorrect answers that did not meet the problem requirements (e.g., cycles with fewer than 3 nodes, invalid cliques, or incorrect paths). The rules now explicitly guide the agent to implement correct algorithms, validate outputs, and adhere to the expected format."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "graphqa_test",
+  "started_at": "2026-11-27T22:38:44.749903+00:00",
+  "finished_at": "2026-11-27T22:48:31.465498+00:00",
+  "duration_s": 586.7155997660011,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 300,
+  "overall": {
+    "split": "graphqa_test",
+    "task": "ALL",
+    "n": 300,
+    "parsed": 0.9966666666666667,
+    "feasible": 0.8366666666666667,
+    "accuracy": 0.83,
+    "mean_nodes": 12.21
+  },
+  "by_task": [
+    {
+      "task": "cycle_detection",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 0.99,
+      "feasible": 0.68,
+      "accuracy": 0.66
+    },
+    {
+      "task": "reachability",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.95,
+      "accuracy": 0.95
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.88,
+      "accuracy": 0.88
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 300,
+      "mean_nodes": 12.21,
+      "parsed": 0.9966666666666667,
+      "feasible": 0.8366666666666667,
+      "accuracy": 0.83
+    }
+  ],
+  "tokens": {
+    "prompt": 2580681,
+    "completion": 474284,
+    "total": 3054965,
+    "mean_total_per_problem": 10183.216666666667
+  },
+  "tool_calls": 999,
+  "mean_agent_duration_s": 54.37984913209298,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/graphqa_test/00015",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 4 and 8"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00019",
+      "task": "shortest_path",
+      "n_nodes": 19,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 6 and 10"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00025",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 3"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00028",
+      "task": "shortest_path",
+      "n_nodes": 19,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2 and 17"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00038",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 4 and 13"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00045",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00055",
+      "task": "shortest_path",
+      "n_nodes": 10,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 4 and 2"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00057",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 3"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00063",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "gave a path where no path exists"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00070",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "gave a path where no path exists"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00073",
+      "task": "shortest_path",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 6 and 1"
+    },
+    {
+      "id": "shortest_path/graphqa_test/00098",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00001",
+      "task": "cycle_detection",
+      "n_nodes": 10,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 2"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00005",
+      "task": "cycle_detection",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['-1']"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00006",
+      "task": "cycle_detection",
+      "n_nodes": 19,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 2"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00011",
+      "task": "cycle_detection",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['A', 'B', 'C']"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00015",
+      "task": "cycle_detection",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 2"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00016",
+      "task": "cycle_detection",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 2"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00017",
+      "task": "cycle_detection",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00025",
+      "task": "cycle_detection",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['A', 'B', 'C']"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00029",
+      "task": "cycle_detection",
+      "n_nodes": 12,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 0 and 1"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00032",
+      "task": "cycle_detection",
+      "n_nodes": 14,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 0 and 1"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00040",
+      "task": "cycle_detection",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 0 and 1"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00045",
+      "task": "cycle_detection",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['A', 'B', 'C']"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00047",
+      "task": "cycle_detection",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 0 and 1"
+    }
+  ],
+  "rows": [
+    {
+      "split": "graphqa_test",
+      "task": "cycle_detection",
+      "n": 100,
+      "parsed": 0.99,
+      "feasible": 0.68,
+      "accuracy": 0.66,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "reachability",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.95,
+      "accuracy": 0.95,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.88,
+      "accuracy": 0.88,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "ALL",
+      "n": 300,
+      "parsed": 0.9966666666666667,
+      "feasible": 0.8366666666666667,
+      "accuracy": 0.83,
+      "mean_nodes": 12.21
+    }
+  ]
+}

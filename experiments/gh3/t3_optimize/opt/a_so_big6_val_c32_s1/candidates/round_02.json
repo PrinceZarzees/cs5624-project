@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the correctness of your final answer before outputting it.",
+  "rules": [
+    "For cycle detection, use DFS and track parent nodes to detect back edges. A valid cycle must have at least 3 distinct nodes and form a closed loop.",
+    "For diameter, use BFS from each node to find the longest shortest path, and return one such path of maximum length.",
+    "For maximum clique, use backtracking to explore subsets of nodes and verify all pairwise connections in the subset.",
+    "For connected components, use BFS or DFS to traverse the graph and collect one representative node per component.",
+    "For shortest path, use BFS for unweighted graphs to find the shortest path in terms of edge count.",
+    "For all tasks, validate that the final answer satisfies the problem's constraints and that all nodes in the answer exist in the graph."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "Added stricter validation rules for cycle detection to ensure cycles have at least 3 distinct nodes and form a closed loop. Improved the diameter strategy to use BFS for scalability. Added a general validation rule to ensure correctness and feasibility for large graphs."
+}

@@ -1,0 +1,190 @@
+{
+  "harness": "t2_solvers",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_solvers",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Graph helper functions, already imported (tested, fast on 2000-node graphs); use them\n# instead of re-writing these algorithms. Pass `adj` first; they never modify it.\n# path = shortest_path(adj, s, t)  # fewest-edge path [s, ..., t]; [] if t is unreachable\n# reps = component_reps(adj)       # one node from every connected component\n# cyc = find_cycle(adj)            # one simple cycle [a, b, c, ...]; [] if there is none\n# dpath = diameter_path(adj)       # exact: shortest path between two farthest-apart nodes\n#                                  # (connected graphs; len(dpath) - 1 = diameter)\n# clique = max_clique(adj)         # exact maximum clique (branch and bound, 20 s cap)\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_solvers_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 solvers (upper-bound reference): baseline_a_py_nolib + full solvers for the 5 seen tasks (t2_solvers_v1)."
+  },
+  "model": "qwen3-14b",
+  "split": "test_large30",
+  "started_at": "2026-11-26T00:03:17.240408+00:00",
+  "finished_at": "2026-11-26T00:05:42.210557+00:00",
+  "duration_s": 144.9701417516917,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 180,
+  "overall": {
+    "split": "test_large30",
+    "task": "ALL",
+    "n": 180,
+    "parsed": 0.9888888888888889,
+    "feasible": 0.9888888888888889,
+    "accuracy": 0.9888888888888889,
+    "mean_nodes": 759.6277777777777
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 784.8333333333334,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 811.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 746.5,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 745.9666666666667,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "reachability",
+      "n": 30,
+      "mean_nodes": 728.2666666666667,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 740.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 180,
+      "mean_nodes": 759.6277777777777,
+      "parsed": 0.9888888888888889,
+      "feasible": 0.9888888888888889,
+      "accuracy": 0.9888888888888889
+    }
+  ],
+  "tokens": {
+    "prompt": 335376,
+    "completion": 38334,
+    "total": 373710,
+    "mean_total_per_problem": 2076.1666666666665
+  },
+  "tool_calls": 181,
+  "mean_agent_duration_s": 6.840931275021285,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "diameter/test_large30/00007",
+      "task": "diameter",
+      "n_nodes": 586,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_large30/00016",
+      "task": "diameter",
+      "n_nodes": 889,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_large30",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 784.8333333333334
+    },
+    {
+      "split": "test_large30",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 811.5
+    },
+    {
+      "split": "test_large30",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333,
+      "mean_nodes": 746.5
+    },
+    {
+      "split": "test_large30",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 745.9666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "reachability",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 728.2666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 740.7
+    },
+    {
+      "split": "test_large30",
+      "task": "ALL",
+      "n": 180,
+      "parsed": 0.9888888888888889,
+      "feasible": 0.9888888888888889,
+      "accuracy": 0.9888888888888889,
+      "mean_nodes": 759.6277777777777
+    }
+  ]
+}

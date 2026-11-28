@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When finding a cycle, ensure the cycle contains at least three nodes and that each consecutive pair of nodes in the list is connected by an edge, with the last node also connected to the first.",
+    "When finding a clique, ensure that every pair of nodes in the list is connected by an edge."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "Adding a rule for clique verification addresses failures in the max_clique task, where the agent returned invalid cliques with disconnected nodes."
+}

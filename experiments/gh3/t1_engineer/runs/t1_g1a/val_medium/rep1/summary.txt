@@ -1,0 +1,28 @@
+harness: t1_g1a    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 56.6s    tokens: 491558
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     60.0%     55.0%
+val_medium   diameter                  20     210  100.0%    100.0%      5.0%
+val_medium   max_clique                20     176  100.0%    100.0%    100.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193  100.0%     92.0%     72.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193   100.0%     92.0%     72.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): no edge from the last node back to the first
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): no edge from the last node back to the first
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): no edge from the last node back to the first
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): a cycle needs at least 3 nodes
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): no edge from the last node back to the first
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): said no cycle, but the graph has one
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): no edge from the last node back to the first
+- cycle_detection/val_medium/00018 (cycle_detection, n=136): no edge from the last node back to the first
+- diameter/val_medium/00000 (diameter, n=122): distance 15, diameter is 35

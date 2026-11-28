@@ -1,0 +1,33 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 1057.3s    tokens: 3350609
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%     61.1%     50.0%
+gh3_unseen_small disconnected_nodes        20      25  100.0%     90.0%     25.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%    100.0%
+gh3_unseen_small hamiltonian_path          20      26  100.0%     70.0%     60.0%
+gh3_unseen_small max_independent_set       16      28  100.0%     87.5%     50.0%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     35.0%     35.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%    100.0%
+gh3_unseen_small reachability              20      23  100.0%     65.0%     65.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%     42.1%
+gh3_unseen_small ALL                      189      28  100.0%     80.4%     62.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28   100.0%     80.4%     62.4%
+
+First failures:
+- reachability/gh3_unseen_small/00000 (reachability, n=28): unknown node(s): ['210']
+- reachability/gh3_unseen_small/00004 (reachability, n=16): empty answer
+- reachability/gh3_unseen_small/00012 (reachability, n=13): unknown node(s): ['1', '11']
+- reachability/gh3_unseen_small/00013 (reachability, n=31): unknown node(s): ['11']
+- reachability/gh3_unseen_small/00015 (reachability, n=18): unknown node(s): ['11']
+- reachability/gh3_unseen_small/00016 (reachability, n=43): empty answer
+- reachability/gh3_unseen_small/00019 (reachability, n=15): unknown node(s): ['120']
+- common_neighbors/gh3_unseen_small/00000 (common_neighbors, n=30): unknown node(s): ['10', '11', '12']
+- common_neighbors/gh3_unseen_small/00004 (common_neighbors, n=28): gave 0 common neighbors, graph has 1
+- common_neighbors/gh3_unseen_small/00005 (common_neighbors, n=36): unknown node(s): ['131']

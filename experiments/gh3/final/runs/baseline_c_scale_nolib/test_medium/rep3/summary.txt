@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 201.6s    tokens: 1208108
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%     76.7%
+test_medium  cycle_detection           30     203  100.0%     56.7%     56.7%
+test_medium  diameter                  30     182   93.3%     53.3%      0.0%
+test_medium  max_clique                30     194  100.0%     90.0%      6.7%
+test_medium  shortest_path             30     189  100.0%     83.3%     83.3%
+test_medium  ALL                      150     191   98.7%     76.7%     44.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    98.7%     76.7%     44.7%
+
+First failures:
+- shortest_path/test_medium/00002 (shortest_path, n=163): no edge between 642 and 1022
+- shortest_path/test_medium/00007 (shortest_path, n=128): no edge between 445 and 1118
+- shortest_path/test_medium/00021 (shortest_path, n=209): no edge between 1842 and 864
+- shortest_path/test_medium/00023 (shortest_path, n=276): no edge between 1902 and 944
+- shortest_path/test_medium/00027 (shortest_path, n=209): no edge between 2086 and 141
+- connected_components/test_medium/00001 (connected_components, n=226): gave 5 components, graph has 12
+- connected_components/test_medium/00002 (connected_components, n=159): gave 5 components, graph has 10
+- connected_components/test_medium/00004 (connected_components, n=198): gave 5 components, graph has 7
+- connected_components/test_medium/00008 (connected_components, n=130): gave 5 components, graph has 11
+- connected_components/test_medium/00009 (connected_components, n=100): gave 5 components, graph has 7

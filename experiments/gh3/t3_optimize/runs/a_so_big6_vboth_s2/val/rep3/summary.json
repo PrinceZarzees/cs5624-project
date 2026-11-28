@@ -1,0 +1,238 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing your own graph algorithms (BFS, DFS, etc.) without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` as needed. When giving answers, ensure they are valid and follow the required format. Focus on correctness and efficiency for graphs with 100 to 2000 nodes.",
+    "rules": [
+      "For cycle detection, ensure the cycle has at least 3 nodes and that each consecutive pair of nodes in the cycle is connected by an edge, with the last node also connected to the first.",
+      "For diameter calculation, find the longest shortest path between any two nodes. Ensure the path is valid and reflects the actual shortest path distance.",
+      "For maximum clique detection, ensure every pair of nodes in the clique is connected by an edge. Avoid including nodes that are not fully connected to all others in the set. Start with a small subset and iteratively expand it.",
+      "Always validate the correctness of your answer by checking the required conditions (e.g., edge existence, path validity) before submitting.",
+      "Use BFS or DFS to explore paths, and implement union-find for connected components when needed.",
+      "For shortest paths, ensure the path starts at the source and ends at the target, and that each step is a valid edge in the graph.",
+      "When generating a maximum clique, ensure the subset is fully connected and consider using a greedy approach to build the set incrementally.",
+      "Avoid returning a list of nodes that contains disconnected pairs, as this will invalidate the clique."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The previous failure in max_clique detection suggests that the agent may have generated a list of nodes without checking pairwise connectivity. Adding a rule to emphasize iterative expansion and validation of full connectivity will improve robustness for large graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "started_at": "2026-11-25T01:05:32.508987+00:00",
+  "finished_at": "2026-11-25T01:11:35.728596+00:00",
+  "duration_s": 363.21961136721075,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 150,
+  "overall": {
+    "split": "val",
+    "task": "ALL",
+    "n": 150,
+    "parsed": 1.0,
+    "feasible": 0.96,
+    "accuracy": 0.94,
+    "mean_nodes": 26.506666666666668
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 27.033333333333335,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 27.033333333333335,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.8
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 25.766666666666666,
+      "parsed": 1.0,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 29.366666666666667,
+      "parsed": 1.0,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 23.333333333333332,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 150,
+      "mean_nodes": 26.506666666666668,
+      "parsed": 1.0,
+      "feasible": 0.96,
+      "accuracy": 0.94
+    }
+  ],
+  "tokens": {
+    "prompt": 554367,
+    "completion": 75701,
+    "total": 630068,
+    "mean_total_per_problem": 4200.453333333333
+  },
+  "tool_calls": 305,
+  "mean_agent_duration_s": 32.2103511247846,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/val/00002",
+      "task": "cycle_detection",
+      "n_nodes": 47,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/val/00004",
+      "task": "cycle_detection",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "cycle_detection/val/00010",
+      "task": "cycle_detection",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/val/00016",
+      "task": "cycle_detection",
+      "n_nodes": 10,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "cycle_detection/val/00021",
+      "task": "cycle_detection",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/val/00028",
+      "task": "cycle_detection",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "diameter/val/00002",
+      "task": "diameter",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3']"
+    },
+    {
+      "id": "diameter/val/00004",
+      "task": "diameter",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '3', '5']"
+    },
+    {
+      "id": "max_clique/val/00006",
+      "task": "max_clique",
+      "n_nodes": 49,
+      "parsed": true,
+      "feasible": false,
+      "note": "113 and 122 are not connected, not a clique"
+    }
+  ],
+  "rows": [
+    {
+      "split": "val",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 27.033333333333335
+    },
+    {
+      "split": "val",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.8,
+      "mean_nodes": 27.033333333333335
+    },
+    {
+      "split": "val",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333,
+      "mean_nodes": 25.766666666666666
+    },
+    {
+      "split": "val",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667,
+      "mean_nodes": 29.366666666666667
+    },
+    {
+      "split": "val",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 23.333333333333332
+    },
+    {
+      "split": "val",
+      "task": "ALL",
+      "n": 150,
+      "parsed": 1.0,
+      "feasible": 0.96,
+      "accuracy": 0.94,
+      "mean_nodes": 26.506666666666668
+    }
+  ]
+}

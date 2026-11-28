@@ -1,0 +1,43 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "5a48bcbaa4fddea2",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing the required graph algorithm from scratch (no graph libraries). Use the provided `adj`, `edge_list`, `nodes`, and `params` as needed. When giving answers, ensure that the output is valid and follows the required format.",
+    "rules": [
+      "For cycle detection, use DFS or BFS to track visited nodes and detect back edges.",
+      "When detecting a cycle, ensure that the path you return forms a valid cycle with edges present in the graph.",
+      "For finding the diameter, compute all-pairs shortest paths and identify the longest shortest path.",
+      "For maximum clique detection, iteratively check subsets of nodes and verify that all pairs are connected by edges.",
+      "When returning answers, ensure that the list of nodes forms a valid solution according to the problem requirements.",
+      "Use helper functions like `is_edge` to validate adjacency between nodes in your solution.",
+      "Ensure that the final answer is enclosed in <answer>...</answer> tags and follows the required format.",
+      "For connected components, use BFS or DFS to traverse and identify all components.",
+      "When returning representatives for connected components, ensure that each representative belongs to a unique component.",
+      "Ensure that the code is efficient and runs within acceptable time limits for graphs of size up to 2000 nodes.",
+      "Avoid hardcoding answers or making assumptions about the graph structure.",
+      "Use the `adj` dictionary to verify the presence of edges between nodes in your solution.",
+      "For diameter, ensure that the path you return is the longest shortest path between any two nodes.",
+      "For cliques, ensure that every pair of nodes in the returned list is connected by an edge.",
+      "If a task cannot be completed due to missing information, provide a clear and concise explanation.",
+      "Do not return empty answers unless explicitly required by the task."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures primarily stemmed from incorrect cycle detection, invalid paths for diameter, and improperly validated cliques. These rules ensure that the agent uses correct graph algorithms, validates outputs, and adheres to format requirements, while avoiding assumptions about the graph structure."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

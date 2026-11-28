@@ -1,0 +1,25 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: grapharena_hard
+problems: 200    errors: 0    duration: 656.0s    tokens: 2124577
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%    100.0%    100.0%
+grapharena_hard shortest_path            100      32   97.0%     64.0%     64.0%
+grapharena_hard ALL                      200      25   98.5%     82.0%     82.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25    98.5%     82.0%     82.0%
+
+First failures:
+- shortest_path/grapharena_hard/00008 (shortest_path, n=22): unknown node(s): ['The Gilded Cage']
+- shortest_path/grapharena_hard/00010 (shortest_path, n=20): unknown node(s): ['1963 Australian Grand Prix']
+- shortest_path/grapharena_hard/00011 (shortest_path, n=49): no prediction
+- shortest_path/grapharena_hard/00016 (shortest_path, n=43): no prediction
+- shortest_path/grapharena_hard/00018 (shortest_path, n=39): no prediction
+- shortest_path/grapharena_hard/00020 (shortest_path, n=20): unknown node(s): ['Granite rock']
+- shortest_path/grapharena_hard/00021 (shortest_path, n=25): unknown node(s): ['Sowerby']
+- shortest_path/grapharena_hard/00023 (shortest_path, n=31): unknown node(s): ['Sclerocladium', 'Lepidopterix']
+- shortest_path/grapharena_hard/00024 (shortest_path, n=24): unknown node(s): ['London']
+- shortest_path/grapharena_hard/00025 (shortest_path, n=44): no edge between FC Volendam and Central European Summer Time

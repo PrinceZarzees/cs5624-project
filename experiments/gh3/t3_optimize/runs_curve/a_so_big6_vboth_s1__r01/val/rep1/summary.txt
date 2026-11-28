@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 385.8s    tokens: 566268
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     83.3%     83.3%
+val          diameter                  30      26  100.0%    100.0%    100.0%
+val          max_clique                30      29  100.0%     60.0%     56.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     88.7%     88.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     88.7%     88.0%
+
+First failures:
+- cycle_detection/val/00000 (cycle_detection, n=29): unknown node(s): ['True']
+- cycle_detection/val/00004 (cycle_detection, n=32): unknown node(s): ['True']
+- cycle_detection/val/00015 (cycle_detection, n=38): unknown node(s): ['True']
+- cycle_detection/val/00021 (cycle_detection, n=31): unknown node(s): ['True']
+- cycle_detection/val/00025 (cycle_detection, n=40): unknown node(s): ['True']
+- max_clique/val/00000 (max_clique, n=29): unknown node(s): ['1', '2', '3']
+- max_clique/val/00001 (max_clique, n=38): empty answer
+- max_clique/val/00002 (max_clique, n=44): empty answer
+- max_clique/val/00005 (max_clique, n=32): clique of size 2, maximum is 4
+- max_clique/val/00006 (max_clique, n=49): empty answer

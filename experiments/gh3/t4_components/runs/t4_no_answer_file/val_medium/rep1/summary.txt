@@ -1,0 +1,28 @@
+harness: t4_no_answer_file    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 162.9s    tokens: 714555
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     70.0%     70.0%
+val_medium   diameter                  20     210  100.0%     80.0%     20.0%
+val_medium   max_clique                20     176  100.0%     95.0%     35.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193  100.0%     89.0%     65.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193   100.0%     89.0%     65.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): no edge from the last node back to the first
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): no edge from the last node back to the first
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): no edge from the last node back to the first
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): no edge from the last node back to the first
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): no edge from the last node back to the first
+- cycle_detection/val_medium/00018 (cycle_detection, n=136): no edge from the last node back to the first
+- diameter/val_medium/00000 (diameter, n=122): distance 0, diameter is 35
+- diameter/val_medium/00003 (diameter, n=103): distance 4, diameter is 8
+- diameter/val_medium/00005 (diameter, n=102): distance 0, diameter is 20
+- diameter/val_medium/00007 (diameter, n=290): distance 0, diameter is 12

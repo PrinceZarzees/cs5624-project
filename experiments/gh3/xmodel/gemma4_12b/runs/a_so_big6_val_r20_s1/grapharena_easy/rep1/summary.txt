@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: grapharena_easy
+problems: 200    errors: 0    duration: 371.7s    tokens: 1890165
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%     87.0%     87.0%
+grapharena_easy shortest_path            100      10  100.0%     92.0%     92.0%
+grapharena_easy ALL                      200       8  100.0%     89.5%     89.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8   100.0%     89.5%     89.5%
+
+First failures:
+- shortest_path/grapharena_easy/00002 (shortest_path, n=11): no edge between Elizabeth Karlsen and The Football Factory (film)
+- shortest_path/grapharena_easy/00004 (shortest_path, n=15): unknown node(s): ['Californie', 'Californie State University  Los Angeles']
+- shortest_path/grapharena_easy/00018 (shortest_path, n=15): unknown node(s): ['Californie']
+- shortest_path/grapharena_easy/00019 (shortest_path, n=7): unknown node(s): ['50th Battalion ( Calgary)  CEF']
+- shortest_path/grapharena_easy/00024 (shortest_path, n=18): unknown node(s): ['Walt Disney Studios ( division)']
+- shortest_path/grapharena_easy/00030 (shortest_path, n=7): no edge between Lorimar Productions and CBS
+- shortest_path/grapharena_easy/00041 (shortest_path, n=6): unknown node(s): ['Peru nacional football team']
+- shortest_path/grapharena_easy/00056 (shortest_path, n=19): no edge between Battle of Smolensk (1941) and Operation Barbarossa
+- connected_components/grapharena_easy/00011 (connected_components, n=8): unknown node(s): ['0', '6']
+- connected_components/grapharena_easy/00020 (connected_components, n=7): unknown node(s): ['0']

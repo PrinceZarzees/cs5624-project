@@ -1,0 +1,43 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate",
+  "harness_hash": "cda5c1baa16f2800",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure your solution adheres to graph theory principles, validates results, and avoids common pitfalls such as returning invalid paths or cycles.",
+    "rules": [
+      "For cycle detection, ensure that the path you return forms a cycle by checking that the last node is connected to the first.",
+      "For cycle detection, avoid returning paths with fewer than three nodes.",
+      "For diameter calculation, compute the shortest path between all pairs of nodes and find the longest of these paths.",
+      "When finding a path, ensure that consecutive nodes in the path are connected by an edge.",
+      "Use BFS or DFS to explore paths and verify their validity.",
+      "For diameter, avoid returning paths shorter than the actual diameter.",
+      "For maximum clique detection, ensure that every pair of nodes in the returned list is connected by an edge.",
+      "Verify the correctness of your solution by checking the edges in the adjacency list.",
+      "When using helper functions, ensure they are defined and correctly implemented.",
+      "If a solution is not feasible, return an empty list or the correct format as specified.",
+      "Do not assume any properties of the graph not explicitly given in the problem.",
+      "Use the provided `adj`, `edge_list`, `nodes`, and `params` to implement your solution.",
+      "Ensure that your solution is efficient and works for large graphs (up to 2000 nodes).",
+      "For cycle detection, ensure that your implementation correctly tracks visited nodes and avoids revisiting the parent node.",
+      "For diameter, ensure that the path you return is the shortest path between the two nodes and that it is the longest such path.",
+      "When returning a path, ensure that it is a valid sequence of nodes connected by edges in the graph."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were due to invalid paths (e.g., no edge between first and last node in a cycle, or returning a path shorter than the actual diameter). The revised rules emphasize verifying the validity of returned paths and ensuring the implementation of graph algorithms correctly tracks visited nodes and edge connections."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

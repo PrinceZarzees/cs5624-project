@@ -1,0 +1,43 @@
+Problem (training graph, 109 nodes, 121 edges): "The graph is connected. Find its diameter: the largest shortest-path distance between any two nodes. Give a shortest path between two nodes that are this far apart."
+
+Assistant:
+```python
+from collections import deque
+
+def bfs(src):
+    dist, parent = {src: 0}, {src: None}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for w in adj[u]:
+            if w not in dist:
+                dist[w] = dist[u] + 1
+                parent[w] = u
+                q.append(w)
+    return dist, parent
+
+best = (-1, None, None)
+for s in nodes:                      # n BFS runs: O(n*(n+m)), fine for this size
+    dist, _ = bfs(s)
+    t = max(dist, key=dist.get)
+    if dist[t] > best[0]:
+        best = (dist[t], s, t)
+d, s, t = best
+_, parent = bfs(s)
+path = [t]
+while path[-1] != s:
+    path.append(parent[path[-1]])
+path.reverse()
+ok = all(b in adj[a] for a, b in zip(path, path[1:])) and len(set(path)) == len(path)
+print("diameter", d, "valid path:", ok, "nodes:", len(path))
+print(path)
+```
+
+Tool output:
+diameter 28 valid path: True nodes: 29
+[1, 665, 326, 885, 495, 58, 422, 842, 581, 375, 321, 401, 387, 914, 130, 856, 657, 537, 852, 166, 890, 482, 350, 944, 274, 30, 892, 468, 671]
+
+Assistant:
+<answer>[1, 665, 326, 885, 495, 58, 422, 842, 581, 375, 321, 401, 387, 914, 130, 856, 657, 537, 852, 166, 890, 482, 350, 944, 274, 30, 892, 468, 671]</answer>
+
+Note how the example works: one complete script per run (variables do not survive between runs), the answer is computed and checked in code, and the reply copies the printed result exactly instead of guessing.

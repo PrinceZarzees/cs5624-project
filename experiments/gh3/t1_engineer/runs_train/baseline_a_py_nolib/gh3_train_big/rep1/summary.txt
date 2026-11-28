@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib    model: qwen3-14b    split: gh3_train_big
+problems: 150    errors: 0    duration: 107.7s    tokens: 258056
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_big connected_components      30      27  100.0%    100.0%    100.0%
+gh3_train_big cycle_detection           30      30  100.0%     63.3%     63.3%
+gh3_train_big diameter                  30      26  100.0%    100.0%     76.7%
+gh3_train_big max_clique                30      24  100.0%     70.0%     70.0%
+gh3_train_big shortest_path             30      32  100.0%    100.0%    100.0%
+gh3_train_big ALL                      150      28  100.0%     86.7%     82.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       28   100.0%     86.7%     82.0%
+
+First failures:
+- cycle_detection/gh3_train_big/00001 (cycle_detection, n=17): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_big/00005 (cycle_detection, n=44): no edge between 214 and 402
+- cycle_detection/gh3_train_big/00008 (cycle_detection, n=11): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_big/00012 (cycle_detection, n=26): no edge between 61 and 192
+- cycle_detection/gh3_train_big/00017 (cycle_detection, n=39): no edge between 242 and 7
+- cycle_detection/gh3_train_big/00018 (cycle_detection, n=16): no edge between 119 and 120
+- cycle_detection/gh3_train_big/00020 (cycle_detection, n=37): no edge between 127 and 183
+- cycle_detection/gh3_train_big/00022 (cycle_detection, n=26): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_big/00023 (cycle_detection, n=28): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_big/00028 (cycle_detection, n=28): unknown node(s): ['1', '2', '3']

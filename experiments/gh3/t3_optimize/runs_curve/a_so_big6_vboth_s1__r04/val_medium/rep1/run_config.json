@@ -1,0 +1,43 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate",
+  "harness_hash": "04b015298b190180",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python (standard library only; NetworkX is not installed). Use BFS, DFS, or other algorithms as needed. Verify your results carefully, and ensure your answer meets the specific format requirements. Always return the correct type of answer (e.g., lists of nodes, not booleans). Avoid using hardcoded values and ensure your solution is generalizable to any graph structure.",
+    "rules": [
+      "For cycle detection, use DFS to detect back edges. A cycle must have at least 3 nodes. Return the cycle as a list of nodes in the order visited.",
+      "For diameter calculation, compute shortest paths between all pairs of nodes and find the maximum distance. Return the path corresponding to this maximum distance.",
+      "For maximum clique detection, use a brute-force approach to check subsets of nodes and ensure all pairs are connected. Start with larger subsets and verify connectivity. Return the list of nodes in the clique.",
+      "Always verify that your answer satisfies the problem constraints (e.g., no single-node cycles, valid paths, cliques with all pairwise edges).",
+      "Use adjacency lists from `adj` to check for edges between nodes.",
+      "For connected components, use BFS or DFS to explore each component and collect a representative node from each.",
+      "If a task requires a list of nodes, ensure your answer is in the correct format with nodes in order.",
+      "Avoid assumptions about the graph structure. Implement algorithms that work for any general graph.",
+      "If the graph is disconnected, handle each component separately.",
+      "For shortest paths, use BFS for unweighted graphs and ensure the path returned is the shortest.",
+      "For maximum clique, consider pruning the search space by checking subsets in descending order of size.",
+      "Always print minimal output to avoid timeout issues, especially for large graphs.",
+      "If a task requires a specific format (e.g., a list of nodes), ensure your final answer is enclosed in <answer> tags.",
+      "Double-check the correctness of your final answer by verifying it against the problem requirements.",
+      "Ensure your answer is of the correct type (e.g., a list of nodes, not a boolean).",
+      "If a task expects an empty list (e.g., no cycle), return an empty list `[]`, not a boolean or other value."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures in cycle detection suggest that the agent is returning a boolean instead of the required list of nodes. The rules have been preserved, but the emphasis on returning the correct type of answer (e.g., lists of nodes, not booleans) has been reinforced to prevent this issue."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

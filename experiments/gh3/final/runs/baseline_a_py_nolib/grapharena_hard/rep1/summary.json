@@ -1,0 +1,105 @@
+{
+  "harness": "baseline_a_py_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "E15 tool ladder level 1: derived from baseline_a_tools.json"
+  },
+  "model": "qwen3-14b",
+  "split": "grapharena_hard",
+  "started_at": "2026-11-25T23:46:55.539224+00:00",
+  "finished_at": "2026-11-25T23:47:43.149835+00:00",
+  "duration_s": 47.61061852425337,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_hard",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 1.0,
+    "accuracy": 1.0,
+    "mean_nodes": 25.435
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 19.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 31.57,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 25.435,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "tokens": {
+    "prompt": 199235,
+    "completion": 33452,
+    "total": 232687,
+    "mean_total_per_problem": 1163.435
+  },
+  "tool_calls": 206,
+  "mean_agent_duration_s": 5.5553952555824075,
+  "errors": 0,
+  "failures": [],
+  "rows": [
+    {
+      "split": "grapharena_hard",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 19.3
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 31.57
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 25.435
+    }
+  ]
+}

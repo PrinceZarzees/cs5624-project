@@ -1,0 +1,26 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: graphqa_test
+problems: 300    errors: 0    duration: 674.9s    tokens: 3268665
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     66.0%     57.0%
+graphqa_test reachability             100      12  100.0%     78.0%     78.0%
+graphqa_test shortest_path            100      12  100.0%     73.0%     73.0%
+graphqa_test ALL                      300      12  100.0%     72.3%     69.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     72.3%     69.3%
+
+First failures:
+- shortest_path/graphqa_test/00000 (shortest_path, n=18): no edge between 14 and 3
+- shortest_path/graphqa_test/00001 (shortest_path, n=10): no edge between 0 and 4
+- shortest_path/graphqa_test/00004 (shortest_path, n=8): no edge between 3 and 1
+- shortest_path/graphqa_test/00011 (shortest_path, n=6): no edge between 1 and 2
+- shortest_path/graphqa_test/00013 (shortest_path, n=17): gave a path where no path exists
+- shortest_path/graphqa_test/00017 (shortest_path, n=17): no edge between 15 and 1
+- shortest_path/graphqa_test/00022 (shortest_path, n=14): gave a path where no path exists
+- shortest_path/graphqa_test/00025 (shortest_path, n=7): no edge between 1 and 3
+- shortest_path/graphqa_test/00028 (shortest_path, n=19): no edge between 2 and 11
+- shortest_path/graphqa_test/00034 (shortest_path, n=7): empty answer

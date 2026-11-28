@@ -1,0 +1,28 @@
+harness: a_answer_file    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 65.3s    tokens: 102690
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     50.0%     50.0%
+gh3_dev_large diameter                  10     809  100.0%    100.0%    100.0%
+gh3_dev_large max_clique                10     693   90.0%     30.0%     20.0%
+gh3_dev_large shortest_path             10     709  100.0%     80.0%     80.0%
+gh3_dev_large ALL                       50     742   98.0%     72.0%     70.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    98.0%     72.0%     70.0%
+
+First failures:
+- shortest_path/gh3_dev_large/00001 (shortest_path, n=544): no edge between 179 and 5201
+- shortest_path/gh3_dev_large/00008 (shortest_path, n=812): no edge between 2221 and 6728
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00002 (cycle_detection, n=702): no edge from the last node back to the first
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): no edge from the last node back to the first
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): a cycle needs at least 3 nodes
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): clique of size 2, maximum is 4
+- max_clique/gh3_dev_large/00001 (max_clique, n=576): empty answer
+- max_clique/gh3_dev_large/00002 (max_clique, n=934): empty answer

@@ -1,0 +1,246 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python (standard library only; NetworkX is not installed). Use BFS, DFS, or other algorithms as needed. Verify your results carefully, and ensure your answer meets the specific format requirements. Always return the correct type of answer (e.g., lists of nodes, not booleans). Avoid using hardcoded values and ensure your solution is generalizable to any graph structure.",
+    "rules": [
+      "For cycle detection, use DFS to detect back edges. A cycle must have at least 3 nodes. Return the cycle as a list of nodes in the order visited.",
+      "For diameter calculation, compute shortest paths between all pairs of nodes and find the maximum distance. Return the path corresponding to this maximum distance.",
+      "For maximum clique detection, use an efficient algorithm such as Bron\u2013Kerbosch with pivoting to find cliques. Return the list of nodes in the clique.",
+      "Always verify that your answer satisfies the problem constraints (e.g., no single-node cycles, valid paths, cliques with all pairwise edges).",
+      "Use adjacency lists from `adj` to check for edges between nodes.",
+      "For connected components, use BFS or DFS to explore each component and collect a representative node from each.",
+      "If a task requires a list of nodes, ensure your answer is in the correct format with nodes in order.",
+      "Avoid assumptions about the graph structure. Implement algorithms that work for any general graph.",
+      "If the graph is disconnected, handle each component separately.",
+      "For shortest paths, use BFS for unweighted graphs and ensure the path returned is the shortest.",
+      "For maximum clique, consider pruning the search space by checking subsets in descending order of size.",
+      "Always print minimal output to avoid timeout issues, especially for large graphs.",
+      "If a task requires a specific format (e.g., a list of nodes), ensure your final answer is enclosed in <answer> tags.",
+      "Double-check the correctness of your final answer by verifying it against the problem requirements.",
+      "Ensure your answer is of the correct type (e.g., a list of nodes, not a boolean).",
+      "If a task expects an empty list (e.g., no cycle), return an empty list `[]`, not a boolean or other value."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failure in the max_clique task suggests that the previous brute-force approach may be inefficient or incorrect for larger graphs. Replacing it with a more efficient algorithm like Bron\u2013Kerbosch with pivoting ensures better performance and correctness on larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "started_at": "2026-11-25T00:20:44.599538+00:00",
+  "finished_at": "2026-11-25T00:25:55.309266+00:00",
+  "duration_s": 310.7097288966179,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 50,
+  "overall": {
+    "split": "gh3_dev_large",
+    "task": "ALL",
+    "n": 50,
+    "parsed": 0.92,
+    "feasible": 0.82,
+    "accuracy": 0.82,
+    "mean_nodes": 741.66
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 10,
+      "mean_nodes": 757.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 10,
+      "mean_nodes": 739.4,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "diameter",
+      "n": 10,
+      "mean_nodes": 809.2,
+      "parsed": 0.6,
+      "feasible": 0.6,
+      "accuracy": 0.6
+    },
+    {
+      "task": "max_clique",
+      "n": 10,
+      "mean_nodes": 692.8,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 10,
+      "mean_nodes": 709.2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 50,
+      "mean_nodes": 741.66,
+      "parsed": 0.92,
+      "feasible": 0.82,
+      "accuracy": 0.82
+    }
+  ],
+  "tokens": {
+    "prompt": 278881,
+    "completion": 40954,
+    "total": 319835,
+    "mean_total_per_problem": 6396.7
+  },
+  "tool_calls": 63,
+  "mean_agent_duration_s": 40.67165955863893,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/gh3_dev_large/00000",
+      "task": "cycle_detection",
+      "n_nodes": 683,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['True']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00001",
+      "task": "cycle_detection",
+      "n_nodes": 713,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['True']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00002",
+      "task": "cycle_detection",
+      "n_nodes": 702,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['True']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00003",
+      "task": "cycle_detection",
+      "n_nodes": 821,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['True']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00004",
+      "task": "cycle_detection",
+      "n_nodes": 962,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3']"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00001",
+      "task": "diameter",
+      "n_nodes": 875,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00002",
+      "task": "diameter",
+      "n_nodes": 957,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00006",
+      "task": "diameter",
+      "n_nodes": 601,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00009",
+      "task": "diameter",
+      "n_nodes": 726,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_dev_large",
+      "task": "connected_components",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 757.7
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "cycle_detection",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 739.4
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "diameter",
+      "n": 10,
+      "parsed": 0.6,
+      "feasible": 0.6,
+      "accuracy": 0.6,
+      "mean_nodes": 809.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "max_clique",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 692.8
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "shortest_path",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 709.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "ALL",
+      "n": 50,
+      "parsed": 0.92,
+      "feasible": 0.82,
+      "accuracy": 0.82,
+      "mean_nodes": 741.66
+    }
+  ]
+}

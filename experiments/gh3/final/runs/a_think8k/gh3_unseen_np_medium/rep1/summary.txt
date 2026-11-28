@@ -1,0 +1,27 @@
+harness: a_think8k    model: qwen3-14b    split: gh3_unseen_np_medium
+problems: 60    errors: 7    duration: 1342.7s    tokens: 108738
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79   95.0%     90.0%     80.0%
+gh3_unseen_np_medium max_independent_set       20      82   85.0%     75.0%     35.0%
+gh3_unseen_np_medium min_vertex_cover          20      76   85.0%     70.0%      5.0%
+gh3_unseen_np_medium ALL                       60      79   88.3%     78.3%     40.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78    87.9%     77.6%     37.9%
+100-300        2      100   100.0%    100.0%    100.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): independent set of size 27, maximum is 31
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): independent set of size 26, maximum is 28
+- max_independent_set/gh3_unseen_np_medium/00002 (max_independent_set, n=80): independent set of size 5, maximum is 44
+- max_independent_set/gh3_unseen_np_medium/00006 (max_independent_set, n=65): independent set of size 23, maximum is 24
+- max_independent_set/gh3_unseen_np_medium/00007 (max_independent_set, n=71): independent set of size 37, maximum is 38
+- max_independent_set/gh3_unseen_np_medium/00009 (max_independent_set, n=75): no prediction
+- max_independent_set/gh3_unseen_np_medium/00010 (max_independent_set, n=72): no prediction
+- max_independent_set/gh3_unseen_np_medium/00011 (max_independent_set, n=86): no prediction
+- max_independent_set/gh3_unseen_np_medium/00012 (max_independent_set, n=86): unknown node(s): ['Not bipartite']
+- max_independent_set/gh3_unseen_np_medium/00016 (max_independent_set, n=85): unknown node(s): ['nodes from the greedy algorithm result']

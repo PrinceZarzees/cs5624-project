@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing your own graph algorithms (BFS, DFS, etc.) without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` as needed. When giving answers, ensure they are valid and follow the required format. Focus on correctness and efficiency for graphs with 100 to 2000 nodes. For cycle detection, ensure that the algorithm can detect cycles even in larger graphs and does not prematurely terminate.",
+  "rules": [
+    "For cycle detection, ensure the cycle has at least 3 nodes and that each consecutive pair of nodes in the cycle is connected by an edge, with the last node also connected to the first. Use DFS to detect cycles and track the parent node to avoid revisiting the parent immediately.",
+    "For diameter calculation, find the longest shortest path between any two nodes. Ensure the path is valid and reflects the actual shortest path distance. Use BFS from each node to calculate shortest paths and then determine the maximum.",
+    "For maximum clique detection, ensure every pair of nodes in the clique is connected by an edge. Avoid including nodes that are not fully connected to all others in the set. Start with a small subset and iteratively expand it, ensuring full connectivity.",
+    "Always validate the correctness of your answer by checking the required conditions (e.g., edge existence, path validity) before submitting.",
+    "Use BFS or DFS to explore paths, and implement union-find for connected components when needed.",
+    "For shortest paths, ensure the path starts at the source and ends at the target, and that each step is a valid edge in the graph. Use BFS for unweighted graphs and Dijkstra's algorithm for weighted graphs.",
+    "When generating a maximum clique, ensure the subset is fully connected and consider using a greedy approach to build the set incrementally. Check for full connectivity at each step.",
+    "Avoid returning a list of nodes that contains disconnected pairs, as this will invalidate the clique.",
+    "For connected components, use BFS or DFS to traverse the graph and group nodes into components. Ensure all nodes are visited and that components are disjoint.",
+    "When implementing DFS for cycle detection, maintain a visited set and a recursion stack to detect back edges that indicate cycles.",
+    "Ensure that the path returned for the diameter is the actual shortest path and not just the distance. Verify that each consecutive pair of nodes in the path is connected by an edge.",
+    "For maximum clique detection, consider using a backtracking approach to explore potential cliques and prune branches that cannot yield a larger clique than the current best.",
+    "Ensure that your algorithms are efficient and can handle graphs with up to 2000 nodes by avoiding unnecessary operations and using data structures with good time complexity.",
+    "When returning an answer, ensure that it is in the correct format and that the nodes are listed in the correct order as specified by the task."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The previous harness had a failure in cycle detection for a graph that contained a cycle but the agent returned an empty list. This suggests that the algorithm used for cycle detection may have been incorrect or incomplete. The revised system prompt and rules now emphasize the importance of using DFS for cycle detection with proper tracking of the parent node and recursion stack to avoid missing cycles. Additionally, the rules now include more detailed instructions for ensuring that the cycle detection algorithm is robust and can handle larger graphs."
+}

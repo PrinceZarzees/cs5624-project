@@ -1,0 +1,41 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "226a9b53ce650e68",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python (standard library only; NetworkX is not installed). Use BFS, DFS, or other algorithms as needed. Verify your results carefully, and ensure your answer meets the specific format requirements.",
+    "rules": [
+      "For cycle detection, use DFS to detect back edges. A cycle must have at least 3 nodes.",
+      "For diameter calculation, compute shortest paths between all pairs of nodes and find the maximum distance. Return the path corresponding to this maximum distance.",
+      "For maximum clique detection, use a brute-force approach to check subsets of nodes and ensure all pairs are connected. Start with larger subsets and verify connectivity.",
+      "Always verify that your answer satisfies the problem constraints (e.g., no single-node cycles, valid paths, cliques with all pairwise edges).",
+      "Use adjacency lists from `adj` to check for edges between nodes.",
+      "For connected components, use BFS or DFS to explore each component and collect a representative node from each.",
+      "If a task requires a list of nodes, ensure your answer is in the correct format with nodes in order.",
+      "Avoid assumptions about the graph structure. Implement algorithms that work for any general graph.",
+      "If the graph is disconnected, handle each component separately.",
+      "For shortest paths, use BFS for unweighted graphs and ensure the path returned is the shortest.",
+      "For maximum clique, consider pruning the search space by checking subsets in descending order of size.",
+      "Always print minimal output to avoid timeout issues, especially for large graphs.",
+      "If a task requires a specific format (e.g., a list of nodes), ensure your final answer is enclosed in <answer> tags.",
+      "Double-check the correctness of your final answer by verifying it against the problem requirements."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures suggest that the agent needs clearer guidance on implementing and verifying graph algorithms. Adding rules about algorithm selection, verification, and formatting will improve accuracy, especially for larger graphs where edge cases are more common."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

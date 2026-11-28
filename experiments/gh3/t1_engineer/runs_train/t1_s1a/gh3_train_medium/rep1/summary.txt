@@ -1,0 +1,28 @@
+harness: t1_s1a    model: qwen3-14b    split: gh3_train_medium
+problems: 150    errors: 0    duration: 192.2s    tokens: 1288495
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_medium connected_components      30     215  100.0%    100.0%    100.0%
+gh3_train_medium cycle_detection           30     213  100.0%    100.0%    100.0%
+gh3_train_medium diameter                  30     219  100.0%    100.0%     63.3%
+gh3_train_medium max_clique                30     204  100.0%    100.0%    100.0%
+gh3_train_medium shortest_path             30     180  100.0%    100.0%    100.0%
+gh3_train_medium ALL                      150     206  100.0%    100.0%     92.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      206   100.0%    100.0%     92.7%
+
+First failures:
+- diameter/gh3_train_medium/00001 (diameter, n=255): distance 4, diameter is 5
+- diameter/gh3_train_medium/00004 (diameter, n=160): distance 5, diameter is 6
+- diameter/gh3_train_medium/00005 (diameter, n=111): distance 5, diameter is 6
+- diameter/gh3_train_medium/00009 (diameter, n=256): distance 9, diameter is 11
+- diameter/gh3_train_medium/00012 (diameter, n=282): distance 22, diameter is 61
+- diameter/gh3_train_medium/00016 (diameter, n=250): distance 7, diameter is 9
+- diameter/gh3_train_medium/00021 (diameter, n=198): distance 8, diameter is 9
+- diameter/gh3_train_medium/00022 (diameter, n=275): distance 7, diameter is 8
+- diameter/gh3_train_medium/00024 (diameter, n=255): distance 10, diameter is 11
+- diameter/gh3_train_medium/00027 (diameter, n=221): distance 8, diameter is 10

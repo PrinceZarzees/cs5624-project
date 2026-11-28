@@ -1,0 +1,17 @@
+harness: a_think8k    model: qwen3-14b    split: grapharena_hard
+problems: 200    errors: 0    duration: 775.8s    tokens: 821471
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%    100.0%     98.0%
+grapharena_hard shortest_path            100      32  100.0%    100.0%    100.0%
+grapharena_hard ALL                      200      25  100.0%    100.0%     99.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25   100.0%    100.0%     99.0%
+
+First failures:
+- connected_components/grapharena_hard/00020 (connected_components, n=18): gave 2 components, graph has 3
+- connected_components/grapharena_hard/00099 (connected_components, n=17): gave 1 components, graph has 2

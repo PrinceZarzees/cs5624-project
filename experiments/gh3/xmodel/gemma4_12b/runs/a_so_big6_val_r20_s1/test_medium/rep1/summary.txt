@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: test_medium
+problems: 150    errors: 0    duration: 326.3s    tokens: 1318570
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     80.0%     80.0%
+test_medium  diameter                  30     182   96.7%     93.3%     93.3%
+test_medium  max_clique                30     194  100.0%     53.3%     50.0%
+test_medium  shortest_path             30     189   93.3%     83.3%     83.3%
+test_medium  ALL                      150     191   98.0%     82.0%     81.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    98.0%     82.0%     81.3%
+
+First failures:
+- shortest_path/test_medium/00005 (shortest_path, n=224): unknown node(s): ['1001']
+- shortest_path/test_medium/00006 (shortest_path, n=107): no prediction
+- shortest_path/test_medium/00010 (shortest_path, n=122): no prediction
+- shortest_path/test_medium/00014 (shortest_path, n=101): unknown node(s): ['100', '30', '12']
+- shortest_path/test_medium/00028 (shortest_path, n=217): unknown node(s): ['102']
+- cycle_detection/test_medium/00007 (cycle_detection, n=210): unknown node(s): ['u']
+- cycle_detection/test_medium/00010 (cycle_detection, n=122): unknown node(s): ['11', '12']
+- cycle_detection/test_medium/00011 (cycle_detection, n=146): unknown node(s): ['v', 'u', 'v']
+- cycle_detection/test_medium/00018 (cycle_detection, n=239): unknown node(s): ['u']
+- cycle_detection/test_medium/00019 (cycle_detection, n=135): unknown node(s): ['u']

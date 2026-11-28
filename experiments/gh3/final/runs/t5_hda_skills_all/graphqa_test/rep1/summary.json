@@ -1,0 +1,259 @@
+{
+  "harness": "t5_hda_skills_all",
+  "harness_config": {
+    "version": 1,
+    "name": "t5_hda_skills_all",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Solver functions written for each problem type, already imported (fast on 2000-node\n# graphs); use them instead of re-writing these algorithms. They never modify `adj`.\n# ans = hda_solve(task, adj, params)   # returns the answer (node list, int or bool)\n# task is one of:\n#   'common_neighbors'       Find the common neighbors of node node1 and node node2: nodes that are adjacent to both node... [params: node1, node2]\n#   'connected_components'   Find all connected components of the graph and give exactly one node from each component.\n#   'cycle_detection'        Does the graph contain a cycle?\n#   'diameter'               The graph is connected. Find its diameter: the largest shortest-path distance between any tw...\n#   'disconnected_nodes'     List all nodes that are not connected to node node (excluding the node itself), in alphabeti... [params: node]\n#   'edge_count'             How many edges are in the graph?\n#   'edge_existence'         Is node node1 connected to node node2 by an edge? [params: node1, node2]\n#   'hamiltonian_path'       Does the graph contain a Hamiltonian path, a path that visits every node exactly once?\n#   'max_clique'             Find a maximum clique: the largest set of nodes in which every pair of nodes is connected by...\n#   'max_independent_set'    Find a maximum independent set: the largest set of nodes with no edge between any two of them.\n#   'min_vertex_cover'       Find a minimum vertex cover: the smallest set of nodes such that every edge has at least one...\n#   'node_degree'            What is the degree of node node? [params: node]\n#   'reachability'           Is node target reachable from node source? [params: source, target]\n#   'shortest_path'          Find a shortest path (the fewest edges) from node source to node target. [params: source, target]\n#   'triangle_counting'      How many triangles are in the graph?\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t5_hda/skills\"); from t5_hda_skills_all_lib import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T5 HDA all-task skills: baseline_a_py_nolib + one dispatcher hda_solve over the 15 model-written programs frozen from experiments/gh3/t5_hda/programs/qwen_so (doc generated from statements)."
+  },
+  "model": "qwen3-14b",
+  "split": "graphqa_test",
+  "started_at": "2026-11-27T23:09:39.088018+00:00",
+  "finished_at": "2026-11-27T23:11:19.922541+00:00",
+  "duration_s": 100.83452633209527,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 300,
+  "overall": {
+    "split": "graphqa_test",
+    "task": "ALL",
+    "n": 300,
+    "parsed": 1.0,
+    "feasible": 0.9433333333333334,
+    "accuracy": 0.9433333333333334,
+    "mean_nodes": 12.21
+  },
+  "by_task": [
+    {
+      "task": "cycle_detection",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.83,
+      "accuracy": 0.83
+    },
+    {
+      "task": "reachability",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 300,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.9433333333333334,
+      "accuracy": 0.9433333333333334
+    }
+  ],
+  "tokens": {
+    "prompt": 1068734,
+    "completion": 74032,
+    "total": 1142766,
+    "mean_total_per_problem": 3809.22
+  },
+  "tool_calls": 567,
+  "mean_agent_duration_s": 9.231104969928662,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/graphqa_test/00001",
+      "task": "cycle_detection",
+      "n_nodes": 10,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00003",
+      "task": "cycle_detection",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00011",
+      "task": "cycle_detection",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00016",
+      "task": "cycle_detection",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00018",
+      "task": "cycle_detection",
+      "n_nodes": 14,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge from the last node back to the first"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00023",
+      "task": "cycle_detection",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge from the last node back to the first"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00042",
+      "task": "cycle_detection",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00044",
+      "task": "cycle_detection",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00047",
+      "task": "cycle_detection",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00060",
+      "task": "cycle_detection",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge from the last node back to the first"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00062",
+      "task": "cycle_detection",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00065",
+      "task": "cycle_detection",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00067",
+      "task": "cycle_detection",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00072",
+      "task": "cycle_detection",
+      "n_nodes": 12,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00093",
+      "task": "cycle_detection",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00097",
+      "task": "cycle_detection",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00099",
+      "task": "cycle_detection",
+      "n_nodes": 14,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge from the last node back to the first"
+    }
+  ],
+  "rows": [
+    {
+      "split": "graphqa_test",
+      "task": "cycle_detection",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.83,
+      "accuracy": 0.83,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "reachability",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "ALL",
+      "n": 300,
+      "parsed": 1.0,
+      "feasible": 0.9433333333333334,
+      "accuracy": 0.9433333333333334,
+      "mean_nodes": 12.21
+    }
+  ]
+}

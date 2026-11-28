@@ -1,0 +1,306 @@
+{
+  "harness": "baseline_a_py_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "E15 tool ladder level 1: derived from baseline_a_tools.json"
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_hard",
+  "started_at": "2026-11-27T22:12:31.706964+00:00",
+  "finished_at": "2026-11-27T22:21:09.005277+00:00",
+  "duration_s": 517.2983297463506,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_hard",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.54,
+    "accuracy": 0.53,
+    "mean_nodes": 25.435
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 19.3,
+      "parsed": 1.0,
+      "feasible": 0.54,
+      "accuracy": 0.52
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 31.57,
+      "parsed": 1.0,
+      "feasible": 0.54,
+      "accuracy": 0.54
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 25.435,
+      "parsed": 1.0,
+      "feasible": 0.54,
+      "accuracy": 0.53
+    }
+  ],
+  "tokens": {
+    "prompt": 1889836,
+    "completion": 425364,
+    "total": 2315200,
+    "mean_total_per_problem": 11576.0
+  },
+  "tool_calls": 800,
+  "mean_agent_duration_s": 69.74612610334064,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_hard/00000",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00001",
+      "task": "shortest_path",
+      "n_nodes": 21,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Germany']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00002",
+      "task": "shortest_path",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Senate ( Netherlands)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00003",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sianne']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00004",
+      "task": "shortest_path",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sanguineous']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00005",
+      "task": "shortest_path",
+      "n_nodes": 27,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Battle of Austerlitz']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00009",
+      "task": "shortest_path",
+      "n_nodes": 50,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Nene']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00010",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1963 Australian Grand Prix']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00011",
+      "task": "shortest_path",
+      "n_nodes": 49,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['neighbor']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00015",
+      "task": "shortest_path",
+      "n_nodes": 28,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00017",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Great Wall of China']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00021",
+      "task": "shortest_path",
+      "n_nodes": 25,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Solenopsis']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00024",
+      "task": "shortest_path",
+      "n_nodes": 24,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Amas de Casa Deseperadas ( Argentine TV series)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00031",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Nora']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00034",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Tehran Province']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00036",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Drops of Jupiter ( Tell Me)', 'The Great Gatsby']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00037",
+      "task": "shortest_path",
+      "n_nodes": 27,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sulu']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00038",
+      "task": "shortest_path",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Lyubomir Kantonistov and Mikhail Alfimov"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00041",
+      "task": "shortest_path",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Gilan']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00042",
+      "task": "shortest_path",
+      "n_nodes": 38,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Music streaming']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00043",
+      "task": "shortest_path",
+      "n_nodes": 25,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Europe', 'Football', 'Soccer', 'Premier League']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00044",
+      "task": "shortest_path",
+      "n_nodes": 33,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Terminator']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00049",
+      "task": "shortest_path",
+      "n_nodes": 41,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Nowy S\u0105cz']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00052",
+      "task": "shortest_path",
+      "n_nodes": 40,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Verdal and Sweden"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00054",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between West Germany and RAF Geilenkirchen"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_hard",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.54,
+      "accuracy": 0.52,
+      "mean_nodes": 19.3
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.54,
+      "accuracy": 0.54,
+      "mean_nodes": 31.57
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.54,
+      "accuracy": 0.53,
+      "mean_nodes": 25.435
+    }
+  ]
+}

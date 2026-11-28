@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib    model: qwen3-14b    split: gh3_train_medium
+problems: 200    errors: 0    duration: 98.9s    tokens: 379400
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_medium connected_components      40     201  100.0%    100.0%    100.0%
+gh3_train_medium cycle_detection           40     213  100.0%     57.5%     50.0%
+gh3_train_medium diameter                  40     218  100.0%    100.0%    100.0%
+gh3_train_medium max_clique                40     204   95.0%     32.5%     20.0%
+gh3_train_medium shortest_path             40     175  100.0%    100.0%    100.0%
+gh3_train_medium ALL                      200     202   99.0%     78.0%     74.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      200      202    99.0%     78.0%     74.0%
+
+First failures:
+- cycle_detection/gh3_train_medium/00000 (cycle_detection, n=135): no edge between 1104 and 709
+- cycle_detection/gh3_train_medium/00001 (cycle_detection, n=242): no edge between 2328 and 80
+- cycle_detection/gh3_train_medium/00002 (cycle_detection, n=131): no edge between 746 and 456
+- cycle_detection/gh3_train_medium/00004 (cycle_detection, n=102): no edge between 822 and 459
+- cycle_detection/gh3_train_medium/00006 (cycle_detection, n=221): no edge between 826 and 967
+- cycle_detection/gh3_train_medium/00008 (cycle_detection, n=282): said no cycle, but the graph has one
+- cycle_detection/gh3_train_medium/00010 (cycle_detection, n=297): said no cycle, but the graph has one
+- cycle_detection/gh3_train_medium/00012 (cycle_detection, n=236): no edge between 1975 and 10
+- cycle_detection/gh3_train_medium/00013 (cycle_detection, n=256): no edge between 1613 and 1285
+- cycle_detection/gh3_train_medium/00016 (cycle_detection, n=241): no edge between 1815 and 854

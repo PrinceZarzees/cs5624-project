@@ -1,0 +1,28 @@
+harness: a_view_edges50    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 307.6s    tokens: 798225
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     90.0%     83.3%
+val          diameter                  30      26  100.0%     96.7%     90.0%
+val          max_clique                30      29  100.0%     40.0%     33.3%
+val          shortest_path             30      23  100.0%     96.7%     96.7%
+val          ALL                      150      27  100.0%     84.7%     80.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     84.7%     80.7%
+
+First failures:
+- shortest_path/val/00007 (shortest_path, n=20): no edge between 107 and 142
+- cycle_detection/val/00000 (cycle_detection, n=29): path repeats a node
+- cycle_detection/val/00002 (cycle_detection, n=47): path repeats a node
+- cycle_detection/val/00018 (cycle_detection, n=44): said no cycle, but the graph has one
+- cycle_detection/val/00021 (cycle_detection, n=31): path repeats a node
+- cycle_detection/val/00025 (cycle_detection, n=40): said no cycle, but the graph has one
+- diameter/val/00001 (diameter, n=47): distance 4, diameter is 5
+- diameter/val/00022 (diameter, n=45): distance 3, diameter is 4
+- diameter/val/00026 (diameter, n=40): path repeats a node
+- max_clique/val/00000 (max_clique, n=29): 102 and 111 are not connected, not a clique

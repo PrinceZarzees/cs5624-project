@@ -1,0 +1,33 @@
+{
+  "mode": "statement_only",
+  "tasks": [
+    "shortest_path",
+    "connected_components",
+    "cycle_detection",
+    "diameter",
+    "max_clique",
+    "reachability",
+    "common_neighbors",
+    "triangle_counting",
+    "node_degree",
+    "edge_existence",
+    "edge_count",
+    "disconnected_nodes",
+    "max_independent_set",
+    "min_vertex_cover",
+    "hamiltonian_path"
+  ],
+  "out": "experiments/gh3/t5_hda/runs/qwen_so",
+  "rounds": 5,
+  "train_small": 40,
+  "train_medium": 12,
+  "seed": 1,
+  "model": "qwen3-14b",
+  "base_url": "http://127.0.0.1:23664/v1",
+  "thinking": 1,
+  "max_tokens": 28000,
+  "temperature": 0.6,
+  "system": "You are an expert Python programmer. You write one self-contained, fast and correct\nsolver program for a graph problem. The program is frozen after a few revisions and then\nrun, with no human or model help, on many hidden graphs.\n\nWrite ONE Python 3 program (standard library only) that defines\n\n    def solve(adj, nodes, edge_list, params):\n        ...\n        return answer\n\n  adj       : dict node -> list of neighbour nodes. The graph is undirected and simple\n              (no self-loops, no duplicate edges); every edge appears in both lists.\n  nodes     : list of all node ids (hashable labels, usually ints; NOT 0..n-1, not sorted).\n  edge_list : list of (u, v) tuples, each undirected edge once.\n  params    : dict with the task inputs described in the statement.\n\nHidden test graphs have 4 to 2000 nodes (sparse and dense random graphs, trees,\nsmall-world and scale-free graphs; some graphs are disconnected unless the\nstatement says otherwise). Limits per graph: 30 s wall time, 2 GiB memory, pure\nPython (CPython, no numpy, NO networkx or other graph library, no files, no network).\nAn answer counts only if it is valid AND optimal/exact where the statement asks\nfor a largest/smallest/shortest object. Any valid answer is fine when several exist.\n\nRules:\n- Put everything (imports, helpers, solve) in one ```python block. Only definitions and\n  imports at top level: no input(), no printing, no test code at top level.\n- Do not modify adj, nodes, edge_list or params in place.\n- Avoid deep recursion (a path of 2000 nodes breaks Python's recursion limit): use\n  explicit stacks / BFS.\n- For hard (NP-hard) search problems, use exact search with good pruning and a time\n  check (stop at about 20 s) that still returns the best valid answer found.\n",
+  "selftest": "There are NO example answers for this task. You must test your own program. In the same\n```python block, also define these two helpers (they are used only for testing):\n\n    def make_params(rng, adj, nodes, edge_list):\n        # random valid task inputs for this graph, as described in the statement\n        # (rng is a random.Random); return None if this graph is not a valid input\n    def check(adj, nodes, edge_list, params, answer):\n        # return (ok, reason): ok is True iff `answer` is a correct answer\n        # (valid, and optimal/exact if the statement asks for it). Decide this\n        # independently by brute force / exhaustive search; it is only called on\n        # graphs with at most 9 nodes. It must NOT call solve.\n\nThe harness runs solve and check on 60 small random graphs (2-9 nodes: random, trees,\npaths, cycles, stars, complete, empty, two-component graphs) and reports every case\nwhere check rejects solve's answer, then times solve on large graphs (300-2000 nodes).\n",
+  "format": "Reply format: at most 5 short sentences of plan, then the COMPLETE program in ONE\n```python block. Nothing after the code block."
+}

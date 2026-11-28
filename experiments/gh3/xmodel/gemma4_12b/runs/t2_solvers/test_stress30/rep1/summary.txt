@@ -1,0 +1,29 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 572.7s    tokens: 2845537
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%     90.0%     90.0%
+test_stress30 cycle_detection           30    2000   93.3%     93.3%     93.3%
+test_stress30 diameter                  30    2000   76.7%     60.0%     60.0%
+test_stress30 max_clique                30    2000  100.0%     73.3%     73.3%
+test_stress30 reachability              30    2000   96.7%     93.3%     93.3%
+test_stress30 shortest_path             30    2000   96.7%     70.0%     70.0%
+test_stress30 ALL                      180    2000   93.9%     80.0%     80.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    93.9%     80.0%     80.0%
+
+First failures:
+- shortest_path/test_stress30/00008 (shortest_path, n=2000): unknown node(s): ['1401', '402']
+- shortest_path/test_stress30/00015 (shortest_path, n=2000): unknown node(s): ['1001']
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): unknown node(s): ['1101', '1501']
+- shortest_path/test_stress30/00023 (shortest_path, n=2000): unknown node(s): ['1401', '1003']
+- shortest_path/test_stress30/00024 (shortest_path, n=2000): unknown node(s): ['13591']
+- shortest_path/test_stress30/00025 (shortest_path, n=2000): unknown node(s): ['1100']
+- shortest_path/test_stress30/00027 (shortest_path, n=2000): unknown node(s): ['1100']
+- shortest_path/test_stress30/00028 (shortest_path, n=2000): unknown node(s): ['1100', '1401', '1001']
+- connected_components/test_stress30/00007 (connected_components, n=2000): unknown node(s): ['100', '143', '181', '211', '245']

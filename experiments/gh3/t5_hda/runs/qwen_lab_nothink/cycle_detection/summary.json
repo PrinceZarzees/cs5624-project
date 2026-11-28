@@ -1,0 +1,39 @@
+{
+  "task": "cycle_detection",
+  "mode": "labelled",
+  "rounds": [
+    {
+      "round": 1,
+      "ok": true,
+      "train_correct": 31,
+      "train_n": 52,
+      "probe_ok": 4,
+      "score": 0.625
+    },
+    {
+      "round": 2,
+      "ok": true,
+      "train_correct": 0,
+      "train_n": 52,
+      "probe_ok": 4,
+      "score": 0.0714
+    },
+    {
+      "round": 3,
+      "ok": true,
+      "train_correct": 52,
+      "train_n": 52,
+      "probe_ok": 4,
+      "score": 1.0
+    }
+  ],
+  "best_round": 3,
+  "best_score": 1.0,
+  "tokens": {
+    "prompt": 3410,
+    "completion": 674,
+    "thinking_chars": 0,
+    "calls": 3
+  },
+  "statement": "Does the graph contain a cycle? If it does, give one cycle as a list of nodes in the order you visit them, for example: [a, b, c] (the edge from the last node back to the first is implied). If the graph has no cycle, answer with an empty list: [].\nInputs: none (params is an empty dict).\nsolve(...) must return a Python list of node ids (use [] for an empty answer)."
+}

@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: grapharena_easy
+problems: 200    errors: 0    duration: 311.9s    tokens: 1372528
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%    100.0%    100.0%
+grapharena_easy shortest_path            100      10  100.0%     87.0%     87.0%
+grapharena_easy ALL                      200       8  100.0%     93.5%     93.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8   100.0%     93.5%     93.5%
+
+First failures:
+- shortest_path/grapharena_easy/00004 (shortest_path, n=15): unknown node(s): ['Californie State University  Los Angeles']
+- shortest_path/grapharena_easy/00019 (shortest_path, n=7): unknown node(s): ['50th Battalion ( Calgary)  CEF']
+- shortest_path/grapharena_easy/00024 (shortest_path, n=18): unknown node(s): ['Pixar Animation Studios']
+- shortest_path/grapharena_easy/00027 (shortest_path, n=11): no edge between List of Japanese football transfers winter 2014–15 and Kashima Antlers
+- shortest_path/grapharena_easy/00037 (shortest_path, n=9): no edge between Joel Robinson and Benjamin Melniker
+- shortest_path/grapharena_easy/00041 (shortest_path, n=6): unknown node(s): ['Peru nacional football team']
+- shortest_path/grapharena_easy/00048 (shortest_path, n=18): unknown node(s): ['The Wall']
+- shortest_path/grapharena_easy/00052 (shortest_path, n=4): no edge between Consejo Mundial de Lucha Libre and Professional wrestling
+- shortest_path/grapharena_easy/00070 (shortest_path, n=11): no edge between Jose Prakash and Padmarajan
+- shortest_path/grapharena_easy/00072 (shortest_path, n=7): no edge between Northern Region  Uganda and Innocent Oula

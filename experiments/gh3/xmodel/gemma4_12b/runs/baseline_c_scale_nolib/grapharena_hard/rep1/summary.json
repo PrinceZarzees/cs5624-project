@@ -1,0 +1,342 @@
+{
+  "harness": "baseline_c_scale_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_c_scale_nolib",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use `adj` and `edge_list` directly; never infer edges or distances from node ids.",
+      "Implement BFS, DFS or union-find yourself; NetworkX is not installed and imports fail.",
+      "For maximum clique, enumerate only on small graphs; on large graphs use a heuristic and verify pairwise adjacency.",
+      "Check feasibility before answering: path endpoints and edges, one representative per component, cycle closure, or clique pairwise adjacency.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, run BFS/DFS and return one node per component.",
+      "For diameter, run BFS from each node, find a farthest pair, and return a shortest path between them.",
+      "Always call print(...) on the value you need.",
+      "For maximum clique on small graphs, use branch and bound and verify the result.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary.",
+      "Do not mutate `adj` while iterating it; copy neighbour lists if needed."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "baseline_b_v2_py_nolib + the E16 scale components (answer_file, size_aware [generic rule only under nolib], never_empty, verify_helpers, context_guard).",
+    "context_guard": true,
+    "answer_file": true,
+    "size_aware": true,
+    "never_empty": true,
+    "verify_helpers": true
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_hard",
+  "started_at": "2026-11-27T22:43:57.941963+00:00",
+  "finished_at": "2026-11-27T22:54:53.907635+00:00",
+  "duration_s": 655.9656746927649,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_hard",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 0.985,
+    "feasible": 0.82,
+    "accuracy": 0.82,
+    "mean_nodes": 25.435
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 19.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 31.57,
+      "parsed": 0.97,
+      "feasible": 0.64,
+      "accuracy": 0.64
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 25.435,
+      "parsed": 0.985,
+      "feasible": 0.82,
+      "accuracy": 0.82
+    }
+  ],
+  "tokens": {
+    "prompt": 1856278,
+    "completion": 268299,
+    "total": 2124577,
+    "mean_total_per_problem": 10622.885
+  },
+  "tool_calls": 546,
+  "mean_agent_duration_s": 85.65926686475984,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_hard/00008",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['The Gilded Cage']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00010",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1963 Australian Grand Prix']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00011",
+      "task": "shortest_path",
+      "n_nodes": 49,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00016",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00018",
+      "task": "shortest_path",
+      "n_nodes": 39,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00020",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Granite rock']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00021",
+      "task": "shortest_path",
+      "n_nodes": 25,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sowerby']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00023",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sclerocladium', 'Lepidopterix']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00024",
+      "task": "shortest_path",
+      "n_nodes": 24,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['London']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00025",
+      "task": "shortest_path",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between FC Volendam and Central European Summer Time"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00026",
+      "task": "shortest_path",
+      "n_nodes": 28,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Scoliodinae']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00028",
+      "task": "shortest_path",
+      "n_nodes": 34,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Nord-Pas-de-Calais and Soye"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00030",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Soulful']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00032",
+      "task": "shortest_path",
+      "n_nodes": 35,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Svetlana']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00034",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Tehran']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00036",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00038",
+      "task": "shortest_path",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Svetlana']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00044",
+      "task": "shortest_path",
+      "n_nodes": 33,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['5']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00048",
+      "task": "shortest_path",
+      "n_nodes": 38,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): [\"Siobhan O\\\\'Neill\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00049",
+      "task": "shortest_path",
+      "n_nodes": 41,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Lublin']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00051",
+      "task": "shortest_path",
+      "n_nodes": 45,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Saj']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00053",
+      "task": "shortest_path",
+      "n_nodes": 48,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Sanguisorba', 'Lepidoptera']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00054",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['K\u00f6ln']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00057",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['University of Delaware']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00058",
+      "task": "shortest_path",
+      "n_nodes": 36,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between BBC Tees and BBC Yorkshire"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_hard",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 19.3
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 0.97,
+      "feasible": 0.64,
+      "accuracy": 0.64,
+      "mean_nodes": 31.57
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 0.985,
+      "feasible": 0.82,
+      "accuracy": 0.82,
+      "mean_nodes": 25.435
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 200,
+    "view_used": {
+      "summary": 200
+    },
+    "answer_source": {
+      "stdout_fallback": 5,
+      "file": 92
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 11,
+    "prompt_tokens_est_max": 1558,
+    "prompt_tokens_est_mean": 1503.085
+  }
+}

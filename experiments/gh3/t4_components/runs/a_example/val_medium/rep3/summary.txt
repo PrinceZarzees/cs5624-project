@@ -1,0 +1,28 @@
+harness: a_example    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 358.9s    tokens: 664739
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196   75.0%     60.0%     60.0%
+val_medium   diameter                  20     210   95.0%     95.0%     95.0%
+val_medium   max_clique                20     176  100.0%     95.0%     60.0%
+val_medium   shortest_path             20     196  100.0%     80.0%     80.0%
+val_medium   ALL                      100     193   94.0%     86.0%     79.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    94.0%     86.0%     79.0%
+
+First failures:
+- shortest_path/val_medium/00002 (shortest_path, n=104): no edge between 763 and 861
+- shortest_path/val_medium/00005 (shortest_path, n=171): no edge between 1533 and 1077
+- shortest_path/val_medium/00013 (shortest_path, n=221): no edge between 273 and 512
+- shortest_path/val_medium/00014 (shortest_path, n=261): no edge between 1200 and 527
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): unknown node(s): ['11', '12', '13', '14', '15']
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): no prediction
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): no prediction
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): unknown node(s): ['14', '15', '16', '17', '18']
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): no prediction
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): no prediction

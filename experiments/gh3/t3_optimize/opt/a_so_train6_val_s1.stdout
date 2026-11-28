@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_train6_val_s1 rounds=10 train/task=6 val/task=30 --train-split train --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.800 val 0.873 best 0.873 [ACCEPT] The failures occurred due to incorrect outputs that violated the problem constraints (e.g.
+round  2/10: train 0.867 val 0.960 best 0.960 [ACCEPT] The failures in cycle detection occurred because the agent returned cycles with only two n
+round  3/10: train 0.967 val 0.953 best 0.960 [reject] The previous failure in cycle detection occurred because the agent did not verify that the
+round  4/10: train 0.900 val 0.953 best 0.960 [reject] The failures occurred because the agent did not verify that the edge between the first and
+round  5/10: train 0.967 val 0.960 best 0.960 [reject] The failure in cycle detection was due to the cycle list not explicitly verifying that the
+round  6/10: train 0.833 val 0.753 best 0.960 [reject] The failures were due to incomplete cycle validation (e.g., missing the edge between the f
+round  7/10: train 0.933 val 0.900 best 0.960 [reject] The failures in cycle detection occurred because the agent did not explicitly check that t
+round  8/10: train 0.933 val 0.993 best 0.993 [ACCEPT] The failures occurred because the agent did not explicitly check if the last node in the c
+round  9/10: train 0.967 val 0.947 best 0.993 [reject] The max_clique task failed due to inefficiency in the subset iteration approach. Replacing
+round 10/10: train 1.000 val 0.973 best 0.993 [reject] The rules have been revised to ensure that the agent uses efficient and general approaches
+
+best validation accuracy: 0.993
+initial validation accuracy: 0.767
+total tokens: 6379785
+best harness: experiments/gh3/t3_optimize/opt/a_so_train6_val_s1/best_harness.json

@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: graphqa_test
+problems: 300    errors: 0    duration: 562.5s    tokens: 2140909
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     91.0%     91.0%
+graphqa_test reachability             100      12  100.0%    100.0%    100.0%
+graphqa_test shortest_path            100      12  100.0%    100.0%    100.0%
+graphqa_test ALL                      300      12  100.0%     97.0%     97.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     97.0%     97.0%
+
+First failures:
+- cycle_detection/graphqa_test/00017 (cycle_detection, n=17): no edge between 8 and 9
+- cycle_detection/graphqa_test/00021 (cycle_detection, n=16): no edge between 2 and 3
+- cycle_detection/graphqa_test/00031 (cycle_detection, n=16): no edge between 3 and 4
+- cycle_detection/graphqa_test/00037 (cycle_detection, n=18): no edge between 1 and 2
+- cycle_detection/graphqa_test/00068 (cycle_detection, n=6): no edge between 0 and 1
+- cycle_detection/graphqa_test/00070 (cycle_detection, n=9): no edge between 0 and 1
+- cycle_detection/graphqa_test/00072 (cycle_detection, n=12): no edge between 9 and 10
+- cycle_detection/graphqa_test/00089 (cycle_detection, n=11): no edge between 1 and 9
+- cycle_detection/graphqa_test/00090 (cycle_detection, n=7): no edge from the last node back to the first

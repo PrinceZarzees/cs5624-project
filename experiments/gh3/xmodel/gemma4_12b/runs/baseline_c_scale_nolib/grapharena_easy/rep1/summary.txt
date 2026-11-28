@@ -1,0 +1,25 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: grapharena_easy
+problems: 200    errors: 0    duration: 656.9s    tokens: 2157224
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%    100.0%    100.0%
+grapharena_easy shortest_path            100      10   96.0%     62.0%     62.0%
+grapharena_easy ALL                      200       8   98.0%     81.0%     81.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8    98.0%     81.0%     81.0%
+
+First failures:
+- shortest_path/grapharena_easy/00000 (shortest_path, n=17): unknown node(s): ["Nuku'ålofa"]
+- shortest_path/grapharena_easy/00001 (shortest_path, n=9): unknown node(s): ['University of Massachusetts']
+- shortest_path/grapharena_easy/00002 (shortest_path, n=11): no edge between Elizabeth Karlsen and The Football Factory (film)
+- shortest_path/grapharena_easy/00003 (shortest_path, n=5): no edge between Mastodon (band) and Doppler Studios
+- shortest_path/grapharena_easy/00004 (shortest_path, n=15): unknown node(s): ['Californie State University  Los Angeles']
+- shortest_path/grapharena_easy/00006 (shortest_path, n=4): no edge between Music download and Joel Pott
+- shortest_path/grapharena_easy/00011 (shortest_path, n=7): unknown node(s): ['Sings']
+- shortest_path/grapharena_easy/00012 (shortest_path, n=9): no edge between Captured Live at Carnegie Hall and Music manager
+- shortest_path/grapharena_easy/00016 (shortest_path, n=6): no edge between Henry Justin Allen and Andrew Frank Schoeppel
+- shortest_path/grapharena_easy/00019 (shortest_path, n=7): path does not start/end at the given nodes

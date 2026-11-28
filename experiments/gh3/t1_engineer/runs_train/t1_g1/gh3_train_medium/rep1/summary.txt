@@ -1,0 +1,28 @@
+harness: t1_g1    model: qwen3-14b    split: gh3_train_medium
+problems: 150    errors: 0    duration: 161.8s    tokens: 1946334
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_medium connected_components      30     215  100.0%    100.0%    100.0%
+gh3_train_medium cycle_detection           30     213  100.0%     53.3%     46.7%
+gh3_train_medium diameter                  30     219  100.0%    100.0%     20.0%
+gh3_train_medium max_clique                30     204   50.0%     50.0%     46.7%
+gh3_train_medium shortest_path             30     180  100.0%    100.0%    100.0%
+gh3_train_medium ALL                      150     206   90.0%     80.7%     62.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      206    90.0%     80.7%     62.7%
+
+First failures:
+- cycle_detection/gh3_train_medium/00000 (cycle_detection, n=135): said no cycle, but the graph has one
+- cycle_detection/gh3_train_medium/00001 (cycle_detection, n=242): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_medium/00002 (cycle_detection, n=131): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_medium/00004 (cycle_detection, n=102): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_medium/00006 (cycle_detection, n=221): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_medium/00008 (cycle_detection, n=282): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_medium/00010 (cycle_detection, n=297): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_medium/00012 (cycle_detection, n=236): said no cycle, but the graph has one
+- cycle_detection/gh3_train_medium/00013 (cycle_detection, n=256): a cycle needs at least 3 nodes
+- cycle_detection/gh3_train_medium/00016 (cycle_detection, n=241): a cycle needs at least 3 nodes

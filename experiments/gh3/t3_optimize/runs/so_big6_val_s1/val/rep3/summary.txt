@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib-candidate-candidate    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 220.6s    tokens: 1399956
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%     93.3%
+val          cycle_detection           30      27  100.0%    100.0%    100.0%
+val          diameter                  30      26   73.3%     70.0%     26.7%
+val          max_clique                30      29   96.7%     90.0%     56.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27   94.0%     92.0%     75.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    94.0%     92.0%     75.3%
+
+First failures:
+- connected_components/val/00011 (connected_components, n=35): gave 5 components, graph has 10
+- connected_components/val/00013 (connected_components, n=30): gave 3 components, graph has 5
+- diameter/val/00002 (diameter, n=11): distance 4, diameter is 5
+- diameter/val/00003 (diameter, n=26): no prediction
+- diameter/val/00006 (diameter, n=35): distance 4, diameter is 16
+- diameter/val/00007 (diameter, n=37): no edge between 85 and 93
+- diameter/val/00008 (diameter, n=49): distance 0, diameter is 10
+- diameter/val/00009 (diameter, n=15): no prediction
+- diameter/val/00011 (diameter, n=32): distance 4, diameter is 5
+- diameter/val/00012 (diameter, n=7): distance 3, diameter is 5

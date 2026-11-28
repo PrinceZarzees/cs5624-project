@@ -1,0 +1,71 @@
+Instructor feedback on the project proposal
+============================================
+
+This is a very timely and promising proposal. I really liked its clear research question: Can optimizing a harness on small graphs provide an inexpensive way to improve performance on larger graphs? The proposal is well designed and could lead to meaningful findings that are publishable. Specific comments:
+
+- Around 5% of this proposal was detected as AI-generated (result attached).
+
+- I also found your proposal to be a little brief. It doesn't meet the full three-page requirement for the main content (Sections 1-5). Please make sure to follow the required length/format for the final report.
+
+- It would be interesting to explore what could be used as proxies for evaluating how well a candidate harness generalizes to large graphs. Check out SkillLift (https://arxiv.org/abs/2609.15396) for inspiration, which evolves rubrics to rank candidate skills without requiring full agent rollouts (thereby reducing evaluation costs).
+
+- Will agents have access to Python/NetworkX? If so, they could invoke graph algorithms, which makes some tasks easy and raises questions about the need for an optimized harness.
+
+- Regarding evaluation, it would be nice to examine performance across different graph characteristics (e.g., density, topology, or task difficulty) to understand when/where optimized harnesses generalize well.
+
+- In addition to unoptimized and hand-crafted harnesses, consider adding other baselines, e.g., prompt evolution (e.g., GEPA) or skill evolution (SkillOpt, EvoSkill, etc.).
+
+- Also, you should report optimization costs. It would be nice to show that optimizing on small graphs is cheap while generalizing well to larger graphs.
+
+- One interesting direction is to develop various specialized harnesses for different classes of small graphs. Then, use an agentic router to select the most appropriate harness for a given large graph. If the large graph can be decomposed into smaller subgraphs, it would be interesting to select the most appropriate harness for each subgraph.
+
+- Also, check out RRSI (https://arxiv.org/abs/2609.24972), which studies how to prevent overfitting during harness optimization (and thus improves transfer to unseen datasets). Seems relevant to your problem, i.e., generalizing from small to large graphs.
+
+
+Status of each point (checked 2026-11-24)
+=========================================
+"4B" = earlier Qwen3-4B runs (experiments/final/, already in report/main.tex).
+"14B" = new Qwen3-14B runs (experiments/qwen3_14b/, NOT yet in the report).
+
+1. AI-generated text: OPEN. report/AI_DRAFTS.md lists about 600 lines of
+   main.tex still marked AI-DRAFT; the authors need to rewrite or approve them.
+
+2. Length (3 pages for Sections 1-5): PARTIAL. main.pdf is 21 pages overall,
+   but the earlier check (E13_lint.md) found Sections 1-5 end on page 2.
+   Introduction and Related Work still need expanding.
+
+3. Large-graph proxies / SkillLift: WEAK. A 4B rubric proxy (E5) was run on
+   15-18 candidates: Spearman about -0.2 vs val and +0.3 vs large, so it does
+   not work. There is no evolved rubric yet, SkillLift is not cited, and 14B
+   has no proxy run.
+
+4. Python/NetworkX access: DONE. 4B and 14B: without tools the model gets
+   2-38%, with tools 80-99%. 14B tool ladder (E15): NetworkX vs plain Python
+   vs graph-object-only. The new scale harness (E16) shows harness design
+   still matters with tools: the size_aware component alone is worth about 20
+   points.
+
+5. Graph characteristics: DONE for 4B (E8: family, density, size). NOT DONE
+   for 14B; the CPU analysis is still listed as a to-do in PLAN.md.
+
+6. GEPA / SkillOpt / EvoSkill baselines: DONE. 14B ran SkillOpt, GEPA,
+   RRSI, Meta-Harness and EvoSkill. The GEPA bug from the 4B run is fixed.
+   Most runs accepted edits; EvoSkill accepted none.
+
+7. Optimization costs: DONE for 4B (E9). NOT DONE for 14B; the token and
+   time data exist in history.jsonl and summary.json but have not been
+   tabulated.
+
+8. Router / decomposition: PARTIAL. 4B E7: the rule router was no better
+   than global v2 (29% vs 31%), and decomposition got 12/12 on a small subset.
+   The learned router was never rerun. 14B E7 was planned but not run. 14B
+   E17 only tests no-tools text reduction (16-44%), which is not a router.
+
+9. RRSI / overfitting: DONE. 4B probe: val rose while large fell. 14B:
+   RRSI and the others tuned on medium graphs (valmed) transfer best
+   (RRSI-valmed 99% large, 80-91% stress), while tuning on small graphs
+   does not transfer reliably. The 14B overfitting probe (E3 probe) was not
+   run.
+
+Also not done: all 14B results still need to go into report/main.tex, and
+the 14B work is not committed to git.

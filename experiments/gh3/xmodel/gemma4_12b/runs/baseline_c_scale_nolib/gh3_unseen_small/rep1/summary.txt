@@ -1,0 +1,33 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 431.2s    tokens: 2266785
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%     83.3%     77.8%
+gh3_unseen_small disconnected_nodes        20      25  100.0%     90.0%     15.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%     94.7%
+gh3_unseen_small hamiltonian_path          20      26   90.0%     75.0%     70.0%
+gh3_unseen_small max_independent_set       16      28   93.8%     81.2%     81.2%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     40.0%     40.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%    100.0%
+gh3_unseen_small reachability              20      23  100.0%     75.0%     75.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%     47.4%
+gh3_unseen_small ALL                      189      28   98.4%     84.1%     69.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28    98.4%     84.1%     69.3%
+
+First failures:
+- reachability/gh3_unseen_small/00001 (reachability, n=27): unknown node(s): ['12', '22']
+- reachability/gh3_unseen_small/00007 (reachability, n=44): unknown node(s): ['102', '11']
+- reachability/gh3_unseen_small/00014 (reachability, n=9): unknown node(s): ['56']
+- reachability/gh3_unseen_small/00016 (reachability, n=43): no edge between 290 and 341
+- reachability/gh3_unseen_small/00018 (reachability, n=38): unknown node(s): ['10']
+- common_neighbors/gh3_unseen_small/00001 (common_neighbors, n=28): unknown node(s): ['15']
+- common_neighbors/gh3_unseen_small/00005 (common_neighbors, n=36): gave 0 common neighbors, graph has 1
+- common_neighbors/gh3_unseen_small/00009 (common_neighbors, n=37): unknown node(s): ['10', '110']
+- common_neighbors/gh3_unseen_small/00018 (common_neighbors, n=23): unknown node(s): ['101', '105', '112']
+- triangle_counting/gh3_unseen_small/00000 (triangle_counting, n=49): answered 12, graph has 0 triangles

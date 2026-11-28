@@ -1,0 +1,28 @@
+harness: a_view_adj300    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 1174.7s    tokens: 2154434
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188   80.0%     40.0%     20.0%
+val_medium   cycle_detection           20     196   90.0%      0.0%      0.0%
+val_medium   diameter                  20     210   95.0%     30.0%     25.0%
+val_medium   max_clique                20     176  100.0%     35.0%     15.0%
+val_medium   shortest_path             20     196  100.0%     10.0%     10.0%
+val_medium   ALL                      100     193   93.0%     23.0%     14.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    93.0%     23.0%     14.0%
+
+First failures:
+- shortest_path/val_medium/00000 (shortest_path, n=126): path does not start/end at the given nodes
+- shortest_path/val_medium/00002 (shortest_path, n=104): no edge between 28 and 725
+- shortest_path/val_medium/00003 (shortest_path, n=209): no edge between 1068 and 1177
+- shortest_path/val_medium/00004 (shortest_path, n=266): no edge between 379 and 586
+- shortest_path/val_medium/00005 (shortest_path, n=171): path does not start/end at the given nodes
+- shortest_path/val_medium/00006 (shortest_path, n=230): no edge between 1094 and 2026
+- shortest_path/val_medium/00007 (shortest_path, n=124): path does not start/end at the given nodes
+- shortest_path/val_medium/00008 (shortest_path, n=279): no edge between 127 and 1945
+- shortest_path/val_medium/00009 (shortest_path, n=148): no edge between 132 and 880
+- shortest_path/val_medium/00010 (shortest_path, n=225): no edge between 1679 and 1782

@@ -1,0 +1,25 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: gh3_dev_large
+problems: 20    errors: 0    duration: 259.8s    tokens: 347367
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components       4     746  100.0%     75.0%     75.0%
+gh3_dev_large cycle_detection            4     730  100.0%    100.0%    100.0%
+gh3_dev_large diameter                   4     819   50.0%     50.0%     50.0%
+gh3_dev_large max_clique                 4     790  100.0%     75.0%     75.0%
+gh3_dev_large shortest_path              4     736  100.0%     25.0%     25.0%
+gh3_dev_large ALL                       20     764   90.0%     65.0%     65.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      20      764    90.0%     65.0%     65.0%
+
+First failures:
+- shortest_path/gh3_dev_large/00001 (shortest_path, n=544): unknown node(s): ['4311']
+- shortest_path/gh3_dev_large/00002 (shortest_path, n=794): unknown node(s): ['3540', '1010']
+- shortest_path/gh3_dev_large/00003 (shortest_path, n=720): unknown node(s): ['3510', '3811']
+- connected_components/gh3_dev_large/00001 (connected_components, n=771): unknown node(s): ['10', '11', '12', '14', '15']
+- diameter/gh3_dev_large/00001 (diameter, n=875): no prediction
+- diameter/gh3_dev_large/00002 (diameter, n=957): no prediction
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): unknown node(s): ['100', '200', '300']

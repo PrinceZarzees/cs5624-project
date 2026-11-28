@@ -1,0 +1,16 @@
+[opt] rrsi start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_rrsi_big6_vmed_s1 rounds=10 train/task=6 val/task=10 --train-split data/gh3/gh3_train_big --val-split val_medium --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+RRSI round  1/10: val 0.710 best 0.810 [reject] RRSI accepted candidate
+RRSI round  2/10: val 0.770 best 0.810 [reject] RRSI accepted candidate
+RRSI round  3/10: val 0.720 best 0.810 [reject] RRSI accepted candidate
+RRSI round  4/10: val 0.780 best 0.810 [reject] RRSI accepted candidate
+RRSI round  5/10: val nan best 0.810 [reject] RRSI edit budget: 2 rule edits > 1
+RRSI round  6/10: val nan best 0.810 [reject] RRSI edit budget: 2 rule edits > 1
+RRSI round  7/10: val 0.810 best 0.810 [reject] RRSI accepted candidate
+RRSI round  8/10: val 0.830 best 0.830 [ACCEPT] RRSI accepted candidate
+RRSI round  9/10: val 0.790 best 0.830 [reject] RRSI accepted candidate
+RRSI round 10/10: val nan best 0.830 [reject] RRSI edit budget: 2 rule edits > 1
+
+best validation accuracy: 0.830
+initial validation accuracy: 0.810
+total tokens: 2465785
+best harness: experiments/gh3/t3_optimize/opt/a_rrsi_big6_vmed_s1/best_harness.json

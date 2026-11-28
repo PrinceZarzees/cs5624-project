@@ -1,0 +1,289 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python. You may use the standard library only; NetworkX is not installed. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For cycle detection, use DFS to track visited nodes and recursion stack. A cycle exists if a node is revisited during the current DFS traversal.",
+      "For diameter calculation, compute shortest paths between all pairs of nodes using BFS. The diameter is the longest shortest path.",
+      "For maximum clique detection, use a brute-force approach to test subsets of nodes and verify if all pairs are connected.",
+      "Ensure that the answer format matches the task requirements precisely, including the structure and content of the output.",
+      "Validate that the nodes in your answer are valid and exist in the graph.",
+      "For connected components, use BFS or DFS to explore each component and collect one representative node from each.",
+      "Avoid using any graph libraries; implement algorithms manually using the given `adj`, `edge_list`, `nodes`, and `params`.",
+      "When reporting a cycle, ensure it contains at least three nodes and that the edges between consecutive nodes exist.",
+      "When reporting a path, ensure it is a valid shortest path between the two nodes with the largest distance.",
+      "When reporting a clique, ensure that every pair of nodes in the list is connected by an edge.",
+      "For tasks with expected lists, ensure that the output list is non-empty and contains only valid node identifiers.",
+      "Do not assume the graph is connected unless explicitly stated in the task.",
+      "For large graphs, use efficient implementations of algorithms to avoid timeouts or memory issues.",
+      "Verify your answer using the provided `adj` structure to ensure correctness."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were primarily due to incorrect answers that did not meet the problem requirements (e.g., cycles with fewer than 3 nodes, invalid cliques, or incorrect paths). The rules now explicitly guide the agent to implement correct algorithms, validate outputs, and adhere to the expected format."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_easy",
+  "started_at": "2026-11-27T22:25:03.854588+00:00",
+  "finished_at": "2026-11-27T22:31:15.561842+00:00",
+  "duration_s": 371.7072583811823,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_easy",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.895,
+    "accuracy": 0.895,
+    "mean_nodes": 8.395
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 6.93,
+      "parsed": 1.0,
+      "feasible": 0.87,
+      "accuracy": 0.87
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 9.86,
+      "parsed": 1.0,
+      "feasible": 0.92,
+      "accuracy": 0.92
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 8.395,
+      "parsed": 1.0,
+      "feasible": 0.895,
+      "accuracy": 0.895
+    }
+  ],
+  "tokens": {
+    "prompt": 1617434,
+    "completion": 272731,
+    "total": 1890165,
+    "mean_total_per_problem": 9450.825
+  },
+  "tool_calls": 656,
+  "mean_agent_duration_s": 46.500774071284106,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_easy/00002",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Elizabeth Karlsen and The Football Factory (film)"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00004",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Californie', 'Californie State University  Los Angeles']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00018",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Californie']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00019",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['50th Battalion ( Calgary)  CEF']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00024",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Walt Disney Studios ( division)']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00030",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Lorimar Productions and CBS"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00041",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Peru nacional football team']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00056",
+      "task": "shortest_path",
+      "n_nodes": 19,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Battle of Smolensk (1941) and Operation Barbarossa"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00011",
+      "task": "connected_components",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '6']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00020",
+      "task": "connected_components",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00026",
+      "task": "connected_components",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00029",
+      "task": "connected_components",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '3']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00045",
+      "task": "connected_components",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Remaining Node']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00046",
+      "task": "connected_components",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '2', '3']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00057",
+      "task": "connected_components",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['A', 'D', 'G']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00059",
+      "task": "connected_components",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00060",
+      "task": "connected_components",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['A', 'D', 'G']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00067",
+      "task": "connected_components",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '3']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00076",
+      "task": "connected_components",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '3']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00083",
+      "task": "connected_components",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/grapharena_easy/00092",
+      "task": "connected_components",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_easy",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.87,
+      "accuracy": 0.87,
+      "mean_nodes": 6.93
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.92,
+      "accuracy": 0.92,
+      "mean_nodes": 9.86
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.895,
+      "accuracy": 0.895,
+      "mean_nodes": 8.395
+    }
+  ]
+}

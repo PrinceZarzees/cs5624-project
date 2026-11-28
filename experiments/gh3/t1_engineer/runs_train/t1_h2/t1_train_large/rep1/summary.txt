@@ -1,0 +1,29 @@
+harness: t1_h2    model: qwen3-14b    split: t1_train_large
+problems: 60    errors: 0    duration: 419.8s    tokens: 1186092
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+t1_train_large connected_components      12    1257  100.0%    100.0%    100.0%
+t1_train_large cycle_detection           12    1360  100.0%     75.0%     75.0%
+t1_train_large diameter                  12    1148   25.0%     25.0%     25.0%
+t1_train_large max_clique                12    1056   83.3%     66.7%     66.7%
+t1_train_large shortest_path             12    1345  100.0%    100.0%    100.0%
+t1_train_large ALL                       60    1233   81.7%     73.3%     73.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      763    68.0%     64.0%     64.0%
+1000+         35     1569    91.4%     80.0%     80.0%
+
+First failures:
+- cycle_detection/t1_train_large/00024 (cycle_detection, n=1615): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00025 (cycle_detection, n=1431): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00029 (cycle_detection, n=1254): a cycle needs at least 3 nodes
+- diameter/t1_train_large/00036 (diameter, n=789): no prediction
+- diameter/t1_train_large/00037 (diameter, n=1299): no prediction
+- diameter/t1_train_large/00038 (diameter, n=939): no prediction
+- diameter/t1_train_large/00039 (diameter, n=564): no prediction
+- diameter/t1_train_large/00040 (diameter, n=1774): no prediction
+- diameter/t1_train_large/00041 (diameter, n=1847): no prediction
+- diameter/t1_train_large/00043 (diameter, n=917): no prediction

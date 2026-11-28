@@ -1,0 +1,26 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: graphqa_test
+problems: 300    errors: 0    duration: 625.9s    tokens: 3544816
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     77.0%     58.0%
+graphqa_test reachability             100      12   98.0%     69.0%     69.0%
+graphqa_test shortest_path            100      12  100.0%     68.0%     68.0%
+graphqa_test ALL                      300      12   99.3%     71.3%     65.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12    99.3%     71.3%     65.0%
+
+First failures:
+- shortest_path/graphqa_test/00000 (shortest_path, n=18): empty answer
+- shortest_path/graphqa_test/00012 (shortest_path, n=12): empty answer
+- shortest_path/graphqa_test/00015 (shortest_path, n=13): no edge between 4 and 11
+- shortest_path/graphqa_test/00016 (shortest_path, n=18): empty answer
+- shortest_path/graphqa_test/00018 (shortest_path, n=14): empty answer
+- shortest_path/graphqa_test/00019 (shortest_path, n=19): empty answer
+- shortest_path/graphqa_test/00021 (shortest_path, n=16): empty answer
+- shortest_path/graphqa_test/00026 (shortest_path, n=13): empty answer
+- shortest_path/graphqa_test/00028 (shortest_path, n=19): empty answer
+- shortest_path/graphqa_test/00033 (shortest_path, n=13): no edge between 4 and 10

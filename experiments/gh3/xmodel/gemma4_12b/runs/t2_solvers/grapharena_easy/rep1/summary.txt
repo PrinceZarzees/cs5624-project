@@ -1,0 +1,25 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: grapharena_easy
+problems: 200    errors: 0    duration: 527.3s    tokens: 3015076
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%     26.0%     26.0%
+grapharena_easy shortest_path            100      10  100.0%     55.0%     55.0%
+grapharena_easy ALL                      200       8  100.0%     40.5%     40.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8   100.0%     40.5%     40.5%
+
+First failures:
+- shortest_path/grapharena_easy/00000 (shortest_path, n=17): empty answer
+- shortest_path/grapharena_easy/00001 (shortest_path, n=9): unknown node(s): ['University of Alabama']
+- shortest_path/grapharena_easy/00003 (shortest_path, n=5): no edge between Mastodon (band) and Doppler Studios
+- shortest_path/grapharena_easy/00004 (shortest_path, n=15): unknown node(s): ['Californie Stateiversity  Los Angles']
+- shortest_path/grapharena_easy/00006 (shortest_path, n=4): no edge between Music download and Joel Pott
+- shortest_path/grapharena_easy/00008 (shortest_path, n=7): unknown node(s): ['Loch']
+- shortest_path/grapharena_easy/00009 (shortest_path, n=7): unknown node(s): ['Belgium']
+- shortest_path/grapharena_easy/00011 (shortest_path, n=7): no edge between Singing and Singer
+- shortest_path/grapharena_easy/00015 (shortest_path, n=4): no edge between Defender (association football) and SC Rheindorf Altach
+- shortest_path/grapharena_easy/00016 (shortest_path, n=6): no edge between Henry Justin Allen and Andrew Frank Schoeppel

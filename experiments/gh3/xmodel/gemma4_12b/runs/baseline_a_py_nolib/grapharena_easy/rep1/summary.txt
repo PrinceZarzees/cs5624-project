@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: grapharena_easy
+problems: 200    errors: 0    duration: 525.6s    tokens: 2931217
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%     39.0%     39.0%
+grapharena_easy shortest_path            100      10  100.0%     41.0%     41.0%
+grapharena_easy ALL                      200       8  100.0%     40.0%     40.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8   100.0%     40.0%     40.0%
+
+First failures:
+- shortest_path/grapharena_easy/00000 (shortest_path, n=17): unknown node(s): ["Nuku\\'ālālofa"]
+- shortest_path/grapharena_easy/00001 (shortest_path, n=9): unknown node(s): ['University of Vermont', 'University of Kentucky', 'University of Delaware']
+- shortest_path/grapharena_easy/00004 (shortest_path, n=15): unknown node(s): ['Californie State University  Los Angeles']
+- shortest_path/grapharena_easy/00006 (shortest_path, n=4): unknown node(s): ['Spotify']
+- shortest_path/grapharena_easy/00007 (shortest_path, n=16): unknown node(s): ['Lori Cohen']
+- shortest_path/grapharena_easy/00009 (shortest_path, n=7): unknown node(s): ['United Kingdom']
+- shortest_path/grapharena_easy/00010 (shortest_path, n=5): unknown node(s): ['Mexico']
+- shortest_path/grapharena_easy/00011 (shortest_path, n=7): unknown node(s): ['Sings']
+- shortest_path/grapharena_easy/00012 (shortest_path, n=9): no edge between Captured Live at Carnegie Hall and Music manager
+- shortest_path/grapharena_easy/00013 (shortest_path, n=6): unknown node(s): ['The Great Gatsby']

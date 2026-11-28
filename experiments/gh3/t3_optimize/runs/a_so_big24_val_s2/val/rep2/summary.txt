@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 200.7s    tokens: 507786
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%     96.7%
+val          cycle_detection           30      27  100.0%     90.0%     73.3%
+val          diameter                  30      26  100.0%    100.0%     93.3%
+val          max_clique                30      29  100.0%     93.3%     66.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     96.7%     86.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.7%     86.0%
+
+First failures:
+- connected_components/val/00009 (connected_components, n=11): gave 1 components, graph has 2
+- cycle_detection/val/00000 (cycle_detection, n=29): said no cycle, but the graph has one
+- cycle_detection/val/00004 (cycle_detection, n=32): said no cycle, but the graph has one
+- cycle_detection/val/00010 (cycle_detection, n=13): said no cycle, but the graph has one
+- cycle_detection/val/00013 (cycle_detection, n=4): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/val/00015 (cycle_detection, n=38): said no cycle, but the graph has one
+- cycle_detection/val/00018 (cycle_detection, n=44): no edge between 287 and 11
+- cycle_detection/val/00021 (cycle_detection, n=31): no edge between 290 and 0
+- cycle_detection/val/00028 (cycle_detection, n=6): said no cycle, but the graph has one
+- diameter/val/00016 (diameter, n=4): distance 1, diameter is 2

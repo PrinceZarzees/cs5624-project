@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_big24_val_s1 rounds=10 train/task=24 val/task=30 --train-split data/gh3/gh3_train_big --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.767 val 0.760 best 0.780 [reject] The failures were primarily due to incorrect cycle detection (e.g., single-node or two-nod
+round  2/10: train 0.733 val 0.867 best 0.867 [ACCEPT] The failures were due to incomplete verification of paths, cliques, and cycles. The rules 
+round  3/10: train 0.858 val 0.887 best 0.887 [ACCEPT] The failures were due to cycles with fewer than three nodes and suboptimal cliques. The re
+round  4/10: train 0.883 val 0.933 best 0.933 [ACCEPT] The failures suggest that the agent is not reliably detecting cycles or finding maximum cl
+round  5/10: train 0.867 val 0.927 best 0.933 [reject] The failures suggest that the agent's cycle detection and maximum clique algorithms are no
+round  6/10: train 0.892 val 0.927 best 0.933 [reject] The failures indicate that the agent is not detecting cycles or cliques correctly. The rul
+round  7/10: train 0.892 val 0.940 best 0.940 [ACCEPT] The failures indicate that the agent is not detecting cycles or finding maximum cliques co
+round  8/10: train 0.917 val 0.933 best 0.940 [reject] The failures in cycle detection and diameter calculation suggest that the agent may not be
+round  9/10: train 0.883 val 0.940 best 0.940 [reject] The failures indicate that the agent is not detecting cycles or finding maximum cliques co
+round 10/10: train 0.917 val 0.927 best 0.940 [reject] The failures occurred due to incorrect cycle detection and suboptimal maximum clique detec
+
+best validation accuracy: 0.940
+initial validation accuracy: 0.780
+total tokens: 8081015
+best harness: experiments/gh3/t3_optimize/opt/a_so_big24_val_s1/best_harness.json

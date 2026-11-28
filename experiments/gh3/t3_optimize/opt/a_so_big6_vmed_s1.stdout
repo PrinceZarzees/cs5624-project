@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_big6_vmed_s1 rounds=10 train/task=6 val/task=20 --train-split data/gh3/gh3_train_big --val-split val_medium --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.800 val 0.770 best 0.770 [ACCEPT] The failures occurred due to incorrect node selections, invalid paths, and cliques that di
+round  2/10: train 0.867 val 0.880 best 0.880 [ACCEPT] The failures occurred due to incorrect cycle detection (e.g., 2-node cycles) and suboptima
+round  3/10: train 0.933 val 0.870 best 0.880 [reject] The current rules are already comprehensive and correct. The failures were due to specific
+round  4/10: train 0.933 val 0.680 best 0.880 [reject] The failures were due to invalid cycles with fewer than 3 nodes or missing edges between t
+round  5/10: train 0.867 val 0.680 best 0.880 [reject] The failures occurred because the agent did not verify that the first and last nodes in a 
+round  6/10: train 0.833 val 0.720 best 0.880 [reject] The failures were due to incorrect cycle detection (missing edge between first and last no
+round  7/10: train 0.867 val 0.680 best 0.880 [reject] The failures were due to cycles that did not properly connect the first and last nodes or 
+round  8/10: train 0.900 val 0.710 best 0.880 [reject] The failures were due to incorrect cycle detection (missing edge checks and insufficient n
+round  9/10: train 0.900 val 0.690 best 0.880 [reject] The cycle detection failures were due to not verifying that the first and last nodes in th
+round 10/10: train 0.967 val 0.930 best 0.930 [ACCEPT] The maximum clique detection rule was updated to use a backtracking approach instead of a 
+
+best validation accuracy: 0.930
+initial validation accuracy: 0.760
+total tokens: 5700858
+best harness: experiments/gh3/t3_optimize/opt/a_so_big6_vmed_s1/best_harness.json

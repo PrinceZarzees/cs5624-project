@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json out=experiments/gh3/t3_optimize/opt/a_so_train6_val_s2 rounds=10 train/task=6 val/task=30 --train-split train --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.967 val 0.873 best 0.873 [ACCEPT] The failure in the max_clique task occurred because the model returned nodes that were not
+round  2/10: train 0.900 val 0.927 best 0.927 [ACCEPT] The failures occurred because the agent returned a boolean for cycle detection and a singl
+round  3/10: train 0.933 val nan best 0.927 [reject] rejected proposal: too many rules (17 > 16)
+round  4/10: train 0.933 val 0.913 best 0.927 [reject] The failures in max_clique tasks suggest that the agent may not be effectively finding max
+round  5/10: train 1.000 val 0.913 best 0.927 [reject] The current harness is already performing well with no failures in the training batch. The
+round  6/10: train 0.967 val 0.947 best 0.947 [ACCEPT] The failure in the diameter task was due to returning only the endpoints of the path inste
+round  7/10: train 1.000 val 0.947 best 0.947 [reject] The harness is already performing well, with all tasks completed correctly. No changes are
+round  8/10: train 0.967 val 0.960 best 0.960 [ACCEPT] The failure in max_clique occurred due to the agent returning a single node instead of a f
+round  9/10: train 0.967 val 0.967 best 0.967 [ACCEPT] The failure in the max_clique task suggests that the agent may not be finding the maximum 
+round 10/10: train 0.967 val nan best 0.967 [reject] rejected proposal: too many rules (17 > 16)
+
+best validation accuracy: 0.967
+initial validation accuracy: 0.760
+total tokens: 4652735
+best harness: experiments/gh3/t3_optimize/opt/a_so_train6_val_s2/best_harness.json

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When detecting cycles, ensure the cycle has at least three nodes, as a cycle must include at least three distinct nodes connected in a loop."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The agent previously returned invalid cycles with fewer than three nodes, which is not valid. This rule ensures the cycle detection algorithm respects the minimum cycle size requirement."
+}

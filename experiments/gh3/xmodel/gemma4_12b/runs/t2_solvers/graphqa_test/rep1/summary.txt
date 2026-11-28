@@ -1,0 +1,26 @@
+harness: t2_solvers    model: gemma-4-12b-it    split: graphqa_test
+problems: 300    errors: 0    duration: 737.2s    tokens: 3901054
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     82.0%     79.0%
+graphqa_test reachability             100      12  100.0%     79.0%     79.0%
+graphqa_test shortest_path            100      12  100.0%     78.0%     78.0%
+graphqa_test ALL                      300      12  100.0%     79.7%     78.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     79.7%     78.7%
+
+First failures:
+- shortest_path/graphqa_test/00005 (shortest_path, n=17): no edge between 0 and 14
+- shortest_path/graphqa_test/00009 (shortest_path, n=5): empty answer
+- shortest_path/graphqa_test/00015 (shortest_path, n=13): no edge between 4 and 3
+- shortest_path/graphqa_test/00017 (shortest_path, n=17): empty answer
+- shortest_path/graphqa_test/00029 (shortest_path, n=12): empty answer
+- shortest_path/graphqa_test/00037 (shortest_path, n=18): no edge between 11 and 4
+- shortest_path/graphqa_test/00038 (shortest_path, n=15): empty answer
+- shortest_path/graphqa_test/00043 (shortest_path, n=12): no edge between 9 and 1
+- shortest_path/graphqa_test/00045 (shortest_path, n=9): empty answer
+- shortest_path/graphqa_test/00050 (shortest_path, n=5): empty answer

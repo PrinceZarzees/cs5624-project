@@ -1,0 +1,26 @@
+harness: a_think8k    model: qwen3-14b    split: graphqa_test
+problems: 300    errors: 0    duration: 1893.2s    tokens: 1923068
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     90.0%     89.0%
+graphqa_test reachability             100      12  100.0%    100.0%    100.0%
+graphqa_test shortest_path            100      12  100.0%     98.0%     98.0%
+graphqa_test ALL                      300      12  100.0%     96.0%     95.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     96.0%     95.7%
+
+First failures:
+- shortest_path/graphqa_test/00002 (shortest_path, n=9): gave a path where no path exists
+- shortest_path/graphqa_test/00034 (shortest_path, n=7): no edge between 0 and 2
+- cycle_detection/graphqa_test/00018 (cycle_detection, n=14): no edge between 0 and 1
+- cycle_detection/graphqa_test/00031 (cycle_detection, n=16): a cycle needs at least 3 nodes
+- cycle_detection/graphqa_test/00040 (cycle_detection, n=8): no edge between 0 and 1
+- cycle_detection/graphqa_test/00046 (cycle_detection, n=10): a cycle needs at least 3 nodes
+- cycle_detection/graphqa_test/00059 (cycle_detection, n=18): path repeats a node
+- cycle_detection/graphqa_test/00062 (cycle_detection, n=8): unknown node(s): ['u']
+- cycle_detection/graphqa_test/00064 (cycle_detection, n=12): unknown node(s): ['current']
+- cycle_detection/graphqa_test/00083 (cycle_detection, n=19): a cycle needs at least 3 nodes

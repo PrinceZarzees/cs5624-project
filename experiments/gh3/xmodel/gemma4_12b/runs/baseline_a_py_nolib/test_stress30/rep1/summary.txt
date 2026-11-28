@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 482.4s    tokens: 2177509
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000   93.3%     73.3%     63.3%
+test_stress30 cycle_detection           30    2000   96.7%     86.7%     70.0%
+test_stress30 diameter                  30    2000   93.3%      6.7%      3.3%
+test_stress30 max_clique                30    2000  100.0%     26.7%     23.3%
+test_stress30 reachability              30    2000   96.7%     93.3%     93.3%
+test_stress30 shortest_path             30    2000   96.7%     83.3%     83.3%
+test_stress30 ALL                      180    2000   96.1%     61.7%     56.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    96.1%     61.7%     56.1%
+
+First failures:
+- shortest_path/test_stress30/00002 (shortest_path, n=2000): unknown node(s): ['1400', '1100', '1510', '1000']
+- shortest_path/test_stress30/00015 (shortest_path, n=2000): unknown node(s): ['neighbor']
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): unknown node(s): ['1100', '1540']
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00026 (shortest_path, n=2000): empty answer
+- connected_components/test_stress30/00001 (connected_components, n=2000): unknown node(s): ['0']
+- connected_components/test_stress30/00002 (connected_components, n=2000): no prediction
+- connected_components/test_stress30/00003 (connected_components, n=2000): no prediction
+- connected_components/test_stress30/00006 (connected_components, n=2000): gave 0 components, graph has 7
+- connected_components/test_stress30/00008 (connected_components, n=2000): unknown node(s): ['100', '140', '151', '153', '154']

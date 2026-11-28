@@ -1,0 +1,16 @@
+[opt] skillopt start=experiments/gh3/harnesses/baselines/baseline_c_scale_nolib.json out=experiments/gh3/t3_optimize/opt/so_big6_val_s2 rounds=10 train/task=6 val/task=30 --train-split data/gh3/gh3_train_big --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+round  1/10: train 0.700 val 0.700 best 0.700 [ACCEPT] The failures were due to incomplete answers, incorrect paths, and unverified cliques. Addi
+round  2/10: train 0.700 val nan best 0.700 [reject] rejected proposal: too many rules (18 > 16)
+round  3/10: train 0.600 val 0.607 best 0.700 [reject] The failures indicate issues with cycle detection (repeating nodes, missing edges), diamet
+round  4/10: train 0.667 val 0.593 best 0.700 [reject] The failures were due to incorrect cycles, empty answers, and paths with zero distance. Th
+round  5/10: train 0.667 val 0.713 best 0.713 [ACCEPT] The failures were due to invalid cycles, incorrect diameter paths, and missing cycle detec
+round  6/10: train 0.667 val 0.633 best 0.713 [reject] The failures were due to empty answers, missing imports, and incorrect heuristics. The rev
+round  7/10: train 0.733 val nan best 0.713 [reject] rejected proposal: too many rules (19 > 16)
+round  8/10: train 0.800 val nan best 0.713 [reject] rejected proposal: too many rules (18 > 16)
+round  9/10: train 0.733 val 0.673 best 0.713 [reject] The failures occurred due to incorrect or incomplete answers, often due to not finding the
+round 10/10: train 0.700 val 0.707 best 0.713 [reject] The failures were due to incomplete algorithms and missing imports. The rules have been up
+
+best validation accuracy: 0.713
+initial validation accuracy: 0.660
+total tokens: 15472396
+best harness: experiments/gh3/t3_optimize/opt/so_big6_val_s2/best_harness.json

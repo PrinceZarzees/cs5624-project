@@ -1,0 +1,189 @@
+{
+  "harness": "t2_solvers",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_solvers",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Graph helper functions, already imported (tested, fast on 2000-node graphs); use them\n# instead of re-writing these algorithms. Pass `adj` first; they never modify it.\n# path = shortest_path(adj, s, t)  # fewest-edge path [s, ..., t]; [] if t is unreachable\n# reps = component_reps(adj)       # one node from every connected component\n# cyc = find_cycle(adj)            # one simple cycle [a, b, c, ...]; [] if there is none\n# dpath = diameter_path(adj)       # exact: shortest path between two farthest-apart nodes\n#                                  # (connected graphs; len(dpath) - 1 = diameter)\n# clique = max_clique(adj)         # exact maximum clique (branch and bound, 20 s cap)\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_solvers_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 solvers (upper-bound reference): baseline_a_py_nolib + full solvers for the 5 seen tasks (t2_solvers_v1)."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "gh3_dev_large",
+  "started_at": "2026-11-27T21:27:08.483911+00:00",
+  "finished_at": "2026-11-27T21:31:20.446431+00:00",
+  "duration_s": 251.96252167411149,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 20,
+  "overall": {
+    "split": "gh3_dev_large",
+    "task": "ALL",
+    "n": 20,
+    "parsed": 0.9,
+    "feasible": 0.8,
+    "accuracy": 0.8,
+    "mean_nodes": 764.15
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 4,
+      "mean_nodes": 746.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 4,
+      "mean_nodes": 729.75,
+      "parsed": 1.0,
+      "feasible": 0.75,
+      "accuracy": 0.75
+    },
+    {
+      "task": "diameter",
+      "n": 4,
+      "mean_nodes": 819.25,
+      "parsed": 0.5,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "max_clique",
+      "n": 4,
+      "mean_nodes": 789.75,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 4,
+      "mean_nodes": 736.0,
+      "parsed": 1.0,
+      "feasible": 0.75,
+      "accuracy": 0.75
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 20,
+      "mean_nodes": 764.15,
+      "parsed": 0.9,
+      "feasible": 0.8,
+      "accuracy": 0.8
+    }
+  ],
+  "tokens": {
+    "prompt": 266370,
+    "completion": 49671,
+    "total": 316041,
+    "mean_total_per_problem": 15802.05
+  },
+  "tool_calls": 79,
+  "mean_agent_duration_s": 111.88234466682188,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/gh3_dev_large/00003",
+      "task": "shortest_path",
+      "n_nodes": 720,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['3510', '3811']"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00003",
+      "task": "cycle_detection",
+      "n_nodes": 821,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['11', '12']"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00001",
+      "task": "diameter",
+      "n_nodes": 875,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00002",
+      "task": "diameter",
+      "n_nodes": 957,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_dev_large",
+      "task": "connected_components",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 746.0
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "cycle_detection",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 0.75,
+      "accuracy": 0.75,
+      "mean_nodes": 729.75
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "diameter",
+      "n": 4,
+      "parsed": 0.5,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 819.25
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "max_clique",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 789.75
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "shortest_path",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 0.75,
+      "accuracy": 0.75,
+      "mean_nodes": 736.0
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "ALL",
+      "n": 20,
+      "parsed": 0.9,
+      "feasible": 0.8,
+      "accuracy": 0.8,
+      "mean_nodes": 764.15
+    }
+  ]
+}

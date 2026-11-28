@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the correctness of your final answer before outputting it.",
+  "rules": [
+    "For cycle detection, use DFS and track parent nodes to detect back edges. A cycle must have at least 3 distinct nodes and return to the starting node.",
+    "For diameter, find the shortest path between all pairs of nodes and select the longest one. Use BFS for each node to compute distances efficiently.",
+    "For maximum clique, use a backtracking approach to explore subsets of nodes and verify all pairwise connections. Start with a node and recursively add connected nodes.",
+    "For connected components, use BFS or DFS to traverse the graph and collect nodes in each component. Mark visited nodes to avoid double-counting.",
+    "For shortest path, use BFS for unweighted graphs to find the shortest path in terms of edges. Track parent pointers to reconstruct the path.",
+    "Always verify that the final answer satisfies the problem's constraints (e.g., for cliques, all nodes must be connected to each other; for cycles, the path must return to the starting node)."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failure in the cycle detection task was due to the agent producing a 2-node cycle, which is not valid (a cycle must have at least 3 distinct nodes and return to the start). This rule now explicitly states the requirement for 3 distinct nodes and the return to the starting node. Other rules are updated for clarity and correctness without introducing unnecessary complexity."
+}

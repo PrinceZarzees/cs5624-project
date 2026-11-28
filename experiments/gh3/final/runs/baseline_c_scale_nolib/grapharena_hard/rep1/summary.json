@@ -1,0 +1,269 @@
+{
+  "harness": "baseline_c_scale_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_c_scale_nolib",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use `adj` and `edge_list` directly; never infer edges or distances from node ids.",
+      "Implement BFS, DFS or union-find yourself; NetworkX is not installed and imports fail.",
+      "For maximum clique, enumerate only on small graphs; on large graphs use a heuristic and verify pairwise adjacency.",
+      "Check feasibility before answering: path endpoints and edges, one representative per component, cycle closure, or clique pairwise adjacency.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, run BFS/DFS and return one node per component.",
+      "For diameter, run BFS from each node, find a farthest pair, and return a shortest path between them.",
+      "Always call print(...) on the value you need.",
+      "For maximum clique on small graphs, use branch and bound and verify the result.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary.",
+      "Do not mutate `adj` while iterating it; copy neighbour lists if needed."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "baseline_b_v2_py_nolib + the E16 scale components (answer_file, size_aware [generic rule only under nolib], never_empty, verify_helpers, context_guard).",
+    "context_guard": true,
+    "answer_file": true,
+    "size_aware": true,
+    "never_empty": true,
+    "verify_helpers": true
+  },
+  "model": "qwen3-14b",
+  "split": "grapharena_hard",
+  "started_at": "2026-11-26T00:00:47.793710+00:00",
+  "finished_at": "2026-11-26T00:02:08.612419+00:00",
+  "duration_s": 80.81871082866564,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_hard",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 1.0,
+    "accuracy": 0.92,
+    "mean_nodes": 25.435
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 19.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.84
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 31.57,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 25.435,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.92
+    }
+  ],
+  "tokens": {
+    "prompt": 555489,
+    "completion": 36758,
+    "total": 592247,
+    "mean_total_per_problem": 2961.235
+  },
+  "tool_calls": 252,
+  "mean_agent_duration_s": 10.823809533936437,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "connected_components/grapharena_hard/00004",
+      "task": "connected_components",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00006",
+      "task": "connected_components",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00014",
+      "task": "connected_components",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 7"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00025",
+      "task": "connected_components",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 11"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00040",
+      "task": "connected_components",
+      "n_nodes": 26,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 7"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00048",
+      "task": "connected_components",
+      "n_nodes": 21,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00049",
+      "task": "connected_components",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 11"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00058",
+      "task": "connected_components",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00063",
+      "task": "connected_components",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00066",
+      "task": "connected_components",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 15"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00073",
+      "task": "connected_components",
+      "n_nodes": 19,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00079",
+      "task": "connected_components",
+      "n_nodes": 25,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00084",
+      "task": "connected_components",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 14"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00090",
+      "task": "connected_components",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 9"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00092",
+      "task": "connected_components",
+      "n_nodes": 21,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 10"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00096",
+      "task": "connected_components",
+      "n_nodes": 26,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 9"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_hard",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.84,
+      "mean_nodes": 19.3
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 31.57
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.92,
+      "mean_nodes": 25.435
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 200,
+    "view_used": {
+      "summary": 200
+    },
+    "answer_source": {
+      "file": 1
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 0,
+    "prompt_tokens_est_max": 1558,
+    "prompt_tokens_est_mean": 1503.085
+  }
+}

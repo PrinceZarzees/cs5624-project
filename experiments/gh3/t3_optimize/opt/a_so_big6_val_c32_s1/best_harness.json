@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the correctness of your final answer before outputting it.",
+  "rules": [
+    "For cycle detection, use DFS and track parent nodes to detect back edges. A cycle must have at least 3 nodes and must not repeat any node in the list.",
+    "For maximum clique, use a backtracking approach to explore subsets of nodes, and always verify that all pairs of nodes are connected.",
+    "For connected components, use BFS or DFS to traverse the graph and collect exactly one representative node from each component.",
+    "For shortest path in unweighted graphs, use BFS to find the shortest path in terms of edges.",
+    "For diameter, compute all-pairs shortest paths using BFS for each node and find the longest shortest path.",
+    "Always validate the final answer to ensure it satisfies the problem's constraints, such as no repeated nodes in a cycle and all pairwise connections in a clique.",
+    "Avoid returning cycles that contain repeated nodes or fewer than three distinct nodes."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The edits address failure cases where the agent returned invalid cycles and small cliques instead of maximum ones. The rules now emphasize validation of constraints and avoidance of repetition in cycles. They preserve correctness and scalability for large graphs."
+}

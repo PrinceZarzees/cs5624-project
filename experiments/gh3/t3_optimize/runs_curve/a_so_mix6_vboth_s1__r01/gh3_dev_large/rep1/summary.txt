@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 129.5s    tokens: 207734
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%     90.0%     90.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809  100.0%     70.0%      0.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%    100.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%     92.0%     78.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     92.0%     78.0%
+
+First failures:
+- connected_components/gh3_dev_large/00008 (connected_components, n=609): two answer nodes are in the same component (e.g. 5866)
+- diameter/gh3_dev_large/00000 (diameter, n=563): distance 5, diameter is 18
+- diameter/gh3_dev_large/00001 (diameter, n=875): distance 7, diameter is 159
+- diameter/gh3_dev_large/00002 (diameter, n=957): distance 6, diameter is 279
+- diameter/gh3_dev_large/00003 (diameter, n=882): distance 8, diameter is 17
+- diameter/gh3_dev_large/00004 (diameter, n=994): no edge between 1107 and 2863
+- diameter/gh3_dev_large/00005 (diameter, n=952): unknown node(s): ['2', '3']
+- diameter/gh3_dev_large/00006 (diameter, n=601): no edge between 1517 and 5272
+- diameter/gh3_dev_large/00007 (diameter, n=862): distance 6, diameter is 8
+- diameter/gh3_dev_large/00008 (diameter, n=680): distance 5, diameter is 6

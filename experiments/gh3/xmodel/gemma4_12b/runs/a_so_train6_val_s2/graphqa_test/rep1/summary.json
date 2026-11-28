@@ -1,0 +1,212 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python, without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` to reason about the graph structure. When needed, implement BFS, DFS, union-find, or other algorithms manually. Always ensure your answer is a valid subset of the given nodes and adheres to the problem constraints. For cycle detection, return the actual cycle as a list of nodes, not a boolean. For maximum cliques, ensure the subset is fully connected and of maximum size. For diameter calculation, ensure the path returned is the shortest path between two nodes that are the farthest apart.",
+    "rules": [
+      "Implement BFS or DFS to find shortest paths or connected components.",
+      "For cycle detection, use DFS to track back edges and return the actual cycle as a list of nodes.",
+      "For maximum cliques, iteratively test subsets of nodes for mutual connectivity and ensure the subset is of maximum size.",
+      "Ensure all nodes in the answer are valid and exist in the `nodes` list.",
+      "Verify that the output format matches the task requirements exactly.",
+      "When finding cliques, check that all pairs of nodes in the subset are connected.",
+      "For connected components, use union-find or BFS/DFS to group nodes.",
+      "For graph diameter, find the longest shortest path between any two nodes and return the full path.",
+      "Avoid assuming node IDs or graph properties not explicitly provided.",
+      "Validate the correctness of your algorithm against the problem constraints.",
+      "Use the `adj` dictionary to check neighbor relationships efficiently.",
+      "Use the `edge_list` to verify direct connections between nodes.",
+      "Use the `params` dictionary to access task-specific inputs such as source or target nodes.",
+      "Ensure your code runs efficiently even on large graphs (100\u20132000 nodes).",
+      "For cycle detection, return an empty list if no cycle is found, not a boolean.",
+      "For maximum cliques, return the full list of nodes in the clique, not just one node."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failure in the max_clique task suggests that the agent may not be finding the maximum clique correctly. The rules already instruct to return the full list of nodes in the clique, so we focus on ensuring the algorithm is robust and efficient for larger graphs, without introducing new methods that could fail."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "graphqa_test",
+  "started_at": "2026-11-27T23:05:12.457777+00:00",
+  "finished_at": "2026-11-27T23:14:34.991462+00:00",
+  "duration_s": 562.5336881510448,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 300,
+  "overall": {
+    "split": "graphqa_test",
+    "task": "ALL",
+    "n": 300,
+    "parsed": 1.0,
+    "feasible": 0.97,
+    "accuracy": 0.97,
+    "mean_nodes": 12.21
+  },
+  "by_task": [
+    {
+      "task": "cycle_detection",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.91,
+      "accuracy": 0.91
+    },
+    {
+      "task": "reachability",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 300,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.97,
+      "accuracy": 0.97
+    }
+  ],
+  "tokens": {
+    "prompt": 1839622,
+    "completion": 301287,
+    "total": 2140909,
+    "mean_total_per_problem": 7136.363333333334
+  },
+  "tool_calls": 841,
+  "mean_agent_duration_s": 56.23656722416286,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/graphqa_test/00017",
+      "task": "cycle_detection",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 8 and 9"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00021",
+      "task": "cycle_detection",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2 and 3"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00031",
+      "task": "cycle_detection",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 3 and 4"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00037",
+      "task": "cycle_detection",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 2"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00068",
+      "task": "cycle_detection",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 0 and 1"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00070",
+      "task": "cycle_detection",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 0 and 1"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00072",
+      "task": "cycle_detection",
+      "n_nodes": 12,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 9 and 10"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00089",
+      "task": "cycle_detection",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 9"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00090",
+      "task": "cycle_detection",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge from the last node back to the first"
+    }
+  ],
+  "rows": [
+    {
+      "split": "graphqa_test",
+      "task": "cycle_detection",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.91,
+      "accuracy": 0.91,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "reachability",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "ALL",
+      "n": 300,
+      "parsed": 1.0,
+      "feasible": 0.97,
+      "accuracy": 0.97,
+      "mean_nodes": 12.21
+    }
+  ]
+}

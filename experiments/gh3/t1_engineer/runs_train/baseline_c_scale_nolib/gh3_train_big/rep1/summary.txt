@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: gh3_train_big
+problems: 150    errors: 0    duration: 145.3s    tokens: 1227480
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_train_big connected_components      30      27  100.0%    100.0%     70.0%
+gh3_train_big cycle_detection           30      30  100.0%     90.0%     86.7%
+gh3_train_big diameter                  30      26   46.7%     30.0%      0.0%
+gh3_train_big max_clique                30      24  100.0%     86.7%     70.0%
+gh3_train_big shortest_path             30      32  100.0%    100.0%    100.0%
+gh3_train_big ALL                      150      28   89.3%     81.3%     65.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       28    89.3%     81.3%     65.3%
+
+First failures:
+- connected_components/gh3_train_big/00000 (connected_components, n=38): gave 5 components, graph has 7
+- connected_components/gh3_train_big/00003 (connected_components, n=34): gave 5 components, graph has 8
+- connected_components/gh3_train_big/00006 (connected_components, n=40): gave 5 components, graph has 6
+- connected_components/gh3_train_big/00013 (connected_components, n=19): gave 5 components, graph has 6
+- connected_components/gh3_train_big/00018 (connected_components, n=36): gave 5 components, graph has 8
+- connected_components/gh3_train_big/00019 (connected_components, n=32): gave 5 components, graph has 9
+- connected_components/gh3_train_big/00022 (connected_components, n=34): gave 5 components, graph has 8
+- connected_components/gh3_train_big/00025 (connected_components, n=48): gave 1 components, graph has 6
+- connected_components/gh3_train_big/00029 (connected_components, n=35): gave 5 components, graph has 7
+- cycle_detection/gh3_train_big/00002 (cycle_detection, n=30): no edge from the last node back to the first

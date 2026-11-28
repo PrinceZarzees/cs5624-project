@@ -1,0 +1,26 @@
+harness: t1_s3    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 304.1s    tokens: 1795408
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746  100.0%    100.0%    100.0%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%     76.7%     76.7%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760  100.0%     96.1%     96.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     96.1%     96.1%
+
+First failures:
+- reachability/test_large30/00001 (reachability, n=707): empty answer
+- reachability/test_large30/00005 (reachability, n=970): empty answer
+- reachability/test_large30/00011 (reachability, n=701): empty answer
+- reachability/test_large30/00012 (reachability, n=682): empty answer
+- reachability/test_large30/00020 (reachability, n=531): empty answer
+- reachability/test_large30/00022 (reachability, n=713): empty answer
+- reachability/test_large30/00025 (reachability, n=597): empty answer

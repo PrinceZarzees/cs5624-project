@@ -1,0 +1,28 @@
+harness: a_view_edges50    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 289.7s    tokens: 210458
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     60.0%     60.0%
+val_medium   diameter                  20     210   95.0%     95.0%     95.0%
+val_medium   max_clique                20     176  100.0%     50.0%     45.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193   99.0%     81.0%     80.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    99.0%     81.0%     80.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): no edge between 734 and 320
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): no edge between 1495 and 1535
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): no edge between 1279 and 1576
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): no edge between 370 and 1090
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): no edge between 844 and 913
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): no edge between 1764 and 537
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): no edge between 893 and 467
+- cycle_detection/val_medium/00018 (cycle_detection, n=136): no edge between 101 and 869
+- diameter/val_medium/00017 (diameter, n=295): no prediction
+- max_clique/val_medium/00001 (max_clique, n=107): empty answer

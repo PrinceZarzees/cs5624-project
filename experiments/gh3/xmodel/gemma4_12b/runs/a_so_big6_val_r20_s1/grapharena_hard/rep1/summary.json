@@ -1,0 +1,321 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python. You may use the standard library only; NetworkX is not installed. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For cycle detection, use DFS to track visited nodes and recursion stack. A cycle exists if a node is revisited during the current DFS traversal.",
+      "For diameter calculation, compute shortest paths between all pairs of nodes using BFS. The diameter is the longest shortest path.",
+      "For maximum clique detection, use a brute-force approach to test subsets of nodes and verify if all pairs are connected.",
+      "Ensure that the answer format matches the task requirements precisely, including the structure and content of the output.",
+      "Validate that the nodes in your answer are valid and exist in the graph.",
+      "For connected components, use BFS or DFS to explore each component and collect one representative node from each.",
+      "Avoid using any graph libraries; implement algorithms manually using the given `adj`, `edge_list`, `nodes`, and `params`.",
+      "When reporting a cycle, ensure it contains at least three nodes and that the edges between consecutive nodes exist.",
+      "When reporting a path, ensure it is a valid shortest path between the two nodes with the largest distance.",
+      "When reporting a clique, ensure that every pair of nodes in the list is connected by an edge.",
+      "For tasks with expected lists, ensure that the output list is non-empty and contains only valid node identifiers.",
+      "Do not assume the graph is connected unless explicitly stated in the task.",
+      "For large graphs, use efficient implementations of algorithms to avoid timeouts or memory issues.",
+      "Verify your answer using the provided `adj` structure to ensure correctness."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were primarily due to incorrect answers that did not meet the problem requirements (e.g., cycles with fewer than 3 nodes, invalid cliques, or incorrect paths). The rules now explicitly guide the agent to implement correct algorithms, validate outputs, and adhere to the expected format."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_hard",
+  "started_at": "2026-11-27T22:31:16.146115+00:00",
+  "finished_at": "2026-11-27T22:38:44.148236+00:00",
+  "duration_s": 448.0021237260662,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_hard",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.86,
+    "accuracy": 0.86,
+    "mean_nodes": 25.435
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 19.3,
+      "parsed": 1.0,
+      "feasible": 0.93,
+      "accuracy": 0.93
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 31.57,
+      "parsed": 1.0,
+      "feasible": 0.79,
+      "accuracy": 0.79
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 25.435,
+      "parsed": 1.0,
+      "feasible": 0.86,
+      "accuracy": 0.86
+    }
+  ],
+  "tokens": {
+    "prompt": 1836849,
+    "completion": 345630,
+    "total": 2182479,
+    "mean_total_per_problem": 10912.395
+  },
+  "tool_calls": 723,
+  "mean_agent_duration_s": 58.33554702685797,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_hard/00000",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Mehrdad A veste']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00002",
+      "task": "shortest_path",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Senate ( Netherlands)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00003",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Jocelyn Roux and Mart\u00edn Prest"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00010",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1963 Australian Grand Prix']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00019",
+      "task": "shortest_path",
+      "n_nodes": 50,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Montenegro']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00024",
+      "task": "shortest_path",
+      "n_nodes": 24,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Amas de Casa Desesperadas ( Argentine TV series)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00027",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Danny Brocklehurst and Drama (genre)"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00029",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Municipality of Utrecht']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00035",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Arizona Cardinals']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00036",
+      "task": "shortest_path",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Drops of Jupiter ( Tell Me)', 'The Great Gatsby']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00045",
+      "task": "shortest_path",
+      "n_nodes": 27,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Ganjabad']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00048",
+      "task": "shortest_path",
+      "n_nodes": 38,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Liam \u00d3 Briain', 'Aoife \u00d3 S\u00e9irbh\u00eds']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00057",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['University of Delaware']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00060",
+      "task": "shortest_path",
+      "n_nodes": 28,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): [\"That's the Way Love Goes ( Janet Jackson song)\"]"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00065",
+      "task": "shortest_path",
+      "n_nodes": 45,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Today ( Australian TV program)', 'Survivor']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00071",
+      "task": "shortest_path",
+      "n_nodes": 47,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Heliaster litoralis']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00075",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['David Winters ( choreographer)']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00076",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Loch Ness Monster']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00082",
+      "task": "shortest_path",
+      "n_nodes": 27,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Rusatai-ye Anqalab']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00086",
+      "task": "shortest_path",
+      "n_nodes": 20,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Fish']"
+    },
+    {
+      "id": "shortest_path/grapharena_hard/00098",
+      "task": "shortest_path",
+      "n_nodes": 26,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Scolopendra']"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00000",
+      "task": "connected_components",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '5', '9']"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00013",
+      "task": "connected_components",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00018",
+      "task": "connected_components",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '4', '7', '9', '11']"
+    },
+    {
+      "id": "connected_components/grapharena_hard/00027",
+      "task": "connected_components",
+      "n_nodes": 27,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '11', '20']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_hard",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.93,
+      "accuracy": 0.93,
+      "mean_nodes": 19.3
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.79,
+      "accuracy": 0.79,
+      "mean_nodes": 31.57
+    },
+    {
+      "split": "grapharena_hard",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.86,
+      "accuracy": 0.86,
+      "mean_nodes": 25.435
+    }
+  ]
+}

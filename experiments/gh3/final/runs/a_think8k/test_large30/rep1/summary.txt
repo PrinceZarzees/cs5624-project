@@ -1,0 +1,29 @@
+harness: a_think8k    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 1369.0s    tokens: 1317532
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%     96.7%     96.7%
+test_large30 cycle_detection           30     812  100.0%     93.3%     90.0%
+test_large30 diameter                  30     746  100.0%    100.0%     83.3%
+test_large30 max_clique                30     746  100.0%     80.0%     50.0%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760  100.0%     95.0%     86.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     95.0%     86.7%
+
+First failures:
+- connected_components/test_large30/00005 (connected_components, n=838): unknown node(s): ['A', 'B', 'C', 'D']
+- cycle_detection/test_large30/00005 (cycle_detection, n=652): no edge from the last node back to the first
+- cycle_detection/test_large30/00013 (cycle_detection, n=890): unknown node(s): ['102', '103']
+- cycle_detection/test_large30/00026 (cycle_detection, n=696): said no cycle, but the graph has one
+- diameter/test_large30/00003 (diameter, n=976): distance 120, diameter is 121
+- diameter/test_large30/00005 (diameter, n=618): distance 10, diameter is 11
+- diameter/test_large30/00013 (diameter, n=989): distance 98, diameter is 101
+- diameter/test_large30/00020 (diameter, n=977): distance 98, diameter is 99
+- diameter/test_large30/00027 (diameter, n=643): distance 106, diameter is 107
+- max_clique/test_large30/00000 (max_clique, n=630): clique of size 3, maximum is 9

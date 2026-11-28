@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 384.7s    tokens: 453417
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%    100.0%    100.0%
+val_medium   diameter                  20     210  100.0%     85.0%     35.0%
+val_medium   max_clique                20     176  100.0%     95.0%     85.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193  100.0%     96.0%     84.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193   100.0%     96.0%     84.0%
+
+First failures:
+- diameter/val_medium/00000 (diameter, n=122): distance 15, diameter is 35
+- diameter/val_medium/00001 (diameter, n=164): distance 5, diameter is 7
+- diameter/val_medium/00003 (diameter, n=103): empty answer
+- diameter/val_medium/00006 (diameter, n=219): distance 0, diameter is 9
+- diameter/val_medium/00008 (diameter, n=166): distance 1, diameter is 11
+- diameter/val_medium/00009 (diameter, n=279): distance 16, diameter is 30
+- diameter/val_medium/00011 (diameter, n=146): no edge between 1024 and 1126
+- diameter/val_medium/00012 (diameter, n=243): distance 9, diameter is 11
+- diameter/val_medium/00013 (diameter, n=276): distance 2, diameter is 12
+- diameter/val_medium/00016 (diameter, n=214): distance 0, diameter is 6

@@ -1,0 +1,27 @@
+harness: t1_g1b    model: qwen3-14b    split: gh3_unseen_np_medium
+problems: 60    errors: 0    duration: 781.5s    tokens: 1038097
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79  100.0%    100.0%    100.0%
+gh3_unseen_np_medium max_independent_set       20      82   10.0%      5.0%      0.0%
+gh3_unseen_np_medium min_vertex_cover          20      76  100.0%     85.0%      5.0%
+gh3_unseen_np_medium ALL                       60      79   70.0%     63.3%     35.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78    70.7%     63.8%     34.5%
+100-300        2      100    50.0%     50.0%     50.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): no prediction
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): no prediction
+- max_independent_set/gh3_unseen_np_medium/00002 (max_independent_set, n=80): no prediction
+- max_independent_set/gh3_unseen_np_medium/00003 (max_independent_set, n=65): no prediction
+- max_independent_set/gh3_unseen_np_medium/00004 (max_independent_set, n=64): no prediction
+- max_independent_set/gh3_unseen_np_medium/00005 (max_independent_set, n=77): no prediction
+- max_independent_set/gh3_unseen_np_medium/00006 (max_independent_set, n=65): no prediction
+- max_independent_set/gh3_unseen_np_medium/00007 (max_independent_set, n=71): no prediction
+- max_independent_set/gh3_unseen_np_medium/00008 (max_independent_set, n=89): no prediction
+- max_independent_set/gh3_unseen_np_medium/00009 (max_independent_set, n=75): no prediction

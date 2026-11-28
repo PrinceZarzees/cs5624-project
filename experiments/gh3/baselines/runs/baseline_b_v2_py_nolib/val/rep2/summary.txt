@@ -1,0 +1,28 @@
+harness: baseline_b_v2_py_nolib    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 149.3s    tokens: 452584
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     76.7%     76.7%
+val          diameter                  30      26  100.0%     73.3%     30.0%
+val          max_clique                30      29  100.0%    100.0%     70.0%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     90.0%     75.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     90.0%     75.3%
+
+First failures:
+- cycle_detection/val/00000 (cycle_detection, n=29): path repeats a node
+- cycle_detection/val/00004 (cycle_detection, n=32): path repeats a node
+- cycle_detection/val/00013 (cycle_detection, n=4): unknown node(s): ['node1', 'node2', 'node3']
+- cycle_detection/val/00015 (cycle_detection, n=38): path repeats a node
+- cycle_detection/val/00016 (cycle_detection, n=10): path repeats a node
+- cycle_detection/val/00021 (cycle_detection, n=31): path repeats a node
+- cycle_detection/val/00025 (cycle_detection, n=40): path repeats a node
+- diameter/val/00000 (diameter, n=4): distance 0, diameter is 2
+- diameter/val/00001 (diameter, n=47): unknown node(s): ['None']
+- diameter/val/00003 (diameter, n=26): distance 0, diameter is 5

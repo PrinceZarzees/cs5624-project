@@ -1,0 +1,29 @@
+harness: t1_s3    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 2031.3s    tokens: 8439044
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000   93.3%     16.7%      6.7%
+test_stress30 diameter                  30    2000  100.0%     93.3%     73.3%
+test_stress30 max_clique                30    2000   96.7%     16.7%     16.7%
+test_stress30 reachability              30    2000  100.0%     76.7%     76.7%
+test_stress30 shortest_path             30    2000  100.0%     90.0%     90.0%
+test_stress30 ALL                      180    2000   98.3%     65.6%     60.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    98.3%     65.6%     60.6%
+
+First failures:
+- shortest_path/test_stress30/00013 (shortest_path, n=2000): no edge between 13877 and 10002
+- shortest_path/test_stress30/00014 (shortest_path, n=2000): unknown node(s): ['v']
+- shortest_path/test_stress30/00017 (shortest_path, n=2000): path does not start/end at the given nodes
+- cycle_detection/test_stress30/00000 (cycle_detection, n=2000): unknown node(s): ['curr']
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): unknown node(s): ['u']
+- cycle_detection/test_stress30/00002 (cycle_detection, n=2000): unknown node(s): ['u']
+- cycle_detection/test_stress30/00003 (cycle_detection, n=2000): no prediction
+- cycle_detection/test_stress30/00004 (cycle_detection, n=2000): unknown node(s): ['u']
+- cycle_detection/test_stress30/00005 (cycle_detection, n=2000): unknown node(s): ['u']
+- cycle_detection/test_stress30/00006 (cycle_detection, n=2000): unknown node(s): ['v']

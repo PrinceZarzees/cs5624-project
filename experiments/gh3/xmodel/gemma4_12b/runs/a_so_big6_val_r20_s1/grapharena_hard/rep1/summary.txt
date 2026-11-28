@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: grapharena_hard
+problems: 200    errors: 0    duration: 448.0s    tokens: 2182479
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     100      19  100.0%     93.0%     93.0%
+grapharena_hard shortest_path            100      32  100.0%     79.0%     79.0%
+grapharena_hard ALL                      200      25  100.0%     86.0%     86.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       25   100.0%     86.0%     86.0%
+
+First failures:
+- shortest_path/grapharena_hard/00000 (shortest_path, n=31): unknown node(s): ['Mehrdad A veste']
+- shortest_path/grapharena_hard/00002 (shortest_path, n=37): unknown node(s): ['Senate ( Netherlands)']
+- shortest_path/grapharena_hard/00003 (shortest_path, n=43): no edge between Jocelyn Roux and Martín Prest
+- shortest_path/grapharena_hard/00010 (shortest_path, n=20): unknown node(s): ['1963 Australian Grand Prix']
+- shortest_path/grapharena_hard/00019 (shortest_path, n=50): unknown node(s): ['Montenegro']
+- shortest_path/grapharena_hard/00024 (shortest_path, n=24): unknown node(s): ['Amas de Casa Desesperadas ( Argentine TV series)']
+- shortest_path/grapharena_hard/00027 (shortest_path, n=20): no edge between Danny Brocklehurst and Drama (genre)
+- shortest_path/grapharena_hard/00029 (shortest_path, n=22): unknown node(s): ['Municipality of Utrecht']
+- shortest_path/grapharena_hard/00035 (shortest_path, n=22): unknown node(s): ['Arizona Cardinals']
+- shortest_path/grapharena_hard/00036 (shortest_path, n=31): unknown node(s): ['Drops of Jupiter ( Tell Me)', 'The Great Gatsby']

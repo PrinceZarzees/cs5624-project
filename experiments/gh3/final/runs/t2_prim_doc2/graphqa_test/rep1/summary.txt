@@ -1,0 +1,26 @@
+harness: t2_prim_doc2    model: qwen3-14b    split: graphqa_test
+problems: 300    errors: 0    duration: 99.6s    tokens: 760761
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     70.0%     70.0%
+graphqa_test reachability             100      12  100.0%    100.0%    100.0%
+graphqa_test shortest_path            100      12  100.0%    100.0%    100.0%
+graphqa_test ALL                      300      12  100.0%     90.0%     90.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     90.0%     90.0%
+
+First failures:
+- cycle_detection/graphqa_test/00003 (cycle_detection, n=11): no edge between 0 and 1
+- cycle_detection/graphqa_test/00006 (cycle_detection, n=19): unknown node(s): ['True']
+- cycle_detection/graphqa_test/00007 (cycle_detection, n=8): no edge between 3 and 4
+- cycle_detection/graphqa_test/00008 (cycle_detection, n=18): no edge between 2 and 3
+- cycle_detection/graphqa_test/00012 (cycle_detection, n=12): no edge between 3 and 4
+- cycle_detection/graphqa_test/00018 (cycle_detection, n=14): no edge between 0 and 1
+- cycle_detection/graphqa_test/00019 (cycle_detection, n=19): no edge between 1 and 2
+- cycle_detection/graphqa_test/00023 (cycle_detection, n=16): path repeats a node
+- cycle_detection/graphqa_test/00024 (cycle_detection, n=10): no edge between 4 and 5
+- cycle_detection/graphqa_test/00025 (cycle_detection, n=7): no edge between 1 and 2

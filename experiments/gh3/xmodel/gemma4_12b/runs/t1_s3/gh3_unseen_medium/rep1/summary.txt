@@ -1,0 +1,30 @@
+harness: t1_s3    model: gemma-4-12b-it    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 289.5s    tokens: 2022570
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%     95.0%     95.0%
+gh3_unseen_medium disconnected_nodes        20     200  100.0%     95.0%      0.0%
+gh3_unseen_medium edge_count                20     194   95.0%     95.0%     95.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%    100.0%
+gh3_unseen_medium reachability              20     198  100.0%     70.0%     70.0%
+gh3_unseen_medium triangle_counting         20     216   75.0%     75.0%     75.0%
+gh3_unseen_medium ALL                      140     205   95.7%     90.0%     76.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205    95.7%     90.0%     76.4%
+
+First failures:
+- reachability/gh3_unseen_medium/00000 (reachability, n=293): unknown node(s): ['10']
+- reachability/gh3_unseen_medium/00011 (reachability, n=218): empty answer
+- reachability/gh3_unseen_medium/00012 (reachability, n=150): empty answer
+- reachability/gh3_unseen_medium/00013 (reachability, n=246): empty answer
+- reachability/gh3_unseen_medium/00014 (reachability, n=290): empty answer
+- reachability/gh3_unseen_medium/00015 (reachability, n=108): empty answer
+- common_neighbors/gh3_unseen_medium/00002 (common_neighbors, n=190): unknown node(s): ['103', '148']
+- triangle_counting/gh3_unseen_medium/00002 (triangle_counting, n=193): could not parse number answer
+- triangle_counting/gh3_unseen_medium/00004 (triangle_counting, n=102): could not parse number answer
+- triangle_counting/gh3_unseen_medium/00009 (triangle_counting, n=272): could not parse number answer

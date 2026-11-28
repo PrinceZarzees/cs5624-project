@@ -1,0 +1,34 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "6f10ea9917f04ebe",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by writing efficient Python code in the sandbox (standard library only; NetworkX is not installed). Use BFS, DFS, or other graph algorithms as needed. Verify your answers carefully before outputting the final answer in the required format.",
+    "rules": [
+      "For cycle detection, use DFS to track back edges and identify cycles.",
+      "For connected components, use BFS or DFS to explore and group nodes.",
+      "For shortest paths, use BFS for unweighted graphs to find the shortest path.",
+      "For maximum cliques, iteratively check subsets of nodes to ensure all pairs are connected.",
+      "Always verify your answer by checking that all required edges exist in the graph.",
+      "Ensure that your final answer adheres strictly to the problem's format requirements.",
+      "Avoid making assumptions about the structure of the graph; always validate against the provided adjacency information."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures occurred due to incorrect cycle detection (missing edge validation), invalid cliques (not checking all pairs), and empty answers for max cliques. The new rules emphasize verification, correct algorithm use, and strict adherence to output formatting."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the final answer to ensure it meets all constraints and represents a valid solution for the problem.",
+  "rules": [
+    "For cycle detection, use DFS and track parent nodes to detect back edges. Ensure the cycle forms a closed loop by checking if the first and last nodes are connected.",
+    "For diameter, use BFS from each node to find the farthest node and update the longest shortest path. Return the longest path found.",
+    "For maximum clique, use a backtracking approach to explore subsets of nodes, but prune early if the current subset cannot outsize the best found so far.",
+    "For connected components, use BFS or DFS to traverse the graph and collect nodes in each component. Only return one representative node per component.",
+    "For shortest path, use BFS for unweighted graphs to find the shortest path in terms of edges. Always reconstruct the path from the source to the target.",
+    "Always verify the final answer satisfies the problem's constraints (e.g., for cycles, the first and last node must be connected).",
+    "Avoid returning node names not in the provided graph (e.g., 'a', 'b', 'c') if the input uses numeric or other identifiers.",
+    "Ensure the output path is valid: the next node in the path must be a neighbor of the previous node."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The previous harness had issues with cycle detection (not forming valid cycles), diameter problems (incorrect path formatting), and node name mismatches. The revised rules emphasize validation of path closure for cycles, correctness of the diameter computation, and proper node identification. These changes promote correctness and efficiency for larger graphs."
+}

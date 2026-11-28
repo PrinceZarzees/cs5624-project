@@ -1,0 +1,164 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by implementing graph algorithms directly in Python, without using any graph libraries. Use the provided `adj`, `edge_list`, `nodes`, and `params` to reason about the graph structure. When needed, implement BFS, DFS, union-find, or other algorithms manually. Always ensure your answer is a valid subset of the given nodes and adheres to the problem constraints. For cycle detection, return the actual cycle as a list of nodes, not a boolean. For maximum cliques, ensure the subset is fully connected and of maximum size. For diameter calculation, ensure the path returned is the shortest path between two nodes that are the farthest apart.",
+    "rules": [
+      "Implement BFS or DFS to find shortest paths or connected components.",
+      "For cycle detection, use DFS to track back edges and return the actual cycle as a list of nodes.",
+      "For maximum cliques, iteratively test subsets of nodes for mutual connectivity and ensure the subset is of maximum size.",
+      "Ensure all nodes in the answer are valid and exist in the `nodes` list.",
+      "Verify that the output format matches the task requirements exactly.",
+      "When finding cliques, check that all pairs of nodes in the subset are connected.",
+      "For connected components, use union-find or BFS/DFS to group nodes.",
+      "For graph diameter, find the longest shortest path between any two nodes and return the full path.",
+      "Avoid assuming node IDs or graph properties not explicitly provided.",
+      "Validate the correctness of your algorithm against the problem constraints.",
+      "Use the `adj` dictionary to check neighbor relationships efficiently.",
+      "Use the `edge_list` to verify direct connections between nodes.",
+      "Use the `params` dictionary to access task-specific inputs such as source or target nodes.",
+      "Ensure your code runs efficiently even on large graphs (100\u20132000 nodes).",
+      "For cycle detection, return an empty list if no cycle is found, not a boolean.",
+      "For maximum cliques, return the full list of nodes in the clique, not just one node."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failure in the max_clique task suggests that the agent may not be finding the maximum clique correctly. The rules already instruct to return the full list of nodes in the clique, so we focus on ensuring the algorithm is robust and efficient for larger graphs, without introducing new methods that could fail."
+  },
+  "model": "qwen3-14b",
+  "split": "graphqa_test",
+  "started_at": "2026-11-26T00:24:05.950344+00:00",
+  "finished_at": "2026-11-26T00:26:37.820031+00:00",
+  "duration_s": 151.86968801170588,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 300,
+  "overall": {
+    "split": "graphqa_test",
+    "task": "ALL",
+    "n": 300,
+    "parsed": 1.0,
+    "feasible": 0.9966666666666667,
+    "accuracy": 0.99,
+    "mean_nodes": 12.21
+  },
+  "by_task": [
+    {
+      "task": "cycle_detection",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.99,
+      "accuracy": 0.97
+    },
+    {
+      "task": "reachability",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 300,
+      "mean_nodes": 12.21,
+      "parsed": 1.0,
+      "feasible": 0.9966666666666667,
+      "accuracy": 0.99
+    }
+  ],
+  "tokens": {
+    "prompt": 1241500,
+    "completion": 133119,
+    "total": 1374619,
+    "mean_total_per_problem": 4582.0633333333335
+  },
+  "tool_calls": 643,
+  "mean_agent_duration_s": 14.799548879936337,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/graphqa_test/00022",
+      "task": "cycle_detection",
+      "n_nodes": 14,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00028",
+      "task": "cycle_detection",
+      "n_nodes": 19,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/graphqa_test/00069",
+      "task": "cycle_detection",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    }
+  ],
+  "rows": [
+    {
+      "split": "graphqa_test",
+      "task": "cycle_detection",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.99,
+      "accuracy": 0.97,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "reachability",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 12.21
+    },
+    {
+      "split": "graphqa_test",
+      "task": "ALL",
+      "n": 300,
+      "parsed": 1.0,
+      "feasible": 0.9966666666666667,
+      "accuracy": 0.99,
+      "mean_nodes": 12.21
+    }
+  ]
+}

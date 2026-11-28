@@ -1,0 +1,28 @@
+harness: a_nolib_hint    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 318.8s    tokens: 343226
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     55.0%     55.0%
+val_medium   diameter                  20     210   95.0%     80.0%     80.0%
+val_medium   max_clique                20     176  100.0%     70.0%     25.0%
+val_medium   shortest_path             20     196  100.0%    100.0%    100.0%
+val_medium   ALL                      100     193   99.0%     81.0%     72.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    99.0%     81.0%     72.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): unknown node(s): ['1', '2']
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): unknown node(s): ['1', '2', '3']
+- cycle_detection/val_medium/00003 (cycle_detection, n=246): path repeats a node
+- cycle_detection/val_medium/00011 (cycle_detection, n=175): no edge between 370 and 1027
+- cycle_detection/val_medium/00012 (cycle_detection, n=169): no edge between 913 and 844
+- cycle_detection/val_medium/00013 (cycle_detection, n=186): no edge between 142 and 1002
+- cycle_detection/val_medium/00015 (cycle_detection, n=182): no edge between 1764 and 1014
+- cycle_detection/val_medium/00016 (cycle_detection, n=254): no edge from the last node back to the first
+- cycle_detection/val_medium/00018 (cycle_detection, n=136): unknown node(s): ['2', '3']
+- diameter/val_medium/00006 (diameter, n=219): no edge between 5 and 982

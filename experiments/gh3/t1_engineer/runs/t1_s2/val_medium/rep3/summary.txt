@@ -1,0 +1,28 @@
+harness: t1_s2    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 556.0s    tokens: 2167488
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     95.0%     55.0%
+val_medium   diameter                  20     210   40.0%     40.0%     40.0%
+val_medium   max_clique                20     176  100.0%    100.0%    100.0%
+val_medium   shortest_path             20     196    0.0%      0.0%      0.0%
+val_medium   ALL                      100     193   68.0%     67.0%     59.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    68.0%     67.0%     59.0%
+
+First failures:
+- shortest_path/val_medium/00000 (shortest_path, n=126): no prediction
+- shortest_path/val_medium/00001 (shortest_path, n=256): no prediction
+- shortest_path/val_medium/00002 (shortest_path, n=104): no prediction
+- shortest_path/val_medium/00003 (shortest_path, n=209): no prediction
+- shortest_path/val_medium/00004 (shortest_path, n=266): no prediction
+- shortest_path/val_medium/00005 (shortest_path, n=171): no prediction
+- shortest_path/val_medium/00006 (shortest_path, n=230): no prediction
+- shortest_path/val_medium/00007 (shortest_path, n=124): no prediction
+- shortest_path/val_medium/00008 (shortest_path, n=279): no prediction
+- shortest_path/val_medium/00009 (shortest_path, n=148): no prediction

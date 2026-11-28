@@ -1,0 +1,28 @@
+harness: a_size_aware    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 300.6s    tokens: 272075
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     60.0%     50.0%
+gh3_dev_large diameter                  10     809   80.0%     50.0%     10.0%
+gh3_dev_large max_clique                10     693  100.0%     90.0%     20.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   96.0%     80.0%     56.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    96.0%     80.0%     56.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): unknown node(s): ['True']
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): unknown node(s): ['True']
+- cycle_detection/gh3_dev_large/00002 (cycle_detection, n=702): unknown node(s): ['1', '2', '3']
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): said no cycle, but the graph has one
+- diameter/gh3_dev_large/00001 (diameter, n=875): no prediction
+- diameter/gh3_dev_large/00002 (diameter, n=957): unknown node(s): ['123', '456', '789']
+- diameter/gh3_dev_large/00003 (diameter, n=882): distance 10, diameter is 17
+- diameter/gh3_dev_large/00004 (diameter, n=994): distance 14, diameter is 21
+- diameter/gh3_dev_large/00005 (diameter, n=952): unknown node(s): ['a', 'b', 'c', 'd', 'e']

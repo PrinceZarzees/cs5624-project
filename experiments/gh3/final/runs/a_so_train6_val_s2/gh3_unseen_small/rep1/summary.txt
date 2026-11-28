@@ -1,0 +1,33 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: qwen3-14b    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 190.7s    tokens: 469896
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%    100.0%    100.0%
+gh3_unseen_small disconnected_nodes        20      25  100.0%    100.0%     50.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%    100.0%
+gh3_unseen_small hamiltonian_path          20      26  100.0%    100.0%     95.0%
+gh3_unseen_small max_independent_set       16      28  100.0%    100.0%     62.5%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     70.0%     30.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%    100.0%
+gh3_unseen_small reachability              20      23  100.0%    100.0%    100.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%    100.0%
+gh3_unseen_small ALL                      189      28  100.0%     96.8%     83.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28   100.0%     96.8%     83.6%
+
+First failures:
+- disconnected_nodes/gh3_unseen_small/00001 (disconnected_nodes, n=40): gave 0 nodes, expected 32
+- disconnected_nodes/gh3_unseen_small/00002 (disconnected_nodes, n=39): gave 0 nodes, expected 31
+- disconnected_nodes/gh3_unseen_small/00003 (disconnected_nodes, n=43): gave 0 nodes, expected 39
+- disconnected_nodes/gh3_unseen_small/00007 (disconnected_nodes, n=18): gave 1 nodes, expected 16
+- disconnected_nodes/gh3_unseen_small/00008 (disconnected_nodes, n=12): gave 0 nodes, expected 10
+- disconnected_nodes/gh3_unseen_small/00010 (disconnected_nodes, n=13): gave 0 nodes, expected 9
+- disconnected_nodes/gh3_unseen_small/00011 (disconnected_nodes, n=9): gave 1 nodes, expected 7
+- disconnected_nodes/gh3_unseen_small/00012 (disconnected_nodes, n=14): gave 0 nodes, expected 9
+- disconnected_nodes/gh3_unseen_small/00013 (disconnected_nodes, n=48): gave 0 nodes, expected 44
+- disconnected_nodes/gh3_unseen_small/00018 (disconnected_nodes, n=19): gave 0 nodes, expected 16

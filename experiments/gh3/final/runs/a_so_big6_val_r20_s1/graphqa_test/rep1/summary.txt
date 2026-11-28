@@ -1,0 +1,26 @@
+harness: baseline_a_py_nolib-candidate    model: qwen3-14b    split: graphqa_test
+problems: 300    errors: 0    duration: 242.9s    tokens: 784810
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     82.0%     82.0%
+graphqa_test reachability             100      12  100.0%    100.0%    100.0%
+graphqa_test shortest_path            100      12  100.0%    100.0%    100.0%
+graphqa_test ALL                      300      12  100.0%     94.0%     94.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     94.0%     94.0%
+
+First failures:
+- cycle_detection/graphqa_test/00001 (cycle_detection, n=10): no edge between 1 and 2
+- cycle_detection/graphqa_test/00005 (cycle_detection, n=17): no edge between 2 and 3
+- cycle_detection/graphqa_test/00006 (cycle_detection, n=19): no edge between 1 and 2
+- cycle_detection/graphqa_test/00013 (cycle_detection, n=17): no edge between 1 and 2
+- cycle_detection/graphqa_test/00018 (cycle_detection, n=14): no edge between 2 and 3
+- cycle_detection/graphqa_test/00020 (cycle_detection, n=14): no edge between 1 and 2
+- cycle_detection/graphqa_test/00031 (cycle_detection, n=16): no edge between 1 and 2
+- cycle_detection/graphqa_test/00032 (cycle_detection, n=14): no edge between 1 and 2
+- cycle_detection/graphqa_test/00037 (cycle_detection, n=18): no edge between 1 and 2
+- cycle_detection/graphqa_test/00042 (cycle_detection, n=16): no edge between 1 and 2

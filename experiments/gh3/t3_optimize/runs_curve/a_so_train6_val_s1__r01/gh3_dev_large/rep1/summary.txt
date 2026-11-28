@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 150.7s    tokens: 258312
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     10.0%     10.0%
+gh3_dev_large diameter                  10     809  100.0%     70.0%     60.0%
+gh3_dev_large max_clique                10     693  100.0%     90.0%     70.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%     74.0%     68.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     74.0%     68.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00002 (cycle_detection, n=702): no edge between 6761 and 1008
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00006 (cycle_detection, n=542): no edge between 282 and 4310
+- cycle_detection/gh3_dev_large/00007 (cycle_detection, n=720): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00008 (cycle_detection, n=677): a cycle needs at least 3 nodes
+- cycle_detection/gh3_dev_large/00009 (cycle_detection, n=645): a cycle needs at least 3 nodes
+- diameter/gh3_dev_large/00001 (diameter, n=875): no edge between 6344 and 6683

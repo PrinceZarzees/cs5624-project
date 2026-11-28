@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format. Ensure that all node identifiers in your answer are valid and exist in the graph.",
+  "rules": [
+    "Use only the provided data structures (adj, edge_list, nodes, params) for graph operations.",
+    "Verify that all node identifiers in your answer are present in the 'nodes' list before outputting.",
+    "For cycle detection, use DFS or BFS to detect back edges and ensure the cycle is composed of valid nodes.",
+    "For diameter calculation, find the longest shortest path between any two nodes and ensure the path is valid.",
+    "For maximum clique detection, ensure that every pair of nodes in the proposed clique is connected by an edge.",
+    "Always validate the correctness of your answer by checking against the graph data structures.",
+    "If a task requires a list of nodes, ensure that the list is composed of valid node identifiers.",
+    "When outputting a cycle, path, or clique, ensure that the answer is in the correct format and uses valid node identifiers."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures occurred due to the use of invalid node identifiers or incorrect formatting. The rules now emphasize validation of node identifiers, correct formatting, and algorithmic correctness for each task."
+}

@@ -1,0 +1,336 @@
+{
+  "harness": "t1_s2",
+  "harness_config": {
+    "version": 1,
+    "name": "t1_s2",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running correct, efficient Python, never by guessing. Graphs have 4 to 2000 nodes; every problem below has an exact algorithm that runs in seconds in plain Python, so always compute the exact answer.\n\nWorkflow:\n1. Identify the task and the size (n, m) given in the task text.\n2. In ONE code block: build `N = {v: set(adj[v]) for v in adj}`, compute the answer with the method in the rules, call the matching check_* helper, assert the answer agrees with what you computed (e.g. path length = distance found), call `save_answer(ans)`, and print only `len(ans)`, the check result and a short preview.\n3. If the check says ok, reply exactly <answer>file</answer>. If it says INVALID or the code failed, fix the algorithm and run again.\nYour replies are cut off after about 700 tokens: reply with a single compact code block (no comments, no explanation).",
+    "rules": [
+      "Use `adj` (or `N`) for neighbours and iterate nodes with `for v in adj`; `edge_list` misses isolated nodes. Node ids are arbitrary labels: never sort, filter or index nodes by their numeric value. Use `collections.deque` for queues (never list.pop(0)) and sets/dicts for membership; write DFS iteratively (recursion depth limit).",
+      "Shortest path: BFS from `params['source']` with a parent dict, stop when `params['target']` is reached, walk parents back from the target and reverse. The answer starts with the source and ends with the target; if the target is never reached answer [].",
+      "Connected components: `seen=set(); reps=[]`; for every `s in adj` not in seen, append s to reps and BFS from s adding everything reached to seen. Isolated nodes are components too. Answer reps (one node per component).",
+      "Cycle detection: peel leaves, then walk. `deg={v:len(N[v]) for v in N}`; put every v with deg<=1 in a deque; pop v (skip it if already removed), mark it removed, and for each neighbour w not removed do `deg[w]-=1` and queue w when deg[w]==1. If every node is removed the graph is a forest: answer []. Otherwise each remaining node has >= 2 remaining neighbours: start at any remaining node, keep `prev`, always step to a remaining neighbour != prev, and store each node's position in the walk; the first time the next node is already in the walk, the cycle is walk[pos[next]:] (>= 3 distinct nodes, last adjacent to first). Check it with check_cycle.",
+      "Diameter (graph is connected): BFS from EVERY node (n*(n+m) steps: a few seconds for n <= 2000 with deque and dicts). Keep the best triple together: `best=(-1,None,None)`; for each s: `d=bfs(s)`; `t=max(d,key=d.get)`; `if d[t]>best[0]: best=(d[t],s,t)`. Then BFS with parents from best[1], rebuild the path to best[2], `assert len(path)-1==best[0]`, check it with check_diameter_path, save it. Never use a two-sweep shortcut or a sample of start nodes: they can miss the true diameter.",
+      "Maximum clique: always exact; Bron-Kerbosch with pivoting is fast on these sparse graphs (2000 nodes in under a second). Use: `best=[]` and `def bk(R,P,X):` `global best`; `if not P: if len(R)>len(best): best=R` then return; `if len(R)+len(P)<=len(best): return`; `u=max(P|X,key=lambda w:len(P&N[w]))`; `for v in list(P-N[u]): bk(R+[v],P&N[v],X&N[v]); P.discard(v); X.add(v)`. Call `bk([],set(N),set())` and answer best (a graph with an edge has a clique of size >= 2; with no edges answer one node). Never answer a greedy clique.",
+      "Always save the answer with save_answer(ans) and reply <answer>file</answer>; never type a long node list. Print only sizes, check results and at most 10 nodes.",
+      "If a run times out, the algorithm is too slow or loops forever: fix it (deque, sets, visited marks), do not rerun it unchanged. Once a check prints ok, stop and answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 12,
+    "tool_timeout_s": 60.0,
+    "memory_mb": 4096,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T1 specific v2 (s1a flags): diameter all-node BFS with (d,s,t) triple and assert, no two-sweep; cycle by leaf peeling + walk; self-check line.",
+    "context_guard": true,
+    "answer_file": true,
+    "verify_helpers": true
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "started_at": "2026-11-24T23:25:47.140835+00:00",
+  "finished_at": "2026-11-24T23:32:22.249781+00:00",
+  "duration_s": 395.10894675087184,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 50,
+  "overall": {
+    "split": "gh3_dev_large",
+    "task": "ALL",
+    "n": 50,
+    "parsed": 0.72,
+    "feasible": 0.68,
+    "accuracy": 0.62,
+    "mean_nodes": 741.66
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 10,
+      "mean_nodes": 757.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 10,
+      "mean_nodes": 739.4,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.6
+    },
+    {
+      "task": "diameter",
+      "n": 10,
+      "mean_nodes": 809.2,
+      "parsed": 0.5,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "max_clique",
+      "n": 10,
+      "mean_nodes": 692.8,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 10,
+      "mean_nodes": 709.2,
+      "parsed": 0.1,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 50,
+      "mean_nodes": 741.66,
+      "parsed": 0.72,
+      "feasible": 0.68,
+      "accuracy": 0.62
+    }
+  ],
+  "tokens": {
+    "prompt": 920358,
+    "completion": 53004,
+    "total": 973362,
+    "mean_total_per_problem": 19467.24
+  },
+  "tool_calls": 224,
+  "mean_agent_duration_s": 60.69827041286975,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/gh3_dev_large/00000",
+      "task": "shortest_path",
+      "n_nodes": 886,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00001",
+      "task": "shortest_path",
+      "n_nodes": 544,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00002",
+      "task": "shortest_path",
+      "n_nodes": 794,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00003",
+      "task": "shortest_path",
+      "n_nodes": 720,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00004",
+      "task": "shortest_path",
+      "n_nodes": 647,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00005",
+      "task": "shortest_path",
+      "n_nodes": 720,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00006",
+      "task": "shortest_path",
+      "n_nodes": 569,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00007",
+      "task": "shortest_path",
+      "n_nodes": 830,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00008",
+      "task": "shortest_path",
+      "n_nodes": 812,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/gh3_dev_large/00009",
+      "task": "shortest_path",
+      "n_nodes": 570,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00000",
+      "task": "cycle_detection",
+      "n_nodes": 683,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00002",
+      "task": "cycle_detection",
+      "n_nodes": 702,
+      "parsed": true,
+      "feasible": false,
+      "note": "a cycle needs at least 3 nodes"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00003",
+      "task": "cycle_detection",
+      "n_nodes": 821,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/gh3_dev_large/00004",
+      "task": "cycle_detection",
+      "n_nodes": 962,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00002",
+      "task": "diameter",
+      "n_nodes": 957,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00004",
+      "task": "diameter",
+      "n_nodes": 994,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00007",
+      "task": "diameter",
+      "n_nodes": 862,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00008",
+      "task": "diameter",
+      "n_nodes": 680,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00009",
+      "task": "diameter",
+      "n_nodes": 726,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_dev_large",
+      "task": "connected_components",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 757.7
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "cycle_detection",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.6,
+      "mean_nodes": 739.4
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "diameter",
+      "n": 10,
+      "parsed": 0.5,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 809.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "max_clique",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 692.8
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "shortest_path",
+      "n": 10,
+      "parsed": 0.1,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 709.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "ALL",
+      "n": 50,
+      "parsed": 0.72,
+      "feasible": 0.68,
+      "accuracy": 0.62,
+      "mean_nodes": 741.66
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 50,
+    "view_used": {
+      "summary": 50
+    },
+    "answer_source": {
+      "file": 36
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 0,
+    "prompt_tokens_est_max": 2382,
+    "prompt_tokens_est_mean": 2362.78
+  }
+}

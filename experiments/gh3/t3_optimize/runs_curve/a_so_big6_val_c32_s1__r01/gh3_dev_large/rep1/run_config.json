@@ -1,0 +1,33 @@
+{
+  "harness": "baseline_a_py_nolib-candidate",
+  "harness_hash": "23cc53d26cc68315",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using general algorithmic strategies. You may use Python in the sandbox (standard library only; NetworkX is not installed). Design algorithms that work efficiently on large graphs with thousands of nodes. Always validate the correctness of your final answer before outputting it.",
+    "rules": [
+      "For cycle detection, use DFS and track parent nodes to detect back edges. A cycle must have at least 3 nodes.",
+      "For diameter, find the shortest path between all pairs of nodes and select the longest one.",
+      "For maximum clique, use a backtracking approach to explore subsets of nodes and verify all pairwise connections.",
+      "For connected components, use BFS or DFS to traverse the graph and collect nodes in each component.",
+      "For shortest path, use BFS for unweighted graphs to find the shortest path in terms of edges.",
+      "Always verify that the final answer satisfies the problem's constraints (e.g., for cliques, all nodes must be connected to each other)."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures occurred due to invalid assumptions and incomplete algorithm implementations. Adding rules for general algorithmic strategies will help the agent solve problems correctly and efficiently on large graphs without graph libraries."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

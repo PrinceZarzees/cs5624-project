@@ -1,0 +1,26 @@
+{
+  "harness": "t2_prim_doc2",
+  "harness_hash": "5128693a8e061b8b",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_prim_doc2",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Graph helper functions, already imported (tested, fast on 2000-node graphs). Pass `adj`\n# first; they never modify `adj`. Pick the helper by what you need:\n# - neighbour sets, edge test:  A = adj_sets(adj); v in A[u]\n# - hop distances from s:       dist = bfs_dist(adj, s)   # {node: hops}, reachable nodes only\n#                               far = max(dist, key=dist.get)   # a farthest node from s\n# - a shortest path s -> t:     dist, parent = bfs_parents(adj, s)\n#                               path = path_to(parent, t) # full node list [s, ..., t], not\n#                               # just the endpoints; len(path) - 1 == dist[t]; [] if unreachable\n# - DFS tree from s:            order, parent, depth = dfs_parents(adj, s)\n#                               path_to(parent, v)        # tree path [s, ..., v]\n# - connected components:       comps = components(adj)   # list of node lists\n#                               label = component_labels(adj)   # {node: component id 0, 1, ...}\n# - merging sets:               uf = UnionFind(nodes); uf.union(u, v) -> False if u and v were\n#                               already in one set; uf.find(v); uf.groups(); len(uf) = #sets\n# - degrees, dense parts:       deg = degrees(adj); core = core_numbers(adj)  # k-core numbers\n#                               order = degeneracy_order(adj)  # each node has <= max(core)\n#                               # neighbours later in this order\n# - subgraphs:                  sub = induced(adj, keep)  # {v: set(neighbours in keep)}\n#                               comp = complement(adj, keep=None)   # <= 3000 nodes\n# - time limit for searches:    b = Budget(20); stop when b.expired(), keep the best so far\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_prim_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 round 2: t2_prim library, need-indexed doc with return shapes (PRIM_DOC2)."
+  },
+  "model": "qwen3-14b",
+  "split": "grapharena_easy",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

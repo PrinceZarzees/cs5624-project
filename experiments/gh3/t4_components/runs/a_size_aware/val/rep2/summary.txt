@@ -1,0 +1,28 @@
+harness: a_size_aware    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 222.1s    tokens: 472483
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     86.7%     86.7%
+val          diameter                  30      26  100.0%    100.0%     96.7%
+val          max_clique                30      29  100.0%     83.3%     73.3%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     94.0%     91.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     94.0%     91.3%
+
+First failures:
+- cycle_detection/val/00004 (cycle_detection, n=32): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/val/00013 (cycle_detection, n=4): unknown node(s): ['0', '2']
+- cycle_detection/val/00016 (cycle_detection, n=10): no edge between 98 and 29
+- cycle_detection/val/00028 (cycle_detection, n=6): no edge from the last node back to the first
+- diameter/val/00016 (diameter, n=4): distance 1, diameter is 2
+- max_clique/val/00002 (max_clique, n=44): empty answer
+- max_clique/val/00005 (max_clique, n=32): empty answer
+- max_clique/val/00014 (max_clique, n=34): empty answer
+- max_clique/val/00016 (max_clique, n=47): clique of size 3, maximum is 6
+- max_clique/val/00019 (max_clique, n=27): clique of size 2, maximum is 3

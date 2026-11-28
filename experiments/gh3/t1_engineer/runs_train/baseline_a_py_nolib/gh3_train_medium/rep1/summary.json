@@ -1,0 +1,357 @@
+{
+  "harness": "baseline_a_py_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "E15 tool ladder level 1: derived from baseline_a_tools.json"
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_train_medium",
+  "started_at": "2026-11-24T20:59:24.400223+00:00",
+  "finished_at": "2026-11-24T21:00:55.239308+00:00",
+  "duration_s": 90.83908575586975,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 150,
+  "overall": {
+    "split": "gh3_train_medium",
+    "task": "ALL",
+    "n": 150,
+    "parsed": 0.9933333333333333,
+    "feasible": 0.7733333333333333,
+    "accuracy": 0.7733333333333333,
+    "mean_nodes": 206.22
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 215.23333333333332,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 212.7,
+      "parsed": 1.0,
+      "feasible": 0.5666666666666667,
+      "accuracy": 0.5666666666666667
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 219.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 204.23333333333332,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.3,
+      "accuracy": 0.3
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 179.63333333333333,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "100-300",
+      "n": 150,
+      "mean_nodes": 206.22,
+      "parsed": 0.9933333333333333,
+      "feasible": 0.7733333333333333,
+      "accuracy": 0.7733333333333333
+    }
+  ],
+  "tokens": {
+    "prompt": 251018,
+    "completion": 43141,
+    "total": 294159,
+    "mean_total_per_problem": 1961.06
+  },
+  "tool_calls": 230,
+  "mean_agent_duration_s": 10.047688048407435,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/gh3_train_medium/00001",
+      "task": "cycle_detection",
+      "n_nodes": 242,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2328 and 80"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00002",
+      "task": "cycle_detection",
+      "n_nodes": 131,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 746 and 456"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00004",
+      "task": "cycle_detection",
+      "n_nodes": 102,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 822 and 459"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00006",
+      "task": "cycle_detection",
+      "n_nodes": 221,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 826 and 967"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00008",
+      "task": "cycle_detection",
+      "n_nodes": 282,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 967 and 1"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00012",
+      "task": "cycle_detection",
+      "n_nodes": 236,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1975 and 10"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00013",
+      "task": "cycle_detection",
+      "n_nodes": 256,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1613 and 1285"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00016",
+      "task": "cycle_detection",
+      "n_nodes": 241,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1815 and 854"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00017",
+      "task": "cycle_detection",
+      "n_nodes": 131,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 583 and 623"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00023",
+      "task": "cycle_detection",
+      "n_nodes": 263,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1434 and 1792"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00024",
+      "task": "cycle_detection",
+      "n_nodes": 108,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 750 and 379"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00027",
+      "task": "cycle_detection",
+      "n_nodes": 254,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 760 and 2390"
+    },
+    {
+      "id": "cycle_detection/gh3_train_medium/00029",
+      "task": "cycle_detection",
+      "n_nodes": 237,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 937 and 1183"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00000",
+      "task": "max_clique",
+      "n_nodes": 259,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00001",
+      "task": "max_clique",
+      "n_nodes": 283,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00002",
+      "task": "max_clique",
+      "n_nodes": 186,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00003",
+      "task": "max_clique",
+      "n_nodes": 146,
+      "parsed": true,
+      "feasible": false,
+      "note": "1 and 1008 are not connected, not a clique"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00005",
+      "task": "max_clique",
+      "n_nodes": 218,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00006",
+      "task": "max_clique",
+      "n_nodes": 151,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00007",
+      "task": "max_clique",
+      "n_nodes": 277,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00008",
+      "task": "max_clique",
+      "n_nodes": 142,
+      "parsed": true,
+      "feasible": false,
+      "note": "1003 and 101 are not connected, not a clique"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00010",
+      "task": "max_clique",
+      "n_nodes": 260,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00011",
+      "task": "max_clique",
+      "n_nodes": 113,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00013",
+      "task": "max_clique",
+      "n_nodes": 190,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_train_medium/00014",
+      "task": "max_clique",
+      "n_nodes": 298,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_train_medium",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 215.23333333333332
+    },
+    {
+      "split": "gh3_train_medium",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.5666666666666667,
+      "accuracy": 0.5666666666666667,
+      "mean_nodes": 212.7
+    },
+    {
+      "split": "gh3_train_medium",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 219.3
+    },
+    {
+      "split": "gh3_train_medium",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.3,
+      "accuracy": 0.3,
+      "mean_nodes": 204.23333333333332
+    },
+    {
+      "split": "gh3_train_medium",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 179.63333333333333
+    },
+    {
+      "split": "gh3_train_medium",
+      "task": "ALL",
+      "n": 150,
+      "parsed": 0.9933333333333333,
+      "feasible": 0.7733333333333333,
+      "accuracy": 0.7733333333333333,
+      "mean_nodes": 206.22
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: grapharena_easy
+problems: 200    errors: 0    duration: 391.4s    tokens: 2527261
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_easy connected_components     100       7  100.0%     61.0%     60.0%
+grapharena_easy shortest_path            100      10   98.0%     56.0%     56.0%
+grapharena_easy ALL                      200       8   99.0%     58.5%     58.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200        8    99.0%     58.5%     58.0%
+
+First failures:
+- shortest_path/grapharena_easy/00003 (shortest_path, n=5): no edge between Mastodon (band) and Doppler Studios
+- shortest_path/grapharena_easy/00005 (shortest_path, n=5): empty answer
+- shortest_path/grapharena_easy/00007 (shortest_path, n=16): no prediction
+- shortest_path/grapharena_easy/00009 (shortest_path, n=7): empty answer
+- shortest_path/grapharena_easy/00010 (shortest_path, n=5): empty answer
+- shortest_path/grapharena_easy/00016 (shortest_path, n=6): no edge between Republican Party (United States) and Topeka  Kansas
+- shortest_path/grapharena_easy/00019 (shortest_path, n=7): unknown node(s): ['50th Battalion ( Calgary)  CEF']
+- shortest_path/grapharena_easy/00022 (shortest_path, n=17): no prediction
+- shortest_path/grapharena_easy/00024 (shortest_path, n=18): no edge between Walt Disney Animation Studios and Entertainment industry
+- shortest_path/grapharena_easy/00027 (shortest_path, n=11): no edge between List of Japanese football transfers winter 2014–15 and Kashima Antlers

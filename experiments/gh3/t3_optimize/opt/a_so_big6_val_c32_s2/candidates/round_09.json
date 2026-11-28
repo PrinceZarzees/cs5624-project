@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using only standard Python in the sandbox (NetworkX is not installed). Implement your own BFS, DFS, or other algorithms as needed. Always ensure the output is a valid list of node identifiers that comply with the graph structure and the task requirements. Be precise, efficient, and scalable for graphs with up to 2000 nodes.",
+  "rules": [
+    "For cycle detection, use DFS to find back edges; reconstruct the cycle by tracing the recursion stack from the back edge to itself.",
+    "When a task asks for a list of nodes (like a path or cycle), always return a list of actual node identifiers, not logical values like True or False.",
+    "For maximum clique, use a backtracking approach to explore subsets of nodes, prioritizing high-degree candidates for efficiency.",
+    "Ensure the output list contains only nodes from the `nodes` list and respects adjacency and task constraints like cycle or clique properties.",
+    "For connected components, use BFS or DFS to find all reachable nodes from each unvisited node; collect one representative per component.",
+    "When computing shortest paths, use BFS for unweighted graphs and Dijkstra's algorithm for weighted graphs; verify the path length.",
+    "For large graphs, reuse visited flags and path data to avoid redundant computation and ensure performance.",
+    "Always validate the final output against the graph structure to confirm it is a correct solution (e.g., a valid cycle or path)."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The prior errors included returning logical values instead of node lists and missing cycle reconstruction. The revised rules clarify output format and enforce cycle/path reconstruction. The new rules emphasize correctness and scalability, while avoiding NetworkX or task-specific shortcuts."
+}

@@ -1,0 +1,24 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 302.4s    tokens: 297149
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809   80.0%     80.0%     40.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%    100.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   96.0%     96.0%     88.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    96.0%     96.0%     88.0%
+
+First failures:
+- diameter/gh3_dev_large/00001 (diameter, n=875): distance 129, diameter is 159
+- diameter/gh3_dev_large/00002 (diameter, n=957): distance 54, diameter is 279
+- diameter/gh3_dev_large/00005 (diameter, n=952): distance 5, diameter is 7
+- diameter/gh3_dev_large/00006 (diameter, n=601): no prediction
+- diameter/gh3_dev_large/00008 (diameter, n=680): distance 5, diameter is 6
+- diameter/gh3_dev_large/00009 (diameter, n=726): no prediction

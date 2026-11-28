@@ -1,0 +1,26 @@
+{
+  "harness": "t2_prim",
+  "harness_hash": "fa3da8d0101cb66c",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_prim",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Graph helper functions, already imported (tested, fast on 2000-node graphs); use them\n# instead of re-writing these algorithms. Pass `adj` first; they never modify it.\n# A = adj_sets(adj)                   # {node: set of neighbours}; edge test: v in A[u]\n# dist = bfs_dist(adj, s)             # {node: hop distance from s}, reachable nodes only\n# dist, parent = bfs_parents(adj, s)  # BFS distances + BFS-tree parents (parent[s] is None)\n# path = path_to(parent, t)           # [s, ..., t] from a parent dict; [] if t was not reached\n# order, parent, depth = dfs_parents(adj, s)  # iterative DFS: preorder, tree parents, depths\n# label = component_labels(adj)       # {node: component id 0, 1, ...}\n# comps = components(adj)             # list of components, each a list of nodes\n# uf = UnionFind(nodes)               # uf.union(u, v) -> True if merged; uf.find(v);\n#                                     # uf.same(u, v); uf.groups(); len(uf) = number of sets\n# deg = degrees(adj)                  # {node: degree}\n# core = core_numbers(adj)            # {node: k-core number}; max(core.values()) = degeneracy\n# order = degeneracy_order(adj)       # smallest-last order: each node has <= degeneracy\n#                                     # neighbours later in the order\n# sub = induced(adj, keep)            # {v: set(neighbours in keep)} for v in keep\n# comp = complement(adj, keep=None)   # {v: set(non-neighbours)}; only for <= 3000 nodes\n# b = Budget(20)                      # b.left() seconds remaining, b.expired(); stop long\n#                                     # searches before the time limit, keep the best so far\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_prim_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 primitives: baseline_a_py_nolib + generic building blocks (t2_prim_v1)."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "path": "experiments/gh3/t3_optimize/harnesses/a_so_big6_val_r20_s1.json",
+    "tier": "knowledge",
+    "role": "best T3 harness (lucky optimizer run)",
+    "dev": {"val": "98.2+-0.4 (acceptance split, not clean)", "val_medium": "98.3+-0.6", "gh3_dev_large": "90.0+-0.0"},
+    "reason": "Best clean gh3_dev_large of all 24 T3 runs, and best clean val_medium; very stable over 3 reps. 14 text rules + prompt, no flags changed, no NetworkX, no copied answers. LUCKY SEED: the harness comes from a single round-1 critic proposal (rounds 2-20 were all rejected). The same config and seed under the 10-round name (a_so_big6_val_s1) ended at 77.3/78.7, and the 3 seeds of this config give 78.7/86.0/87.3 on gh3_dev_large. Half of the rules are recipes for the 5 seen tasks, so expect a much smaller gain on unseen tasks."
+  },
+  {
+    "path": "experiments/gh3/t3_optimize/harnesses/a_so_train6_val_s2.json",
+    "tier": "knowledge",
+    "role": "strong harness built over 5 accepted rounds",
+    "dev": {"val": "95.6+-1.0 (acceptance split, not clean)", "val_medium": "96.0+-2.0", "gh3_dev_large": "89.3+-1.2"},
+    "reason": "Clean on val_medium and gh3_dev_large, both near the top. Built step by step (rounds 1, 2, 6, 8, 9 accepted; clean gh3_dev_large was already 90 after round 2), so it is not a single lucky proposal. Partly lucky: the other seed of this config gives 91.3/82.7. Uses the original 300-problem train split only. Same caveat: about half the rules are seen-task recipes."
+  },
+  {
+    "path": "experiments/gh3/t3_optimize/harnesses/a_so_big6_vmed_s2.json",
+    "tier": "knowledge",
+    "role": "best harness clean on small graphs (val)",
+    "dev": {"val": "98.4+-0.8", "val_medium": "98.3+-0.6 (acceptance split, not clean)", "gh3_dev_large": "89.3+-2.3"},
+    "reason": "Accepted on val_medium, so val (98.4) and gh3_dev_large (89.3) are both clean and both near the top. LUCKY SEED: only round 1 was accepted; the other seed of this config gives 96.9/77.3. Its rules are almost the same as the first finalist's (DFS back edges + cycle >= 3 nodes, all-pairs BFS diameter, backtracking clique, validate edges/nodes), so the two are near-duplicates; keep only one if a slot is needed."
+  }
+]

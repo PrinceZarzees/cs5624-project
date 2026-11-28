@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib-candidate-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 121.1s    tokens: 509776
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%     30.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809  100.0%    100.0%     10.0%
+gh3_dev_large max_clique                10     693   90.0%     90.0%     10.0%
+gh3_dev_large shortest_path             10     709  100.0%     60.0%     60.0%
+gh3_dev_large ALL                       50     742   98.0%     90.0%     42.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    98.0%     90.0%     42.0%
+
+First failures:
+- shortest_path/gh3_dev_large/00000 (shortest_path, n=886): no edge between 2410 and 2012
+- shortest_path/gh3_dev_large/00004 (shortest_path, n=647): no edge between 5734 and 4397
+- shortest_path/gh3_dev_large/00005 (shortest_path, n=720): no edge between 1753 and 5375
+- shortest_path/gh3_dev_large/00009 (shortest_path, n=570): path does not start/end at the given nodes
+- connected_components/gh3_dev_large/00000 (connected_components, n=876): gave 5 components, graph has 12
+- connected_components/gh3_dev_large/00001 (connected_components, n=771): gave 5 components, graph has 6
+- connected_components/gh3_dev_large/00003 (connected_components, n=614): gave 1 components, graph has 6
+- connected_components/gh3_dev_large/00005 (connected_components, n=827): gave 5 components, graph has 10
+- connected_components/gh3_dev_large/00006 (connected_components, n=808): gave 5 components, graph has 11
+- connected_components/gh3_dev_large/00008 (connected_components, n=609): gave 6 components, graph has 12

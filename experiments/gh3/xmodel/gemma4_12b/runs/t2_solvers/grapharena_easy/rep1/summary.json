@@ -1,0 +1,306 @@
+{
+  "harness": "t2_solvers",
+  "harness_config": {
+    "version": 1,
+    "name": "t2_solvers",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "# Graph helper functions, already imported (tested, fast on 2000-node graphs); use them\n# instead of re-writing these algorithms. Pass `adj` first; they never modify it.\n# path = shortest_path(adj, s, t)  # fewest-edge path [s, ..., t]; [] if t is unreachable\n# reps = component_reps(adj)       # one node from every connected component\n# cyc = find_cycle(adj)            # one simple cycle [a, b, c, ...]; [] if there is none\n# dpath = diameter_path(adj)       # exact: shortest path between two farthest-apart nodes\n#                                  # (connected graphs; len(dpath) - 1 = diameter)\n# clique = max_clique(adj)         # exact maximum clique (branch and bound, 20 s cap)\nimport sys; sys.dont_write_bytecode = True; sys.path.insert(0, \"/home/zarzees5075/cs5624-qwen14b/experiments/gh3/t2_skills/skills\"); from t2_solvers_v1 import *\n",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T2 solvers (upper-bound reference): baseline_a_py_nolib + full solvers for the 5 seen tasks (t2_solvers_v1)."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "grapharena_easy",
+  "started_at": "2026-11-27T22:16:56.592260+00:00",
+  "finished_at": "2026-11-27T22:25:43.890115+00:00",
+  "duration_s": 527.2978600682691,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "grapharena_easy",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 1.0,
+    "feasible": 0.405,
+    "accuracy": 0.405,
+    "mean_nodes": 8.395
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 100,
+      "mean_nodes": 6.93,
+      "parsed": 1.0,
+      "feasible": 0.26,
+      "accuracy": 0.26
+    },
+    {
+      "task": "shortest_path",
+      "n": 100,
+      "mean_nodes": 9.86,
+      "parsed": 1.0,
+      "feasible": 0.55,
+      "accuracy": 0.55
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 8.395,
+      "parsed": 1.0,
+      "feasible": 0.405,
+      "accuracy": 0.405
+    }
+  ],
+  "tokens": {
+    "prompt": 2587207,
+    "completion": 427869,
+    "total": 3015076,
+    "mean_total_per_problem": 15075.38
+  },
+  "tool_calls": 1135,
+  "mean_agent_duration_s": 71.61359612004134,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_easy/00000",
+      "task": "shortest_path",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00001",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['University of Alabama']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00003",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Mastodon (band) and Doppler Studios"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00004",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Californie Stateiversity  Los Angles']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00006",
+      "task": "shortest_path",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Music download and Joel Pott"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00008",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Loch']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00009",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Belgium']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00011",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Singing and Singer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00015",
+      "task": "shortest_path",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Defender (association football) and SC Rheindorf Altach"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00016",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Henry Justin Allen and Andrew Frank Schoeppel"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00019",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['50th Battalion ( Calgary)  CEF', 'Sault-du-Nord', 'Sault', 'Locher']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00020",
+      "task": "shortest_path",
+      "n_nodes": 12,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['t_idx']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00022",
+      "task": "shortest_path",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Cardiff City F.C.)']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00023",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['target']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00024",
+      "task": "shortest_path",
+      "n_nodes": 18,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Pixar Animation Studios']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00027",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between List of Japanese football transfers winter 2014\u201315 and Kashima Antlers"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00028",
+      "task": "shortest_path",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Liliaceae']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00030",
+      "task": "shortest_path",
+      "n_nodes": 7,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['target']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00031",
+      "task": "shortest_path",
+      "n_nodes": 12,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between FC Amur-2010 Blagoveshchensk and FC Dynamo Kirov"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00032",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Pachyceratidae']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00034",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Portogruaro']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00036",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Florida and Mixed-sex education"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00037",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between Joel Robinson and Benjamin Melniker"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00038",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Iraq']"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00041",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['Chile national football team']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_easy",
+      "task": "connected_components",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.26,
+      "accuracy": 0.26,
+      "mean_nodes": 6.93
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "shortest_path",
+      "n": 100,
+      "parsed": 1.0,
+      "feasible": 0.55,
+      "accuracy": 0.55,
+      "mean_nodes": 9.86
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 1.0,
+      "feasible": 0.405,
+      "accuracy": 0.405,
+      "mean_nodes": 8.395
+    }
+  ]
+}

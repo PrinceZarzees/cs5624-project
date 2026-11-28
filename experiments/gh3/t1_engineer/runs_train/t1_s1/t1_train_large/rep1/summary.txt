@@ -1,0 +1,23 @@
+harness: t1_s1    model: qwen3-14b    split: t1_train_large
+problems: 60    errors: 0    duration: 119.3s    tokens: 430315
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+t1_train_large connected_components      12    1257  100.0%    100.0%    100.0%
+t1_train_large cycle_detection           12    1360  100.0%     83.3%     83.3%
+t1_train_large diameter                  12    1148  100.0%    100.0%     83.3%
+t1_train_large max_clique                12    1056  100.0%    100.0%    100.0%
+t1_train_large shortest_path             12    1345  100.0%    100.0%    100.0%
+t1_train_large ALL                       60    1233  100.0%     96.7%     93.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      763   100.0%     96.0%     88.0%
+1000+         35     1569   100.0%     97.1%     97.1%
+
+First failures:
+- cycle_detection/t1_train_large/00029 (cycle_detection, n=1254): a cycle needs at least 3 nodes
+- cycle_detection/t1_train_large/00030 (cycle_detection, n=527): a cycle needs at least 3 nodes
+- diameter/t1_train_large/00046 (diameter, n=864): distance 5, diameter is 6
+- diameter/t1_train_large/00047 (diameter, n=720): distance 8, diameter is 9

@@ -1,0 +1,26 @@
+harness: t5_hda_skills_all    model: qwen3-14b    split: graphqa_test
+problems: 300    errors: 0    duration: 100.8s    tokens: 1142766
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          100      12  100.0%     83.0%     83.0%
+graphqa_test reachability             100      12  100.0%    100.0%    100.0%
+graphqa_test shortest_path            100      12  100.0%    100.0%    100.0%
+graphqa_test ALL                      300      12  100.0%     94.3%     94.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         300       12   100.0%     94.3%     94.3%
+
+First failures:
+- cycle_detection/graphqa_test/00001 (cycle_detection, n=10): path repeats a node
+- cycle_detection/graphqa_test/00003 (cycle_detection, n=11): path repeats a node
+- cycle_detection/graphqa_test/00011 (cycle_detection, n=6): a cycle needs at least 3 nodes
+- cycle_detection/graphqa_test/00016 (cycle_detection, n=18): path repeats a node
+- cycle_detection/graphqa_test/00018 (cycle_detection, n=14): no edge from the last node back to the first
+- cycle_detection/graphqa_test/00023 (cycle_detection, n=16): no edge from the last node back to the first
+- cycle_detection/graphqa_test/00042 (cycle_detection, n=16): path repeats a node
+- cycle_detection/graphqa_test/00044 (cycle_detection, n=17): path repeats a node
+- cycle_detection/graphqa_test/00047 (cycle_detection, n=8): path repeats a node
+- cycle_detection/graphqa_test/00060 (cycle_detection, n=18): no edge from the last node back to the first

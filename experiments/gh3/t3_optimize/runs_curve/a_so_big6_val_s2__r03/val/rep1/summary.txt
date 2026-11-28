@@ -1,0 +1,25 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 138.4s    tokens: 506149
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%    100.0%    100.0%
+val          diameter                  30      26  100.0%    100.0%     76.7%
+val          max_clique                30      29  100.0%    100.0%    100.0%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%    100.0%     95.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%    100.0%     95.3%
+
+First failures:
+- diameter/val/00001 (diameter, n=47): distance 4, diameter is 5
+- diameter/val/00008 (diameter, n=49): distance 6, diameter is 10
+- diameter/val/00009 (diameter, n=15): distance 2, diameter is 3
+- diameter/val/00022 (diameter, n=45): distance 2, diameter is 4
+- diameter/val/00026 (diameter, n=40): distance 3, diameter is 4
+- diameter/val/00027 (diameter, n=39): distance 3, diameter is 4
+- diameter/val/00028 (diameter, n=36): distance 5, diameter is 7

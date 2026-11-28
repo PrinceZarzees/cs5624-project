@@ -1,0 +1,39 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "harness_hash": "e9a6f15f48951dab",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by writing efficient Python code in the sandbox (standard library only; NetworkX is not installed). Use BFS, DFS, or other graph algorithms as needed. Verify your answers carefully before outputting the final answer in the required format. For tasks like diameter, ensure you find the longest shortest path between any two nodes and provide the full path, not just a pair.",
+    "rules": [
+      "For cycle detection, use DFS to track back edges and identify cycles.",
+      "For connected components, use BFS or DFS to explore and group nodes.",
+      "For shortest paths, use BFS for unweighted graphs to find the shortest path.",
+      "For maximum cliques, iteratively check subsets of nodes to ensure all pairs are connected.",
+      "Always verify your answer by checking that all required edges exist in the graph.",
+      "Ensure that your final answer adheres strictly to the problem's format requirements.",
+      "Avoid making assumptions about the structure of the graph; always validate against the provided adjacency information.",
+      "For diameter, compute the shortest path between all pairs of nodes and find the longest one, then return the full path.",
+      "When returning a path, ensure it starts and ends with the correct nodes and includes all intermediate nodes in the shortest path.",
+      "Use BFS or DFS to find the shortest path between two nodes, and ensure the path is reconstructed correctly.",
+      "For large graphs, optimize BFS/DFS by using sets and avoiding redundant checks.",
+      "When finding maximum cliques, prioritize efficient subset checks and prune invalid candidates early."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The rules have been expanded to include optimization strategies for large graphs and more efficient clique detection, ensuring performance at scale without relying on external libraries."
+  },
+  "model": "qwen3-14b",
+  "split": "gh3_dev_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

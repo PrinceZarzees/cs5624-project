@@ -1,0 +1,22 @@
+harness: t4_sc5    model: qwen3-14b    split: gh3_dev_large
+problems: 10    errors: 0    duration: 283.1s    tokens: 427735
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components       2     824  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection            2     698  100.0%    100.0%      0.0%
+gh3_dev_large diameter                   2     719  100.0%    100.0%     50.0%
+gh3_dev_large max_clique                 2     714  100.0%    100.0%    100.0%
+gh3_dev_large shortest_path              2     715  100.0%     50.0%     50.0%
+gh3_dev_large ALL                       10     734  100.0%     90.0%     60.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      10      734   100.0%     90.0%     60.0%
+
+First failures:
+- shortest_path/gh3_dev_large/00000 (shortest_path, n=886): no edge between 2410 and 2012
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): said no cycle, but the graph has one
+- diameter/gh3_dev_large/00000 (diameter, n=563): distance 4, diameter is 18

@@ -1,0 +1,29 @@
+harness: a_think8k    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 0    duration: 1430.3s    tokens: 1355640
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000  100.0%     93.3%     93.3%
+test_stress30 diameter                  30    2000  100.0%    100.0%     90.0%
+test_stress30 max_clique                30    2000  100.0%     90.0%     50.0%
+test_stress30 reachability              30    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path             30    2000  100.0%    100.0%    100.0%
+test_stress30 ALL                      180    2000  100.0%     97.2%     88.9%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000   100.0%     97.2%     88.9%
+
+First failures:
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): no edge between 10012 and 13640
+- cycle_detection/test_stress30/00009 (cycle_detection, n=2000): no edge from the last node back to the first
+- diameter/test_stress30/00000 (diameter, n=2000): distance 504, diameter is 508
+- diameter/test_stress30/00008 (diameter, n=2000): distance 310, diameter is 326
+- diameter/test_stress30/00017 (diameter, n=2000): distance 116, diameter is 275
+- max_clique/test_stress30/00000 (max_clique, n=2000): clique of size 3, maximum is 5
+- max_clique/test_stress30/00002 (max_clique, n=2000): clique of size 3, maximum is 7
+- max_clique/test_stress30/00003 (max_clique, n=2000): clique of size 4, maximum is 9
+- max_clique/test_stress30/00004 (max_clique, n=2000): unknown node(s): ['a', 'b']
+- max_clique/test_stress30/00009 (max_clique, n=2000): clique of size 3, maximum is 8

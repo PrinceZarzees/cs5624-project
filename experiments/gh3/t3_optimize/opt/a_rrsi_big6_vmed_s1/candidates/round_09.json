@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When detecting a cycle, ensure the path has at least three nodes and that the last node is connected back to the first node implicitly.",
+    "When reporting a cycle, ensure the list of nodes forms a valid cycle by checking that each consecutive pair of nodes is connected by an edge and that the first and last nodes are also connected."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures in cycle detection occurred due to incorrect cycle reporting, such as providing only two nodes or invalid node lists. Adding a rule to explicitly verify the cycle's validity ensures the agent produces correct and feasible answers."
+}

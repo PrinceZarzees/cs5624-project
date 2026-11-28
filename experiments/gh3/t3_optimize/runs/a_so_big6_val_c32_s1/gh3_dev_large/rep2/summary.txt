@@ -1,0 +1,26 @@
+harness: baseline_a_py_nolib-candidate-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 122.8s    tokens: 178345
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     90.0%     90.0%
+gh3_dev_large diameter                  10     809   90.0%     30.0%     30.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%    100.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   98.0%     84.0%     84.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    98.0%     84.0%     84.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): no edge from the last node back to the first
+- diameter/gh3_dev_large/00000 (diameter, n=563): unknown node(s): ['123', '234', '456', '567', '678']
+- diameter/gh3_dev_large/00001 (diameter, n=875): unknown node(s): ['node1', 'node2', 'node160']
+- diameter/gh3_dev_large/00002 (diameter, n=957): unknown node(s): ['123', '456', '789']
+- diameter/gh3_dev_large/00003 (diameter, n=882): unknown node(s): ['789', '(17 nodes in total)']
+- diameter/gh3_dev_large/00005 (diameter, n=952): unknown node(s): ['2', '3']
+- diameter/gh3_dev_large/00006 (diameter, n=601): no prediction
+- diameter/gh3_dev_large/00009 (diameter, n=726): unknown node(s): ['node1', 'node2', 'node135']
