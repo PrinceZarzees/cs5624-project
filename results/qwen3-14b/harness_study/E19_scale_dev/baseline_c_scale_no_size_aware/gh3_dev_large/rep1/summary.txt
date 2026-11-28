@@ -1,0 +1,28 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 229.7s    tokens: 497092
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%     90.0%     70.0%
+gh3_dev_large diameter                  10     809   80.0%     80.0%     80.0%
+gh3_dev_large max_clique                10     693   90.0%     90.0%     10.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   94.0%     92.0%     72.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    94.0%     92.0%     72.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00002 (cycle_detection, n=702): no edge between 1413 and 5900
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): said no cycle, but the graph has one
+- diameter/gh3_dev_large/00003 (diameter, n=882): no prediction
+- diameter/gh3_dev_large/00009 (diameter, n=726): no prediction
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): clique of size 2, maximum is 4
+- max_clique/gh3_dev_large/00002 (max_clique, n=934): clique of size 4, maximum is 10
+- max_clique/gh3_dev_large/00003 (max_clique, n=797): clique of size 2, maximum is 3
+- max_clique/gh3_dev_large/00004 (max_clique, n=591): no prediction
+- max_clique/gh3_dev_large/00005 (max_clique, n=559): clique of size 4, maximum is 9

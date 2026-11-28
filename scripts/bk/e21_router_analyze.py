@@ -28,7 +28,7 @@ from graphharness.data_loader import to_graph  # noqa: E402
 H = ROOT / "results/qwen3-14b/harness_study"
 DEV = ["val", "val_medium", "gh3_dev_large"]
 TEST = ["test_large30", "test_stress30"]
-SPEC = {"spec_sparse", "spec_dense", "spec_clique"}
+SPEC = {"spec_sparse", "spec_dense", "spec_clique", "spec_sparse_valmed", "spec_dense_valmed", "spec_clique_valmed"}
 
 
 def dev_dir(h, s):
@@ -47,7 +47,7 @@ def test_dir(h, s, r):
 
 
 LIB = ["baseline_a", "baseline_b", "baseline_b_v2", "baseline_c_scale", "rrsi_baseline_a_valmed",
-       "spec_sparse", "spec_dense", "spec_clique"]
+       "spec_sparse", "spec_dense", "spec_clique", "spec_sparse_valmed", "spec_dense_valmed", "spec_clique_valmed"]
 
 
 def load(d):
@@ -98,9 +98,9 @@ def main():
             per_cell[c][h] = np.mean(v)
     learned = {c: max(v, key=v.get) for c, v in per_cell.items()}
 
-    def rule(t, c):
-        if t == "max_clique": return "spec_clique"
-        return "spec_sparse" if c == "sparse" else "spec_dense"
+    def rule(t, c, suf=""):
+        if t == "max_clique": return "spec_clique" + suf
+        return ("spec_sparse" if c == "sparse" else "spec_dense") + suf
 
     def rule_gen(t, c):
         h = rule(t, c)
@@ -121,6 +121,7 @@ def main():
             if not T: continue
             ids = sorted(set.intersection(*[set(v) for v in T.values()]))
             for name, pick in [("best_single", lambda t, c: best_single), ("rule", rule),
+                               ("rule_valmed", lambda t, c: rule(t, c, "_valmed")),
                                ("rule+general", rule_gen), ("learned", lambda t, c: learned.get((t, c), best_single))]:
                 ok = [T.get(pick(*cell(s, i)), T[best_single] if best_single in T else next(iter(T.values()))).get(i, False) for i in ids]
                 res[name].append(100 * np.mean(ok))

@@ -1,0 +1,23 @@
+harness: baseline_c_scale_no_never_empty    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 56.9s    tokens: 265781
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%     50.0%
+gh3_dev_large diameter                  10     809  100.0%    100.0%    100.0%
+gh3_dev_large max_clique                10     693  100.0%    100.0%    100.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%    100.0%     90.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%    100.0%     90.0%
+
+First failures:
+- cycle_detection/gh3_dev_large/00000 (cycle_detection, n=683): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00001 (cycle_detection, n=713): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00002 (cycle_detection, n=702): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00003 (cycle_detection, n=821): said no cycle, but the graph has one
+- cycle_detection/gh3_dev_large/00004 (cycle_detection, n=962): said no cycle, but the graph has one

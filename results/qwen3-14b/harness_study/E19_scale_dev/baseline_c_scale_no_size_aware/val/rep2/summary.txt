@@ -1,0 +1,28 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: val
+problems: 150    errors: 0    duration: 142.6s    tokens: 1488840
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%     96.7%     96.7%
+val          cycle_detection           30      27  100.0%    100.0%    100.0%
+val          diameter                  30      26   50.0%     33.3%     33.3%
+val          max_clique                30      29   80.0%     80.0%     76.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27   86.0%     82.0%     81.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    86.0%     82.0%     81.3%
+
+First failures:
+- connected_components/val/00020 (connected_components, n=30): two answer nodes are in the same component (e.g. 123)
+- diameter/val/00002 (diameter, n=11): no edge between 88 and 93
+- diameter/val/00003 (diameter, n=26): no prediction
+- diameter/val/00004 (diameter, n=20): no prediction
+- diameter/val/00005 (diameter, n=4): no prediction
+- diameter/val/00006 (diameter, n=35): empty answer
+- diameter/val/00007 (diameter, n=37): no prediction
+- diameter/val/00009 (diameter, n=15): no prediction
+- diameter/val/00010 (diameter, n=16): empty answer
+- diameter/val/00011 (diameter, n=32): no prediction

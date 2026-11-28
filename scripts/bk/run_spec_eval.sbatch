@@ -7,7 +7,7 @@ cd "$REPO" || exit 1
 S=results/qwen3-14b/harness_study/E21_router/specialists
 L=results/qwen3-14b/harness_study/harnesses/specialists; mkdir -p $L
 HS=""
-for n in sparse dense clique; do
+for n in sparse dense clique sparse_valmed dense_valmed clique_valmed; do
   f=$S/skillopt_$n/best_harness.json
   [[ -f $f ]] && { cp $f $L/spec_$n.json; HS="$HS $L/spec_$n.json"; }
 done
