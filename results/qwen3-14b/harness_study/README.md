@@ -30,7 +30,7 @@ Each run folder has `summary.json` (accuracy, per task, per size, tokens),
 `scores.jsonl` (one line per problem: correct or not, plus why it failed) and
 `predictions.jsonl` (the model's final answers). Full step-by-step trajectories,
 response caches and logs are kept on ARC under
-`/home/zarzees5075/cs5624-qwen14b/results/qwen3-14b/harness_study/` but are not in git
+`/home/zarzees5075/cs5624-zarzees/results/qwen3-14b/harness_study/` but are not in git
 because of their size.
 
 ## Key findings
@@ -129,7 +129,7 @@ task on 2000-node graphs, 5 original tasks.
 ## Reproducing
 
 ```bash
-cd /home/zarzees5075/cs5624-qwen14b                      # or your clone
+cd /home/zarzees5075/cs5624-zarzees                      # or your clone
 bash scripts/qwen14b/build_data.sh                         # rebuild all splits (CPU, seconds)
 sbatch -M tinkercliffs -p a100_normal_q --qos=tc_a100_normal_short \
   --export=ALL,REPS=1 scripts/qwen14b/run_e16_scale.sbatch # any run_*.sbatch; see PLAN.md

@@ -30,7 +30,7 @@
 # Resumable: resubmit the same command after a timeout/preemption.
 # Output: results/qwen3-14b/harness_study/E17_decomp/rep<R>/<harness>/<split>/
 set -uo pipefail
-REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
+REPO="${REPO:-/home/zarzees5075/cs5624-zarzees}"; cd "$REPO" || exit 1
 : "${REQUEST_TIMEOUT:=900}"
 source scripts/qwen14b/env.sh
 source scripts/qwen14b/common.sh

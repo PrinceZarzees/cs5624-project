@@ -18,7 +18,7 @@
 # Resumable: resubmit the same command after a timeout/preemption; finished
 # outputs are skipped and partial runs continue. Layout: results/qwen3-14b/harness_study/LAYOUT.md
 set -uo pipefail
-REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
+REPO="${REPO:-/home/zarzees5075/cs5624-zarzees}"; cd "$REPO" || exit 1
 : "${WORKERS:=8}"            # 20-40k-token prompts: few fit in KV cache at once
 : "${REQUEST_TIMEOUT:=900}"
 source scripts/qwen14b/env.sh

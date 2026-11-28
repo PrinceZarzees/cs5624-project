@@ -13,7 +13,7 @@
 # Results: results/qwen3-14b/gh3/t5_hda/scores/<programs dir name>/<split>/summary.json
 # OUT_TAG (optional): write to scores/<name>_<OUT_TAG>/<split> instead
 set -uo pipefail
-REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
+REPO="${REPO:-/home/zarzees5075/cs5624-zarzees}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh
 : "${PROGRAMS:?set PROGRAMS}"; : "${SPLITS:?set SPLITS}"
 export GRAPH_HARNESS_SANDBOX_NETWORK=require

@@ -11,7 +11,7 @@
 # Set DRY=1 to print the commands only. Trajectories are kept for rep 1 only
 # (TRAJ=0 for the other reps would need separate jobs, so we keep TRAJ=1).
 set -euo pipefail
-cd "${REPO:-/home/zarzees5075/cs5624-qwen14b}"
+cd "${REPO:-/home/zarzees5075/cs5624-zarzees}"
 OUT="${OUT_OVERRIDE:-results/qwen3-14b/gh3/final/runs}"
 LOG="${LOG_OVERRIDE:-results/qwen3-14b/gh3/final/JOBS.md}"
 mkdir -p "$OUT"

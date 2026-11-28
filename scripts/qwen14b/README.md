@@ -23,7 +23,7 @@ jobs on one node do not collide. Override with `PORT`, `MAX_TOKENS`, `REQUEST_TI
 ## Smoke test
 
 ```bash
-cd /home/zarzees5075/cs5624-qwen14b
+cd /home/zarzees5075/cs5624-zarzees
 sbatch -M tinkercliffs scripts/qwen14b/smoke.sbatch
 ```
 

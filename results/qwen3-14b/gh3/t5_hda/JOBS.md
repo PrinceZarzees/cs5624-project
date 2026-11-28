@@ -1,6 +1,6 @@
 # T5 (HDA) jobs
 
-All commands run from /home/zarzees5075/cs5624-qwen14b.
+All commands run from /home/zarzees5075/cs5624-zarzees.
 
 | date | job id | cluster | command | purpose |
 |---|---|---|---|---|

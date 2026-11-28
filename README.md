@@ -66,6 +66,6 @@ Notes:
   `analysis/compare_4b_14b/`.
 - **Large artifacts stay on ARC.** Step-by-step trajectories, response caches and
   logs are not in git; they are on ARC under
-  `/home/zarzees5075/cs5624-qwen14b/results/`.
+  `/home/zarzees5075/cs5624-zarzees/results/`.
 - **Full code documentation** (data generation, scoring, harness CLI) is in the
   `README.md` on `master`.

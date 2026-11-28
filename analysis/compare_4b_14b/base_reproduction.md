@@ -1,4 +1,4 @@
-# Base-model reproduction check (4B vs `/home/zarzees5075/cs5624-qwen14b/experiments/final`)
+# Base-model reproduction check (4B vs `/home/zarzees5075/cs5624-zarzees/experiments/final`)
 
 ## Headline numbers (RESULTS_INDEX.md)
 

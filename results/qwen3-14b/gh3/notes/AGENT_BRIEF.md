@@ -2,7 +2,7 @@
 
 ## Where you are
 
-- Repo/worktree: `/home/zarzees5075/cs5624-qwen14b` (branch `zarzees/qwen3-14b`).
+- Repo/worktree: `/home/zarzees5075/cs5624-zarzees` (branch `zarzees/qwen3-14b`).
   Work only here. Do NOT commit, push, or use `git stash` (other agents share
   this worktree and the stash). Do not delete other tracks' files.
 - Python env: `source scripts/qwen14b/env.sh` (venv with vLLM, graphharness

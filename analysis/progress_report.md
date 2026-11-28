@@ -249,4 +249,4 @@ and `analysis/` for everything that combines them (including this report).
 | Benchmark contents | `data/bench/README.md` |
 
 Large files (step-by-step transcripts, caches, logs) are kept on VT ARC in
-`/home/zarzees5075/cs5624-qwen14b/results/` and are not in git.
+`/home/zarzees5075/cs5624-zarzees/results/` and are not in git.

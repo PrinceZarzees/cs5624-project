@@ -21,7 +21,7 @@
 # Model code runs with NO network access (GRAPH_HARNESS_SANDBOX_NETWORK=require).
 # Resumable: resubmit the same command after a timeout/preemption.
 set -uo pipefail
-REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
+REPO="${REPO:-/home/zarzees5075/cs5624-zarzees}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh
 source scripts/qwen14b/common.sh
 source scripts/qwen14b/exp_lib.sh

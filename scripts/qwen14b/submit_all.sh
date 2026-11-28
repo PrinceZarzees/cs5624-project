@@ -15,7 +15,7 @@
 # timed-out job, resubmit the same sbatch line (finished outputs are skipped).
 set -euo pipefail
 umask 0007
-REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"
+REPO="${REPO:-/home/zarzees5075/cs5624-zarzees}"
 cd "$REPO"
 J=scripts/qwen14b
 mkdir -p results/qwen3-14b/harness_study/logs

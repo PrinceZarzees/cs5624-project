@@ -12,7 +12,7 @@
 # then evaluate t2_mined and t2_prim_mined on the dev splits (3 reps).
 # Submit with --dependency=afterok:<mining job>.  Stops (exit 3) if a test fails.
 set -uo pipefail
-REPO=/home/zarzees5075/cs5624-qwen14b; cd "$REPO" || exit 1
+REPO=/home/zarzees5075/cs5624-zarzees; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh
 export GRAPH_HARNESS_SANDBOX_NETWORK=require
 T2=results/qwen3-14b/gh3/t2_skills
