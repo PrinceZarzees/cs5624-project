@@ -6,6 +6,9 @@ to larger graphs.
 See [`project_proposal/PROJECT_PLAN.md`](project_proposal/PROJECT_PLAN.md) for
 the full project plan.
 
+**New here? Read [`PROGRESS_REPORT.md`](PROGRESS_REPORT.md) first.** It is a
+plain-language summary of everything done so far.
+
 ## Results by model and study
 
 | Study | Model | Start here |
