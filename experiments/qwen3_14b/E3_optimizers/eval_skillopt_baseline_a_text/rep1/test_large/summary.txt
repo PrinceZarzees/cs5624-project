@@ -1,0 +1,28 @@
+harness: baseline_a_text-candidate    model: qwen3-14b    split: test_large
+problems: 100    errors: 7    duration: 884.4s    tokens: 3521613
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663   75.0%     20.0%      0.0%
+test_large   cycle_detection           20     722  100.0%     45.0%     40.0%
+test_large   diameter                  20     712   90.0%     15.0%      0.0%
+test_large   max_clique                20     830   75.0%     25.0%     10.0%
+test_large   shortest_path             20     780   95.0%      0.0%      0.0%
+test_large   ALL                      100     741   87.0%     21.0%     10.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741    87.0%     21.0%     10.0%
+
+First failures:
+- shortest_path/test_large/00000 (shortest_path, n=702): path repeats a node
+- shortest_path/test_large/00001 (shortest_path, n=739): no edge between 5275 and 4580
+- shortest_path/test_large/00002 (shortest_path, n=698): no edge between 3229 and 3141
+- shortest_path/test_large/00003 (shortest_path, n=824): no edge between 6173 and 7295
+- shortest_path/test_large/00004 (shortest_path, n=986): no prediction
+- shortest_path/test_large/00005 (shortest_path, n=699): no edge between 6643 and 262
+- shortest_path/test_large/00006 (shortest_path, n=967): no edge between 1597 and 2652
+- shortest_path/test_large/00007 (shortest_path, n=984): no edge between 2891 and 2550
+- shortest_path/test_large/00008 (shortest_path, n=673): no edge between 5427 and 2252
+- shortest_path/test_large/00009 (shortest_path, n=890): no edge between 1346 and 250

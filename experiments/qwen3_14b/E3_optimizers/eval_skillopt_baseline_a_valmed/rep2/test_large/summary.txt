@@ -1,0 +1,21 @@
+harness: baseline_a-candidate    model: qwen3-14b    split: test_large
+problems: 100    errors: 0    duration: 195.2s    tokens: 256188
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%     95.0%     95.0%
+test_large   diameter                  20     712  100.0%    100.0%    100.0%
+test_large   max_clique                20     830  100.0%     90.0%     90.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741  100.0%     97.0%     97.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741   100.0%     97.0%     97.0%
+
+First failures:
+- cycle_detection/test_large/00001 (cycle_detection, n=501): unknown node(s): ['(2191', '3361)', '(3361', '4388)', '(4388']
+- max_clique/test_large/00009 (max_clique, n=757): empty answer
+- max_clique/test_large/00015 (max_clique, n=849): empty answer

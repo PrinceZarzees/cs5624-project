@@ -53,6 +53,7 @@ class MetaConfig:
     seed: int = 5624
     critic_temperature: float = 0.7
     max_preamble_chars: int = 3000
+    workers: int = 1
 
 
 def validate_meta(proposal: dict, current: Harness, config: MetaConfig) -> tuple[Harness | None, str]:
@@ -85,7 +86,7 @@ def optimize_meta(start: Harness, actor: Model, critic: Model, train: list[dict]
     history_path = out_dir / "history.jsonl"
     if history_path.exists():
         history_path.unlink()
-    opt = OptimizerConfig(max_steps=config.max_steps, seed=config.seed)
+    opt = OptimizerConfig(max_steps=config.max_steps, seed=config.seed, workers=config.workers)
     val_records = sample_records(val, config.val_per_task, random.Random(config.seed + 1))
     initial = _evaluate(start, actor, val_records, opt)
     best, best_val = start, accuracy(initial)
@@ -159,6 +160,7 @@ def main(argv=None):
     ap.add_argument("--val-per-task", type=int, default=4)
     ap.add_argument("--max-steps", type=int)
     ap.add_argument("--seed", type=int, default=5624)
+    ap.add_argument("--workers", type=int, default=1, help="parallel actor calls during evaluation")
     ap.add_argument("--out", default="experiments/review_meta_harness")
     ap.add_argument("--critic-model")
     ap.add_argument("--critic-base-url")
@@ -177,7 +179,8 @@ def main(argv=None):
                                                  train_per_task=args.train_per_task,
                                                  val_per_task=args.val_per_task,
                                                  max_steps=args.max_steps,
-                                                 seed=args.seed))
+                                                 seed=args.seed,
+                                                 workers=args.workers))
     print(json.dumps({k: summary[k] for k in
                       ("initial_val_accuracy", "best_val_accuracy", "total_tokens")},
                      indent=2))

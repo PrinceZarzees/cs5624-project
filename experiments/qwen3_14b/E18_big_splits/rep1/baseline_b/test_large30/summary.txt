@@ -1,0 +1,29 @@
+harness: baseline_b    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 356.7s    tokens: 852779
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812   96.7%     80.0%     80.0%
+test_large30 diameter                  30     746   93.3%     93.3%     90.0%
+test_large30 max_clique                30     746  100.0%     16.7%     16.7%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.3%     81.7%     81.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.3%     81.7%     81.1%
+
+First failures:
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): unknown node(s): ['(473', '5175)', '(5175', '1584)', '(1584']
+- cycle_detection/test_large30/00009 (cycle_detection, n=994): unknown node(s): ['(7172', '2530)', '(2530', '4054)', '(4054']
+- cycle_detection/test_large30/00013 (cycle_detection, n=890): unknown node(s): ['(3117', '323)', '(323', '3285)', '(3285']
+- cycle_detection/test_large30/00016 (cycle_detection, n=967): unknown node(s): ['(8210', '1563)', '(1563', '7447)', '(7447']
+- cycle_detection/test_large30/00023 (cycle_detection, n=850): a cycle needs at least 3 nodes
+- cycle_detection/test_large30/00027 (cycle_detection, n=992): no prediction
+- diameter/test_large30/00005 (diameter, n=618): distance 5, diameter is 11
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- max_clique/test_large30/00000 (max_clique, n=630): empty answer

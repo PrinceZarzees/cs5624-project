@@ -1,0 +1,29 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 199.5s    tokens: 1871053
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812   93.3%     83.3%     76.7%
+test_large30 diameter                  30     746   63.3%     63.3%     53.3%
+test_large30 max_clique                30     746  100.0%    100.0%     30.0%
+test_large30 reachability              30     728  100.0%     86.7%     86.7%
+test_large30 shortest_path             30     741   93.3%     93.3%     93.3%
+test_large30 ALL                      180     760   91.7%     87.8%     73.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    91.7%     87.8%     73.3%
+
+First failures:
+- shortest_path/test_large30/00015 (shortest_path, n=533): no prediction
+- shortest_path/test_large30/00029 (shortest_path, n=684): no prediction
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): said no cycle, but the graph has one
+- cycle_detection/test_large30/00013 (cycle_detection, n=890): no prediction
+- cycle_detection/test_large30/00015 (cycle_detection, n=966): no prediction
+- cycle_detection/test_large30/00023 (cycle_detection, n=850): unknown node(s): ['(7844', '6022)', '(6022', '217)', '(217']
+- cycle_detection/test_large30/00024 (cycle_detection, n=601): no edge between 386 and 4861
+- cycle_detection/test_large30/00026 (cycle_detection, n=696): said no cycle, but the graph has one
+- cycle_detection/test_large30/00029 (cycle_detection, n=993): no edge between 3977 and 8980
+- diameter/test_large30/00001 (diameter, n=931): no prediction

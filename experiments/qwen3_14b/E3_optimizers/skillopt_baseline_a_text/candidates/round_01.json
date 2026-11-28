@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a_text-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. When needed, use Python with NetworkX in the sandbox to compute results. Always ensure your answer satisfies the problem's constraints and verify it using appropriate graph algorithms.",
+  "rules": [
+    "For connected components, use a graph traversal algorithm (e.g., BFS or DFS) to identify all components and select one node from each.",
+    "For cycle detection, use a DFS-based algorithm to detect cycles and ensure the returned path forms a valid cycle.",
+    "For diameter calculation, find the longest shortest path between any two nodes and ensure the path is a valid shortest path with no repeated nodes."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": false,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model failed to correctly identify connected components, detect cycles, and find the diameter due to a lack of explicit algorithmic guidance. Adding rules about general graph algorithms and verification ensures robustness across larger graphs."
+}

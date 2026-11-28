@@ -86,6 +86,28 @@ def graph_with_components(n: int, n_comps: int, rng: random.Random) -> nx.Graph:
     return G
 
 
+def graph_with_balanced_components(n: int, n_comps: int, rng: random.Random,
+                                   min_frac: float = 0.25) -> nx.Graph:
+    """Like ``graph_with_components`` but every component has at least
+    ``max(2, min_frac * n / n_comps)`` nodes, so no component is a tiny
+    giveaway (used by reachability queries across components)."""
+    n_comps = max(1, min(n_comps, n // 2))
+    if n_comps == 1:
+        return ensure_connected(base_graph(n, rng.choice(FAMILIES), rng), rng)
+    m = max(2, int(min_frac * n / n_comps))
+    rest = n - m * n_comps
+    cuts = sorted(rng.randint(0, rest) for _ in range(n_comps - 1))
+    sizes = [m + b - a for a, b in zip([0] + cuts, cuts + [rest])]
+    G = nx.Graph()
+    offset = 0
+    for size in sizes:
+        part = ensure_connected(base_graph(size, rng.choice(FAMILIES), rng), rng)
+        G.add_edges_from((u + offset, v + offset) for u, v in part.edges)
+        G.add_nodes_from(v + offset for v in part.nodes)
+        offset += size
+    return G
+
+
 def plant_clique(G: nx.Graph, k: int, rng: random.Random) -> nx.Graph:
     nodes = rng.sample(sorted(G.nodes), k)
     G.add_edges_from((a, b) for i, a in enumerate(nodes) for b in nodes[i + 1:])
@@ -133,6 +155,13 @@ def make_graph_for_task(task: str, n: int, rng: random.Random) -> tuple[nx.Graph
                     extra -= 1
                 tries += 1
         info = {"family": "tree", "extra_edges": G.number_of_edges() - (n - 1)}
+
+    elif task == "reachability":
+        # always 2-4 sizeable components (1 for n < 4), so the answer depends on
+        # the query pair, not on whether the graph is connected
+        n_comps = rng.randint(2, 4) if n >= 4 else 1
+        G = graph_with_balanced_components(n, n_comps, rng)
+        info = {"family": "mixed", "n_components": nx.number_connected_components(G)}
 
     elif task == "max_clique":
         G = base_graph(n, family, rng)

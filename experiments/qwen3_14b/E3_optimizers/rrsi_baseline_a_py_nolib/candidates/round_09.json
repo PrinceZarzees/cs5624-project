@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Verify that any path you provide satisfies the problem's constraints (e.g., edges must exist between consecutive nodes, all nodes in a clique must be connected).",
+    "Ensure that all nodes in a proposed solution are valid and exist in the graph.",
+    "For paths or cycles, ensure that the sequence of nodes forms a valid path or cycle by checking that each consecutive pair of nodes is connected by an edge."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures occurred because the model provided paths that did not include all intermediate nodes, assuming direct edges where none existed. Adding a rule to explicitly verify that consecutive nodes in a path are connected by edges ensures correctness for larger graphs."
+}

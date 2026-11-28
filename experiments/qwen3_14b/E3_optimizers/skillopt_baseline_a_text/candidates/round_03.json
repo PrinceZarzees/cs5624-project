@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a_text-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. Use Python with NetworkX in the sandbox when needed. Always ensure your answer adheres to the required format and constraints.",
+  "rules": [
+    "For connected components, select one node per component and ensure they belong to distinct components.",
+    "For cycle detection, ensure the cycle has at least three nodes and that consecutive nodes in the list are connected by edges.",
+    "For diameter, ensure the path is a shortest path and that its length matches the diameter."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": false,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model often failed due to incorrect assumptions about component separation, cycle validity, and path length. General rules about graph properties will help avoid these errors on larger graphs."
+}

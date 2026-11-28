@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a_text-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying graph algorithms and verifying your results. Use Python with NetworkX in the sandbox when needed. Always ensure your answer satisfies the problem constraints, is logically consistent with the graph structure, and avoids assumptions about unverified connections.",
+  "rules": [
+    "Use graph traversal algorithms like BFS or DFS to identify connected components and ensure no two nodes in your answer belong to the same component.",
+    "For cycle detection, ensure the path you provide forms a closed loop by checking if the last node connects back to the first and no node is repeated in the cycle.",
+    "For diameter calculation, ensure the path you provide is a shortest path with the correct length, and no repeated nodes are included.",
+    "Always verify your answer by checking the properties of the graph and the correctness of the algorithm used.",
+    "Ensure that your answer for connected components contains exactly one representative node from each component and no duplicates.",
+    "Ensure that your answer for cycle detection includes at least three distinct nodes and forms a closed loop.",
+    "Ensure that your answer for diameter includes a shortest path between two nodes that are maximally distant and that all adjacent nodes in the path are connected."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": false,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model failed due to incorrect assumptions about graph structure, lack of algorithmic verification, and invalid answers (e.g., repeating nodes, incorrect cycle paths, or invalid shortest paths). Adding more precise rules will ensure correctness and generalizability to larger graphs."
+}

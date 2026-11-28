@@ -1,0 +1,29 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 0    duration: 175.3s    tokens: 1388267
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000  100.0%     83.3%     76.7%
+test_stress30 diameter                  30    2000   63.3%     63.3%     46.7%
+test_stress30 max_clique                30    2000  100.0%    100.0%     26.7%
+test_stress30 reachability              30    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path             30    2000   96.7%     96.7%     96.7%
+test_stress30 ALL                      180    2000   93.3%     90.6%     74.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    93.3%     90.6%     74.4%
+
+First failures:
+- shortest_path/test_stress30/00017 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): unknown node(s): ['(6441', '12353)', '(12353', '10293)', '(10293']
+- cycle_detection/test_stress30/00006 (cycle_detection, n=2000): unknown node(s): ['(5316', '17115)', '(17115', '16176)', '(16176']
+- cycle_detection/test_stress30/00009 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): unknown node(s): ['(2004', '8011)', '(8011', '5769)', '(5769']
+- cycle_detection/test_stress30/00015 (cycle_detection, n=2000): unknown node(s): ['(7831', '12873)', '(12873', '19840)', '(19840']
+- cycle_detection/test_stress30/00024 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00025 (cycle_detection, n=2000): unknown node(s): ['(3925', '22)', '(22', '2266)', '(2266']
+- diameter/test_stress30/00000 (diameter, n=2000): distance 432, diameter is 508
+- diameter/test_stress30/00001 (diameter, n=2000): no prediction

@@ -1,0 +1,28 @@
+harness: baseline_b    model: qwen3-14b    split: test_large
+problems: 100    errors: 0    duration: 295.9s    tokens: 416442
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%     85.0%     85.0%
+test_large   diameter                  20     712  100.0%     90.0%     90.0%
+test_large   max_clique                20     830  100.0%     40.0%     25.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741  100.0%     83.0%     80.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741   100.0%     83.0%     80.0%
+
+First failures:
+- cycle_detection/test_large/00006 (cycle_detection, n=701): unknown node(s): ['(4098', '5806)', '(5806', '5085)', '(5085']
+- cycle_detection/test_large/00008 (cycle_detection, n=692): unknown node(s): ['(674', '233)', '(233', '702)', '(702']
+- cycle_detection/test_large/00011 (cycle_detection, n=507): unknown node(s): ['(186', '1070)', '(1070', '3109)', '(3109']
+- diameter/test_large/00010 (diameter, n=975): unknown node(s): ['456']
+- diameter/test_large/00012 (diameter, n=966): unknown node(s): ['123', '456', '789']
+- max_clique/test_large/00000 (max_clique, n=929): empty answer
+- max_clique/test_large/00002 (max_clique, n=922): empty answer
+- max_clique/test_large/00003 (max_clique, n=663): empty answer
+- max_clique/test_large/00004 (max_clique, n=837): empty answer
+- max_clique/test_large/00005 (max_clique, n=604): clique of size 2, maximum is 4

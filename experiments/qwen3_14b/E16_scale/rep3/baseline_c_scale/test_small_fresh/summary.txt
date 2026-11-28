@@ -1,0 +1,22 @@
+harness: baseline_c_scale    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 51.9s    tokens: 645430
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%    100.0%     86.7%
+test_small_fresh diameter                  30      30  100.0%    100.0%    100.0%
+test_small_fresh max_clique                30      27  100.0%    100.0%    100.0%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%    100.0%     97.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%    100.0%     97.3%
+
+First failures:
+- cycle_detection/test_small_fresh/00007 (cycle_detection, n=16): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00010 (cycle_detection, n=7): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00013 (cycle_detection, n=10): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00025 (cycle_detection, n=19): said no cycle, but the graph has one

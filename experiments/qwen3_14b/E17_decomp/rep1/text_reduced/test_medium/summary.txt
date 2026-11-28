@@ -1,0 +1,28 @@
+harness: text_reduced    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 360.1s    tokens: 1628728
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188   73.3%      0.0%      0.0%
+test_medium  cycle_detection           30     203  100.0%     73.3%     73.3%
+test_medium  diameter                  30     182   96.7%     10.0%      0.0%
+test_medium  max_clique                30     194  100.0%     60.0%     60.0%
+test_medium  shortest_path             30     189  100.0%     30.0%     20.0%
+test_medium  ALL                      150     191   94.0%     34.7%     30.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    94.0%     34.7%     30.7%
+
+First failures:
+- shortest_path/test_medium/00000 (shortest_path, n=130): no edge between 1074 and 1113
+- shortest_path/test_medium/00001 (shortest_path, n=231): no edge between 1597 and 1859
+- shortest_path/test_medium/00002 (shortest_path, n=163): path repeats a node
+- shortest_path/test_medium/00003 (shortest_path, n=135): path has 11 edges, shortest is 6
+- shortest_path/test_medium/00004 (shortest_path, n=141): no edge between 270 and 536
+- shortest_path/test_medium/00006 (shortest_path, n=107): no edge between 1055 and 261
+- shortest_path/test_medium/00007 (shortest_path, n=128): path repeats a node
+- shortest_path/test_medium/00008 (shortest_path, n=127): no edge between 1227 and 27
+- shortest_path/test_medium/00009 (shortest_path, n=141): no edge between 110 and 308
+- shortest_path/test_medium/00010 (shortest_path, n=122): path has 16 edges, shortest is 8

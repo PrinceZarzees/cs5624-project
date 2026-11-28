@@ -1,0 +1,355 @@
+{
+  "harness": "baseline_a_text",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_text",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "adjacency_list",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": false,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "No tools; adjacency list only."
+  },
+  "model": "qwen3-14b",
+  "split": "test_large",
+  "started_at": "2026-11-22T20:50:16.149340+00:00",
+  "finished_at": "2026-11-22T21:09:55.542701+00:00",
+  "duration_s": 1179.3933691983111,
+  "n": 100,
+  "overall": {
+    "split": "test_large",
+    "task": "ALL",
+    "n": 100,
+    "parsed": 0.75,
+    "feasible": 0.11,
+    "accuracy": 0.07,
+    "mean_nodes": 741.24
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 20,
+      "mean_nodes": 662.9,
+      "parsed": 0.6,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 20,
+      "mean_nodes": 722.05,
+      "parsed": 1.0,
+      "feasible": 0.35,
+      "accuracy": 0.25
+    },
+    {
+      "task": "diameter",
+      "n": 20,
+      "mean_nodes": 712.15,
+      "parsed": 0.55,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "task": "max_clique",
+      "n": 20,
+      "mean_nodes": 829.5,
+      "parsed": 0.75,
+      "feasible": 0.2,
+      "accuracy": 0.1
+    },
+    {
+      "task": "shortest_path",
+      "n": 20,
+      "mean_nodes": 779.6,
+      "parsed": 0.85,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 100,
+      "mean_nodes": 741.24,
+      "parsed": 0.75,
+      "feasible": 0.11,
+      "accuracy": 0.07
+    }
+  ],
+  "tokens": {
+    "prompt": 5891080,
+    "completion": 170474,
+    "total": 6061554,
+    "mean_total_per_problem": 65178.0
+  },
+  "tool_calls": 0,
+  "mean_agent_duration_s": 94.38370077269433,
+  "errors": 7,
+  "failures": [
+    {
+      "id": "shortest_path/test_large/00000",
+      "task": "shortest_path",
+      "n_nodes": 702,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 168 and 1751"
+    },
+    {
+      "id": "shortest_path/test_large/00001",
+      "task": "shortest_path",
+      "n_nodes": 739,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2683 and 2772"
+    },
+    {
+      "id": "shortest_path/test_large/00002",
+      "task": "shortest_path",
+      "n_nodes": 698,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 3229 and 3141"
+    },
+    {
+      "id": "shortest_path/test_large/00003",
+      "task": "shortest_path",
+      "n_nodes": 824,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 6173 and 7374"
+    },
+    {
+      "id": "shortest_path/test_large/00004",
+      "task": "shortest_path",
+      "n_nodes": 986,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/test_large/00005",
+      "task": "shortest_path",
+      "n_nodes": 699,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/test_large/00006",
+      "task": "shortest_path",
+      "n_nodes": 967,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['2527']"
+    },
+    {
+      "id": "shortest_path/test_large/00007",
+      "task": "shortest_path",
+      "n_nodes": 984,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2454 and 1354"
+    },
+    {
+      "id": "shortest_path/test_large/00008",
+      "task": "shortest_path",
+      "n_nodes": 673,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1528 and 2028"
+    },
+    {
+      "id": "shortest_path/test_large/00009",
+      "task": "shortest_path",
+      "n_nodes": 890,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 4430 and 2358"
+    },
+    {
+      "id": "shortest_path/test_large/00010",
+      "task": "shortest_path",
+      "n_nodes": 839,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/test_large/00011",
+      "task": "shortest_path",
+      "n_nodes": 552,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1261 and 100"
+    },
+    {
+      "id": "shortest_path/test_large/00012",
+      "task": "shortest_path",
+      "n_nodes": 996,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2273 and 3026"
+    },
+    {
+      "id": "shortest_path/test_large/00013",
+      "task": "shortest_path",
+      "n_nodes": 603,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 2705 and 326"
+    },
+    {
+      "id": "shortest_path/test_large/00014",
+      "task": "shortest_path",
+      "n_nodes": 866,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 3351 and 6695"
+    },
+    {
+      "id": "shortest_path/test_large/00015",
+      "task": "shortest_path",
+      "n_nodes": 768,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1273 and 1084"
+    },
+    {
+      "id": "shortest_path/test_large/00016",
+      "task": "shortest_path",
+      "n_nodes": 733,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 113 and 22"
+    },
+    {
+      "id": "shortest_path/test_large/00017",
+      "task": "shortest_path",
+      "n_nodes": 645,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 3241 and 4316"
+    },
+    {
+      "id": "shortest_path/test_large/00018",
+      "task": "shortest_path",
+      "n_nodes": 675,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 5660 and 3480"
+    },
+    {
+      "id": "shortest_path/test_large/00019",
+      "task": "shortest_path",
+      "n_nodes": 753,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['6424']"
+    },
+    {
+      "id": "connected_components/test_large/00000",
+      "task": "connected_components",
+      "n_nodes": 751,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 1030)"
+    },
+    {
+      "id": "connected_components/test_large/00001",
+      "task": "connected_components",
+      "n_nodes": 576,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 1034)"
+    },
+    {
+      "id": "connected_components/test_large/00002",
+      "task": "connected_components",
+      "n_nodes": 507,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large/00003",
+      "task": "connected_components",
+      "n_nodes": 522,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 1042)"
+    },
+    {
+      "id": "connected_components/test_large/00004",
+      "task": "connected_components",
+      "n_nodes": 725,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 1045)"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_large",
+      "task": "connected_components",
+      "n": 20,
+      "parsed": 0.6,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 662.9
+    },
+    {
+      "split": "test_large",
+      "task": "cycle_detection",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.35,
+      "accuracy": 0.25,
+      "mean_nodes": 722.05
+    },
+    {
+      "split": "test_large",
+      "task": "diameter",
+      "n": 20,
+      "parsed": 0.55,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 712.15
+    },
+    {
+      "split": "test_large",
+      "task": "max_clique",
+      "n": 20,
+      "parsed": 0.75,
+      "feasible": 0.2,
+      "accuracy": 0.1,
+      "mean_nodes": 829.5
+    },
+    {
+      "split": "test_large",
+      "task": "shortest_path",
+      "n": 20,
+      "parsed": 0.85,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 779.6
+    },
+    {
+      "split": "test_large",
+      "task": "ALL",
+      "n": 100,
+      "parsed": 0.75,
+      "feasible": 0.11,
+      "accuracy": 0.07,
+      "mean_nodes": 741.24
+    }
+  ]
+}

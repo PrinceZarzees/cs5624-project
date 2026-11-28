@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "baseline_a-evoskill-1",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "max_clique: Find a maximum clique: the largest set of nodes in which every pair of nodes is connected by an edge. Give the clique as a list of nodes."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "Use a known algorithm or heuristic to find the largest set of nodes where every pair is connected. Verify the result by checking that all pairs in the proposed clique are connected.",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+}

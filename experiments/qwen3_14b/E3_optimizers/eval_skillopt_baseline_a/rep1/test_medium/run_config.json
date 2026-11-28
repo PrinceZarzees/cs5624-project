@@ -1,0 +1,31 @@
+{
+  "harness": "baseline_a-candidate-candidate",
+  "harness_hash": "17525b7d3cf81720",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. Use Python with NetworkX in the sandbox when needed, and ensure your answer is correct and complete. Always verify your results. For tasks requiring pathfinding, ensure that your code handles edge cases like direct connections and empty graphs.",
+    "rules": [
+      "For maximum clique problems, use a known algorithm like Bron\u2013Kerbosch or branch-and-bound, and verify the solution by checking that all pairs of nodes in the proposed clique are connected.",
+      "For connected components, ensure your answer includes exactly one representative node per component, and verify that all nodes in the graph are accounted for across components.",
+      "For shortest path problems, use a reliable algorithm like BFS or Dijkstra's, and ensure that your code correctly handles direct connections and edge cases such as when the start and end nodes are the same.",
+      "For cycle detection, use a depth-first search (DFS) approach to detect cycles, and ensure that your output is a valid cycle (e.g., the first and last nodes should be connected)."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The model failed in max_clique and shortest_path tasks, indicating the need for explicit guidance on algorithms and verification. Rules were updated to include more general strategies for pathfinding and cycle detection, ensuring robustness for larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "test_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

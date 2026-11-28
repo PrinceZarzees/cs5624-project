@@ -1,0 +1,28 @@
+harness: baseline_b_v2_nx_graph_only    model: qwen3-14b    split: test_large
+problems: 25    errors: 0    duration: 71.4s    tokens: 202968
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components       5     616  100.0%    100.0%    100.0%
+test_large   cycle_detection            5     728  100.0%    100.0%     20.0%
+test_large   diameter                   5     669  100.0%     20.0%      0.0%
+test_large   max_clique                 5     863  100.0%     40.0%      0.0%
+test_large   shortest_path              5     790  100.0%    100.0%    100.0%
+test_large   ALL                       25     733  100.0%     72.0%     44.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      733   100.0%     72.0%     44.0%
+
+First failures:
+- cycle_detection/test_large/00000 (cycle_detection, n=827): said no cycle, but the graph has one
+- cycle_detection/test_large/00001 (cycle_detection, n=501): said no cycle, but the graph has one
+- cycle_detection/test_large/00002 (cycle_detection, n=893): said no cycle, but the graph has one
+- cycle_detection/test_large/00004 (cycle_detection, n=731): said no cycle, but the graph has one
+- diameter/test_large/00000 (diameter, n=527): empty answer
+- diameter/test_large/00001 (diameter, n=643): empty answer
+- diameter/test_large/00002 (diameter, n=562): empty answer
+- diameter/test_large/00003 (diameter, n=671): empty answer
+- diameter/test_large/00004 (diameter, n=944): distance 0, diameter is 6
+- max_clique/test_large/00000 (max_clique, n=929): empty answer

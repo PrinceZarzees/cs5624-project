@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib    model: qwen3-14b    split: test_stress
+problems: 25    errors: 0    duration: 140.4s    tokens: 176216
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress  connected_components       5    2000  100.0%    100.0%    100.0%
+test_stress  cycle_detection            5    2000  100.0%     60.0%     60.0%
+test_stress  diameter                   5    2000   60.0%     60.0%     60.0%
+test_stress  max_clique                 5    2000  100.0%    100.0%      0.0%
+test_stress  shortest_path              5    2000   80.0%     80.0%     80.0%
+test_stress  ALL                       25    2000   88.0%     80.0%     60.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+         25     2000    88.0%     80.0%     60.0%
+
+First failures:
+- shortest_path/test_stress/00000 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress/00001 (cycle_detection, n=2000): no edge from the last node back to the first
+- cycle_detection/test_stress/00004 (cycle_detection, n=2000): no edge between 4624 and 10003
+- diameter/test_stress/00000 (diameter, n=2000): no prediction
+- diameter/test_stress/00003 (diameter, n=2000): no prediction
+- max_clique/test_stress/00000 (max_clique, n=2000): clique of size 2, maximum is 9
+- max_clique/test_stress/00001 (max_clique, n=2000): clique of size 2, maximum is 4
+- max_clique/test_stress/00002 (max_clique, n=2000): clique of size 1, maximum is 2
+- max_clique/test_stress/00003 (max_clique, n=2000): clique of size 2, maximum is 3
+- max_clique/test_stress/00004 (max_clique, n=2000): clique of size 2, maximum is 4

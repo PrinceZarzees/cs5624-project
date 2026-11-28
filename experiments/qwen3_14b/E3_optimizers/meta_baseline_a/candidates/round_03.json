@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "baseline_a-meta",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and strategies. Use the tools when they help, then give the final answer in the required format. Ensure that your answer adheres to the problem constraints and is valid for large graphs.",
+  "rules": [
+    "For diameter calculation, ensure that the path you provide is a valid shortest path between two nodes and that the distance matches the diameter.",
+    "For maximum clique detection, ensure that the provided clique includes all nodes in the maximum clique and that every pair of nodes in the clique is connected by an edge.",
+    "For connected components, ensure that the answer includes exactly one representative from each component, and that no components are missed.",
+    "For cycle detection, ensure that the cycle you provide is a valid cycle and that the graph is correctly classified as cyclic or acyclic."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "import networkx as nx\nfrom itertools import combinations\n\ndef is_clique(G, nodes):\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\n\ndef find_max_clique(G):\n    max_clique = []\n    for size in range(len(G.nodes), 0, -1):\n        for subset in combinations(G.nodes, size):\n            if is_clique(G, subset):\n                return list(subset)\n    return []\n\ndef get_shortest_path(G, u, v):\n    return nx.shortest_path(G, u, v)\n\ndef get_diameter(G):\n    return nx.diameter(G)\n\ndef get_connected_components(G):\n    return [list(component) for component in nx.connected_components(G)]\n\ndef has_cycle(G):\n    return nx.has_cycle(G)\n\ndef find_cycle(G):\n    return nx.find_cycle(G)",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": ""
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification steps. Use the tools when they help, and ensure the output adheres to strict correctness criteria. Always verify the result against the graph structure before finalizing the answer.",
+  "rules": [
+    "For cycle detection, ensure the cycle contains at least three nodes and that all consecutive pairs in the list are connected by edges, including the last and first nodes.",
+    "For maximum clique detection, confirm that the reported clique is the largest possible and that every pair of nodes in the list is connected by an edge.",
+    "For connected components, ensure that each representative node belongs to a distinct component and that the count matches the number of components in the graph."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures were due to incomplete cycle validation, suboptimal clique size, and lack of explicit verification steps. Adding explicit edge verification and size checks ensures correctness and scalability on larger graphs."
+}

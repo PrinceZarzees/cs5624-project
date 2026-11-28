@@ -1,0 +1,22 @@
+harness: baseline_a-gepa-3-1-gepa-6-0-gepa-9-0    model: qwen3-14b    split: test_large
+problems: 100    errors: 0    duration: 269.2s    tokens: 344683
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%    100.0%    100.0%
+test_large   diameter                  20     712  100.0%     95.0%     95.0%
+test_large   max_clique                20     830  100.0%     90.0%     85.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741  100.0%     97.0%     96.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741   100.0%     97.0%     96.0%
+
+First failures:
+- diameter/test_large/00016 (diameter, n=992): empty answer
+- max_clique/test_large/00005 (max_clique, n=604): empty answer
+- max_clique/test_large/00006 (max_clique, n=898): clique of size 2, maximum is 3
+- max_clique/test_large/00012 (max_clique, n=628): empty answer

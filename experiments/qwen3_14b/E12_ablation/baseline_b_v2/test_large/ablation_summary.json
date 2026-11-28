@@ -1,0 +1,849 @@
+{
+  "harness": {
+    "version": 1,
+    "name": "baseline_b_v2",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, print `list(nx.connected_components(G))` and return one node from each component.",
+      "For diameter, find a pair of nodes whose shortest-path distance equals the diameter (for example with nx.all_pairs_shortest_path_length), then return nx.shortest_path between that pair. Do not index the node list by distance.",
+      "Always call print(...) on the value you need. The sandbox also echoes a bare final expression, but explicit output is safer.",
+      "For maximum clique on small graphs, print `nx.max_weight_clique(G, weight=None)` and return the clique; on large graphs use a verified heuristic.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags; do not rerun identical code.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary and may be larger than the graph size.",
+      "Materialize NetworkX generators with list(...) or dict(...) before iterating them more than once; exhausted generators silently produce empty results."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Baseline B plus explicit connected-components, diameter-witness and print rules."
+  },
+  "model": "qwen3-14b",
+  "split": "test_large",
+  "full_accuracy": 0.9,
+  "rows": [
+    {
+      "variant": "full",
+      "rule_index": null,
+      "rule": "",
+      "accuracy": 0.9,
+      "parsed": 0.99,
+      "feasible": 0.96,
+      "tokens": 454889,
+      "mean_tokens": 4548.89,
+      "mean_duration_s": 17.26275237955153,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.9
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.95
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 0.95,
+          "feasible": 0.9,
+          "accuracy": 0.65
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-0",
+      "rule_index": 0,
+      "rule": "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "accuracy": 0.9,
+      "parsed": 0.99,
+      "feasible": 0.98,
+      "tokens": 448789,
+      "mean_tokens": 4533.222222222223,
+      "mean_duration_s": 18.414718887199545,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 0.95,
+          "feasible": 0.95,
+          "accuracy": 0.9
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.65
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": 0.0
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-1",
+      "rule_index": 1,
+      "rule": "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "accuracy": 0.61,
+      "parsed": 0.84,
+      "feasible": 0.64,
+      "tokens": 872114,
+      "mean_tokens": 9799.033707865168,
+      "mean_duration_s": 48.72728746079348,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.7,
+          "accuracy": 0.65
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 0.2,
+          "feasible": 0.2,
+          "accuracy": 0.2
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 0.3,
+          "accuracy": 0.2
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": 0.29000000000000004
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-2",
+      "rule_index": 2,
+      "rule": "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "accuracy": 0.96,
+      "parsed": 1.0,
+      "feasible": 0.96,
+      "tokens": 326418,
+      "mean_tokens": 3264.18,
+      "mean_duration_s": 11.426378656956366,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.85,
+          "accuracy": 0.85
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": -0.05999999999999994
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-3",
+      "rule_index": 3,
+      "rule": "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "accuracy": 0.91,
+      "parsed": 1.0,
+      "feasible": 0.98,
+      "tokens": 350847,
+      "mean_tokens": 3508.47,
+      "mean_duration_s": 10.85835095663555,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.9
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.65
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": -0.010000000000000009
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-4",
+      "rule_index": 4,
+      "rule": "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "accuracy": 0.97,
+      "parsed": 1.0,
+      "feasible": 0.99,
+      "tokens": 362955,
+      "mean_tokens": 3629.55,
+      "mean_duration_s": 12.729788232529536,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.9
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": -0.06999999999999995
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-5",
+      "rule_index": 5,
+      "rule": "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "accuracy": 0.92,
+      "parsed": 1.0,
+      "feasible": 0.95,
+      "tokens": 419068,
+      "mean_tokens": 4190.68,
+      "mean_duration_s": 13.776548237456009,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 0.8,
+          "accuracy": 0.65
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        }
+      ],
+      "delta": -0.020000000000000018
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-6",
+      "rule_index": 6,
+      "rule": "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "accuracy": 0.86,
+      "parsed": 0.99,
+      "feasible": 0.95,
+      "tokens": 505573,
+      "mean_tokens": 5055.73,
+      "mean_duration_s": 15.790534086129629,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.95
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.9
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 0.95,
+          "feasible": 0.95,
+          "accuracy": 0.55
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.9
+        }
+      ],
+      "delta": 0.040000000000000036
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-7",
+      "rule_index": 7,
+      "rule": "For connected components, print `list(nx.connected_components(G))` and return one node from each component.",
+      "accuracy": 0.94,
+      "parsed": 0.99,
+      "feasible": 0.95,
+      "tokens": 380286,
+      "mean_tokens": 3841.2727272727275,
+      "mean_duration_s": 19.22656615579388,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 0.95,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.85
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        }
+      ],
+      "delta": -0.039999999999999925
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-8",
+      "rule_index": 8,
+      "rule": "For diameter, find a pair of nodes whose shortest-path distance equals the diameter (for example with nx.all_pairs_shortest_path_length), then return nx.shortest_path between that pair. Do not index the node list by distance.",
+      "accuracy": 0.96,
+      "parsed": 1.0,
+      "feasible": 0.97,
+      "tokens": 457085,
+      "mean_tokens": 4570.85,
+      "mean_duration_s": 15.12151904228609,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.9
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.9
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": -0.05999999999999994
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-9",
+      "rule_index": 9,
+      "rule": "Always call print(...) on the value you need. The sandbox also echoes a bare final expression, but explicit output is safer.",
+      "accuracy": 0.81,
+      "parsed": 1.0,
+      "feasible": 0.89,
+      "tokens": 647732,
+      "mean_tokens": 6477.32,
+      "mean_duration_s": 26.862161243567243,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.8
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 0.45,
+          "accuracy": 0.25
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": 0.08999999999999997
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-10",
+      "rule_index": 10,
+      "rule": "For maximum clique on small graphs, print `nx.max_weight_clique(G, weight=None)` and return the clique; on large graphs use a verified heuristic.",
+      "accuracy": 0.84,
+      "parsed": 0.98,
+      "feasible": 0.9,
+      "tokens": 624534,
+      "mean_tokens": 6245.34,
+      "mean_duration_s": 36.88951661556959,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.9
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.95
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 0.9,
+          "feasible": 0.6,
+          "accuracy": 0.35
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": 0.06000000000000005
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-11",
+      "rule_index": 11,
+      "rule": "Once a successful run prints a feasible result, stop and give that result in <answer> tags; do not rerun identical code.",
+      "accuracy": 0.94,
+      "parsed": 1.0,
+      "feasible": 0.98,
+      "tokens": 390779,
+      "mean_tokens": 3907.79,
+      "mean_duration_s": 15.796726116924546,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.95
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.95
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 0.9
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 0.95,
+          "accuracy": 0.95
+        }
+      ],
+      "delta": -0.039999999999999925
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-12",
+      "rule_index": 12,
+      "rule": "Never filter, sort, or index nodes by numeric value; node ids are arbitrary and may be larger than the graph size.",
+      "accuracy": 0.97,
+      "parsed": 0.99,
+      "feasible": 0.99,
+      "tokens": 423666,
+      "mean_tokens": 4236.66,
+      "mean_duration_s": 15.41769064229913,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 0.95,
+          "feasible": 0.95,
+          "accuracy": 0.85
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": -0.06999999999999995
+    },
+    {
+      "variant": "baseline_b_v2-no-rule-13",
+      "rule_index": 13,
+      "rule": "Materialize NetworkX generators with list(...) or dict(...) before iterating them more than once; exhausted generators silently produce empty results.",
+      "accuracy": 0.85,
+      "parsed": 0.99,
+      "feasible": 0.87,
+      "tokens": 393194,
+      "mean_tokens": 3931.94,
+      "mean_duration_s": 16.710189644536005,
+      "by_task": [
+        {
+          "task": "connected_components",
+          "n": 20,
+          "mean_nodes": 662.9,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "cycle_detection",
+          "n": 20,
+          "mean_nodes": 722.05,
+          "parsed": 1.0,
+          "feasible": 0.9,
+          "accuracy": 0.9
+        },
+        {
+          "task": "diameter",
+          "n": 20,
+          "mean_nodes": 712.15,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        },
+        {
+          "task": "max_clique",
+          "n": 20,
+          "mean_nodes": 829.5,
+          "parsed": 0.95,
+          "feasible": 0.45,
+          "accuracy": 0.35
+        },
+        {
+          "task": "shortest_path",
+          "n": 20,
+          "mean_nodes": 779.6,
+          "parsed": 1.0,
+          "feasible": 1.0,
+          "accuracy": 1.0
+        }
+      ],
+      "delta": 0.050000000000000044
+    }
+  ]
+}

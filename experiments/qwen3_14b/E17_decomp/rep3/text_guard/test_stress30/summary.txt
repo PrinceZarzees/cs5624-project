@@ -1,0 +1,29 @@
+harness: text_guard    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 0    duration: 316.6s    tokens: 1141978
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000    0.0%      0.0%      0.0%
+test_stress30 cycle_detection           30    2000   96.7%     46.7%     46.7%
+test_stress30 diameter                  30    2000    6.7%      3.3%      0.0%
+test_stress30 max_clique                30    2000   36.7%     33.3%     33.3%
+test_stress30 reachability              30    2000   50.0%      3.3%      3.3%
+test_stress30 shortest_path             30    2000   33.3%     13.3%     13.3%
+test_stress30 ALL                      180    2000   37.2%     16.7%     16.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    37.2%     16.7%     16.1%
+
+First failures:
+- shortest_path/test_stress30/00001 (shortest_path, n=2000): no edge between 10177 and 11990
+- shortest_path/test_stress30/00002 (shortest_path, n=2000): context_overflow
+- shortest_path/test_stress30/00003 (shortest_path, n=2000): context_overflow
+- shortest_path/test_stress30/00004 (shortest_path, n=2000): context_overflow
+- shortest_path/test_stress30/00005 (shortest_path, n=2000): unknown node(s): ['13138']
+- shortest_path/test_stress30/00006 (shortest_path, n=2000): context_overflow
+- shortest_path/test_stress30/00008 (shortest_path, n=2000): context_overflow
+- shortest_path/test_stress30/00009 (shortest_path, n=2000): context_overflow
+- shortest_path/test_stress30/00010 (shortest_path, n=2000): context_overflow
+- shortest_path/test_stress30/00011 (shortest_path, n=2000): context_overflow

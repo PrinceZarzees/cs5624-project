@@ -34,6 +34,7 @@ class EvoSkillConfig:
     population: int = 4
     max_skills: int = 8
     critic_temperature: float = 0.7
+    workers: int = 1
 
 def apply_skills(base: Harness, skills: list[Skill]) -> Harness:
     rules = list(base.rules)
@@ -70,7 +71,7 @@ def optimize_evoskill(start: Harness, actor: Model, critic: Model, train: list[d
     (out/"checkpoints").mkdir(parents=True,exist_ok=True)
     hp=out/"history.jsonl"
     if hp.exists(): hp.unlink()
-    opt=OptimizerConfig(max_steps=config.max_steps,seed=config.seed)
+    opt=OptimizerConfig(max_steps=config.max_steps,seed=config.seed,workers=config.workers)
     val_records=sample_records(val,config.val_per_task,random.Random(config.seed+1))
     population=[([],start,_evaluate(start,actor,val_records,opt))]
     best=start; best_val=accuracy(population[0][2]); total=sum(r.agent.total_tokens for r in population[0][2] if r.agent)
@@ -130,13 +131,14 @@ def main(argv=None):
     ap.add_argument("--val-per-task",type=int,default=10); ap.add_argument("--max-steps",type=int)
     ap.add_argument("--seed",type=int,default=5624); ap.add_argument("--out",default="experiments/final/E4_evoskill")
     ap.add_argument("--critic-model"); ap.add_argument("--critic-base-url")
+    ap.add_argument("--workers",type=int,default=1,help="parallel actor calls during evaluation")
     add_model_arguments(ap); args=ap.parse_args(argv)
     actor=build_model(args); ca=argparse.Namespace(**vars(args)); ca.model=args.critic_model or args.model
     ca.base_url=args.critic_base_url or args.base_url; ca.temperature=0.7; critic=build_model(ca)
     summary=optimize_evoskill(harness_from_arg(args.start),actor,critic,
         load_split(args.train_split,args.data_dir),load_split(args.val_split,args.data_dir),args.out,
         EvoSkillConfig(rounds=args.rounds,train_per_task=args.train_per_task,val_per_task=args.val_per_task,
-                       max_steps=args.max_steps,seed=args.seed))
+                       max_steps=args.max_steps,seed=args.seed,workers=args.workers))
     print(json.dumps({k:summary[k] for k in ("initial_val_accuracy","best_val_accuracy","total_tokens")},indent=2))
 
 if __name__=="__main__": main()

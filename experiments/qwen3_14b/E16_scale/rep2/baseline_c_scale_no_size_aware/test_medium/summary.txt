@@ -1,0 +1,28 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 122.1s    tokens: 1186522
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     96.7%     96.7%
+test_medium  diameter                  30     182   43.3%     40.0%     33.3%
+test_medium  max_clique                30     194  100.0%    100.0%     16.7%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191   88.7%     87.3%     69.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    88.7%     87.3%     69.3%
+
+First failures:
+- cycle_detection/test_medium/00003 (cycle_detection, n=156): unknown node(s): ['12', '45', '67', '89', '12']
+- diameter/test_medium/00002 (diameter, n=174): no prediction
+- diameter/test_medium/00003 (diameter, n=261): distance 63, diameter is 67
+- diameter/test_medium/00004 (diameter, n=245): no prediction
+- diameter/test_medium/00008 (diameter, n=210): no prediction
+- diameter/test_medium/00009 (diameter, n=101): no prediction
+- diameter/test_medium/00011 (diameter, n=166): no prediction
+- diameter/test_medium/00012 (diameter, n=191): no prediction
+- diameter/test_medium/00013 (diameter, n=117): no prediction
+- diameter/test_medium/00014 (diameter, n=155): no edge between 99 and 1354

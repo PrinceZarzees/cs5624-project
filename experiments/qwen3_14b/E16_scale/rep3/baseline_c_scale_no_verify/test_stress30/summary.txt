@@ -1,0 +1,21 @@
+harness: baseline_c_scale_no_verify    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 0    duration: 126.3s    tokens: 1051311
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%     96.7%
+test_stress30 cycle_detection           30    2000  100.0%    100.0%    100.0%
+test_stress30 diameter                  30    2000  100.0%    100.0%    100.0%
+test_stress30 max_clique                30    2000  100.0%    100.0%     96.7%
+test_stress30 reachability              30    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path             30    2000  100.0%    100.0%    100.0%
+test_stress30 ALL                      180    2000  100.0%    100.0%     98.9%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000   100.0%    100.0%     98.9%
+
+First failures:
+- connected_components/test_stress30/00001 (connected_components, n=2000): gave 5 components, graph has 6
+- max_clique/test_stress30/00029 (max_clique, n=2000): clique of size 5, maximum is 9

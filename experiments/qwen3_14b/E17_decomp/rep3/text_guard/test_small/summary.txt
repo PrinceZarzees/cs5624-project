@@ -1,0 +1,28 @@
+harness: text_guard    model: qwen3-14b    split: test_small
+problems: 150    errors: 0    duration: 62.4s    tokens: 185102
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small   connected_components      30      30  100.0%     26.7%     26.7%
+test_small   cycle_detection           30      26  100.0%     53.3%     53.3%
+test_small   diameter                  30      27  100.0%     26.7%     13.3%
+test_small   max_clique                30      27  100.0%     36.7%     33.3%
+test_small   shortest_path             30      21  100.0%     80.0%     66.7%
+test_small   ALL                      150      26  100.0%     44.7%     38.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       26   100.0%     44.7%     38.7%
+
+First failures:
+- shortest_path/test_small/00002 (shortest_path, n=38): no edge between 178 and 149
+- shortest_path/test_small/00006 (shortest_path, n=22): no edge between 147 and 134
+- shortest_path/test_small/00007 (shortest_path, n=13): path has 2 edges, shortest is 1
+- shortest_path/test_small/00008 (shortest_path, n=23): no edge between 129 and 34
+- shortest_path/test_small/00009 (shortest_path, n=41): path has 5 edges, shortest is 4
+- shortest_path/test_small/00011 (shortest_path, n=16): path has 9 edges, shortest is 8
+- shortest_path/test_small/00012 (shortest_path, n=36): no edge between 19 and 193
+- shortest_path/test_small/00015 (shortest_path, n=42): path has 4 edges, shortest is 3
+- shortest_path/test_small/00020 (shortest_path, n=43): no edge between 253 and 399
+- shortest_path/test_small/00024 (shortest_path, n=33): no edge between 192 and 232

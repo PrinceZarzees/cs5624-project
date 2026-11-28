@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a_text-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying graph algorithms and verifying your results. Use Python with NetworkX in the sandbox when needed. Always ensure your answer satisfies the problem constraints and is logically consistent with the graph structure. Prioritize correctness over completeness, and avoid assumptions about the graph's properties.",
+  "rules": [
+    "Use graph traversal algorithms like BFS or DFS to identify connected components and ensure no two nodes in your answer belong to the same component.",
+    "For cycle detection, ensure the path you provide forms a closed loop by checking if the last node connects back to the first, and that all nodes in the path are distinct.",
+    "For diameter calculation, ensure the path you provide is a shortest path, has no repeated nodes, and matches the expected length.",
+    "For maximum clique detection, ensure every pair of nodes in the provided list is directly connected by an edge.",
+    "Always verify your answer by checking the properties of the graph and the correctness of the algorithm used.",
+    "Avoid making assumptions about the structure of the graph or the existence of specific edges or paths."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": false,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model's failures stemmed from incorrect assumptions about the graph structure and a lack of algorithmic verification. Adding rules that emphasize verification, distinct paths, and explicit edge checks will improve accuracy and ensure the model generalizes well to larger graphs."
+}

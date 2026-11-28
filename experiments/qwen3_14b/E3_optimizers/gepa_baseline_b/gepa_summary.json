@@ -1,0 +1,279 @@
+{
+  "start_harness": {
+    "version": 1,
+    "name": "baseline_b",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Human expert harness with explicit graph-algorithm best practices."
+  },
+  "best_harness": {
+    "version": 1,
+    "name": "baseline_b-gepa-1-0-gepa-3-0",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label. When detecting cycles, ensure you handle the output format correctly and verify the result against the expected structure. Always validate that your answer is feasible by checking node existence and adjacency, especially for tasks like diameter, cliques, and connected components. Avoid assumptions about node labels or graph structure not explicitly provided by the system.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Human expert harness with explicit graph-algorithm best practices."
+  },
+  "config": {
+    "rounds": 10,
+    "candidates_per_round": 2,
+    "train_per_task": 6,
+    "val_per_task": 30,
+    "max_steps": 8,
+    "workers": 32,
+    "seed": 5624,
+    "critic_temperature": 0.8
+  },
+  "initial_val_accuracy": 0.96,
+  "best_val_accuracy": 0.9933333333333333,
+  "total_tokens": 12899742,
+  "duration_s": 2220.7234785845503,
+  "started_at": "2026-11-22T22:08:10.096438+00:00",
+  "history": [
+    {
+      "round": 0,
+      "role": "initial",
+      "val_accuracy": 0.96,
+      "best_val_accuracy": 0.96,
+      "tokens": 490427
+    },
+    {
+      "round": 1,
+      "train_accuracy": 1.0,
+      "candidates": [
+        {
+          "accuracy": 0.9733333333333334,
+          "reason": "The system prompt was updated to address potential issues with cycle detection by emphasizing correct handling of output formats and result verification, ensuring robustness across graph sizes."
+        },
+        {
+          "accuracy": 0.9466666666666667,
+          "reason": "The failures occurred due to improper use of nx.find_cycle without specifying the orientation parameter, leading to errors. The revised system prompt emphasizes correct usage of the function and verification of output format to prevent such issues, ensuring compatibility with larger graphs."
+        }
+      ],
+      "accepted": true,
+      "rejected": [],
+      "reason": "The system prompt was updated to address potential issues with cycle detection by emphasizing correct handling of output formats and result verification, ensuring robustness across graph sizes.",
+      "val_accuracy": 0.9733333333333334,
+      "best_val_accuracy": 0.9733333333333334,
+      "tokens": 1625123
+    },
+    {
+      "round": 2,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.9733333333333334,
+          "reason": "The failures occurred because the model returned cliques that were not of maximum size, indicating a need for stronger emphasis on exact search and verification. The system prompt now explicitly addresses this and reinforces verification steps to ensure correctness on larger graphs."
+        },
+        {
+          "accuracy": 0.9466666666666667,
+          "reason": "The model occasionally returns suboptimal cliques, suggesting a need for stronger emphasis on verification and ensuring maximum size. The system prompt now explicitly highlights the importance of verifying the maximum size of cliques."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The failures occurred because the model returned cliques that were not of maximum size, indicating a need for stronger emphasis on exact search and verification. The system prompt now explicitly addresses this and reinforces verification steps to ensure correctness on larger graphs.",
+      "val_accuracy": 0.9733333333333334,
+      "best_val_accuracy": 0.9733333333333334,
+      "tokens": 2692348
+    },
+    {
+      "round": 3,
+      "train_accuracy": 0.9333333333333333,
+      "candidates": [
+        {
+          "accuracy": 0.9933333333333333,
+          "reason": "The system prompt was updated to emphasize validation and feasibility checks, which are critical for ensuring correctness when working with larger graphs. This addresses failures where the model returned invalid node lists or incorrect results due to assumptions about node labels."
+        },
+        {
+          "accuracy": 0.9933333333333333,
+          "reason": "The failures were due to incorrect node selections and incomplete results. The revised system prompt emphasizes feasibility checks and validation to ensure correctness on larger graphs."
+        }
+      ],
+      "accepted": true,
+      "rejected": [],
+      "reason": "The system prompt was updated to emphasize validation and feasibility checks, which are critical for ensuring correctness when working with larger graphs. This addresses failures where the model returned invalid node lists or incorrect results due to assumptions about node labels.",
+      "val_accuracy": 0.9933333333333333,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 3906862
+    },
+    {
+      "round": 4,
+      "train_accuracy": 1.0,
+      "candidates": [
+        {
+          "accuracy": 0.9733333333333334,
+          "reason": "The system prompt has been updated to explicitly emphasize validation of connected component representatives and cycle structure, ensuring correctness on both small and large graphs."
+        },
+        {
+          "accuracy": 0.9666666666666667,
+          "reason": "The system prompt now explicitly emphasizes verifying that connected component representatives are from distinct components, which addresses potential ambiguities in the original prompt and ensures correctness on larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt has been updated to explicitly emphasize validation of connected component representatives and cycle structure, ensuring correctness on both small and large graphs.",
+      "val_accuracy": 0.9733333333333334,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 5107478
+    },
+    {
+      "round": 5,
+      "train_accuracy": 1.0,
+      "candidates": [
+        {
+          "accuracy": 0.9533333333333334,
+          "reason": "The system prompt was updated to explicitly address cycle detection and connected component verification, ensuring the model checks for cycle closure and component validity. These changes will improve performance on larger graphs by reinforcing general algorithmic verification principles."
+        },
+        {
+          "accuracy": 0.9266666666666666,
+          "reason": "The system prompt was updated to explicitly address cycle detection by emphasizing the need for closed loops and verifying the connection between the first and last nodes in the cycle. This ensures correctness and feasibility, which is critical for larger graphs where cycles may be more complex."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt was updated to explicitly address cycle detection and connected component verification, ensuring the model checks for cycle closure and component validity. These changes will improve performance on larger graphs by reinforcing general algorithmic verification principles.",
+      "val_accuracy": 0.9533333333333334,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 6402406
+    },
+    {
+      "round": 6,
+      "train_accuracy": 0.9666666666666667,
+      "candidates": [
+        {
+          "accuracy": 0.9666666666666667,
+          "reason": "The system prompt has been revised to emphasize correctness for maximum clique detection, ensuring that the full set of nodes is returned, even if it requires more computational resources."
+        },
+        {
+          "accuracy": 0.94,
+          "reason": "The system prompt has been enhanced to explicitly address known failure modes, including ensuring maximum clique validation, connected component count matching, and cycle closure verification, which are critical for correctness on both small and large graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt has been revised to emphasize correctness for maximum clique detection, ensuring that the full set of nodes is returned, even if it requires more computational resources.",
+      "val_accuracy": 0.9666666666666667,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 7758874
+    },
+    {
+      "round": 7,
+      "train_accuracy": 0.9666666666666667,
+      "candidates": [
+        {
+          "accuracy": 0.94,
+          "reason": "The system prompt was updated to explicitly address cycle detection verification, ensuring the cycle is closed by checking the implied edge between the first and last nodes in the list. This change ensures correctness for both small and large graphs."
+        },
+        {
+          "accuracy": 0.9533333333333334,
+          "reason": "The system prompt has been updated to explicitly reinforce the validation of connected component representatives and cycle closure, addressing the need for consistency and correctness in larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt has been updated to explicitly reinforce the validation of connected component representatives and cycle closure, addressing the need for consistency and correctness in larger graphs.",
+      "val_accuracy": 0.9533333333333334,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 8929127
+    },
+    {
+      "round": 8,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.9666666666666667,
+          "reason": "The model often returned cliques that were not of maximum size, suggesting a need for stronger emphasis on verifying the maximality of the clique and ensuring that all pairs of nodes in the reported clique are adjacent."
+        },
+        {
+          "accuracy": 0.9666666666666667,
+          "reason": "The failures occurred due to incomplete maximum cliques being returned, indicating a need for stronger verification of clique completeness and maximization. The revised system prompt emphasizes ensuring all pairs of nodes in a clique are connected and that the size is maximized."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The model often returned cliques that were not of maximum size, suggesting a need for stronger emphasis on verifying the maximality of the clique and ensuring that all pairs of nodes in the reported clique are adjacent.",
+      "val_accuracy": 0.9666666666666667,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 10144509
+    },
+    {
+      "round": 9,
+      "train_accuracy": 0.9333333333333333,
+      "candidates": [
+        {
+          "accuracy": 0.9866666666666667,
+          "reason": "The system prompt was updated to emphasize the importance of returning the full maximum clique set and verifying its size, addressing the observed failures in max_clique tasks where the model returned incomplete cliques."
+        },
+        {
+          "accuracy": 0.9733333333333334,
+          "reason": "The failures occurred due to incomplete answers in max_clique tasks and correct but incomplete verification. The revised system prompt emphasizes ensuring maximum size for cliques and proper verification of component counts."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt was updated to emphasize the importance of returning the full maximum clique set and verifying its size, addressing the observed failures in max_clique tasks where the model returned incomplete cliques.",
+      "val_accuracy": 0.9866666666666667,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 11373087
+    },
+    {
+      "round": 10,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.9066666666666666,
+          "reason": "The system prompt was revised to explicitly address failures in cycle detection and maximum clique tasks, ensuring the model correctly handles cases where no cycle exists and verifies the clique adjacency for larger graphs. This improves generalization to larger graphs by emphasizing validation and correct output formatting."
+        },
+        {
+          "accuracy": 0.9466666666666667,
+          "reason": "The failures were due to incorrect cycle detection, invalid cliques, and improper verification. The revised system prompt emphasizes explicit validation of answers, especially for cycles and cliques, and ensures correct handling of connected components."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The failures were due to incorrect cycle detection, invalid cliques, and improper verification. The revised system prompt emphasizes explicit validation of answers, especially for cycles and cliques, and ensures correct handling of connected components.",
+      "val_accuracy": 0.9466666666666667,
+      "best_val_accuracy": 0.9933333333333333,
+      "tokens": 12899742
+    }
+  ],
+  "optimizer": "gepa"
+}

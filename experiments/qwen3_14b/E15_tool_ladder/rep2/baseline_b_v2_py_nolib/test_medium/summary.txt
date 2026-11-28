@@ -1,0 +1,28 @@
+harness: baseline_b_v2_py_nolib    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 96.9s    tokens: 470657
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     86.7%     86.7%
+test_medium  diameter                  30     182  100.0%     93.3%     23.3%
+test_medium  max_clique                30     194  100.0%    100.0%     46.7%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%     96.0%     71.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     96.0%     71.3%
+
+First failures:
+- cycle_detection/test_medium/00002 (cycle_detection, n=270): path repeats a node
+- cycle_detection/test_medium/00016 (cycle_detection, n=285): path repeats a node
+- cycle_detection/test_medium/00025 (cycle_detection, n=280): path repeats a node
+- cycle_detection/test_medium/00026 (cycle_detection, n=212): path repeats a node
+- diameter/test_medium/00001 (diameter, n=143): distance 4, diameter is 5
+- diameter/test_medium/00002 (diameter, n=174): empty answer
+- diameter/test_medium/00003 (diameter, n=261): distance 44, diameter is 67
+- diameter/test_medium/00004 (diameter, n=245): distance 7, diameter is 8
+- diameter/test_medium/00006 (diameter, n=123): distance 26, diameter is 40
+- diameter/test_medium/00007 (diameter, n=142): distance 35, diameter is 45

@@ -1,0 +1,27 @@
+harness: baseline_a-candidate-candidate    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 114.6s    tokens: 568553
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     96.7%     93.3%
+test_small_fresh diameter                  30      30  100.0%    100.0%     96.7%
+test_small_fresh max_clique                30      27  100.0%    100.0%     96.7%
+test_small_fresh shortest_path             30      24  100.0%     83.3%     83.3%
+test_small_fresh ALL                      150      27  100.0%     96.0%     94.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.0%     94.0%
+
+First failures:
+- shortest_path/test_small_fresh/00000 (shortest_path, n=35): empty answer
+- shortest_path/test_small_fresh/00001 (shortest_path, n=30): no edge between 187 and 44
+- shortest_path/test_small_fresh/00003 (shortest_path, n=28): empty answer
+- shortest_path/test_small_fresh/00004 (shortest_path, n=34): no edge between 141 and 86
+- shortest_path/test_small_fresh/00024 (shortest_path, n=7): no edge between 64 and 29
+- cycle_detection/test_small_fresh/00001 (cycle_detection, n=36): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00025 (cycle_detection, n=19): unknown node(s): ['True']
+- diameter/test_small_fresh/00009 (diameter, n=26): distance 1, diameter is 4
+- max_clique/test_small_fresh/00015 (max_clique, n=28): clique of size 9, maximum is 10

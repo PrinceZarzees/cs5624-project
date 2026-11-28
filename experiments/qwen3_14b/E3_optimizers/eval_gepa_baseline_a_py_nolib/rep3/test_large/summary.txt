@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-gepa-1-1-gepa-7-0-gepa-10-1    model: qwen3-14b    split: test_large
+problems: 100    errors: 0    duration: 137.5s    tokens: 440704
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%     55.0%     50.0%
+test_large   diameter                  20     712  100.0%     75.0%     65.0%
+test_large   max_clique                20     830  100.0%     95.0%     55.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741  100.0%     85.0%     74.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741   100.0%     85.0%     74.0%
+
+First failures:
+- cycle_detection/test_large/00000 (cycle_detection, n=827): no edge between 1007 and 1010
+- cycle_detection/test_large/00001 (cycle_detection, n=501): unknown node(s): ['1', '2', '3']
+- cycle_detection/test_large/00004 (cycle_detection, n=731): no edge between 3633 and 1652
+- cycle_detection/test_large/00006 (cycle_detection, n=701): path repeats a node
+- cycle_detection/test_large/00007 (cycle_detection, n=978): no edge between 1004 and 101
+- cycle_detection/test_large/00008 (cycle_detection, n=692): no edge between 1006 and 1017
+- cycle_detection/test_large/00010 (cycle_detection, n=855): no edge between 100 and 1000
+- cycle_detection/test_large/00011 (cycle_detection, n=507): no edge between 1003 and 1011
+- cycle_detection/test_large/00012 (cycle_detection, n=668): said no cycle, but the graph has one
+- cycle_detection/test_large/00016 (cycle_detection, n=692): no edge between 1001 and 1006

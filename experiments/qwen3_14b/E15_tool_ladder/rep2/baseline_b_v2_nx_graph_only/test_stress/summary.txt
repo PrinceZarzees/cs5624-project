@@ -1,0 +1,27 @@
+harness: baseline_b_v2_nx_graph_only    model: qwen3-14b    split: test_stress
+problems: 25    errors: 0    duration: 137.0s    tokens: 228518
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress  connected_components       5    2000  100.0%    100.0%    100.0%
+test_stress  cycle_detection            5    2000  100.0%    100.0%     80.0%
+test_stress  diameter                   5    2000   60.0%     60.0%     40.0%
+test_stress  max_clique                 5    2000  100.0%     20.0%     20.0%
+test_stress  shortest_path              5    2000   80.0%     80.0%     80.0%
+test_stress  ALL                       25    2000   88.0%     72.0%     64.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+         25     2000    88.0%     72.0%     64.0%
+
+First failures:
+- shortest_path/test_stress/00000 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress/00001 (cycle_detection, n=2000): said no cycle, but the graph has one
+- diameter/test_stress/00000 (diameter, n=2000): no prediction
+- diameter/test_stress/00003 (diameter, n=2000): no prediction
+- diameter/test_stress/00004 (diameter, n=2000): distance 7, diameter is 8
+- max_clique/test_stress/00000 (max_clique, n=2000): unknown node(s): ['a', 'b', 'c']
+- max_clique/test_stress/00001 (max_clique, n=2000): empty answer
+- max_clique/test_stress/00003 (max_clique, n=2000): empty answer
+- max_clique/test_stress/00004 (max_clique, n=2000): empty answer

@@ -1,0 +1,28 @@
+harness: baseline_a_text-gepa-1-0-gepa-2-0    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 492.8s    tokens: 2166694
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188   80.0%     10.0%      0.0%
+test_medium  cycle_detection           30     203  100.0%     50.0%     50.0%
+test_medium  diameter                  30     182   90.0%      6.7%      0.0%
+test_medium  max_clique                30     194   86.7%     16.7%      6.7%
+test_medium  shortest_path             30     189  100.0%     20.0%     16.7%
+test_medium  ALL                      150     191   91.3%     20.7%     14.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    91.3%     20.7%     14.7%
+
+First failures:
+- shortest_path/test_medium/00000 (shortest_path, n=130): no edge between 90 and 402
+- shortest_path/test_medium/00001 (shortest_path, n=231): no edge between 173 and 247
+- shortest_path/test_medium/00002 (shortest_path, n=163): no edge between 1014 and 1418
+- shortest_path/test_medium/00003 (shortest_path, n=135): no edge between 274 and 203
+- shortest_path/test_medium/00004 (shortest_path, n=141): no edge between 964 and 65
+- shortest_path/test_medium/00006 (shortest_path, n=107): no edge between 227 and 261
+- shortest_path/test_medium/00007 (shortest_path, n=128): path repeats a node
+- shortest_path/test_medium/00009 (shortest_path, n=141): no edge between 308 and 1214
+- shortest_path/test_medium/00010 (shortest_path, n=122): path has 14 edges, shortest is 8
+- shortest_path/test_medium/00011 (shortest_path, n=114): no edge between 603 and 659

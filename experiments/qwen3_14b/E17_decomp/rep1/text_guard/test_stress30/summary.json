@@ -1,0 +1,388 @@
+{
+  "harness": "text_guard",
+  "harness_config": {
+    "version": 1,
+    "name": "text_guard",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "adjacency_list",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": false,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "baseline_a_text + context guard: the adjacency list when it fits, otherwise the reduced view, otherwise a clean context_overflow.",
+    "context_guard": true
+  },
+  "model": "qwen3-14b",
+  "split": "test_stress30",
+  "started_at": "2026-11-23T05:39:33.928951+00:00",
+  "finished_at": "2026-11-23T05:45:24.373261+00:00",
+  "duration_s": 350.4443063319195,
+  "sandbox_network_mode": "isolate",
+  "sandbox_network_isolated": true,
+  "n": 180,
+  "overall": {
+    "split": "test_stress30",
+    "task": "ALL",
+    "n": 180,
+    "parsed": 0.3611111111111111,
+    "feasible": 0.16111111111111112,
+    "accuracy": 0.16111111111111112,
+    "mean_nodes": 2000.0
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.0,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.4666666666666667,
+      "accuracy": 0.4666666666666667
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.03333333333333333,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.36666666666666664,
+      "feasible": 0.3333333333333333,
+      "accuracy": 0.3333333333333333
+    },
+    {
+      "task": "reachability",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.5,
+      "feasible": 0.03333333333333333,
+      "accuracy": 0.03333333333333333
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.3,
+      "feasible": 0.13333333333333333,
+      "accuracy": 0.13333333333333333
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "1000+",
+      "n": 180,
+      "mean_nodes": 2000.0,
+      "parsed": 0.3611111111111111,
+      "feasible": 0.16111111111111112,
+      "accuracy": 0.16111111111111112
+    }
+  ],
+  "tokens": {
+    "prompt": 1418283,
+    "completion": 46225,
+    "total": 1464508,
+    "mean_total_per_problem": 8136.155555555555
+  },
+  "tool_calls": 0,
+  "mean_agent_duration_s": 13.99505562395142,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/test_stress30/00001",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 10177 and 11990"
+    },
+    {
+      "id": "shortest_path/test_stress30/00002",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00003",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00004",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00005",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/test_stress30/00006",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00008",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00009",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00010",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00011",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00012",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00013",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00014",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00015",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00016",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 18304 and 12402"
+    },
+    {
+      "id": "shortest_path/test_stress30/00017",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 17557 and 19911"
+    },
+    {
+      "id": "shortest_path/test_stress30/00018",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00019",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "shortest_path/test_stress30/00021",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/test_stress30/00022",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00023",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00024",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00026",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    },
+    {
+      "id": "shortest_path/test_stress30/00027",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "shortest_path/test_stress30/00028",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "context_overflow"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_stress30",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 0.0,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.4666666666666667,
+      "accuracy": 0.4666666666666667,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 0.03333333333333333,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 0.36666666666666664,
+      "feasible": 0.3333333333333333,
+      "accuracy": 0.3333333333333333,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "reachability",
+      "n": 30,
+      "parsed": 0.5,
+      "feasible": 0.03333333333333333,
+      "accuracy": 0.03333333333333333,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 0.3,
+      "feasible": 0.13333333333333333,
+      "accuracy": 0.13333333333333333,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "ALL",
+      "n": 180,
+      "parsed": 0.3611111111111111,
+      "feasible": 0.16111111111111112,
+      "accuracy": 0.16111111111111112,
+      "mean_nodes": 2000.0
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 180,
+    "view_used": {
+      "reduced": 69,
+      "None": 111
+    },
+    "context_fallback": 180,
+    "context_overflow": 111,
+    "context_overflow_mid_run": 1,
+    "format_retry": 0,
+    "prompt_tokens_est_max": 30985,
+    "prompt_tokens_est_mean": 8362.565217391304
+  }
+}

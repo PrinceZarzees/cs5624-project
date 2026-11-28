@@ -1,0 +1,28 @@
+harness: baseline_b_v2_text    model: qwen3-14b    split: test_large
+problems: 25    errors: 4    duration: 263.4s    tokens: 1059056
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components       5     616  100.0%      0.0%      0.0%
+test_large   cycle_detection            5     728  100.0%      0.0%      0.0%
+test_large   diameter                   5     669   80.0%      0.0%      0.0%
+test_large   max_clique                 5     863   60.0%     20.0%     20.0%
+test_large   shortest_path              5     790   60.0%      0.0%      0.0%
+test_large   ALL                       25     733   80.0%      4.0%      4.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      733    80.0%      4.0%      4.0%
+
+First failures:
+- shortest_path/test_large/00000 (shortest_path, n=702): no edge between 168 and 1751
+- shortest_path/test_large/00001 (shortest_path, n=739): no edge between 2683 and 2709
+- shortest_path/test_large/00002 (shortest_path, n=698): no prediction
+- shortest_path/test_large/00003 (shortest_path, n=824): no edge between 6173 and 7295
+- shortest_path/test_large/00004 (shortest_path, n=986): no prediction
+- connected_components/test_large/00000 (connected_components, n=751): two answer nodes are in the same component (e.g. 1030)
+- connected_components/test_large/00001 (connected_components, n=576): two answer nodes are in the same component (e.g. 1034)
+- connected_components/test_large/00002 (connected_components, n=507): two answer nodes are in the same component (e.g. 1023)
+- connected_components/test_large/00003 (connected_components, n=522): two answer nodes are in the same component (e.g. 1042)
+- connected_components/test_large/00004 (connected_components, n=725): two answer nodes are in the same component (e.g. 1045)

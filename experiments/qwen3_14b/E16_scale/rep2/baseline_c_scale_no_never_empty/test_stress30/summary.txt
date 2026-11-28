@@ -1,0 +1,29 @@
+harness: baseline_c_scale_no_never_empty    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 0    duration: 101.5s    tokens: 1126385
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000   96.7%     80.0%     46.7%
+test_stress30 diameter                  30    2000  100.0%    100.0%    100.0%
+test_stress30 max_clique                30    2000  100.0%    100.0%    100.0%
+test_stress30 reachability              30    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path             30    2000  100.0%    100.0%    100.0%
+test_stress30 ALL                      180    2000   99.4%     96.7%     91.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    99.4%     96.7%     91.1%
+
+First failures:
+- cycle_detection/test_stress30/00000 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): no prediction
+- cycle_detection/test_stress30/00003 (cycle_detection, n=2000): unknown node(s): ['1', '2', '3']
+- cycle_detection/test_stress30/00006 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00007 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00009 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00011 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00015 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00021 (cycle_detection, n=2000): unknown node(s): ['1', '2', '3']

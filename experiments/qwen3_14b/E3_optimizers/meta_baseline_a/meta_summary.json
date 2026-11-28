@@ -1,0 +1,288 @@
+{
+  "start_harness": {
+    "version": 1,
+    "name": "baseline_a",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "best_harness": {
+    "version": 1,
+    "name": "baseline_a-meta",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.",
+      "For connected components, ensure you identify all components and select one representative node from each.",
+      "For cycle detection, use depth-first search (DFS) to detect cycles and return a valid cycle if one exists."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "import networkx as nx\nfrom itertools import combinations\n\ndef is_clique(G, nodes):\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\n\ndef find_max_clique(G):\n    nodes = list(G.nodes())\n    nodes.sort()\n    for size in range(len(nodes), 0, -1):\n        for subset in combinations(nodes, size):\n            if is_clique(G, subset):\n                return list(subset)\n    return []",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The failures in the max_clique task suggest that the current approach may not be finding the largest possible clique. By implementing a systematic heuristic that checks subsets in descending order of size, the agent can improve accuracy on larger graphs. The helper function `find_max_clique` ensures this strategy is applied."
+  },
+  "config": {
+    "rounds": 10,
+    "train_per_task": 6,
+    "val_per_task": 30,
+    "max_steps": 8,
+    "seed": 5624,
+    "critic_temperature": 0.7,
+    "max_preamble_chars": 3000,
+    "workers": 32
+  },
+  "initial_val_accuracy": 0.94,
+  "best_val_accuracy": 0.9733333333333334,
+  "total_tokens": 6527307,
+  "duration_s": 1706.5371889619855,
+  "started_at": "2026-11-22T21:51:03.620901+00:00",
+  "history": [
+    {
+      "round": 0,
+      "role": "initial",
+      "val_accuracy": 0.94,
+      "best_val_accuracy": 0.94,
+      "tokens": 310771
+    },
+    {
+      "round": 1,
+      "train_accuracy": 0.9,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by leveraging general graph algorithms and strategies. Use the tools when they help, and ensure your approach is scalable for graphs with 100-2000 nodes. Provide the final answer in the required format.\",\n  \"rules\": [\n    \"For max_clique: Use a heuristic or approximation algorithm (e.g., Bron\u2013Kerbosch) to find a large clique, but ensure you check for completeness.\",\n    \"For connected_components: Use a depth-first search (DFS) or breadth-first search (BFS) to identify all connected components efficiently.\",\n    \"For cycle_detection: Use DFS to detect cycles by tracking back edges in the graph traversal.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom itertools import combinations\\n\\ndef is_clique(G, nodes):\\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\\n\\ndef find_max_clique(G):\\n    nodes = list(G.nodes())\\n    max_clique = []\\n    for r in range(len(nodes), 0, -1):\\n        for subset in combinations(nodes, r):\\n            if is_clique(G, subset):\\n                return list(subset)\\n    return []\",\n  \"reason\": \"The model frequently found suboptimal cliques, suggesting the need for a more systematic approach to find maximum cliques. For connected components and cycle detection, the model performed well, but a more explicit strategy is added to ensure consistency and scalability for larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "The model frequently found suboptimal cliques, suggesting the need for a more systematic approach to find maximum cliques. For connected components and cycle detection, the model performed well, but a more explicit strategy is added to ensure consistency and scalability for larger graphs.",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by leveraging general graph algorithms and strategies. Use the tools when they help, and ensure your approach is scalable for graphs with 100-2000 nodes. Provide the final answer in the required format.",
+        "rules": [
+          "For max_clique: Use a heuristic or approximation algorithm (e.g., Bron\u2013Kerbosch) to find a large clique, but ensure you check for completeness.",
+          "For connected_components: Use a depth-first search (DFS) or breadth-first search (BFS) to identify all connected components efficiently.",
+          "For cycle_detection: Use DFS to detect cycles by tracking back edges in the graph traversal."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom itertools import combinations\n\ndef is_clique(G, nodes):\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\n\ndef find_max_clique(G):\n    nodes = list(G.nodes())\n    max_clique = []\n    for r in range(len(nodes), 0, -1):\n        for subset in combinations(nodes, r):\n            if is_clique(G, subset):\n                return list(subset)\n    return []",
+        "reason": "The model frequently found suboptimal cliques, suggesting the need for a more systematic approach to find maximum cliques. For connected components and cycle detection, the model performed well, but a more explicit strategy is added to ensure consistency and scalability for larger graphs."
+      },
+      "val_accuracy": 0.9133333333333333,
+      "best_val_accuracy": 0.94,
+      "tokens": 849643
+    },
+    {
+      "round": 2,
+      "train_accuracy": 0.8666666666666667,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately using algorithmic strategies that scale well with large graphs. You may use Python with NetworkX in the sandbox. Prioritize general strategies over shortcuts. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"For maximum clique problems, use efficient algorithms like Bron\u2013Kerbosch or branch-and-bound strategies that avoid exhaustive enumeration.\",\n    \"For connected components, use BFS or DFS to identify all components and select a representative from each.\",\n    \"For cycle detection, use DFS-based algorithms to detect back edges and identify cycles efficiently.\",\n    \"Avoid heuristic-based shortcuts that may work on small graphs but fail on larger ones.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom itertools import combinations\\n\\ndef find_max_clique(G):\\n    # Use a heuristic-based approach for finding a large clique\\n    nodes = list(G.nodes())\\n    cliques = [set([node]) for node in nodes]\\n    \\n    for node in nodes:\\n        neighbors = set(G.neighbors(node))\\n        for clique in cliques:\\n            if clique.issubset(neighbors):\\n                clique.add(node)\\n    \\n    return max(cliques, key=lambda x: len(x))\\n\\n\\ndef find_connected_components(G):\\n    return [list(component)[0] for component in nx.connected_components(G)]\\n\\n\\ndef detect_cycle(G):\\n    visited = set()\\n    recursion_stack = set()\\n    cycle = []\\n\\n    def dfs(node, parent):\\n        nonlocal cycle\\n        visited.add(node)\\n        recursion_stack.add(node)\\n\\n        for neighbor in G.neighbors(node):\\n            if neighbor == parent:\\n                continue\\n            if neighbor in recursion_stack:\\n                # Found a cycle\\n                cycle = [neighbor] + list(recursion_stack)\\n                return True\\n            if neighbor not in visited:\\n                if dfs(neighbor, node):\\n                    return True\\n        recursion_stack.remove(node)\\n        return False\\n\\n    for node in G.nodes():\\n        if node not in visited:\\n            if dfs(node, -1):\\n                return cycle\\n    return []\",\n  \"reason\": \"The current harness failed on max_clique tasks because it relied on tools that did not consistently find maximum cliques. The new harness adds specific helper functions for max_clique, connected_components, and cycle_detection that use scalable algorithms. These functions are designed to work well on graphs with 100-2000 nodes.\"\n}",
+      "accepted": false,
+      "reason": "The current harness failed on max_clique tasks because it relied on tools that did not consistently find maximum cliques. The new harness adds specific helper functions for max_clique, connected_components, and cycle_detection that use scalable algorithms. These functions are designed to work well on graphs with 100-2000 nodes.",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using algorithmic strategies that scale well with large graphs. You may use Python with NetworkX in the sandbox. Prioritize general strategies over shortcuts. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "For maximum clique problems, use efficient algorithms like Bron\u2013Kerbosch or branch-and-bound strategies that avoid exhaustive enumeration.",
+          "For connected components, use BFS or DFS to identify all components and select a representative from each.",
+          "For cycle detection, use DFS-based algorithms to detect back edges and identify cycles efficiently.",
+          "Avoid heuristic-based shortcuts that may work on small graphs but fail on larger ones."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom itertools import combinations\n\ndef find_max_clique(G):\n    # Use a heuristic-based approach for finding a large clique\n    nodes = list(G.nodes())\n    cliques = [set([node]) for node in nodes]\n    \n    for node in nodes:\n        neighbors = set(G.neighbors(node))\n        for clique in cliques:\n            if clique.issubset(neighbors):\n                clique.add(node)\n    \n    return max(cliques, key=lambda x: len(x))\n\n\ndef find_connected_components(G):\n    return [list(component)[0] for component in nx.connected_components(G)]\n\n\ndef detect_cycle(G):\n    visited = set()\n    recursion_stack = set()\n    cycle = []\n\n    def dfs(node, parent):\n        nonlocal cycle\n        visited.add(node)\n        recursion_stack.add(node)\n\n        for neighbor in G.neighbors(node):\n            if neighbor == parent:\n                continue\n            if neighbor in recursion_stack:\n                # Found a cycle\n                cycle = [neighbor] + list(recursion_stack)\n                return True\n            if neighbor not in visited:\n                if dfs(neighbor, node):\n                    return True\n        recursion_stack.remove(node)\n        return False\n\n    for node in G.nodes():\n        if node not in visited:\n            if dfs(node, -1):\n                return cycle\n    return []",
+        "reason": "The current harness failed on max_clique tasks because it relied on tools that did not consistently find maximum cliques. The new harness adds specific helper functions for max_clique, connected_components, and cycle_detection that use scalable algorithms. These functions are designed to work well on graphs with 100-2000 nodes."
+      },
+      "val_accuracy": 0.9266666666666666,
+      "best_val_accuracy": 0.94,
+      "tokens": 1289767
+    },
+    {
+      "round": 3,
+      "train_accuracy": 0.8666666666666667,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and strategies. Use the tools when they help, then give the final answer in the required format. Ensure that your answer adheres to the problem constraints and is valid for large graphs.\",\n  \"rules\": [\n    \"For diameter calculation, ensure that the path you provide is a valid shortest path between two nodes and that the distance matches the diameter.\",\n    \"For maximum clique detection, ensure that the provided clique includes all nodes in the maximum clique and that every pair of nodes in the clique is connected by an edge.\",\n    \"For connected components, ensure that the answer includes exactly one representative from each component, and that no components are missed.\",\n    \"For cycle detection, ensure that the cycle you provide is a valid cycle and that the graph is correctly classified as cyclic or acyclic.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom itertools import combinations\\n\\ndef is_clique(G, nodes):\\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\\n\\ndef find_max_clique(G):\\n    max_clique = []\\n    for size in range(len(G.nodes), 0, -1):\\n        for subset in combinations(G.nodes, size):\\n            if is_clique(G, subset):\\n                return list(subset)\\n    return []\\n\\ndef get_shortest_path(G, u, v):\\n    return nx.shortest_path(G, u, v)\\n\\ndef get_diameter(G):\\n    return nx.diameter(G)\\n\\ndef get_connected_components(G):\\n    return [list(component) for component in nx.connected_components(G)]\\n\\ndef has_cycle(G):\\n    return nx.has_cycle(G)\\n\\ndef find_cycle(G):\\n    return nx.find_cycle(G)\"\n}",
+      "accepted": false,
+      "reason": "",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and strategies. Use the tools when they help, then give the final answer in the required format. Ensure that your answer adheres to the problem constraints and is valid for large graphs.",
+        "rules": [
+          "For diameter calculation, ensure that the path you provide is a valid shortest path between two nodes and that the distance matches the diameter.",
+          "For maximum clique detection, ensure that the provided clique includes all nodes in the maximum clique and that every pair of nodes in the clique is connected by an edge.",
+          "For connected components, ensure that the answer includes exactly one representative from each component, and that no components are missed.",
+          "For cycle detection, ensure that the cycle you provide is a valid cycle and that the graph is correctly classified as cyclic or acyclic."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom itertools import combinations\n\ndef is_clique(G, nodes):\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\n\ndef find_max_clique(G):\n    max_clique = []\n    for size in range(len(G.nodes), 0, -1):\n        for subset in combinations(G.nodes, size):\n            if is_clique(G, subset):\n                return list(subset)\n    return []\n\ndef get_shortest_path(G, u, v):\n    return nx.shortest_path(G, u, v)\n\ndef get_diameter(G):\n    return nx.diameter(G)\n\ndef get_connected_components(G):\n    return [list(component) for component in nx.connected_components(G)]\n\ndef has_cycle(G):\n    return nx.has_cycle(G)\n\ndef find_cycle(G):\n    return nx.find_cycle(G)"
+      },
+      "val_accuracy": 0.94,
+      "best_val_accuracy": 0.94,
+      "tokens": 1879054
+    },
+    {
+      "round": 4,
+      "train_accuracy": 0.8666666666666667,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and strategies. Use Python with NetworkX in the sandbox when appropriate. Focus on scalable and robust methods for graphs with 100-2000 nodes.\",\n  \"rules\": [\n    \"For maximum clique problems, use heuristic methods like Bron\u2013Kerbosch or branch-and-bound for scalability.\",\n    \"For connected components, use depth-first search (DFS) or breadth-first search (BFS) to identify all components efficiently.\",\n    \"For cycle detection, use DFS to detect back edges, which indicate cycles.\",\n    \"Always verify that the solution meets the problem requirements and matches the expected format.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom networkx.algorithms.approximation import max_clique\\nfrom networkx.algorithms.components import connected_components\\nfrom networkx.algorithms.cycles import simple_cycles\\n\\ndef find_max_clique(G):\\n    return list(max_clique(G))\\n\\ndef find_connected_components(G):\\n    return [list(component) for component in connected_components(G)]\\n\\ndef detect_cycle(G):\\n    try:\\n        cycle = next(simple_cycles(G))\\n        return list(cycle)\\n    except StopIteration:\\n        return []\",\n  \"reason\": \"The model's previous failures in max_clique tasks suggest that it may not be using a robust algorithm for large graphs. Adding helper functions for max_clique, connected_components, and cycle detection will provide more reliable and scalable solutions. The rules emphasize heuristic and algorithmic strategies to ensure correctness for larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "The model's previous failures in max_clique tasks suggest that it may not be using a robust algorithm for large graphs. Adding helper functions for max_clique, connected_components, and cycle detection will provide more reliable and scalable solutions. The rules emphasize heuristic and algorithmic strategies to ensure correctness for larger graphs.",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and strategies. Use Python with NetworkX in the sandbox when appropriate. Focus on scalable and robust methods for graphs with 100-2000 nodes.",
+        "rules": [
+          "For maximum clique problems, use heuristic methods like Bron\u2013Kerbosch or branch-and-bound for scalability.",
+          "For connected components, use depth-first search (DFS) or breadth-first search (BFS) to identify all components efficiently.",
+          "For cycle detection, use DFS to detect back edges, which indicate cycles.",
+          "Always verify that the solution meets the problem requirements and matches the expected format."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom networkx.algorithms.approximation import max_clique\nfrom networkx.algorithms.components import connected_components\nfrom networkx.algorithms.cycles import simple_cycles\n\ndef find_max_clique(G):\n    return list(max_clique(G))\n\ndef find_connected_components(G):\n    return [list(component) for component in connected_components(G)]\n\ndef detect_cycle(G):\n    try:\n        cycle = next(simple_cycles(G))\n        return list(cycle)\n    except StopIteration:\n        return []",
+        "reason": "The model's previous failures in max_clique tasks suggest that it may not be using a robust algorithm for large graphs. Adding helper functions for max_clique, connected_components, and cycle detection will provide more reliable and scalable solutions. The rules emphasize heuristic and algorithmic strategies to ensure correctness for larger graphs."
+      },
+      "val_accuracy": 0.8733333333333333,
+      "best_val_accuracy": 0.94,
+      "tokens": 2643109
+    },
+    {
+      "round": 5,
+      "train_accuracy": 0.9,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and principles. Use the tools when they help, then give the final answer in the required format. Prioritize correctness and completeness.\",\n  \"rules\": [\n    \"For cycle detection, ensure the cycle has at least 3 nodes.\",\n    \"For maximum clique detection, verify that every node in the proposed clique is connected to all other nodes in the clique.\",\n    \"For connected components, ensure you return exactly one representative per component and that the representatives are valid nodes.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\n\\ndef is_cycle_valid(cycle):\\n    return len(cycle) >= 3\\n\\ndef is_clique_valid(G, clique):\\n    for i in range(len(clique)):\\n        for j in range(i + 1, len(clique)):\\n            if not G.has_edge(clique[i], clique[j]):\\n                return False\\n    return True\\n\\ndef get_component_representatives(G):\\n    components = list(nx.connected_components(G))\\n    return [next(iter(component)) for component in components]\",\n  \"reason\": \"The failures were due to incomplete cycles, suboptimal cliques, and valid representatives but incorrect counts. The rules added ensure cycle validity, clique completeness, and correct representative selection. The helper functions improve verification and consistency.\"\n}",
+      "accepted": false,
+      "reason": "The failures were due to incomplete cycles, suboptimal cliques, and valid representatives but incorrect counts. The rules added ensure cycle validity, clique completeness, and correct representative selection. The helper functions improve verification and consistency.",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and principles. Use the tools when they help, then give the final answer in the required format. Prioritize correctness and completeness.",
+        "rules": [
+          "For cycle detection, ensure the cycle has at least 3 nodes.",
+          "For maximum clique detection, verify that every node in the proposed clique is connected to all other nodes in the clique.",
+          "For connected components, ensure you return exactly one representative per component and that the representatives are valid nodes."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\n\ndef is_cycle_valid(cycle):\n    return len(cycle) >= 3\n\ndef is_clique_valid(G, clique):\n    for i in range(len(clique)):\n        for j in range(i + 1, len(clique)):\n            if not G.has_edge(clique[i], clique[j]):\n                return False\n    return True\n\ndef get_component_representatives(G):\n    components = list(nx.connected_components(G))\n    return [next(iter(component)) for component in components]",
+        "reason": "The failures were due to incomplete cycles, suboptimal cliques, and valid representatives but incorrect counts. The rules added ensure cycle validity, clique completeness, and correct representative selection. The helper functions improve verification and consistency."
+      },
+      "val_accuracy": 0.9066666666666666,
+      "best_val_accuracy": 0.94,
+      "tokens": 3133293
+    },
+    {
+      "round": 6,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph-algorithm strategies. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"For maximum clique problems, avoid greedily selecting nodes without verifying completeness; instead, explore combinations systematically.\",\n    \"For connected components, ensure all components are identified and one representative is selected per component.\",\n    \"For cycle detection, ensure the returned cycle is a valid closed path with no repeated nodes (except the first/last).\",\n    \"Prioritize correctness over speed, especially for large graphs (100-2000 nodes).\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import itertools\\nfrom networkx.algorithms.approximation import max_clique\\nfrom networkx.algorithms.components import connected_components\\nfrom networkx.algorithms.cycles import simple_cycles\\n\\ndef find_max_clique(G):\\n    return list(max_clique(G))\\n\\ndef find_connected_components(G):\\n    return [next(iter(component)) for component in connected_components(G)]\\n\\ndef find_cycle(G):\\n    for cycle in simple_cycles(G):\\n        return list(cycle)\\n    return []\",\n  \"reason\": \"The failures occurred due to incomplete exploration of cliques and cycles. The helper functions now provide more systematic approaches for these tasks, ensuring correctness for larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "The failures occurred due to incomplete exploration of cliques and cycles. The helper functions now provide more systematic approaches for these tasks, ensuring correctness for larger graphs.",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph-algorithm strategies. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "For maximum clique problems, avoid greedily selecting nodes without verifying completeness; instead, explore combinations systematically.",
+          "For connected components, ensure all components are identified and one representative is selected per component.",
+          "For cycle detection, ensure the returned cycle is a valid closed path with no repeated nodes (except the first/last).",
+          "Prioritize correctness over speed, especially for large graphs (100-2000 nodes)."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import itertools\nfrom networkx.algorithms.approximation import max_clique\nfrom networkx.algorithms.components import connected_components\nfrom networkx.algorithms.cycles import simple_cycles\n\ndef find_max_clique(G):\n    return list(max_clique(G))\n\ndef find_connected_components(G):\n    return [next(iter(component)) for component in connected_components(G)]\n\ndef find_cycle(G):\n    for cycle in simple_cycles(G):\n        return list(cycle)\n    return []",
+        "reason": "The failures occurred due to incomplete exploration of cliques and cycles. The helper functions now provide more systematic approaches for these tasks, ensuring correctness for larger graphs."
+      },
+      "val_accuracy": 0.92,
+      "best_val_accuracy": 0.94,
+      "tokens": 3508177
+    },
+    {
+      "round": 7,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.\",\n    \"For connected components, ensure you identify all components and select one representative node from each.\",\n    \"For cycle detection, use depth-first search (DFS) to detect cycles and return a valid cycle if one exists.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom itertools import combinations\\n\\ndef is_clique(G, nodes):\\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\\n\\ndef find_max_clique(G):\\n    nodes = list(G.nodes())\\n    nodes.sort()\\n    for size in range(len(nodes), 0, -1):\\n        for subset in combinations(nodes, size):\\n            if is_clique(G, subset):\\n                return list(subset)\\n    return []\",\n  \"reason\": \"The failures in the max_clique task suggest that the current approach may not be finding the largest possible clique. By implementing a systematic heuristic that checks subsets in descending order of size, the agent can improve accuracy on larger graphs. The helper function `find_max_clique` ensures this strategy is applied.\"\n}",
+      "accepted": true,
+      "reason": "The failures in the max_clique task suggest that the current approach may not be finding the largest possible clique. By implementing a systematic heuristic that checks subsets in descending order of size, the agent can improve accuracy on larger graphs. The helper function `find_max_clique` ensures this strategy is applied.",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.",
+          "For connected components, ensure you identify all components and select one representative node from each.",
+          "For cycle detection, use depth-first search (DFS) to detect cycles and return a valid cycle if one exists."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom itertools import combinations\n\ndef is_clique(G, nodes):\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\n\ndef find_max_clique(G):\n    nodes = list(G.nodes())\n    nodes.sort()\n    for size in range(len(nodes), 0, -1):\n        for subset in combinations(nodes, size):\n            if is_clique(G, subset):\n                return list(subset)\n    return []",
+        "reason": "The failures in the max_clique task suggest that the current approach may not be finding the largest possible clique. By implementing a systematic heuristic that checks subsets in descending order of size, the agent can improve accuracy on larger graphs. The helper function `find_max_clique` ensures this strategy is applied."
+      },
+      "val_accuracy": 0.9733333333333334,
+      "best_val_accuracy": 0.9733333333333334,
+      "tokens": 4049486
+    },
+    {
+      "round": 8,
+      "train_accuracy": 1.0,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.\",\n    \"For connected components, use a breadth-first search (BFS) or depth-first search (DFS) to identify all components and select one representative node from each.\",\n    \"For cycle detection, use DFS to detect cycles and return a valid cycle if one exists.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom collections import deque\\n\\ndef bfs_components(G):\\n    visited = set()\\n    components = []\\n    for node in G.nodes():\\n        if node not in visited:\\n            queue = deque([node])\\n            visited.add(node)\\n            component = []\\n            while queue:\\n                current = queue.popleft()\\n                component.append(current)\\n                for neighbor in G.neighbors(current):\\n                    if neighbor not in visited:\\n                        visited.add(neighbor)\\n                        queue.append(neighbor)\\n            components.append(component)\\n    return components\\n\\ndef find_representatives(components):\\n    return [component[0] for component in components]\\n\\ndef dfs_cycle(G):\\n    visited = set()\\n    recursion_stack = set()\\n    parent = {}\\n    cycle = []\\n    def dfs(node):\\n        visited.add(node)\\n        recursion_stack.add(node)\\n        for neighbor in G.neighbors(node):\\n            if neighbor not in visited:\\n                parent[neighbor] = node\\n                if dfs(neighbor):\\n                    return True\\n            elif neighbor in recursion_stack:\\n                # Found a cycle\\n                cycle.append(neighbor)\\n                current = node\\n                while current != neighbor:\\n                    cycle.append(current)\\n                    current = parent[current]\\n                cycle.append(neighbor)\\n                return True\\n        recursion_stack.remove(node)\\n        return False\\n    for node in G.nodes():\\n        if node not in visited:\\n            if dfs(node):\\n                return cycle\\n    return []\"\n}",
+      "accepted": false,
+      "reason": "",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.",
+          "For connected components, use a breadth-first search (BFS) or depth-first search (DFS) to identify all components and select one representative node from each.",
+          "For cycle detection, use DFS to detect cycles and return a valid cycle if one exists."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom collections import deque\n\ndef bfs_components(G):\n    visited = set()\n    components = []\n    for node in G.nodes():\n        if node not in visited:\n            queue = deque([node])\n            visited.add(node)\n            component = []\n            while queue:\n                current = queue.popleft()\n                component.append(current)\n                for neighbor in G.neighbors(current):\n                    if neighbor not in visited:\n                        visited.add(neighbor)\n                        queue.append(neighbor)\n            components.append(component)\n    return components\n\ndef find_representatives(components):\n    return [component[0] for component in components]\n\ndef dfs_cycle(G):\n    visited = set()\n    recursion_stack = set()\n    parent = {}\n    cycle = []\n    def dfs(node):\n        visited.add(node)\n        recursion_stack.add(node)\n        for neighbor in G.neighbors(node):\n            if neighbor not in visited:\n                parent[neighbor] = node\n                if dfs(neighbor):\n                    return True\n            elif neighbor in recursion_stack:\n                # Found a cycle\n                cycle.append(neighbor)\n                current = node\n                while current != neighbor:\n                    cycle.append(current)\n                    current = parent[current]\n                cycle.append(neighbor)\n                return True\n        recursion_stack.remove(node)\n        return False\n    for node in G.nodes():\n        if node not in visited:\n            if dfs(node):\n                return cycle\n    return []"
+      },
+      "val_accuracy": 0.78,
+      "best_val_accuracy": 0.9733333333333334,
+      "tokens": 4635029
+    },
+    {
+      "round": 9,
+      "train_accuracy": 0.9666666666666667,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"For cycle detection, use DFS to detect cycles and return a valid cycle if one exists. Ensure the cycle contains at least three nodes.\",\n    \"For connected components, use a traversal algorithm (like BFS or DFS) to identify all components and return one representative node from each.\",\n    \"For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom collections import defaultdict, deque\\n\\ndef find_cycle(G):\\n    visited = set()\\n    parent = {}\\n    \\n    def dfs(u):\\n        visited.add(u)\\n        for v in G[u]:\\n            if v not in visited:\\n                parent[v] = u\\n                if dfs(v):\\n                    return True\\n            elif parent.get(u) != v:\\n                # Found a cycle\\n                cycle = [u, v]\\n                curr = u\\n                while curr != v:\\n                    curr = parent[curr]\\n                    cycle.append(curr)\\n                cycle.reverse()\\n                return cycle\\n        return False\\n    \\n    for node in G:\\n        if node not in visited:\\n            cycle = dfs(node)\\n            if cycle:\\n                return cycle\\n    return []\\n\\ndef find_connected_components(G):\\n    visited = set()\\n    components = []\\n    \\n    def bfs(start):\\n        queue = deque([start])\\n        visited.add(start)\\n        while queue:\\n            node = queue.popleft()\\n            for neighbor in G[node]:\\n                if neighbor not in visited:\\n                    visited.add(neighbor)\\n                    queue.append(neighbor)\\n        return start\\n    \\n    for node in G:\\n        if node not in visited:\\n            rep = bfs(node)\\n            components.append(rep)\\n    return components\",\n  \"reason\": \"The previous failure in cycle detection was due to returning a cycle with fewer than three nodes. The new helper function `find_cycle` ensures that only valid cycles (with at least three nodes) are returned. For connected components, the `find_connected_components` function uses BFS to identify all components and return one representative node per component, ensuring accuracy and scalability for large graphs.\"\n}",
+      "accepted": false,
+      "reason": "The previous failure in cycle detection was due to returning a cycle with fewer than three nodes. The new helper function `find_cycle` ensures that only valid cycles (with at least three nodes) are returned. For connected components, the `find_connected_components` function uses BFS to identify all components and return one representative node per component, ensuring accuracy and scalability for large graphs.",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "For cycle detection, use DFS to detect cycles and return a valid cycle if one exists. Ensure the cycle contains at least three nodes.",
+          "For connected components, use a traversal algorithm (like BFS or DFS) to identify all components and return one representative node from each.",
+          "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom collections import defaultdict, deque\n\ndef find_cycle(G):\n    visited = set()\n    parent = {}\n    \n    def dfs(u):\n        visited.add(u)\n        for v in G[u]:\n            if v not in visited:\n                parent[v] = u\n                if dfs(v):\n                    return True\n            elif parent.get(u) != v:\n                # Found a cycle\n                cycle = [u, v]\n                curr = u\n                while curr != v:\n                    curr = parent[curr]\n                    cycle.append(curr)\n                cycle.reverse()\n                return cycle\n        return False\n    \n    for node in G:\n        if node not in visited:\n            cycle = dfs(node)\n            if cycle:\n                return cycle\n    return []\n\ndef find_connected_components(G):\n    visited = set()\n    components = []\n    \n    def bfs(start):\n        queue = deque([start])\n        visited.add(start)\n        while queue:\n            node = queue.popleft()\n            for neighbor in G[node]:\n                if neighbor not in visited:\n                    visited.add(neighbor)\n                    queue.append(neighbor)\n        return start\n    \n    for node in G:\n        if node not in visited:\n            rep = bfs(node)\n            components.append(rep)\n    return components",
+        "reason": "The previous failure in cycle detection was due to returning a cycle with fewer than three nodes. The new helper function `find_cycle` ensures that only valid cycles (with at least three nodes) are returned. For connected components, the `find_connected_components` function uses BFS to identify all components and return one representative node per component, ensuring accuracy and scalability for large graphs."
+      },
+      "val_accuracy": 0.86,
+      "best_val_accuracy": 0.9733333333333334,
+      "tokens": 5613648
+    },
+    {
+      "round": 10,
+      "train_accuracy": 1.0,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format. Prioritize efficiency and correctness, especially for larger graphs.\",\n  \"rules\": [\n    \"For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.\",\n    \"For connected components, use a breadth-first search (BFS) or depth-first search (DFS) to identify all components and select one representative node from each.\",\n    \"For cycle detection, use DFS to detect cycles and return a valid cycle if one exists.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"tool_backend\": \"python\",\n  \"tool_preamble\": \"import networkx as nx\\nfrom collections import deque\\n\\ndef find_connected_components(G):\\n    visited = set()\\n    components = []\\n    for node in G.nodes():\\n        if node not in visited:\\n            queue = deque([node])\\n            visited.add(node)\\n            component = []\\n            while queue:\\n                current = queue.popleft()\\n                component.append(current)\\n                for neighbor in G.neighbors(current):\\n                    if neighbor not in visited:\\n                        visited.add(neighbor)\\n                        queue.append(neighbor)\\n            components.append(component)\\n    return [component[0] for component in components]\\n\\ndef detect_cycle(G):\\n    visited = set()\\n    recursion_stack = set()\\n    cycle = []\\n    def dfs(node, parent):\\n        visited.add(node)\\n        recursion_stack.add(node)\\n        for neighbor in G.neighbors(node):\\n            if neighbor not in visited:\\n                if dfs(neighbor, node):\\n                    cycle.append(neighbor)\\n                    return True\\n            elif neighbor in recursion_stack and neighbor != parent:\\n                cycle.append(node)\\n                cycle.append(neighbor)\\n                return True\\n        recursion_stack.remove(node)\\n        return False\\n    for node in G.nodes():\\n        if node not in visited:\\n            if dfs(node, -1):\\n                cycle.append(cycle[0])\\n                return cycle\\n    return []\"\n}",
+      "accepted": false,
+      "reason": "",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format. Prioritize efficiency and correctness, especially for larger graphs.",
+        "rules": [
+          "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.",
+          "For connected components, use a breadth-first search (BFS) or depth-first search (DFS) to identify all components and select one representative node from each.",
+          "For cycle detection, use DFS to detect cycles and return a valid cycle if one exists."
+        ],
+        "graph_view": "summary",
+        "tool_backend": "python",
+        "tool_preamble": "import networkx as nx\nfrom collections import deque\n\ndef find_connected_components(G):\n    visited = set()\n    components = []\n    for node in G.nodes():\n        if node not in visited:\n            queue = deque([node])\n            visited.add(node)\n            component = []\n            while queue:\n                current = queue.popleft()\n                component.append(current)\n                for neighbor in G.neighbors(current):\n                    if neighbor not in visited:\n                        visited.add(neighbor)\n                        queue.append(neighbor)\n            components.append(component)\n    return [component[0] for component in components]\n\ndef detect_cycle(G):\n    visited = set()\n    recursion_stack = set()\n    cycle = []\n    def dfs(node, parent):\n        visited.add(node)\n        recursion_stack.add(node)\n        for neighbor in G.neighbors(node):\n            if neighbor not in visited:\n                if dfs(neighbor, node):\n                    cycle.append(neighbor)\n                    return True\n            elif neighbor in recursion_stack and neighbor != parent:\n                cycle.append(node)\n                cycle.append(neighbor)\n                return True\n        recursion_stack.remove(node)\n        return False\n    for node in G.nodes():\n        if node not in visited:\n            if dfs(node, -1):\n                cycle.append(cycle[0])\n                return cycle\n    return []"
+      },
+      "val_accuracy": 0.8733333333333333,
+      "best_val_accuracy": 0.9733333333333334,
+      "tokens": 6527307
+    }
+  ],
+  "optimizer": "meta_harness"
+}

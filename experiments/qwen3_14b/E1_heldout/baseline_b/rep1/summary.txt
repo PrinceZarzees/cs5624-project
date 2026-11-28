@@ -1,0 +1,24 @@
+harness: baseline_b    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 114.5s    tokens: 534524
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     90.0%     90.0%
+test_small_fresh diameter                  30      30  100.0%    100.0%     96.7%
+test_small_fresh max_clique                30      27  100.0%    100.0%     93.3%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     98.0%     96.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     98.0%     96.0%
+
+First failures:
+- cycle_detection/test_small_fresh/00006 (cycle_detection, n=4): a cycle needs at least 3 nodes
+- cycle_detection/test_small_fresh/00007 (cycle_detection, n=16): path repeats a node
+- cycle_detection/test_small_fresh/00019 (cycle_detection, n=41): path repeats a node
+- diameter/test_small_fresh/00018 (diameter, n=4): distance 0, diameter is 2
+- max_clique/test_small_fresh/00019 (max_clique, n=41): clique of size 2, maximum is 5
+- max_clique/test_small_fresh/00022 (max_clique, n=39): clique of size 3, maximum is 4

@@ -29,7 +29,7 @@ from pathlib import Path
 
 from .agent import Harness
 from .cli_common import add_model_arguments, build_model, harness_from_arg
-from .data_loader import DEFAULT_DATA_DIR, load_split
+from .data_loader import DEFAULT_DATA_DIR, load_jsonl, load_split
 from .jsonutil import loads_relaxed
 from .models import Model
 from .runner import ProblemResult, evaluate_records
@@ -54,18 +54,81 @@ class OptimizerConfig:
     rrs_view_tolerance: float = 0.05
     rrs_max_rule_edits: int = 1
     rrs_max_prompt_growth: float = 0.25
+    # --- gh3/T3 options (all default off = the original behaviour) ---
+    # critic_style "nolib": critic text that matches the no-NetworkX setting,
+    #   shows the full rendered prompt, and rejects edits that use NetworkX.
+    critic_style: str = "default"
+    # example_select "balanced": round-robin failures (then successes) over
+    #   (task, source split) instead of the first max_examples by id.
+    example_select: str = "first"
+    # balance_sources: when a pool mixes splits (e.g. train + train_medium),
+    #   split each task's per-round quota evenly over the source splits.
+    balance_sources: bool = False
+    # freeze_graph_view: ignore graph_view edits from the critic.
+    freeze_graph_view: bool = False
 
 
-def sample_records(records: list[dict], per_task: int, rng: random.Random) -> list[dict]:
+def sample_records(records: list[dict], per_task: int, rng: random.Random,
+                   balance_sources: bool = False) -> list[dict]:
     groups: dict[str, list[dict]] = {}
     for record in records:
         groups.setdefault(record["task"], []).append(record)
     kept = []
     for task in sorted(groups):
         pool = groups[task]
+        if balance_sources:
+            kept.extend(_balanced_take(pool, per_task, rng))
+            continue
         k = min(per_task, len(pool))
         kept.extend(rng.sample(pool, k))
     return sorted(kept, key=lambda r: r["id"])
+
+
+def _balanced_take(pool: list[dict], k: int, rng: random.Random) -> list[dict]:
+    """Take k records, round-robin over the records' source ``split`` values.
+
+    A source that runs out leaves its share to the others, so asking for more
+    than a task has returns the whole pool.
+    """
+    by_source: dict[str, list[dict]] = {}
+    for record in pool:
+        by_source.setdefault(str(record.get("split", "")), []).append(record)
+    queues = [rng.sample(by_source[s], len(by_source[s])) for s in sorted(by_source)]
+    taken: list[dict] = []
+    while len(taken) < k and any(queues):
+        for queue in queues:
+            if queue and len(taken) < k:
+                taken.append(queue.pop(0))
+    return taken
+
+
+def load_pool(spec: str, data_dir: str | Path | None = None,
+              tasks=None) -> list[dict]:
+    """Load one split or a comma-separated union of splits.
+
+    Each item is a split name (looked up in ``data_dir``) or a path to a JSONL
+    file (any item containing "/"; ".jsonl" is optional), e.g.
+    ``"data/gh3/gh3_train_big,data/gh3/gh3_train_medium"``. A single plain split
+    name behaves exactly like ``load_split``.
+    """
+    items = [item.strip() for item in str(spec).split(",") if item.strip()]
+    if len(items) == 1 and "/" not in items[0] and not items[0].endswith(".jsonl"):
+        return load_split(items[0], data_dir, tasks=tasks)
+    records: list[dict] = []
+    for item in items:
+        if "/" in item or item.endswith(".jsonl"):
+            path = Path(item if item.endswith(".jsonl") else item + ".jsonl")
+            part = load_jsonl(path)
+            if tasks is not None:
+                wanted = set(tasks)
+                part = [r for r in part if r["task"] in wanted]
+        else:
+            part = load_split(item, data_dir, tasks=tasks)
+        records.extend(part)
+    ids = [r["id"] for r in records]
+    if len(ids) != len(set(ids)):
+        raise ValueError(f"duplicate record ids in pool {spec!r}")
+    return records
 
 
 def accuracy(results: list[ProblemResult]) -> float:
@@ -153,14 +216,114 @@ Keep the full prompt under 4000 characters and use at most 12 rules.
 """
 
 
-def critic_prompt(harness: Harness, train_results: list[ProblemResult],
-                  config: OptimizerConfig) -> str:
+CRITIC_SYSTEM_NOLIB = """\
+You are optimizing the harness of an LLM graph-reasoning agent. The harness is
+a system prompt plus a short list of rules. The agent solves each problem by
+writing Python in a sandbox. NetworkX and every other graph library are NOT
+available (imports fail), so the agent must write its own BFS, DFS, union-find,
+branch and bound, etc. over the predefined `adj`, `edge_list`, `nodes` and
+`params`. It finishes with a bracketed node list in <answer></answer> tags.
+
+Depending on the harness flags, some text is appended automatically and you
+cannot change it (the tool protocol, and possibly extra rules or helpers such as
+save_answer or check_* functions). Everything the agent sees is shown under
+"Full prompt the agent sees". Do not repeat the appended text in your rules,
+and do not refer to helpers that are not described there.
+
+The harness will be frozen and evaluated on graphs with 4 to 2000 nodes, often
+much larger than the training examples (each example shows n). Your edits must
+therefore teach transferable strategy, not dataset-specific facts.
+
+Hard constraints:
+- Never mention specific node ids, specific answers, or details of the examples.
+- Never add task-specific lookup tables, memorized answers, or code.
+- Never tell the agent to use NetworkX or any other graph library.
+- Prefer a small number of general rules about graph algorithms and verification.
+- Preserve what already works; change only what the evidence supports.
+- Rules must stay correct and fast when the graph has thousands of nodes.
+
+Return ONLY a JSON object of this form:
+{
+  "system_prompt": "revised system prompt",
+  "rules": ["rule 1", "rule 2"],
+  "reason": "one or two sentences explaining the edit"
+}
+
+Keep the system prompt under 4000 characters, use at most 16 rules, and keep
+each rule under 500 characters.
+"""
+
+
+def critic_system(config: OptimizerConfig) -> str:
+    return CRITIC_SYSTEM_NOLIB if config.critic_style == "nolib" else CRITIC_SYSTEM
+
+
+def _round_robin(items: list[ProblemResult], k: int) -> list[ProblemResult]:
+    groups: dict[tuple, list[ProblemResult]] = {}
+    for r in items:
+        split = str((r.record or {}).get("split", ""))
+        groups.setdefault((r.task, split), []).append(r)
+    queues = [list(groups[key]) for key in sorted(groups)]
+    chosen: list[ProblemResult] = []
+    while len(chosen) < k and any(queues):
+        for queue in queues:
+            if queue and len(chosen) < k:
+                chosen.append(queue.pop(0))
+    return chosen
+
+
+def select_examples(train_results: list[ProblemResult],
+                    config: OptimizerConfig) -> list[ProblemResult]:
     failures = [r for r in train_results if not r.score.get("correct")]
     successes = [r for r in train_results if r.score.get("correct")]
+    if config.example_select == "balanced":
+        chosen = _round_robin(failures, config.max_examples)
+        if len(chosen) < config.max_examples:
+            chosen += _round_robin(successes, config.max_examples - len(chosen))
+        return chosen
     chosen = failures[:config.max_examples]
     if len(chosen) < config.max_examples:
         chosen += successes[:config.max_examples - len(chosen)]
+    return chosen
+
+
+def _task_accuracy_line(train_results: list[ProblemResult]) -> str:
+    stats: dict[tuple, list[int]] = {}
+    for r in train_results:
+        split = str((r.record or {}).get("split", ""))
+        cell = stats.setdefault((r.task, split), [0, 0])
+        cell[0] += bool(r.score.get("correct"))
+        cell[1] += 1
+    multi = len({split for _, split in stats}) > 1
+    return ", ".join(
+        f"{task}{f' [{split}]' if multi else ''} {ok}/{n}"
+        for (task, split), (ok, n) in sorted(stats.items())
+    )
+
+
+def critic_prompt(harness: Harness, train_results: list[ProblemResult],
+                  config: OptimizerConfig) -> str:
+    chosen = select_examples(train_results, config)
     examples = "\n\n---\n\n".join(format_example(r) for r in chosen)
+    if config.critic_style == "nolib":
+        n_fail = sum(not r.score.get("correct") for r in train_results)
+        editable = {"system_prompt": harness.system_prompt, "rules": list(harness.rules)}
+        return (
+            "## Current harness (the parts you can edit)\n"
+            f"{json.dumps(editable, indent=2)}\n\n"
+            "## Full prompt the agent sees (your rules + text added automatically)\n"
+            f"{harness.system_message()}\n\n"
+            "## Training batch\n"
+            f"Per task correct/total: {_task_accuracy_line(train_results)}. "
+            f"{n_fail} of {len(train_results)} failed; {len(chosen)} cases shown "
+            "(failures first).\n\n"
+            f"{examples}\n\n"
+            "## Your task\n"
+            "Propose the next harness. Focus on why the failures happened and on "
+            "rules that will still hold, and run fast, at 100-2000 nodes without "
+            "any graph library. Do not repeat the same failed approach. Return "
+            "only the JSON object."
+        )
     return (
         "## Current harness\n"
         f"{json.dumps(harness.to_dict(), indent=2)}\n\n"
@@ -241,6 +404,12 @@ def validate_proposal(proposal: dict, current: Harness,
     if len(system_prompt) > config.max_prompt_chars:
         return None, "system prompt is too long"
     graph_view = proposal.get("graph_view", current.graph_view)
+    if config.freeze_graph_view:
+        graph_view = current.graph_view
+    if config.critic_style == "nolib":
+        text = system_prompt + "\n" + "\n".join(rules)
+        if re.search(r"import\s+networkx|from\s+networkx|\bnx\.[a-z_]+\(", text):
+            return None, "uses NetworkX, which is blocked in this setting"
     if graph_view not in {"summary", "edge_list", "adjacency_list"}:
         return None, f"invalid graph_view {graph_view!r}"
     candidate = current.copy(
@@ -320,6 +489,7 @@ def optimize_rrs(
     current = start
     total_tokens = 0
     history: list[dict] = []
+    train_seen = 0
     started_at = datetime.now(timezone.utc).isoformat()
     started = time.perf_counter()
 
@@ -335,7 +505,8 @@ def optimize_rrs(
 
     for round_index in range(1, config.rounds + 1):
         train_records = sample_records(
-            train, config.train_per_task, random.Random(config.seed * 1000 + round_index)
+            train, config.train_per_task, random.Random(config.seed * 1000 + round_index),
+            config.balance_sources,
         )
         train_results = _evaluate(current, actor, train_records, config)
         round_tokens = sum(r.agent.total_tokens for r in train_results if r.agent)
@@ -345,7 +516,7 @@ def optimize_rrs(
             "or numeric node ranges."
         )
         critique = critic.chat([
-            {"role": "system", "content": CRITIC_SYSTEM},
+            {"role": "system", "content": critic_system(config)},
             {"role": "user", "content": rrs_prompt},
         ], temperature=config.critic_temperature)
         round_tokens += critique.prompt_tokens + critique.completion_tokens
@@ -386,6 +557,9 @@ def optimize_rrs(
                     )
                     best.save(out_dir / "best_harness.json")
                     current.save(out_dir / "checkpoints" / f"round_{round_index:02d}.json")
+        train_seen += len(train_records)
+        row["n_train"] = len(train_records)
+        row["train_problems_seen"] = train_seen
         total_tokens += round_tokens
         row["tokens"] = round_tokens
         row["total_tokens"] = total_tokens
@@ -447,11 +621,13 @@ def optimize(
     if history_path.exists():
         history_path.unlink()
 
-    val_records = sample_records(val, config.val_per_task, random.Random(config.seed + 1))
+    val_records = sample_records(val, config.val_per_task, random.Random(config.seed + 1),
+                                 config.balance_sources)
     current = start
     started_at = datetime.now(timezone.utc).isoformat()
     started = time.perf_counter()
     total_tokens = 0
+    train_seen = 0
     history: list[dict] = []
 
     initial_results = _evaluate(current, actor, val_records, config)
@@ -473,7 +649,8 @@ def optimize(
 
     for round_index in range(1, config.rounds + 1):
         train_records = sample_records(
-            train, config.train_per_task, random.Random(config.seed * 1000 + round_index)
+            train, config.train_per_task, random.Random(config.seed * 1000 + round_index),
+            config.balance_sources,
         )
         train_results = _evaluate(current, actor, train_records, config)
         train_accuracy = accuracy(train_results)
@@ -481,7 +658,7 @@ def optimize(
 
         prompt = critic_prompt(current, train_results, config)
         critique = critic.chat([
-            {"role": "system", "content": CRITIC_SYSTEM},
+            {"role": "system", "content": critic_system(config)},
             {"role": "user", "content": prompt},
         ], temperature=config.critic_temperature)
         round_tokens += critique.prompt_tokens + critique.completion_tokens
@@ -526,6 +703,9 @@ def optimize(
                     best_val = val_accuracy
                     best.save(out_dir / "best_harness.json")
                     current.save(out_dir / "checkpoints" / f"round_{round_index:02d}.json")
+        train_seen += len(train_records)
+        row["n_train"] = len(train_records)
+        row["train_problems_seen"] = train_seen
         total_tokens += round_tokens
         row["total_tokens"] = total_tokens
         history.append(row)
@@ -595,6 +775,18 @@ def main(argv=None):
     ap.add_argument("--rrs", action="store_true",
                     help="use RRSI-style edit budget, shortcut filter and multi-view validation")
     ap.add_argument("--critic-max-tokens", type=int, default=1500)
+    ap.add_argument("--critic-style", choices=["default", "nolib"], default="default",
+                    help="nolib: critic text for the no-NetworkX setting (shows the full "
+                         "rendered prompt, rejects edits that use NetworkX)")
+    ap.add_argument("--example-select", choices=["first", "balanced"], default="first",
+                    help="balanced: round-robin critic examples over (task, source split)")
+    ap.add_argument("--max-examples", type=int, default=12,
+                    help="training cases shown to the critic per round")
+    ap.add_argument("--balance-sources", action="store_true",
+                    help="split each task's per-round quota evenly over the source splits "
+                         "of a mixed pool (e.g. --train-split train,data/gh3/gh3_train_medium)")
+    ap.add_argument("--freeze-graph-view", action="store_true",
+                    help="ignore graph_view edits proposed by the critic")
     add_model_arguments(ap)
     args = ap.parse_args(argv)
 
@@ -606,8 +798,10 @@ def main(argv=None):
     critic_args.temperature = args.critic_temperature
     critic_args.max_tokens = args.critic_max_tokens
     critic = build_model(critic_args)
-    train = load_split(args.train_split, args.data_dir, tasks=args.tasks)
-    val = load_split(args.val_split, args.data_dir, tasks=args.tasks)
+    # A plain split name loads exactly as before; a comma-separated list or a
+    # path (with "/") loads a union of splits (see load_pool).
+    train = load_pool(args.train_split, args.data_dir, tasks=args.tasks)
+    val = load_pool(args.val_split, args.data_dir, tasks=args.tasks)
     config = OptimizerConfig(
         rounds=args.rounds,
         train_per_task=args.train_per_task,
@@ -618,6 +812,11 @@ def main(argv=None):
         min_gain=args.min_gain,
         critic_temperature=args.critic_temperature,
         rrs=args.rrs,
+        max_examples=args.max_examples,
+        critic_style=args.critic_style,
+        example_select=args.example_select,
+        balance_sources=args.balance_sources,
+        freeze_graph_view=args.freeze_graph_view,
     )
     try:
         if config.rrs:

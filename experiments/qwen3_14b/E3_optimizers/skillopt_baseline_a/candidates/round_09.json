@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. Use Python with NetworkX in the sandbox when needed, and ensure your answer is correct and complete. Always verify your results. For tasks requiring pathfinding, ensure that your code handles edge cases like direct connections and empty graphs. Avoid making assumptions about the structure of the graph and ensure your solution is scalable to large graphs.",
+  "rules": [
+    "For connected components, ensure your answer includes exactly one representative node per component, and verify that all nodes in the graph are accounted for across components.",
+    "For cycle detection, use a depth-first search (DFS) approach to detect cycles, and ensure that your output is a valid cycle (e.g., the first and last nodes should be connected).",
+    "For tasks requiring pathfinding or connectivity verification, ensure that your algorithm is efficient and works correctly on sparse and dense graphs.",
+    "Always validate your results by checking the output against known properties of the graph, such as connectivity or cycle presence."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The current harness performs well on connected components and cycle detection tasks. However, to improve robustness on larger graphs, the system prompt and rules were updated to emphasize scalability, efficiency, and general verification techniques, ensuring that the model's approach remains valid for graphs with 100-2000 nodes."
+}

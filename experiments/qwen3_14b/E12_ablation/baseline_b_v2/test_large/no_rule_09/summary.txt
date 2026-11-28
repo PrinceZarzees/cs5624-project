@@ -1,0 +1,28 @@
+harness: baseline_b_v2-no-rule-9    model: qwen3-14b    split: test_large
+problems: 100    errors: 0    duration: 188.4s    tokens: 647732
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%    100.0%     80.0%
+test_large   diameter                  20     712  100.0%    100.0%    100.0%
+test_large   max_clique                20     830  100.0%     45.0%     25.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741  100.0%     89.0%     81.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741   100.0%     89.0%     81.0%
+
+First failures:
+- cycle_detection/test_large/00000 (cycle_detection, n=827): said no cycle, but the graph has one
+- cycle_detection/test_large/00011 (cycle_detection, n=507): said no cycle, but the graph has one
+- cycle_detection/test_large/00012 (cycle_detection, n=668): said no cycle, but the graph has one
+- cycle_detection/test_large/00017 (cycle_detection, n=886): said no cycle, but the graph has one
+- max_clique/test_large/00000 (max_clique, n=929): empty answer
+- max_clique/test_large/00001 (max_clique, n=965): empty answer
+- max_clique/test_large/00002 (max_clique, n=922): empty answer
+- max_clique/test_large/00003 (max_clique, n=663): clique of size 2, maximum is 9
+- max_clique/test_large/00004 (max_clique, n=837): empty answer
+- max_clique/test_large/00005 (max_clique, n=604): empty answer

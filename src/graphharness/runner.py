@@ -31,6 +31,7 @@ from .cli_common import add_model_arguments, build_model, harness_from_arg
 from .data_loader import DEFAULT_DATA_DIR, load_jsonl, load_split, save_jsonl
 from .evaluate_answer import format_table, score_response, summarize
 from .models import Model
+from .sandbox import network_isolation_status
 
 
 @dataclass
@@ -65,7 +66,8 @@ def evaluate_records(
                 split=record.get("split"),
                 n_nodes=len(record["graph"]["nodes"]),
                 response=agent.response or None,
-                score=score_response(record, agent.response or None),
+                score=_with_meta(score_response(record, agent.response or None),
+                                 agent.meta, agent.stopped_reason),
                 agent=agent,
                 record=record,
             )
@@ -83,6 +85,51 @@ def evaluate_records(
         out.append(result)
         if progress:
             progress(i, len(records), result)
+    return out
+
+
+def _with_meta(score: dict, meta: dict | None, stopped_reason: str = "") -> dict:
+    """Attach harness-side facts (view used, fallbacks, answer source) to a score.
+
+    Plain harnesses have no meta, so their score rows are unchanged.
+    """
+    if meta:
+        score["harness_meta"] = meta
+        if not score.get("parsed") and (stopped_reason == "context_overflow"
+                                        or meta.get("context_overflow")):
+            score["note"] = "context_overflow"
+    return score
+
+
+def _meta_counts(scores: list[dict]) -> dict:
+    """Counts of view_used / context fallbacks / answer sources over a run."""
+    metas = [s["harness_meta"] for s in scores if s.get("harness_meta")]
+    if not metas:
+        return {}
+    out: dict = {"n_with_meta": len(metas)}
+    for key in ("view_used", "answer_source"):
+        counts: dict[str, int] = {}
+        for m in metas:
+            if key in m:
+                counts[str(m[key])] = counts.get(str(m[key]), 0) + 1
+        if counts:
+            out[key] = counts
+    for key in ("context_fallback", "context_overflow", "context_overflow_mid_run",
+                "format_retry"):
+        out[key] = sum(1 for m in metas if m.get(key))
+    toks = [m["prompt_tokens_est"] for m in metas
+            if "prompt_tokens_est" in m and not m.get("context_overflow")]
+    if toks:
+        out["prompt_tokens_est_max"] = max(toks)
+        out["prompt_tokens_est_mean"] = sum(toks) / len(toks)
+    # gh3 T4 components: self-consistency and thinking mode (only when used)
+    used = [m["samples_used"] for m in metas if "samples_used" in m]
+    if used:
+        out["samples_used_mean"] = sum(used) / len(used)
+        out["vote_changed"] = sum(1 for m in metas if m.get("vote_changed"))
+    think = [m["thinking_chars"] for m in metas if "thinking_chars" in m]
+    if think:
+        out["thinking_chars_mean"] = sum(think) / len(metas)
     return out
 
 
@@ -132,6 +179,7 @@ def _summary_payload(
         "started_at": started_at,
         "finished_at": finished_at,
         "duration_s": duration_s,
+        **network_isolation_status(),
         "n": len(scores),
         "overall": overall or {},
         "by_task": accuracy_by_task(scores),
@@ -151,6 +199,7 @@ def _summary_payload(
         "errors": sum(1 for r in results if r.error),
         "failures": failure_notes(scores, limit=25),
         "rows": rows,
+        **({"harness_meta": _meta_counts(scores)} if _meta_counts(scores) else {}),
     }
 
 
@@ -233,9 +282,12 @@ def run_experiment(
     if not resume and pred_path.exists():
         pred_path.unlink()
     existing: dict[str, str | None] = {}
+    existing_meta: dict[str, dict] = {}
     if resume and pred_path.exists():
         for row in load_jsonl(pred_path):
             existing[row["id"]] = row.get("response")
+            if row.get("meta"):
+                existing_meta[row["id"]] = row["meta"]
         if existing and not quiet:
             print(f"resuming: {len(existing)} cached predictions in {pred_path}")
 
@@ -250,7 +302,8 @@ def run_experiment(
                 split=record.get("split"),
                 n_nodes=len(record["graph"]["nodes"]),
                 response=response,
-                score=score_response(record, response),
+                score=_with_meta(score_response(record, response),
+                                 existing_meta.get(record["id"])),
                 record=record,
             )
 
@@ -262,8 +315,10 @@ def run_experiment(
         results_by_id[result.id] = result
         if result.response is not None:
             with open(pred_path, "a", encoding="utf-8") as f:
-                f.write(json.dumps({"id": result.id, "response": result.response},
-                                   separators=(",", ":")) + "\n")
+                row = {"id": result.id, "response": result.response}
+                if result.agent is not None and result.agent.meta:
+                    row["meta"] = result.agent.meta
+                f.write(json.dumps(row, separators=(",", ":")) + "\n")
         if save_trajectories and result.agent is not None:
             (traj_dir / f"{_safe_name(result.id)}.json").write_text(
                 json.dumps(result.agent.to_dict(), indent=2) + "\n", encoding="utf-8"
@@ -340,6 +395,10 @@ def main(argv=None):
     ap.add_argument("--no-trajectories", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--list-harnesses", action="store_true")
+    ap.add_argument("--context-guard", action="store_true",
+                    help="turn on the harness context guard (text views fall back to a "
+                         "smaller view instead of overflowing the context window); this "
+                         "changes the harness hash, so use a new --out directory")
     add_model_arguments(ap)
     args = ap.parse_args(argv)
 
@@ -350,6 +409,8 @@ def main(argv=None):
         return
 
     harness = harness_from_arg(args.harness)
+    if args.context_guard and not harness.context_guard:
+        harness = harness.copy(context_guard=True)
     model = build_model(args)
     out = args.out or str(Path("experiments") / harness.name / args.split)
     try:

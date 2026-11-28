@@ -1,0 +1,19 @@
+harness: baseline_a-candidate-candidate-candidate-candidate    model: qwen3-14b    split: test_large
+problems: 100    errors: 0    duration: 82.4s    tokens: 340322
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%    100.0%     95.0%
+test_large   diameter                  20     712  100.0%    100.0%    100.0%
+test_large   max_clique                20     830  100.0%    100.0%    100.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741  100.0%    100.0%     99.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741   100.0%    100.0%     99.0%
+
+First failures:
+- cycle_detection/test_large/00007 (cycle_detection, n=978): said no cycle, but the graph has one

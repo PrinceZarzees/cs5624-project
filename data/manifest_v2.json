@@ -1,0 +1,52 @@
+{
+  "description": "Bigger large/stress test splits (6 tasks incl. reachability). Built by scripts/qwen14b/build_data.sh from configs/data_splits_v2.json; graph-level disjoint from all earlier splits (scripts/qwen14b/check_disjoint_all.py).",
+  "config": "configs/data_splits_v2.json",
+  "seed": 56242,
+  "tasks": [
+    "shortest_path",
+    "connected_components",
+    "cycle_detection",
+    "diameter",
+    "max_clique",
+    "reachability"
+  ],
+  "builder": "python -m graphharness.build_data --config configs/data_splits_v2.json --out <dir>",
+  "files": {
+    "test_large30.jsonl": {
+      "n_range": [
+        500,
+        1000
+      ],
+      "count": 180,
+      "per_task": {
+        "shortest_path": 30,
+        "connected_components": 30,
+        "cycle_detection": 30,
+        "diameter": 30,
+        "max_clique": 30,
+        "reachability": 30
+      },
+      "min_nodes": 500,
+      "max_nodes": 1000,
+      "sha256": "baaf6df77da3d0881eb16e51a2427f48a58a1a975497e3e9ed521e4d8fb9cdf9"
+    },
+    "test_stress30.jsonl": {
+      "n_range": [
+        2000,
+        2000
+      ],
+      "count": 180,
+      "per_task": {
+        "shortest_path": 30,
+        "connected_components": 30,
+        "cycle_detection": 30,
+        "diameter": 30,
+        "max_clique": 30,
+        "reachability": 30
+      },
+      "min_nodes": 2000,
+      "max_nodes": 2000,
+      "sha256": "ed2426b72e38cb4c13d495719aad5841b3df30b3b35475ef3fe87bdf0471769a"
+    }
+  }
+}

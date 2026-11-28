@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 208.2s    tokens: 652004
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     90.0%
+test_small_fresh cycle_detection           30      28  100.0%     76.7%     66.7%
+test_small_fresh diameter                  30      30  100.0%     93.3%     90.0%
+test_small_fresh max_clique                30      27  100.0%     93.3%     80.0%
+test_small_fresh shortest_path             30      24  100.0%     96.7%     96.7%
+test_small_fresh ALL                      150      27  100.0%     91.3%     84.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     91.3%     84.7%
+
+First failures:
+- shortest_path/test_small_fresh/00026 (shortest_path, n=24): no edge between 165 and 154
+- connected_components/test_small_fresh/00011 (connected_components, n=47): unknown node(s): ['167 - 340', '340 - 211', '343 - 264', '192 - 349', '245 - 450']
+- connected_components/test_small_fresh/00023 (connected_components, n=26): gave 6 components, graph has 8
+- connected_components/test_small_fresh/00027 (connected_components, n=41): gave 0 components, graph has 5
+- cycle_detection/test_small_fresh/00001 (cycle_detection, n=36): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00008 (cycle_detection, n=40): unknown node(s): ['node']
+- cycle_detection/test_small_fresh/00010 (cycle_detection, n=7): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00013 (cycle_detection, n=10): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00019 (cycle_detection, n=41): no edge from the last node back to the first
+- cycle_detection/test_small_fresh/00020 (cycle_detection, n=15): no edge from the last node back to the first

@@ -1,0 +1,25 @@
+harness: baseline_a    model: qwen3-14b    split: grapharena_hard
+problems: 998    errors: 0    duration: 342.6s    tokens: 1439562
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+grapharena_hard connected_components     498      20  100.0%    100.0%     99.8%
+grapharena_hard shortest_path            500      30  100.0%     97.0%     97.0%
+grapharena_hard ALL                      998      25  100.0%     98.5%     98.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         998       25   100.0%     98.5%     98.4%
+
+First failures:
+- shortest_path/grapharena_hard/00005 (shortest_path, n=27): empty answer
+- shortest_path/grapharena_hard/00101 (shortest_path, n=36): empty answer
+- shortest_path/grapharena_hard/00122 (shortest_path, n=32): empty answer
+- shortest_path/grapharena_hard/00131 (shortest_path, n=28): empty answer
+- shortest_path/grapharena_hard/00134 (shortest_path, n=37): empty answer
+- shortest_path/grapharena_hard/00154 (shortest_path, n=36): empty answer
+- shortest_path/grapharena_hard/00173 (shortest_path, n=26): empty answer
+- shortest_path/grapharena_hard/00287 (shortest_path, n=46): empty answer
+- shortest_path/grapharena_hard/00304 (shortest_path, n=48): empty answer
+- shortest_path/grapharena_hard/00321 (shortest_path, n=24): empty answer

@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-gepa-1-1-gepa-7-0-gepa-10-1    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 145.8s    tokens: 515304
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     80.0%     70.0%
+test_small_fresh diameter                  30      30  100.0%     83.3%     76.7%
+test_small_fresh max_clique                30      27  100.0%     93.3%     83.3%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     91.3%     86.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     91.3%     86.0%
+
+First failures:
+- cycle_detection/test_small_fresh/00000 (cycle_detection, n=12): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00018 (cycle_detection, n=37): a cycle needs at least 3 nodes
+- cycle_detection/test_small_fresh/00019 (cycle_detection, n=41): a cycle needs at least 3 nodes
+- cycle_detection/test_small_fresh/00023 (cycle_detection, n=29): no edge from the last node back to the first
+- cycle_detection/test_small_fresh/00024 (cycle_detection, n=14): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00025 (cycle_detection, n=19): no edge between 109 and 11
+- cycle_detection/test_small_fresh/00026 (cycle_detection, n=39): no edge between 107 and 125
+- cycle_detection/test_small_fresh/00027 (cycle_detection, n=39): no edge between 107 and 123
+- cycle_detection/test_small_fresh/00029 (cycle_detection, n=14): said no cycle, but the graph has one
+- diameter/test_small_fresh/00001 (diameter, n=10): unknown node(s): ['1', '2', '3']

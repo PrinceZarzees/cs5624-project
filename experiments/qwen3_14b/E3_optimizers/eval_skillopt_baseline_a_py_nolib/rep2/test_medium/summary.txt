@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 465.3s    tokens: 3104687
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%     96.7%
+test_medium  cycle_detection           30     203  100.0%     93.3%     63.3%
+test_medium  diameter                  30     182   96.7%     80.0%     73.3%
+test_medium  max_clique                30     194   93.3%     66.7%     36.7%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191   98.0%     88.0%     74.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    98.0%     88.0%     74.0%
+
+First failures:
+- connected_components/test_medium/00023 (connected_components, n=158): gave 8 components, graph has 10
+- cycle_detection/test_medium/00003 (cycle_detection, n=156): said no cycle, but the graph has one
+- cycle_detection/test_medium/00011 (cycle_detection, n=146): said no cycle, but the graph has one
+- cycle_detection/test_medium/00012 (cycle_detection, n=203): said no cycle, but the graph has one
+- cycle_detection/test_medium/00013 (cycle_detection, n=140): no edge between 12 and 1091
+- cycle_detection/test_medium/00014 (cycle_detection, n=270): no edge between 1486 and 1040
+- cycle_detection/test_medium/00016 (cycle_detection, n=285): said no cycle, but the graph has one
+- cycle_detection/test_medium/00019 (cycle_detection, n=135): said no cycle, but the graph has one
+- cycle_detection/test_medium/00024 (cycle_detection, n=182): said no cycle, but the graph has one
+- cycle_detection/test_medium/00025 (cycle_detection, n=280): said no cycle, but the graph has one

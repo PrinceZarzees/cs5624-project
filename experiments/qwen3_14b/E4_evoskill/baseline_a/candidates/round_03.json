@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "baseline_a-evoskill-1",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "after generating an answer: Verify that your answer is consistent with the graph structure. For paths, ensure that each consecutive pair of nodes is connected by an edge. For cliques, ensure that every pair of nodes in the set is connected. For connected components, ensure that the representatives are from different components. For cycles, ensure that the path forms a valid cycle."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "Before finalizing your answer, double-check that it satisfies the problem requirements and is consistent with the graph structure.",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+}

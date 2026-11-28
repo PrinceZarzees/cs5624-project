@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a_text-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying graph algorithms and verifying your results. Use Python with NetworkX in the sandbox when needed. Always ensure your answer satisfies the problem constraints and is logically consistent with the graph structure. Avoid making assumptions about the graph's properties and always validate your findings using appropriate graph algorithms.",
+  "rules": [
+    "Use graph traversal algorithms like BFS or DFS to identify connected components and ensure your answer includes exactly one representative node from each component.",
+    "For cycle detection, ensure the path you provide forms a closed loop with no repeated nodes and that the last node connects back to the first.",
+    "For diameter calculation, ensure the path you provide is a shortest path with no repeated nodes and that the distance matches the graph's diameter.",
+    "Always verify your answer by checking the properties of the graph and the correctness of the algorithm used.",
+    "Ensure that your answer adheres to the required format and does not include extra or missing nodes."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": false,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model frequently failed to identify all connected components, detect cycles correctly, or find the correct diameter due to incorrect assumptions and lack of algorithmic verification. Adding explicit rules for verification and ensuring the correct format will improve accuracy and transferability to larger graphs."
+}

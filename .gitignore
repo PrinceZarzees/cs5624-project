@@ -81,6 +81,9 @@ data/graphqa_eval50/
 
 # final split manifest is small and should be tracked
 !data/manifest_final.json
+!data/manifest_v2.json
+# full benchmark files are rebuilt by scripts/qwen14b/build_data.sh (README + manifest tracked)
+data/bench/*.jsonl
 experiments/final/logs/
 experiments/**/*.sqlite-*
 experiments/final/**/sandbox*/
@@ -93,3 +96,19 @@ experiments/hda/**/sandbox*/
 hda_pipeline.tgz
 experiments/hda/**/final/solution
 experiments/hda/**/build/
+
+# Bulky / regenerable experiment artifacts (kept on ARC, not in git)
+experiments/**/trajectories/
+experiments/**/cache.sqlite
+experiments/**/cache.sqlite-*
+experiments/**/sandbox/
+experiments/**/logs/
+experiments/**/_cache/
+data/gh3/*.jsonl
+experiments/**/data_hda/
+experiments/**/data_hda_phase2/
+# Keep per-problem results for the Qwen3-14B and gh3 studies (needed for paired tests)
+!experiments/qwen3_14b/**/scores.jsonl
+!experiments/qwen3_14b/**/predictions.jsonl
+!experiments/gh3/**/scores.jsonl
+!experiments/gh3/**/predictions.jsonl

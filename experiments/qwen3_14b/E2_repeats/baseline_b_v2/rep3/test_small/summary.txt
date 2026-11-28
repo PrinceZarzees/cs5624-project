@@ -1,0 +1,19 @@
+harness: baseline_b_v2    model: qwen3-14b    split: test_small
+problems: 150    errors: 0    duration: 63.8s    tokens: 465201
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small   connected_components      30      30  100.0%    100.0%    100.0%
+test_small   cycle_detection           30      26  100.0%    100.0%    100.0%
+test_small   diameter                  30      27  100.0%    100.0%    100.0%
+test_small   max_clique                30      27  100.0%    100.0%     96.7%
+test_small   shortest_path             30      21  100.0%    100.0%    100.0%
+test_small   ALL                      150      26  100.0%    100.0%     99.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       26   100.0%    100.0%     99.3%
+
+First failures:
+- max_clique/test_small/00018 (max_clique, n=15): clique of size 1, maximum is 2

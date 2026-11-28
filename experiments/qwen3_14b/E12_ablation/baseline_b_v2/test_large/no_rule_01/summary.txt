@@ -1,0 +1,28 @@
+harness: baseline_b_v2-no-rule-1    model: qwen3-14b    split: test_large
+problems: 100    errors: 11    duration: 282.4s    tokens: 872114
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%     70.0%     65.0%
+test_large   diameter                  20     712   20.0%     20.0%     20.0%
+test_large   max_clique                20     830  100.0%     30.0%     20.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741   84.0%     64.0%     61.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741    84.0%     64.0%     61.0%
+
+First failures:
+- cycle_detection/test_large/00001 (cycle_detection, n=501): unknown node(s): ['(2191', '3361)', '(3361', '4388)', '(4388']
+- cycle_detection/test_large/00004 (cycle_detection, n=731): unknown node(s): ['(4759', '4490)', '(4490', '3148)', '(3148']
+- cycle_detection/test_large/00006 (cycle_detection, n=701): unknown node(s): ['(4098', '5806)', '(5806', '5085)', '(5085']
+- cycle_detection/test_large/00007 (cycle_detection, n=978): unknown node(s): ['(4158', '6739)', '(6739', '6108)', '(6108']
+- cycle_detection/test_large/00008 (cycle_detection, n=692): unknown node(s): ['(674', '233)', '(233', '702)', '(702']
+- cycle_detection/test_large/00010 (cycle_detection, n=855): unknown node(s): ['(100', '7528)', '(7528', '1106)', '(1106']
+- cycle_detection/test_large/00016 (cycle_detection, n=692): said no cycle, but the graph has one
+- diameter/test_large/00000 (diameter, n=527): no prediction
+- diameter/test_large/00001 (diameter, n=643): no prediction
+- diameter/test_large/00002 (diameter, n=562): no prediction

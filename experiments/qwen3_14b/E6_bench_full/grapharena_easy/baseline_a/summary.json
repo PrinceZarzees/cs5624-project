@@ -1,0 +1,194 @@
+{
+  "harness": "baseline_a",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "model": "qwen3-14b",
+  "split": "grapharena_easy",
+  "started_at": "2026-11-23T04:39:14.989495+00:00",
+  "finished_at": "2026-11-23T04:44:17.399866+00:00",
+  "duration_s": 302.41036955360323,
+  "sandbox_network_mode": "isolate",
+  "sandbox_network_isolated": true,
+  "n": 1000,
+  "overall": {
+    "split": "grapharena_easy",
+    "task": "ALL",
+    "n": 1000,
+    "parsed": 1.0,
+    "feasible": 0.989,
+    "accuracy": 0.989,
+    "mean_nodes": 8.02
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 500,
+      "mean_nodes": 6.984,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 500,
+      "mean_nodes": 9.056,
+      "parsed": 1.0,
+      "feasible": 0.978,
+      "accuracy": 0.978
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 1000,
+      "mean_nodes": 8.02,
+      "parsed": 1.0,
+      "feasible": 0.989,
+      "accuracy": 0.989
+    }
+  ],
+  "tokens": {
+    "prompt": 1331834,
+    "completion": 84864,
+    "total": 1416698,
+    "mean_total_per_problem": 1416.698
+  },
+  "tool_calls": 1183,
+  "mean_agent_duration_s": 8.590886819308624,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/grapharena_easy/00004",
+      "task": "shortest_path",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00045",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00061",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00095",
+      "task": "shortest_path",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00199",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00321",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00407",
+      "task": "shortest_path",
+      "n_nodes": 5,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00437",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00438",
+      "task": "shortest_path",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00461",
+      "task": "shortest_path",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/grapharena_easy/00473",
+      "task": "shortest_path",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    }
+  ],
+  "rows": [
+    {
+      "split": "grapharena_easy",
+      "task": "connected_components",
+      "n": 500,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 6.984
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "shortest_path",
+      "n": 500,
+      "parsed": 1.0,
+      "feasible": 0.978,
+      "accuracy": 0.978,
+      "mean_nodes": 9.056
+    },
+    {
+      "split": "grapharena_easy",
+      "task": "ALL",
+      "n": 1000,
+      "parsed": 1.0,
+      "feasible": 0.989,
+      "accuracy": 0.989,
+      "mean_nodes": 8.02
+    }
+  ]
+}

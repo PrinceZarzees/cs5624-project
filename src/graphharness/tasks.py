@@ -127,10 +127,29 @@ def _sp_check(G, p, truth, nodes):
 
 def _reach_question(p):
     s, t = p["source"], p["target"]
-    return f"Is there a path from node {s} to node {t}? If yes, give one path as a list; otherwise give []."
+    return (
+        f"Is node {t} reachable from node {s}? The graph may have several "
+        f"connected components. If there is a path, give one path as a list of "
+        f"nodes that starts with {s} and ends with {t}, for example: [{s}, ..., {t}]. "
+        f"If there is no path, answer with an empty list: []."
+    )
 
 
 def _reach_params(G, rng):
+    """Query pair for reachability: about half the time two nodes in different
+    components (no path), otherwise two nodes in the same component.
+
+    Components are weighted by size, so neither kind of query tends to use an
+    isolated node. On a connected graph every pair is reachable."""
+    comps = [sorted(c, key=str) for c in nx.connected_components(G)]
+    comps.sort(key=lambda c: str(c[0]))
+    big = [c for c in comps if len(c) >= 2]
+    if len(comps) >= 2 and (not big or rng.random() < 0.5):
+        w = [len(c) for c in comps]
+        a = rng.choices(range(len(comps)), weights=w)[0]
+        others = [i for i in range(len(comps)) if i != a]
+        b = rng.choices(others, weights=[w[i] for i in others])[0]
+        return {"source": rng.choice(comps[a]), "target": rng.choice(comps[b])}
     s, t = _pick_reachable_pair(G, rng)
     return {"source": s, "target": t}
 

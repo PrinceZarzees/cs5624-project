@@ -1,0 +1,28 @@
+harness: baseline_a    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 77.9s    tokens: 337577
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%    100.0%    100.0%
+test_medium  diameter                  30     182  100.0%    100.0%    100.0%
+test_medium  max_clique                30     194  100.0%    100.0%     43.3%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%    100.0%     88.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%    100.0%     88.7%
+
+First failures:
+- max_clique/test_medium/00001 (max_clique, n=189): clique of size 6, maximum is 8
+- max_clique/test_medium/00005 (max_clique, n=197): clique of size 8, maximum is 9
+- max_clique/test_medium/00007 (max_clique, n=184): clique of size 2, maximum is 3
+- max_clique/test_medium/00008 (max_clique, n=127): clique of size 7, maximum is 9
+- max_clique/test_medium/00010 (max_clique, n=236): clique of size 5, maximum is 6
+- max_clique/test_medium/00011 (max_clique, n=111): clique of size 3, maximum is 4
+- max_clique/test_medium/00012 (max_clique, n=203): clique of size 7, maximum is 8
+- max_clique/test_medium/00015 (max_clique, n=116): clique of size 6, maximum is 10
+- max_clique/test_medium/00016 (max_clique, n=115): clique of size 7, maximum is 8
+- max_clique/test_medium/00017 (max_clique, n=203): clique of size 6, maximum is 9

@@ -1,0 +1,26 @@
+harness: baseline_a_py_nolib    model: qwen3-14b    split: test_large
+problems: 25    errors: 0    duration: 37.7s    tokens: 53436
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components       5     616  100.0%    100.0%    100.0%
+test_large   cycle_detection            5     728  100.0%     40.0%     40.0%
+test_large   diameter                   5     669  100.0%    100.0%    100.0%
+test_large   max_clique                 5     863  100.0%      0.0%      0.0%
+test_large   shortest_path              5     790  100.0%    100.0%    100.0%
+test_large   ALL                       25     733  100.0%     68.0%     68.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      25      733   100.0%     68.0%     68.0%
+
+First failures:
+- cycle_detection/test_large/00000 (cycle_detection, n=827): path repeats a node
+- cycle_detection/test_large/00001 (cycle_detection, n=501): no edge between 2203 and 3014
+- cycle_detection/test_large/00004 (cycle_detection, n=731): path repeats a node
+- max_clique/test_large/00000 (max_clique, n=929): empty answer
+- max_clique/test_large/00001 (max_clique, n=965): empty answer
+- max_clique/test_large/00002 (max_clique, n=922): empty answer
+- max_clique/test_large/00003 (max_clique, n=663): 4755 and 673 are not connected, not a clique
+- max_clique/test_large/00004 (max_clique, n=837): 5061 and 1404 are not connected, not a clique

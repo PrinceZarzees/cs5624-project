@@ -1,0 +1,28 @@
+harness: baseline_a_text-candidate    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 182.1s    tokens: 274101
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     86.7%     53.3%
+test_small_fresh cycle_detection           30      28  100.0%     50.0%     46.7%
+test_small_fresh diameter                  30      30   96.7%     30.0%     10.0%
+test_small_fresh max_clique                30      27  100.0%     43.3%     26.7%
+test_small_fresh shortest_path             30      24  100.0%     86.7%     76.7%
+test_small_fresh ALL                      150      27   99.3%     59.3%     42.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    99.3%     59.3%     42.7%
+
+First failures:
+- shortest_path/test_small_fresh/00004 (shortest_path, n=34): path has 4 edges, shortest is 3
+- shortest_path/test_small_fresh/00020 (shortest_path, n=49): no edge between 176 and 168
+- shortest_path/test_small_fresh/00021 (shortest_path, n=45): no edge between 19 and 129
+- shortest_path/test_small_fresh/00023 (shortest_path, n=15): path has 3 edges, shortest is 2
+- shortest_path/test_small_fresh/00026 (shortest_path, n=24): no edge between 165 and 176
+- shortest_path/test_small_fresh/00027 (shortest_path, n=32): path has 4 edges, shortest is 3
+- shortest_path/test_small_fresh/00028 (shortest_path, n=33): no edge between 145 and 39
+- connected_components/test_small_fresh/00000 (connected_components, n=22): gave 1 components, graph has 2
+- connected_components/test_small_fresh/00001 (connected_components, n=43): two answer nodes are in the same component (e.g. 123)
+- connected_components/test_small_fresh/00002 (connected_components, n=49): gave 3 components, graph has 8

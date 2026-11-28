@@ -1,0 +1,28 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 151.5s    tokens: 1588059
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     96.7%
+test_small_fresh cycle_detection           30      28  100.0%     96.7%     93.3%
+test_small_fresh diameter                  30      30   46.7%     30.0%     30.0%
+test_small_fresh max_clique                30      27   76.7%     73.3%     66.7%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27   84.7%     79.3%     77.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    84.7%     79.3%     77.3%
+
+First failures:
+- connected_components/test_small_fresh/00029 (connected_components, n=30): two answer nodes are in the same component (e.g. 108)
+- cycle_detection/test_small_fresh/00008 (cycle_detection, n=40): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/test_small_fresh/00015 (cycle_detection, n=41): said no cycle, but the graph has one
+- diameter/test_small_fresh/00000 (diameter, n=44): no prediction
+- diameter/test_small_fresh/00001 (diameter, n=10): unknown node(s): ['a', 'b', 'c', 'd', 'e']
+- diameter/test_small_fresh/00002 (diameter, n=40): no prediction
+- diameter/test_small_fresh/00003 (diameter, n=11): path has 3 edges but its end nodes are only 2 apart
+- diameter/test_small_fresh/00004 (diameter, n=22): no prediction
+- diameter/test_small_fresh/00007 (diameter, n=40): no prediction
+- diameter/test_small_fresh/00009 (diameter, n=26): no prediction

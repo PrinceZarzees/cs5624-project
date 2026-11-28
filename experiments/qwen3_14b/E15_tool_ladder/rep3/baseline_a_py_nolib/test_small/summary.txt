@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib    model: qwen3-14b    split: test_small
+problems: 150    errors: 0    duration: 78.3s    tokens: 249014
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small   connected_components      30      30  100.0%    100.0%    100.0%
+test_small   cycle_detection           30      26  100.0%     66.7%     66.7%
+test_small   diameter                  30      27  100.0%    100.0%     73.3%
+test_small   max_clique                30      27  100.0%     56.7%     56.7%
+test_small   shortest_path             30      21  100.0%    100.0%    100.0%
+test_small   ALL                      150      26  100.0%     84.7%     79.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       26   100.0%     84.7%     79.3%
+
+First failures:
+- cycle_detection/test_small/00008 (cycle_detection, n=44): no edge between 154 and 318
+- cycle_detection/test_small/00011 (cycle_detection, n=23): a cycle needs at least 3 nodes
+- cycle_detection/test_small/00013 (cycle_detection, n=6): a cycle needs at least 3 nodes
+- cycle_detection/test_small/00015 (cycle_detection, n=15): a cycle needs at least 3 nodes
+- cycle_detection/test_small/00017 (cycle_detection, n=14): no edge between 115 and 12
+- cycle_detection/test_small/00021 (cycle_detection, n=29): a cycle needs at least 3 nodes
+- cycle_detection/test_small/00022 (cycle_detection, n=23): a cycle needs at least 3 nodes
+- cycle_detection/test_small/00025 (cycle_detection, n=17): no edge between 106 and 111
+- cycle_detection/test_small/00026 (cycle_detection, n=26): no edge between 85 and 78
+- cycle_detection/test_small/00028 (cycle_detection, n=37): no edge between 217 and 221

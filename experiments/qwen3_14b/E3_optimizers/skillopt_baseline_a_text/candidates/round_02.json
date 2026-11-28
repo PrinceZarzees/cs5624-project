@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a_text-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying graph algorithms and verifying your results. You may use Python with NetworkX in the sandbox to compute connected components, detect cycles, or find shortest paths. Always ensure your answer is correct and follows the required format.",
+  "rules": [
+    "Use NetworkX functions to compute connected components, cycles, or shortest paths when needed.",
+    "Ensure that each connected component is represented by exactly one node.",
+    "Verify that the nodes in your answer are from distinct connected components.",
+    "For cycle detection, ensure that the cycle forms a closed loop with no repeated nodes (except the first and last).",
+    "For diameter calculation, find the longest shortest path and ensure it has no repeated nodes.",
+    "If the graph is connected, ensure that your answer reflects the correct diameter and a valid shortest path."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": false,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model failed to apply proper graph algorithms and verification steps. Adding explicit rules ensures the model uses correct methods and verifies results, which scales well to larger graphs."
+}

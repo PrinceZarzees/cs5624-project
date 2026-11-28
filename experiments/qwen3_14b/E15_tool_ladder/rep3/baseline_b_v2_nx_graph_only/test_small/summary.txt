@@ -1,0 +1,28 @@
+harness: baseline_b_v2_nx_graph_only    model: qwen3-14b    split: test_small
+problems: 150    errors: 0    duration: 222.3s    tokens: 600938
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small   connected_components      30      30  100.0%    100.0%     96.7%
+test_small   cycle_detection           30      26  100.0%    100.0%     66.7%
+test_small   diameter                  30      27  100.0%     90.0%     33.3%
+test_small   max_clique                30      27  100.0%     86.7%     56.7%
+test_small   shortest_path             30      21  100.0%    100.0%    100.0%
+test_small   ALL                      150      26  100.0%     95.3%     70.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       26   100.0%     95.3%     70.7%
+
+First failures:
+- connected_components/test_small/00026 (connected_components, n=32): gave 1 components, graph has 8
+- cycle_detection/test_small/00008 (cycle_detection, n=44): said no cycle, but the graph has one
+- cycle_detection/test_small/00011 (cycle_detection, n=23): said no cycle, but the graph has one
+- cycle_detection/test_small/00013 (cycle_detection, n=6): said no cycle, but the graph has one
+- cycle_detection/test_small/00017 (cycle_detection, n=14): said no cycle, but the graph has one
+- cycle_detection/test_small/00021 (cycle_detection, n=29): said no cycle, but the graph has one
+- cycle_detection/test_small/00022 (cycle_detection, n=23): said no cycle, but the graph has one
+- cycle_detection/test_small/00025 (cycle_detection, n=17): said no cycle, but the graph has one
+- cycle_detection/test_small/00026 (cycle_detection, n=26): said no cycle, but the graph has one
+- cycle_detection/test_small/00027 (cycle_detection, n=42): said no cycle, but the graph has one

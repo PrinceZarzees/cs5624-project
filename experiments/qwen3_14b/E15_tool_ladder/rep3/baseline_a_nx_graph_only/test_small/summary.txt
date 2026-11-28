@@ -1,0 +1,28 @@
+harness: baseline_a_nx_graph_only    model: qwen3-14b    split: test_small
+problems: 150    errors: 0    duration: 95.7s    tokens: 404419
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small   connected_components      30      30  100.0%    100.0%    100.0%
+test_small   cycle_detection           30      26  100.0%     80.0%     76.7%
+test_small   diameter                  30      27  100.0%    100.0%     13.3%
+test_small   max_clique                30      27  100.0%     73.3%     56.7%
+test_small   shortest_path             30      21  100.0%    100.0%    100.0%
+test_small   ALL                      150      26  100.0%     90.7%     69.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       26   100.0%     90.7%     69.3%
+
+First failures:
+- cycle_detection/test_small/00011 (cycle_detection, n=23): a cycle needs at least 3 nodes
+- cycle_detection/test_small/00015 (cycle_detection, n=15): said no cycle, but the graph has one
+- cycle_detection/test_small/00021 (cycle_detection, n=29): no edge between 273 and 240
+- cycle_detection/test_small/00022 (cycle_detection, n=23): a cycle needs at least 3 nodes
+- cycle_detection/test_small/00025 (cycle_detection, n=17): no edge between 106 and 152
+- cycle_detection/test_small/00026 (cycle_detection, n=26): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/test_small/00027 (cycle_detection, n=42): unknown node(s): ['True']
+- diameter/test_small/00000 (diameter, n=47): distance 3, diameter is 8
+- diameter/test_small/00001 (diameter, n=17): distance 2, diameter is 4
+- diameter/test_small/00002 (diameter, n=37): distance 7, diameter is 16

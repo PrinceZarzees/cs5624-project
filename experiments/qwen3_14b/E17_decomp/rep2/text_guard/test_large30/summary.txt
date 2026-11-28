@@ -1,0 +1,29 @@
+harness: text_guard    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 2102.5s    tokens: 11484542
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785   30.0%      0.0%      0.0%
+test_large30 cycle_detection           30     812  100.0%     30.0%     23.3%
+test_large30 diameter                  30     746   46.7%      6.7%      0.0%
+test_large30 max_clique                30     746   93.3%     20.0%     13.3%
+test_large30 reachability              30     728   93.3%     43.3%     43.3%
+test_large30 shortest_path             30     741   76.7%      0.0%      0.0%
+test_large30 ALL                      180     760   73.3%     16.7%     13.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    73.3%     16.7%     13.3%
+
+First failures:
+- shortest_path/test_large30/00000 (shortest_path, n=534): unknown node(s): ['2156']
+- shortest_path/test_large30/00001 (shortest_path, n=729): no edge between 3050 and 1506
+- shortest_path/test_large30/00002 (shortest_path, n=646): no edge between 5003 and 2015
+- shortest_path/test_large30/00003 (shortest_path, n=500): no edge between 3323 and 1989
+- shortest_path/test_large30/00004 (shortest_path, n=758): no edge between 2910 and 2974
+- shortest_path/test_large30/00005 (shortest_path, n=848): no prediction
+- shortest_path/test_large30/00006 (shortest_path, n=685): no edge between 3072 and 2528
+- shortest_path/test_large30/00007 (shortest_path, n=710): path repeats a node
+- shortest_path/test_large30/00008 (shortest_path, n=744): no prediction
+- shortest_path/test_large30/00009 (shortest_path, n=592): no edge between 4360 and 1350

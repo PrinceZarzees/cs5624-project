@@ -1,0 +1,30 @@
+{
+  "harness": "baseline_a-meta",
+  "harness_hash": "a4ad3e89ff17eec7",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-meta",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.",
+      "For connected components, ensure you identify all components and select one representative node from each.",
+      "For cycle detection, use depth-first search (DFS) to detect cycles and return a valid cycle if one exists."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "import networkx as nx\nfrom itertools import combinations\n\ndef is_clique(G, nodes):\n    return all(G.has_edge(u, v) for u, v in combinations(nodes, 2))\n\ndef find_max_clique(G):\n    nodes = list(G.nodes())\n    nodes.sort()\n    for size in range(len(nodes), 0, -1):\n        for subset in combinations(nodes, size):\n            if is_clique(G, subset):\n                return list(subset)\n    return []",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The failures in the max_clique task suggest that the current approach may not be finding the largest possible clique. By implementing a systematic heuristic that checks subsets in descending order of size, the agent can improve accuracy on larger graphs. The helper function `find_max_clique` ensures this strategy is applied."
+  },
+  "model": "qwen3-14b",
+  "split": "test_small_fresh",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

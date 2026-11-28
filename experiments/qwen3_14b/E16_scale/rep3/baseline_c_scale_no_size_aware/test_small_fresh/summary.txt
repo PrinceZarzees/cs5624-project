@@ -1,0 +1,28 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 128.6s    tokens: 1535682
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     93.3%     93.3%
+test_small_fresh cycle_detection           30      28  100.0%     93.3%     93.3%
+test_small_fresh diameter                  30      30   30.0%     23.3%     20.0%
+test_small_fresh max_clique                30      27   83.3%     76.7%     76.7%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27   82.7%     77.3%     76.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    82.7%     77.3%     76.7%
+
+First failures:
+- connected_components/test_small_fresh/00005 (connected_components, n=35): two answer nodes are in the same component (e.g. 134)
+- connected_components/test_small_fresh/00014 (connected_components, n=35): two answer nodes are in the same component (e.g. 108)
+- cycle_detection/test_small_fresh/00018 (cycle_detection, n=37): unknown node(s): ['(322', '363)', '(363', '135)', '(135']
+- cycle_detection/test_small_fresh/00027 (cycle_detection, n=39): a cycle needs at least 3 nodes
+- diameter/test_small_fresh/00000 (diameter, n=44): no prediction
+- diameter/test_small_fresh/00001 (diameter, n=10): no prediction
+- diameter/test_small_fresh/00002 (diameter, n=40): no prediction
+- diameter/test_small_fresh/00003 (diameter, n=11): no prediction
+- diameter/test_small_fresh/00004 (diameter, n=22): no edge between 35 and 45
+- diameter/test_small_fresh/00005 (diameter, n=37): no prediction

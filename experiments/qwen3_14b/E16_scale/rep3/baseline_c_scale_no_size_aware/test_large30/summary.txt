@@ -1,0 +1,29 @@
+harness: baseline_c_scale_no_size_aware    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 147.7s    tokens: 1434392
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812   96.7%     86.7%     83.3%
+test_large30 diameter                  30     746   66.7%     66.7%     60.0%
+test_large30 max_clique                30     746  100.0%    100.0%     23.3%
+test_large30 reachability              30     728  100.0%     83.3%     83.3%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   93.9%     89.4%     75.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    93.9%     89.4%     75.0%
+
+First failures:
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): unknown node(s): ['(1101', '8984)', '(8984', '612)', '(612']
+- cycle_detection/test_large30/00004 (cycle_detection, n=836): no prediction
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): said no cycle, but the graph has one
+- cycle_detection/test_large30/00016 (cycle_detection, n=967): unknown node(s): ['(8210', '1563)', '(1563', '7447)', '(7447']
+- cycle_detection/test_large30/00029 (cycle_detection, n=993): no edge between 3977 and 8980
+- diameter/test_large30/00000 (diameter, n=513): no prediction
+- diameter/test_large30/00002 (diameter, n=811): no prediction
+- diameter/test_large30/00006 (diameter, n=880): no prediction
+- diameter/test_large30/00008 (diameter, n=749): distance 6, diameter is 8
+- diameter/test_large30/00009 (diameter, n=597): no prediction

@@ -1,0 +1,26 @@
+harness: baseline_a    model: qwen3-14b    split: graphqa_test
+problems: 1500    errors: 0    duration: 797.2s    tokens: 3146172
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          500      12  100.0%     94.4%     93.6%
+graphqa_test reachability             500      12  100.0%     99.8%     99.8%
+graphqa_test shortest_path            500      12  100.0%     99.2%     99.2%
+graphqa_test ALL                     1500      12  100.0%     97.8%     97.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50        1500       12   100.0%     97.8%     97.5%
+
+First failures:
+- shortest_path/graphqa_test/00024 (shortest_path, n=10): empty answer
+- shortest_path/graphqa_test/00029 (shortest_path, n=12): empty answer
+- shortest_path/graphqa_test/00040 (shortest_path, n=8): no edge between 0 and 1
+- shortest_path/graphqa_test/00457 (shortest_path, n=9): empty answer
+- cycle_detection/graphqa_test/00031 (cycle_detection, n=16): no edge between 1 and 2
+- cycle_detection/graphqa_test/00038 (cycle_detection, n=15): a cycle needs at least 3 nodes
+- cycle_detection/graphqa_test/00044 (cycle_detection, n=17): no edge between 2 and 3
+- cycle_detection/graphqa_test/00049 (cycle_detection, n=18): no edge between 1 and 2
+- cycle_detection/graphqa_test/00083 (cycle_detection, n=19): no edge between 1 and 2
+- cycle_detection/graphqa_test/00094 (cycle_detection, n=12): no edge between 1 and 2

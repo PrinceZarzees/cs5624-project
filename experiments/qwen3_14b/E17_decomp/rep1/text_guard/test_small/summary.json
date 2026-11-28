@@ -1,0 +1,370 @@
+{
+  "harness": "text_guard",
+  "harness_config": {
+    "version": 1,
+    "name": "text_guard",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "adjacency_list",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": false,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "baseline_a_text + context guard: the adjacency list when it fits, otherwise the reduced view, otherwise a clean context_overflow.",
+    "context_guard": true
+  },
+  "model": "qwen3-14b",
+  "split": "test_small",
+  "started_at": "2026-11-23T04:54:57.620685+00:00",
+  "finished_at": "2026-11-23T04:57:53.224395+00:00",
+  "duration_s": 175.6037191490177,
+  "sandbox_network_mode": "isolate",
+  "sandbox_network_isolated": true,
+  "n": 150,
+  "overall": {
+    "split": "test_small",
+    "task": "ALL",
+    "n": 150,
+    "parsed": 0.9933333333333333,
+    "feasible": 0.4666666666666667,
+    "accuracy": 0.36666666666666664,
+    "mean_nodes": 26.293333333333333
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 30.033333333333335,
+      "parsed": 1.0,
+      "feasible": 0.23333333333333334,
+      "accuracy": 0.23333333333333334
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 26.0,
+      "parsed": 1.0,
+      "feasible": 0.6333333333333333,
+      "accuracy": 0.6
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 27.333333333333332,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.3,
+      "accuracy": 0.06666666666666667
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 26.9,
+      "parsed": 1.0,
+      "feasible": 0.3333333333333333,
+      "accuracy": 0.26666666666666666
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 21.2,
+      "parsed": 1.0,
+      "feasible": 0.8333333333333334,
+      "accuracy": 0.6666666666666666
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 150,
+      "mean_nodes": 26.293333333333333,
+      "parsed": 0.9933333333333333,
+      "feasible": 0.4666666666666667,
+      "accuracy": 0.36666666666666664
+    }
+  ],
+  "tokens": {
+    "prompt": 178881,
+    "completion": 58179,
+    "total": 237060,
+    "mean_total_per_problem": 1580.4
+  },
+  "tool_calls": 0,
+  "mean_agent_duration_s": 11.85738994113092,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/test_small/00002",
+      "task": "shortest_path",
+      "n_nodes": 38,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 178 and 149"
+    },
+    {
+      "id": "shortest_path/test_small/00006",
+      "task": "shortest_path",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 147 and 134"
+    },
+    {
+      "id": "shortest_path/test_small/00007",
+      "task": "shortest_path",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 2 edges, shortest is 1"
+    },
+    {
+      "id": "shortest_path/test_small/00008",
+      "task": "shortest_path",
+      "n_nodes": 23,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 129 and 34"
+    },
+    {
+      "id": "shortest_path/test_small/00009",
+      "task": "shortest_path",
+      "n_nodes": 41,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 5 edges, shortest is 4"
+    },
+    {
+      "id": "shortest_path/test_small/00011",
+      "task": "shortest_path",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 9 edges, shortest is 8"
+    },
+    {
+      "id": "shortest_path/test_small/00012",
+      "task": "shortest_path",
+      "n_nodes": 36,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 8 edges, shortest is 7"
+    },
+    {
+      "id": "shortest_path/test_small/00015",
+      "task": "shortest_path",
+      "n_nodes": 42,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 4 edges, shortest is 3"
+    },
+    {
+      "id": "shortest_path/test_small/00020",
+      "task": "shortest_path",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 253 and 399"
+    },
+    {
+      "id": "shortest_path/test_small/00024",
+      "task": "shortest_path",
+      "n_nodes": 33,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 192 and 232"
+    },
+    {
+      "id": "connected_components/test_small/00000",
+      "task": "connected_components",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 29)"
+    },
+    {
+      "id": "connected_components/test_small/00001",
+      "task": "connected_components",
+      "n_nodes": 41,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 139)"
+    },
+    {
+      "id": "connected_components/test_small/00003",
+      "task": "connected_components",
+      "n_nodes": 27,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 187)"
+    },
+    {
+      "id": "connected_components/test_small/00004",
+      "task": "connected_components",
+      "n_nodes": 26,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 114)"
+    },
+    {
+      "id": "connected_components/test_small/00005",
+      "task": "connected_components",
+      "n_nodes": 33,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 4)"
+    },
+    {
+      "id": "connected_components/test_small/00007",
+      "task": "connected_components",
+      "n_nodes": 41,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 100)"
+    },
+    {
+      "id": "connected_components/test_small/00009",
+      "task": "connected_components",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 113)"
+    },
+    {
+      "id": "connected_components/test_small/00010",
+      "task": "connected_components",
+      "n_nodes": 30,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 108)"
+    },
+    {
+      "id": "connected_components/test_small/00011",
+      "task": "connected_components",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 153)"
+    },
+    {
+      "id": "connected_components/test_small/00012",
+      "task": "connected_components",
+      "n_nodes": 40,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 104)"
+    },
+    {
+      "id": "connected_components/test_small/00013",
+      "task": "connected_components",
+      "n_nodes": 28,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 106)"
+    },
+    {
+      "id": "connected_components/test_small/00014",
+      "task": "connected_components",
+      "n_nodes": 42,
+      "parsed": true,
+      "feasible": false,
+      "note": "answer repeats a node"
+    },
+    {
+      "id": "connected_components/test_small/00015",
+      "task": "connected_components",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 120)"
+    },
+    {
+      "id": "connected_components/test_small/00018",
+      "task": "connected_components",
+      "n_nodes": 11,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 12)"
+    },
+    {
+      "id": "connected_components/test_small/00020",
+      "task": "connected_components",
+      "n_nodes": 8,
+      "parsed": true,
+      "feasible": false,
+      "note": "two answer nodes are in the same component (e.g. 14)"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_small",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.23333333333333334,
+      "accuracy": 0.23333333333333334,
+      "mean_nodes": 30.033333333333335
+    },
+    {
+      "split": "test_small",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.6333333333333333,
+      "accuracy": 0.6,
+      "mean_nodes": 26.0
+    },
+    {
+      "split": "test_small",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.3,
+      "accuracy": 0.06666666666666667,
+      "mean_nodes": 27.333333333333332
+    },
+    {
+      "split": "test_small",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.3333333333333333,
+      "accuracy": 0.26666666666666666,
+      "mean_nodes": 26.9
+    },
+    {
+      "split": "test_small",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.8333333333333334,
+      "accuracy": 0.6666666666666666,
+      "mean_nodes": 21.2
+    },
+    {
+      "split": "test_small",
+      "task": "ALL",
+      "n": 150,
+      "parsed": 0.9933333333333333,
+      "feasible": 0.4666666666666667,
+      "accuracy": 0.36666666666666664,
+      "mean_nodes": 26.293333333333333
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 150,
+    "view_used": {
+      "adjacency_list": 150
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 0,
+    "prompt_tokens_est_max": 2058,
+    "prompt_tokens_est_mean": 808.0266666666666
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "baseline_a-evoskill-1",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "max_clique: Use a graph algorithm to find a maximum clique and verify that all nodes in the proposed clique are pairwise connected. If the clique is not maximum, refine the search."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "Ensure that every node in the proposed clique is connected to every other node in the clique.",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+}

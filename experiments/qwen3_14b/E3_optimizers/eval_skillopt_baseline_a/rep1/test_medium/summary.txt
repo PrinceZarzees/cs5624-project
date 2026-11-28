@@ -1,0 +1,28 @@
+harness: baseline_a-candidate-candidate    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 104.2s    tokens: 547203
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     96.7%     96.7%
+test_medium  diameter                  30     182  100.0%    100.0%     30.0%
+test_medium  max_clique                30     194  100.0%    100.0%     96.7%
+test_medium  shortest_path             30     189  100.0%     90.0%     90.0%
+test_medium  ALL                      150     191  100.0%     97.3%     82.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     97.3%     82.7%
+
+First failures:
+- shortest_path/test_medium/00002 (shortest_path, n=163): empty answer
+- shortest_path/test_medium/00004 (shortest_path, n=141): empty answer
+- shortest_path/test_medium/00014 (shortest_path, n=101): no edge between 798 and 631
+- cycle_detection/test_medium/00003 (cycle_detection, n=156): unknown node(s): ['True']
+- diameter/test_medium/00000 (diameter, n=204): distance 25, diameter is 51
+- diameter/test_medium/00001 (diameter, n=143): distance 2, diameter is 5
+- diameter/test_medium/00002 (diameter, n=174): distance 10, diameter is 20
+- diameter/test_medium/00003 (diameter, n=261): distance 34, diameter is 67
+- diameter/test_medium/00004 (diameter, n=245): distance 5, diameter is 8
+- diameter/test_medium/00005 (diameter, n=272): distance 3, diameter is 6

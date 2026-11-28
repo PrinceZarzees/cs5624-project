@@ -1,0 +1,28 @@
+harness: baseline_a-meta    model: qwen3-14b    split: test_stress
+problems: 50    errors: 0    duration: 170.1s    tokens: 477194
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress  connected_components      10    2000  100.0%    100.0%    100.0%
+test_stress  cycle_detection           10    2000  100.0%     20.0%     20.0%
+test_stress  diameter                  10    2000   40.0%     40.0%     40.0%
+test_stress  max_clique                10    2000  100.0%    100.0%     90.0%
+test_stress  shortest_path             10    2000   80.0%     80.0%     80.0%
+test_stress  ALL                       50    2000   84.0%     68.0%     66.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+         50     2000    84.0%     68.0%     66.0%
+
+First failures:
+- shortest_path/test_stress/00000 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress/00009 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress/00001 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00002 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00003 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00004 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00005 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00006 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00007 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00008 (cycle_detection, n=2000): a cycle needs at least 3 nodes

@@ -1,0 +1,26 @@
+harness: baseline_b    model: qwen3-14b    split: graphqa_test
+problems: 1500    errors: 0    duration: 1002.1s    tokens: 3641986
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+graphqa_test cycle_detection          500      12  100.0%     96.4%     95.4%
+graphqa_test reachability             500      12  100.0%     99.8%     99.8%
+graphqa_test shortest_path            500      12  100.0%     99.8%     99.8%
+graphqa_test ALL                     1500      12  100.0%     98.7%     98.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50        1500       12   100.0%     98.7%     98.3%
+
+First failures:
+- shortest_path/graphqa_test/00326 (shortest_path, n=19): empty answer
+- cycle_detection/graphqa_test/00008 (cycle_detection, n=18): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00011 (cycle_detection, n=6): said no cycle, but the graph has one
+- cycle_detection/graphqa_test/00016 (cycle_detection, n=18): path repeats a node
+- cycle_detection/graphqa_test/00036 (cycle_detection, n=11): path repeats a node
+- cycle_detection/graphqa_test/00046 (cycle_detection, n=10): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/graphqa_test/00052 (cycle_detection, n=10): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/graphqa_test/00081 (cycle_detection, n=13): no edge between 2 and 3
+- cycle_detection/graphqa_test/00093 (cycle_detection, n=16): a cycle needs at least 3 nodes
+- cycle_detection/graphqa_test/00183 (cycle_detection, n=16): path repeats a node
