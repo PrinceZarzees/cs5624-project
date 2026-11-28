@@ -6,8 +6,9 @@ to larger graphs.
 See [`project_proposal/PROJECT_PLAN.md`](project_proposal/PROJECT_PLAN.md) for
 the full project plan.
 
-**New here? Read [`PROGRESS_REPORT.md`](PROGRESS_REPORT.md) first.** It is a
-plain-language summary of everything done so far.
+**New here? Read [`PROGRESS_REPORT.pdf`](PROGRESS_REPORT.pdf) first.** It is a
+plain-language summary of everything done so far (source:
+`report/progress_report.md`; rebuild with `scripts/make_report_pdf.py`).
 
 ## Results by model and study
 
