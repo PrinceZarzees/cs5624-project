@@ -25,7 +25,7 @@ large ones?
 | Oct 15–26 | Zarzees | **Foundation.** Random-graph generator (Erdős–Rényi, Barabási–Albert, Watts–Strogatz), 4–2000 nodes. Exact solvers for the ground truth. Answer scorer. GraphArena/GraphQA converters. 50+ tests |
 | Nov 20–22 | Samin | **First full experiments with Qwen3-4B** (critic Qwen2.5-7B): baselines, scaling, tools on/off, all optimizers, ablation, router, costs, reviewer items. Plus a new direction, the **HDA** ("harness-developing agent"), where the model writes one C++ program per task. Draft report in `report/` |
 | Nov 22–23 | Zarzees | **Rerun with a larger model, Qwen3-14B**, plus fixes for the large-graph failures: no-network sandbox, tool ladder, optimizers started where there is room to improve, a scale-aware harness, decomposition, bigger test splits, full GraphArena/GraphQA |
-| Nov 24–27 | Zarzees | **gh3 study:** can a harness make Qwen3-14B solve many graph tasks, including **10 tasks never used during development**, *without* a graph library? |
+| Nov 24–27 | Zarzees | **gh3 study:** can a harness make Qwen3-14B solve many graph tasks, including **10 tasks never used during development**, *without* a graph library? Plus a cross-model check on **Gemma-4-12B-it** |
 
 All model-written code in the 14B and gh3 runs executes **with no internet
 access**. Every number below comes from freshly generated random graphs, so it
@@ -155,7 +155,47 @@ What this shows:
   reported separately from rules-only harnesses.
 
 Full table: run `python scripts/gh3/aggregate.py experiments/gh3/final/runs`.
-A cross-model check with Gemma-4-12B is in `experiments/gh3/xmodel/`.
+
+### 4.9 Other models: do these harnesses work on Gemma-4-12B?
+We took gh3 harnesses that were built and tuned on Qwen3-14B and ran them
+unchanged on a different model, **Gemma-4-12B-it**. These are single runs (the
+Qwen numbers are 3-run averages). Accuracy in %:
+
+| Harness (built on Qwen3-14B) | Qwen small | Gemma small | Qwen stress30 | Gemma stress30 | Gemma unseen small | Gemma GraphArena hard |
+|---|---|---|---|---|---|---|
+| starting point (Python, no NetworkX) | 78 | 49 | 71 | 56 | 62 | 53 |
+| hand-engineered rules (t1_s3) | 97 | 65 | **96** | 61 | 69 | 89 |
+| optimizer output (a_so_train6) | 99 | 79 | 89 | **74** | 76 | 87 |
+| optimizer output (a_so_big6) | 98 | 80 | 89 | 73 | 73 | 86 |
+| *code-skill tier:* hand-written solvers (t2_solvers) | 100 | 63 | 93 | **80** | 61 | 59 |
+| *reference:* full NetworkX + scale-aware | 96 | 69 | 94 | 69 | 62 | 77 |
+
+What this shows:
+- **Every harness helps Gemma compared with its own starting point,** but Gemma
+  is 13–37 points below Qwen with the same harness.
+- **Hand-engineered rules transfer worst.** They give 96% on Qwen but only 61%
+  on Gemma on stress30, because they were tuned to Qwen's behaviour.
+- **The optimizer's harnesses transfer best among rules-only harnesses**
+  (73–74% on Gemma stress30). Preloaded solvers do best on stress30 (80%) but
+  poorly on the public benchmarks.
+- **Even full NetworkX doesn't rescue Gemma** (69%). The weak point is how the
+  model uses the tools, not the tools themselves.
+
+**Writing programs instead of answering (HDA, with Gemma).** In gh3's HDA track,
+the model writes one Python program per task, and the frozen program is then
+scored with no LLM at test time. Results on the 5 seen tasks, at three graph
+sizes up to 1000 nodes:
+
+| Model | Thinking on | Thinking off |
+|---|---|---|
+| Qwen3-14B | 90–100% | 100% |
+| Gemma-4-12B-it | 50–60% | 100% |
+
+- With thinking on, Gemma used about 10–60× more output tokens and wrote
+  *worse* programs.
+- With thinking off, its programs were perfect.
+
+Details: `experiments/gh3/xmodel/` and `experiments/gh3/t5_hda/STATUS.md`.
 
 ## 5. Things to be careful about
 
@@ -200,6 +240,7 @@ A cross-model check with Gemma-4-12B is in `experiments/gh3/xmodel/`.
 | 4B vs 14B tables and figures | `experiments/qwen3_14b/comparison/SUMMARY.md` |
 | Newer 14B experiments | `experiments/qwen3_14b/comparison/NEW_EXPERIMENTS.md` |
 | gh3 plan and per-track notes | `experiments/gh3/PLAN.md`, `experiments/gh3/*/STATUS.md` |
+| Gemma-4-12B cross-model results | `experiments/gh3/xmodel/gemma4_12b/runs/` (summarize with `scripts/gh3/aggregate.py`) |
 | How to run jobs on VT ARC | `scripts/qwen14b/README.md` |
 | Benchmark contents | `data/bench/README.md` |
 

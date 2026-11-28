@@ -63,9 +63,21 @@ def make_table(lines: list[str], width: float):
     data = [[Paragraph(inline(c), CELL_H if i == 0 else CELL) for c in r] for i, r in enumerate(rows)]
     # column widths proportional to content length, first column a bit wider
     lens = [max(len(re.sub(r"[*`]", "", r[j])) for r in rows) for j in range(ncol)]
-    lens = [min(max(l, max(len(w) for w in rows[0][j].split() or [""]) + 3, 9), 45) for j, l in enumerate(lens)]
-    tot = sum(lens)
-    t = Table(data, colWidths=[width * l / tot for l in lens], repeatRows=1, hAlign="LEFT")
+    lens = [min(max(l, 10), 45) for l in lens]
+    # every column at least as wide as its longest header word (no mid-word breaks)
+    floor = [max(pdfmetrics.stringWidth(w, "DV-B", CELL_H.fontSize) for w in (rows[0][j].split() or [""])) + 10
+             for j in range(ncol)]
+    widths = [width * l / sum(lens) for l in lens]
+    short = [j for j in range(ncol) if widths[j] < floor[j]]
+    if short:
+        need = sum(floor[j] - widths[j] for j in short)
+        rest = [j for j in range(ncol) if j not in short]
+        spare = sum(widths[j] for j in rest)
+        for j in short:
+            widths[j] = floor[j]
+        for j in rest:
+            widths[j] -= need * widths[j] / spare
+    t = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
     style = [("BACKGROUND", (0, 0), (-1, 0), ACCENT),
              ("VALIGN", (0, 0), (-1, -1), "TOP"),
              ("LINEBELOW", (0, 0), (-1, -1), 0.4, RULE),
