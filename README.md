@@ -1,4 +1,4 @@
-# CS 5624: Harness Optimization for Graph Reasoning (branch `zarzees/qwen3-14b`)
+# CS 5624: Harness Optimization for Graph Reasoning (branch `zarzees/experiments`)
 
 Does a harness (prompt, rules, tools and limits around an LLM) tuned on small
 graphs keep working on large graphs (up to 2000 nodes)?

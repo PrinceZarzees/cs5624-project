@@ -1,6 +1,6 @@
 # Progress report: Harness Optimization for Graph Reasoning
 
-*CS 5624 project, status as of 2026-11-28. Branch `zarzees/qwen3-14b`.*
+*CS 5624 project, status as of 2026-11-28. Branch `zarzees/experiments`.*
 
 ## 1. The question
 
