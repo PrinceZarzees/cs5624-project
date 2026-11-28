@@ -6,6 +6,17 @@ to larger graphs.
 See [`project_proposal/PROJECT_PLAN.md`](project_proposal/PROJECT_PLAN.md) for
 the full project plan.
 
+## Results by model and study
+
+| Study | Model | Start here |
+|---|---|---|
+| Original experiments (baselines, optimizers, scaling, tools, router) and HDA | Qwen3-4B-Instruct-2507 (+ Qwen2.5-7B critic) | [`experiments/final/RESULTS_INDEX.md`](experiments/final/RESULTS_INDEX.md), [`report/`](report/) |
+| Rerun with a larger model, plus large-graph fixes (scale-aware harness, decomposition, bigger splits, full GraphArena/GraphQA) | Qwen3-14B | [`experiments/qwen3_14b/README.md`](experiments/qwen3_14b/README.md) |
+| gh3: a general graph harness without a graph library (seen/unseen tasks) | Qwen3-14B | [`experiments/gh3/PLAN.md`](experiments/gh3/PLAN.md) and each track's `STATUS.md` |
+
+All runs since the 14B rerun execute model-written code with no network access
+(`GRAPH_HARNESS_SANDBOX_NETWORK`, see `src/graphharness/sandbox.py`).
+
 ## Setup
 
 ```bash

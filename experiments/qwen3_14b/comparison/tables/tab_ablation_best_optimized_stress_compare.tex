@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.55\linewidth}r}
+\toprule
+rule & 14B drop \\
+\midrule
+0: Use the NetworkX \textasciigrave{}G\textasciigrave{} object directly; never infer edges or d & -10.0 \\
+1: Prefer exact library routines: nx.shortest\_path, nx.connecte & +2.0 \\
+2: For maximum clique, run exact search only when the graph is  & -18.0 \\
+3: Check feasibility before answering: path endpoints and edges & -12.0 \\
+4: Keep sandbox output short: print only the result, its length & -6.0 \\
+5: If code times out or errors, change the algorithm instead of & +0.0 \\
+6: Put only the final node list inside \textless{}answer\textgreater{}\textless{}/answer\textgreater{}; use [ & +2.0 \\
+7: Handle exceptions gracefully: if a graph operation raises an & -8.0 \\
+8: For maximum clique, verify the result by checking that all p & -6.0 \\
+\bottomrule
+\end{tabular}
+\caption{Leave-one-rule-out ablation of best\_optimized on stress: accuracy drop (points) when the rule is removed, per model. * exceeds 2 binomial SE.}
+\label{tab:ablation-best-optimized-stress-compare}
+\end{table}

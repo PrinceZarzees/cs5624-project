@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllrrrrrrr}
+\toprule
+optimizer & model & critic & acc/rounds & val init$\rightarrow$best & small (fresh) & medium & large & stress & tokens (M) & wall (min) \\
+\midrule
+EvoSkill & 4B & Qwen2.5-7B-Instruct & 0/3 & 100.0$\rightarrow$100.0 & =93.8 & =92.0 & =90.7 & =74.5 & 3.42 & 22.1 \\
+EvoSkill & 14B & Qwen3-14B (self) & 0/10 & 94.7$\rightarrow$94.7 & =93.6 & =88.2 & =87.7 & =66.7 & 26.04 & 46.3 \\
+\addlinespace[2pt]
+GEPA & 4B & Qwen2.5-7B-Instruct & 0/6 & 100.0$\rightarrow$100.0 & =93.8 & =92.0 & =90.7 & =74.5 & 0.64 & 4.4 \\
+GEPA & 14B & Qwen3-14B (self) & 0/10 & 94.0$\rightarrow$94.0 & =93.6 & =88.2 & =87.7 & =66.7 & 9.42 & 28.3 \\
+GEPA & 14B & Qwen3-14B (self) & 3/10 & 80.0$\rightarrow$92.0 & 87.3 & 70.2 & 75.0 & 75.3 & 8.73 & 54.3 \\
+GEPA & 14B & Qwen3-14B (self) & 2/10 & 31.3$\rightarrow$44.7 & 51.8 & 15.3 & 10.7 & 0.0 & 5.82 & 42.7 \\
+GEPA & 14B & Qwen3-14B (self) & 3/10 & 91.0$\rightarrow$94.0 & 93.3 (-0.2) & 90.9 (+2.7) & 97.7 (+10.0) & 78.0 (+11.3) & 7.32 & 52.5 \\
+GEPA & 14B & Qwen3-14B (self) & 2/10 & 96.0$\rightarrow$99.3 & 97.1 (+0.7) & 94.7 (+0.4) & 84.3 (+2.3) & 76.0 (+12.7) & 12.90 & 37.0 \\
+\addlinespace[2pt]
+Meta-Harness & 4B & Qwen2.5-7B-Instruct & 0/6 & 98.0$\rightarrow$98.0 & =93.8 & =92.0 & =90.7 & =74.5 & 1.27 & 10.8 \\
+Meta-Harness & 14B & Qwen3-14B (self) & 1/10 & 94.0$\rightarrow$97.3 & 94.0 (+0.4) & 89.6 (+1.3) & 84.3 (-3.3) & 68.7 (+2.0) & 6.53 & 28.4 \\
+\addlinespace[2pt]
+RRSI-lite & 4B & Qwen2.5-7B-Instruct & 1/5 & 96.0$\rightarrow$98.0 & 96.0$^\dagger$ (+2.2) & 96.0$^\dagger$ (+4.0) & 94.0$^\dagger$ (+3.3) & 74.0$^\dagger$ (-0.5) & 1.09 & 15.3 \\
+RRSI-lite & 4B & Qwen2.5-7B-Instruct & 1/6 & 97.0$\rightarrow$99.0 & -- & -- & -- & -- & 1.76 & 21.8 \\
+RRSI-lite & 14B & Qwen3-14B (self) & 0/10 & 94.7$\rightarrow$94.7 & =93.6 & =88.2 & =87.7 & =66.7 & 4.20 & 29.3 \\
+RRSI-lite & 14B & Qwen3-14B (self) & 2/10 & 81.3$\rightarrow$94.0 & 81.8 & 82.4 & 80.0 & 62.7 & 4.00 & 51.8 \\
+RRSI-lite & 14B & Qwen3-14B (self) & 0/10 & 30.7$\rightarrow$30.7 & -- & -- & -- & -- & 0.51 & 8.6 \\
+RRSI-lite & 14B & Qwen3-14B (self) & 4/10 & 92.0$\rightarrow$99.0 & 93.6 (+0.0) & 95.8 (+7.6) & 99.0 (+11.3) & 80.0 (+13.3) & 3.57 & 34.3 \\
+RRSI-lite & 14B & Qwen3-14B (self) & 2/10 & 97.3$\rightarrow$99.3 & 95.8 (-0.7) & 84.4 (-9.8) & 74.3 (-7.7) & 57.3 (-6.0) & 6.45 & 24.3 \\
+\addlinespace[2pt]
+SkillOpt & 4B & Qwen2.5-7B-Instruct & 1/6 & 98.0$\rightarrow$100.0 & 98.7$^\dagger$ (+4.9) & 94.0$^\dagger$ (+2.0) & 94.0$^\dagger$ (+3.3) & 76.0$^\dagger$ (+1.5) & 2.41 & 23.6 \\
+SkillOpt & 14B & Qwen3-14B (self) & 2/10 & 94.0$\rightarrow$98.7 & 96.2 (+2.7) & 84.9 (-3.3) & 78.7 (-9.0) & 71.3 (+4.7) & 7.20 & 26.1 \\
+SkillOpt & 14B & Qwen3-14B (self) & 3/10 & 80.0$\rightarrow$93.3 & 85.8 & 74.2 & 65.3 & 0.0 & 7.37 & 36.0 \\
+SkillOpt & 14B & Qwen3-14B (self) & 1/10 & 32.7$\rightarrow$38.0 & 40.7 & 9.8 & 10.3 & 0.0 & 3.86 & 42.9 \\
+SkillOpt & 14B & Qwen3-14B (self) & 1/10 & 92.0$\rightarrow$96.0 & 93.8 (+0.2) & 92.7 (+4.4) & 98.3 (+10.7) & 81.3 (+14.7) & 5.20 & 30.9 \\
+SkillOpt & 14B & Qwen3-14B (self) & 1/10 & 97.3$\rightarrow$99.3 & 97.1 (+0.7) & 96.2 (+2.0) & 91.3 (+9.3) & 72.0 (+8.7) & 7.79 & 25.5 \\
+\bottomrule
+\end{tabular}
+\caption{Harness optimizers per actor model: accepted edits / rounds, validation accuracy (start $\rightarrow$ best) and evaluation of the resulting harness (parentheses: change vs. the start harness). = no edit accepted, so the start harness's own accuracy is shown; $^\dagger$ single run.}
+\label{tab:optimizers-compare}
+\end{table*}

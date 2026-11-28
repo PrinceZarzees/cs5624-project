@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.55\linewidth}rr}
+\toprule
+rule & 4B drop & 14B drop \\
+\midrule
+0: Use the NetworkX \textasciigrave{}G\textasciigrave{} object directly; never infer edges or d & +0.0 & -6.0 \\
+1: Prefer exact library routines: nx.shortest\_path, nx.connecte & +10.0 & +4.0 \\
+2: For maximum clique, run exact search only when the graph is  & +6.0 & -18.0 \\
+3: Check feasibility before answering: path endpoints and edges & +6.0 & -8.0 \\
+4: Keep sandbox output short: print only the result, its length & +0.0 & -10.0 \\
+5: If code times out or errors, change the algorithm instead of & +0.0 & -14.0 \\
+6: Put only the final node list inside \textless{}answer\textgreater{}\textless{}/answer\textgreater{}; use [ & +2.0 & -10.0 \\
+7: For connected components, print \textasciigrave{}list(nx.connected\_component & +0.0 & -4.0 \\
+8: For diameter, find a pair of nodes whose shortest-path dista & +4.0 & -6.0 \\
+9: Always call print(...) on the value you need. The sandbox al & +10.0 & -16.0 \\
+10: For maximum clique on small graphs, print \textasciigrave{}nx.max\_weight\_cli & +8.0 & +4.0 \\
+11: Once a successful run prints a feasible result, stop and giv & +4.0 & -8.0 \\
+12: Never filter, sort, or index nodes by numeric value; node id & +2.0 & +2.0 \\
+13: Materialize NetworkX generators with list(...) or dict(...)  & +6.0 & -4.0 \\
+\bottomrule
+\end{tabular}
+\caption{Leave-one-rule-out ablation of baseline\_b\_v2 on stress: accuracy drop (points) when the rule is removed, per model. * exceeds 2 binomial SE.}
+\label{tab:ablation-baseline-b-v2-stress-compare}
+\end{table}

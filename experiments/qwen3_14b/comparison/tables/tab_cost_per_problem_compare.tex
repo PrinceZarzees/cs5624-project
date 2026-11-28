@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+harness & split & tok 4B & tok 14B & agent s 4B & agent s 14B & tok ratio & time ratio \\
+\midrule
+A & small & 5,376 & 2,061 & 3.3 & 9.9 & 0.38$\times$ & 2.96$\times$ \\
+A & medium & 6,253 & 2,377 & 4.0 & 16.2 & 0.38$\times$ & 4.07$\times$ \\
+A & large & 4,935 & 2,948 & 4.0 & 23.4 & 0.60$\times$ & 5.89$\times$ \\
+A & stress & 8,356 & 10,132 & 7.6 & 51.5 & 1.21$\times$ & 6.81$\times$ \\
+\addlinespace[2pt]
+B & small & 3,792 & 3,478 & 2.4 & 13.1 & 0.92$\times$ & 5.44$\times$ \\
+B & medium & 3,728 & 3,309 & 3.1 & 14.0 & 0.89$\times$ & 4.49$\times$ \\
+B & large & 4,393 & 4,261 & 3.5 & 46.0 & 0.97$\times$ & 13.26$\times$ \\
+B & stress & 8,967 & 11,746 & 8.2 & 65.2 & 1.31$\times$ & 7.98$\times$ \\
+\addlinespace[2pt]
+B v2 & small & 5,811 & 3,094 & 3.4 & 10.0 & 0.53$\times$ & 2.97$\times$ \\
+B v2 & medium & 5,454 & 3,689 & 3.3 & 12.9 & 0.68$\times$ & 3.90$\times$ \\
+B v2 & large & 6,160 & 4,048 & 3.6 & 15.4 & 0.66$\times$ & 4.25$\times$ \\
+B v2 & stress & 10,836 & 13,230 & 5.4 & 47.3 & 1.22$\times$ & 8.68$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Per-problem cost on the scaling splits: mean tokens and agent seconds per problem, per model.}
+\label{tab:cost-compare}
+\end{table*}
