@@ -1,3 +1,5 @@
+> **Superseded (note added 2026-11-28).** These are early single-run Qwen3-4B results. The current 4B numbers (3 repeats) are in `experiments/final/RESULTS_INDEX.md`; the 4B-vs-14B comparison is in `analysis/compare_4b_14b/SUMMARY.md`. Two claims below are outdated: v2 is not best on large graphs (B: 90.7 vs v2: 85.3), and the 4B GEPA "0 accepted" result was caused by a bug (see `analysis/CONSISTENCY_FIXES.md`).
+
 # Review experiment results
 
 These are the results collected in response to the reviewer comments. They are

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "rrsi_baseline_a__round_10",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When finding a maximum clique, ensure the solution includes all nodes in the largest possible set where every pair is connected by an edge. If the initial solution is incomplete, expand it systematically by checking for additional nodes that connect to all existing members of the clique."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model sometimes returns suboptimal cliques, suggesting it may not fully explore all potential nodes in the maximum clique. Adding a rule to systematically expand cliques ensures better coverage, which is transferable to larger graphs."
+}

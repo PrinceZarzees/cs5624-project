@@ -14,7 +14,7 @@
 : "${WORKERS:=32}"
 : "${MAX_STEPS:=8}"
 : "${REPS:=1 2 3}"
-export Q14="results/qwen3-14b/harness_study"
+export Q14="${Q14:-results/qwen3-14b/harness_study}"
 PY="${PY:-python}"
 
 # Dry-run hook (login node, no GPU): replace the vLLM server with any

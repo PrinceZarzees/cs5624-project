@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "meta_baseline_a__round_08",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.",
+    "For connected components, use a breadth-first search (BFS) or depth-first search (DFS) to identify all components and select one representative node from each.",
+    "For cycle detection, use DFS to detect cycles and return a valid cycle if one exists."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "import networkx as nx\nfrom collections import deque\n\ndef bfs_components(G):\n    visited = set()\n    components = []\n    for node in G.nodes():\n        if node not in visited:\n            queue = deque([node])\n            visited.add(node)\n            component = []\n            while queue:\n                current = queue.popleft()\n                component.append(current)\n                for neighbor in G.neighbors(current):\n                    if neighbor not in visited:\n                        visited.add(neighbor)\n                        queue.append(neighbor)\n            components.append(component)\n    return components\n\ndef find_representatives(components):\n    return [component[0] for component in components]\n\ndef dfs_cycle(G):\n    visited = set()\n    recursion_stack = set()\n    parent = {}\n    cycle = []\n    def dfs(node):\n        visited.add(node)\n        recursion_stack.add(node)\n        for neighbor in G.neighbors(node):\n            if neighbor not in visited:\n                parent[neighbor] = node\n                if dfs(neighbor):\n                    return True\n            elif neighbor in recursion_stack:\n                # Found a cycle\n                cycle.append(neighbor)\n                current = node\n                while current != neighbor:\n                    cycle.append(current)\n                    current = parent[current]\n                cycle.append(neighbor)\n                return True\n        recursion_stack.remove(node)\n        return False\n    for node in G.nodes():\n        if node not in visited:\n            if dfs(node):\n                return cycle\n    return []",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": ""
+}

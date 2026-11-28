@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "meta_baseline_a__round_04",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and strategies. Use Python with NetworkX in the sandbox when appropriate. Focus on scalable and robust methods for graphs with 100-2000 nodes.",
+  "rules": [
+    "For maximum clique problems, use heuristic methods like Bron\u2013Kerbosch or branch-and-bound for scalability.",
+    "For connected components, use depth-first search (DFS) or breadth-first search (BFS) to identify all components efficiently.",
+    "For cycle detection, use DFS to detect back edges, which indicate cycles.",
+    "Always verify that the solution meets the problem requirements and matches the expected format."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "import networkx as nx\nfrom networkx.algorithms.approximation import max_clique\nfrom networkx.algorithms.components import connected_components\nfrom networkx.algorithms.cycles import simple_cycles\n\ndef find_max_clique(G):\n    return list(max_clique(G))\n\ndef find_connected_components(G):\n    return [list(component) for component in connected_components(G)]\n\ndef detect_cycle(G):\n    try:\n        cycle = next(simple_cycles(G))\n        return list(cycle)\n    except StopIteration:\n        return []",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model's previous failures in max_clique tasks suggest that it may not be using a robust algorithm for large graphs. Adding helper functions for max_clique, connected_components, and cycle detection will provide more reliable and scalable solutions. The rules emphasize heuristic and algorithmic strategies to ensure correctness for larger graphs."
+}
