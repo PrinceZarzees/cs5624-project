@@ -12,14 +12,14 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E12 rule ablation (remove one rule at a time) on SPLITS (default "test_large test_stress").
 # LABEL=baseline_b_v2 (14 rules -> 15 variants; 1500 problems on large, 750 on stress)
 # LABEL=best_optimized: harness chosen on VALIDATION by select_best_harness.py from
 #   the finished E3/E4 runs (submit with afterany on the optimizer jobs).
 # Intended: one job per (LABEL, split): sbatch --export=ALL,LABEL=baseline_b_v2,SPLITS=test_large ...
 # Resumable: resubmit the same command after a timeout/preemption; finished
-# outputs are skipped and partial runs continue. Layout: experiments/qwen3_14b/LAYOUT.md
+# outputs are skipped and partial runs continue. Layout: results/qwen3-14b/harness_study/LAYOUT.md
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh

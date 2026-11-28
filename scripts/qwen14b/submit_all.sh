@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit the Qwen3-14B experiment jobs (see experiments/qwen3_14b/PLAN.md).
+# Submit the Qwen3-14B experiment jobs (see results/qwen3-14b/harness_study/PLAN.md).
 #   bash scripts/qwen14b/submit_all.sh            # P0 jobs
 #   P1=1 bash scripts/qwen14b/submit_all.sh       # P0 + P1 jobs
 #   ONLY_P1=1 bash scripts/qwen14b/submit_all.sh  # P1 jobs only
@@ -18,9 +18,9 @@ umask 0007
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"
 cd "$REPO"
 J=scripts/qwen14b
-mkdir -p experiments/qwen3_14b/logs
+mkdir -p results/qwen3-14b/harness_study/logs
 : "${SBATCH_ARGS:=}"
-LEDGER=experiments/qwen3_14b/logs/submitted_$(date +%Y%m%d_%H%M%S).tsv
+LEDGER=results/qwen3-14b/harness_study/logs/submitted_$(date +%Y%m%d_%H%M%S).tsv
 
 for f in data/train.jsonl data/val.jsonl data/test_small.jsonl data/test_medium.jsonl \
          data/test_large.jsonl data/test_stress.jsonl data_final/test_small_fresh.jsonl data/val_medium.jsonl; do
@@ -85,14 +85,7 @@ if [[ $DO_P1 == 1 ]]; then
     id=$(sub "opt_${M}_${S}_$V" "METHOD=$M,START=$S,VARIANT=$V" "" $J/run_e3_optimize.sbatch)
     sub "eval_${M}_${S}_$V" "METHOD=$M,START=$S,VARIANT=$V" "afterok:$id" $J/run_e3_eval.sbatch >/dev/null
   done
-  sub e3_probe "" "" $J/run_e3_probe.sbatch >/dev/null
-  sub e7_router "" "" $J/run_e7_router.sbatch >/dev/null
-  if [[ -s data/grapharena_eval100/ga_easy.jsonl && -s data/graphqa_eval50/graphqa_test.jsonl ]]; then
-    for B in ga_easy ga_hard graphqa_test; do
-      sub "e6_$B" "BENCHES=$B" "" $J/run_e6_real_bench.sbatch >/dev/null
-    done
-  else
-    echo "skip E6: data/grapharena_eval100 and/or data/graphqa_eval50 missing (see PLAN.md)" >&2
-  fi
 fi
+# Later batches (E6_bench_full, E15-E18 and the E3 headroom starts) were submitted
+# directly; their submit lines are in results/qwen3-14b/harness_study/PLAN.md.
 [[ "${DRY_RUN:-0}" == 1 ]] || echo "ledger: $LEDGER" >&2

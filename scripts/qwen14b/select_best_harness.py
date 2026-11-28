@@ -61,8 +61,8 @@ def candidates(root: Path):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", default="experiments/qwen3_14b")
-    ap.add_argument("--out", default="experiments/qwen3_14b/E12_ablation/best_optimized")
+    ap.add_argument("--root", default="results/qwen3-14b/harness_study")
+    ap.add_argument("--out", default="results/qwen3-14b/harness_study/E12_ablation/best_optimized")
     args = ap.parse_args(argv)
     root, out = Path(args.root), Path(args.out)
     rows = list(candidates(root))

@@ -7,12 +7,12 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/gh3/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/gh3/logs/%x_%j.out
 # Generic harness evaluation for the gh3 study (Qwen3-14B on vLLM, no network in the sandbox).
 #
 #   sbatch -M tinkercliffs -p a100_normal_q --qos=tc_a100_normal_short \
 #     --job-name=gh3_<track>_<what> \
-#     --export=ALL,HARNESSES="path/a.json path/b.json",SPLITS="val val_medium",REPS="1",OUT_ROOT=experiments/gh3/<track>/runs \
+#     --export=ALL,HARNESSES="path/a.json path/b.json",SPLITS="val val_medium",REPS="1",OUT_ROOT=results/qwen3-14b/gh3/<track>/runs \
 #     scripts/gh3/eval.sbatch
 #   (Falcon L40S also works: sbatch -M falcon -p l40s_normal_q --qos=fal_l40s_normal_short ...)
 #

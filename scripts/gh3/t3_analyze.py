@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T3 analysis: optimizer run summaries, learning curves and cost.
 
-    python scripts/gh3/t3_analyze.py                    # all runs under experiments/gh3/t3_optimize/opt
+    python scripts/gh3/t3_analyze.py                    # all runs under results/qwen3-14b/gh3/t3_optimize/opt
     python scripts/gh3/t3_analyze.py --curve            # + learning-curve rows per accepted checkpoint
     python scripts/gh3/t3_analyze.py --json out.json
 
@@ -18,8 +18,8 @@ import json
 import statistics as st
 from pathlib import Path
 
-T3 = Path("experiments/gh3/t3_optimize")
-BASES = Path("experiments/gh3/baselines/runs")
+T3 = Path("results/qwen3-14b/gh3/t3_optimize")
+BASES = Path("results/qwen3-14b/gh3/baselines/runs")
 
 
 def base_dir(name: str) -> Path:

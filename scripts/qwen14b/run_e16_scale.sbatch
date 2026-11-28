@@ -17,7 +17,7 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E16 scale-aware harness: baseline_c_scale (tools, full NetworkX, summary view,
 # answer_file + size_aware + never_empty + verify_helpers + context guard) and its
 # four one-flag ablations, on test_small_fresh (150, data_final), test_medium (150),
@@ -27,7 +27,7 @@
 # Model code runs with NO network access (GRAPH_HARNESS_SANDBOX_NETWORK=require).
 # Trajectories are kept for rep(s) in TRAJ_REPS (default "1") only.
 # Resumable: resubmit the same command after a timeout/preemption.
-# Output: experiments/qwen3_14b/E16_scale/rep<R>/<harness>/<split>/
+# Output: results/qwen3-14b/harness_study/E16_scale/rep<R>/<harness>/<split>/
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh
@@ -47,7 +47,7 @@ for f in data/test_large30.jsonl data/test_stress30.jsonl; do
 done
 exp_init "e16_scale_rep${REPS// /}"
 start_vllm "$VLLM_LOG" 32768
-HDIR=experiments/qwen3_14b/harnesses/scale
+HDIR=results/qwen3-14b/harness_study/harnesses/scale
 for R in $REPS; do
   TRAJ=--no-trajectories
   [[ " $TRAJ_REPS " == *" $R "* ]] && TRAJ=""

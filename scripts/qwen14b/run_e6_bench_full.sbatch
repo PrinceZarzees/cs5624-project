@@ -12,7 +12,7 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E6_bench_full: baseline_a/b/b_v2 (with tools, as in E2) on the FULL GraphArena /
 # GraphQA test files (no sampling), 1 rep. One job per benchmark:
 #   sbatch --export=ALL,BENCH=grapharena_easy scripts/qwen14b/run_e6_bench_full.sbatch  # 3 x 1000 = 3000
@@ -21,9 +21,9 @@
 # Optional HARNESSES="baseline_b" to split a benchmark by harness (one job each).
 # Data: data/bench/<BENCH>.jsonl (bash scripts/qwen14b/build_data.sh, or
 # ONLY=v2 bash scripts/qwen14b/build_data.sh); what is included: data/bench/README.md.
-# Output: experiments/qwen3_14b/E6_bench_full/<BENCH>/<harness>/
+# Output: results/qwen3-14b/harness_study/E6_bench_full/<BENCH>/<harness>/
 # Resumable: resubmit the same command after a timeout/preemption; finished
-# outputs are skipped and partial runs continue. Layout: experiments/qwen3_14b/LAYOUT.md
+# outputs are skipped and partial runs continue. Layout: results/qwen3-14b/harness_study/LAYOUT.md
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh

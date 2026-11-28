@@ -12,7 +12,7 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E3/E4 optimizer run, Qwen3-14B as actor AND critic (same server).
 # Required: METHOD in skillopt|gepa|rrsi|meta|evoskill, START = built-in harness name
 # (baseline_a|baseline_b) or a label resolved by resolve_start (baseline_a_text, baseline_a_py_nolib, ...)
@@ -24,7 +24,7 @@
 #         20/task, seed 56241, disjoint from all test splits) -> <method>_<start>_valmed
 # Resumable via the SQLite response cache in the output dir (a rerun replays cached calls).
 # Resumable: resubmit the same command after a timeout/preemption; finished
-# outputs are skipped and partial runs continue. Layout: experiments/qwen3_14b/LAYOUT.md
+# outputs are skipped and partial runs continue. Layout: results/qwen3-14b/harness_study/LAYOUT.md
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh

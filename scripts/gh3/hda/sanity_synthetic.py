@@ -76,7 +76,7 @@ def main():
         print(f"{task:<22} small {res[task]['small']['correct']}/{len(sm)}  medium {res[task]['medium']['correct']}/{len(md)}"
               f"  max t {max([r['t'] or 0 for r in rows]):.2f}s  {res[task]['medium']['status']}", flush=True)
     tag = "np" if a.tasks and all(TASKS[t].kind == "NP" for t in a.tasks) else "all" if not a.tasks else "p"
-    out = Path(a.out) if a.out else hc.REPO / "experiments/gh3/t5_hda/scores" / pdir.name / f"sanity_synthetic_{tag}.json"
+    out = Path(a.out) if a.out else hc.REPO / "results/qwen3-14b/gh3/t5_hda/scores" / pdir.name / f"sanity_synthetic_{tag}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2))
 

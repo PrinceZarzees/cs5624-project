@@ -1,0 +1,17 @@
+[
+  {
+    "path": "results/qwen3-14b/gh3/t1_engineer/harnesses/t1_s1a.json",
+    "tier": "knowledge",
+    "reason": "Best specific harness and best overall on dev, 3 reps: val 94.4+-1.0, val_medium 94.7+-0.6, gh3_dev_large 97.3+-1.2 (baseline_a_py_nolib 78.4/76.0/73.3, baseline_c_scale_nolib 65.1/49.7/40.7). Exact recipes for the 5 seen tasks (Bron-Kerbosch idiom, union-find cycle + check_cycle). ~9k tokens/problem. Remaining loss: diameter 78/75/87 (two-sweep used on non-trees)."
+  },
+  {
+    "path": "results/qwen3-14b/gh3/t1_engineer/harnesses/t1_g2.json",
+    "tier": "knowledge",
+    "reason": "Best general harness (no task names; algorithm-family playbook). Dev 3 reps: 92.7+-0.7 / 90.3+-0.6 / 87.3+-3.1. Chosen over t1_g1b (91.1/87.3/88.0): higher on val and val_medium by more than the sd, within noise on large, higher 3-split mean (90.1 vs 88.8), and its distance text is correct for all graphs (diameter 99/97/97 vs 91/82/90). Costs 2x g1b's tokens (~8.5k) and drops max clique on large (87 vs 100)."
+  },
+  {
+    "path": "results/qwen3-14b/gh3/t1_engineer/harnesses/t1_g1b.json",
+    "tier": "knowledge",
+    "reason": "Backup general harness: within noise of t1_g2 on gh3_dev_large (88.0+-0.0 vs 87.3+-3.1), half the tokens (~4.4k/problem), and 100 on max clique on all dev splits. Useful if g2's clique drop or cost hurts on other large tasks. Dev 3 reps: 91.1+-0.4 / 87.3+-0.6 / 88.0+-0.0."
+  }
+]

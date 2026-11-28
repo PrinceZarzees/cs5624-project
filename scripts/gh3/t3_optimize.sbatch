@@ -7,7 +7,7 @@
 #SBATCH --mem=96G
 #SBATCH --gres=gpu:1
 #SBATCH --time=16:00:00
-#SBATCH --output=experiments/gh3/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/gh3/logs/%x_%j.out
 # T3 optimizer job: runs several optimizer configs (scripts/gh3/t3_configs.sh) against
 # one Qwen3-14B vLLM server, PAR at a time, then evaluates each final harness on the
 # dev splits (EVAL_SPLITS x EVAL_REPS) and, with CURVE=1, every accepted checkpoint
@@ -22,7 +22,7 @@
 # Env: RUNS (required), PAR (2), OPT_WORKERS (32/PAR), EVAL (1), EVAL_SPLITS
 #   ("val val_medium gh3_dev_large"), EVAL_REPS ("1 2 3"), CURVE (1),
 #   CURVE_SPLITS ("val val_medium gh3_dev_large").
-# Outputs: experiments/gh3/t3_optimize/{opt/<run>, harnesses/<run>.json,
+# Outputs: results/qwen3-14b/gh3/t3_optimize/{opt/<run>, harnesses/<run>.json,
 #   runs/<run>/<split>/rep<R>, harnesses/curve/<run>__rNN.json, runs_curve/...}
 # Resumable: resubmit the same command (finished optimizers and run dirs are skipped).
 set -uo pipefail

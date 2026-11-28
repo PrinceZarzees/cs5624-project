@@ -24,7 +24,7 @@ from graphharness.models import ChatResult, ScriptedModel, _parse_chat_response
 from graphharness.runner import _harness_hash, run_experiment
 from graphharness.tasks import get_task
 
-BASE_JSON = "experiments/gh3/harnesses/baselines/baseline_c_scale_nolib.json"
+BASE_JSON = "results/qwen3-14b/gh3/harnesses/baselines/baseline_c_scale_nolib.json"
 NEW_FIELDS = ("max_tokens", "enable_thinking", "plan_first", "example_trajectory",
               "text_view_max_nodes", "n_samples", "vote", "sample_temperature",
               "nolib_hint")
@@ -81,7 +81,7 @@ def test_hashes_and_dicts_unchanged_at_defaults():
               "ref_fullnx_c_scale": "8f3f1dda1520f12a"}
     for name, digest in hashes.items():
         assert _harness_hash(Harness.load(
-            f"experiments/gh3/harnesses/baselines/{name}.json")) == digest
+            f"results/qwen3-14b/gh3/harnesses/baselines/{name}.json")) == digest
     h = Harness.load(BASE_JSON)
     for k in NEW_FIELDS:
         assert k not in h.to_dict()
@@ -310,7 +310,7 @@ def test_runner_reports_vote_counts(tmp_path, monkeypatch):
 
 def test_nolib_hint_names_real_objects():
     r = path_record()
-    h = Harness.load("experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json")
+    h = Harness.load("results/qwen3-14b/gh3/harnesses/baselines/baseline_a_py_nolib.json")
     assert "inspect `G`" in h.user_message(r)
     assert "nolib_hint" not in h.to_dict()
     fixed = h.copy(nolib_hint=True)

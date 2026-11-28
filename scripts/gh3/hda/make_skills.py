@@ -1,11 +1,11 @@
 """Turn a frozen HDA programs dir into a code-tier harness (same style and the
-same documented helper API as experiments/gh3/t2_skills/harnesses/t2_solvers.json,
+same documented helper API as results/qwen3-14b/gh3/t2_skills/harnesses/t2_solvers.json,
 so the only difference is who wrote the solver code: the model vs a human).
 
-    python scripts/gh3/hda/make_skills.py experiments/gh3/t5_hda/programs/<name> <harness name> [--all]
+    python scripts/gh3/hda/make_skills.py results/qwen3-14b/gh3/t5_hda/programs/<name> <harness name> [--all]
 
-Writes experiments/gh3/t5_hda/skills/<harness name>_lib.py (the program sources
-embedded verbatim + thin wrappers) and experiments/gh3/t5_hda/harnesses/<harness name>.json.
+Writes results/qwen3-14b/gh3/t5_hda/skills/<harness name>_lib.py (the program sources
+embedded verbatim + thin wrappers) and results/qwen3-14b/gh3/t5_hda/harnesses/<harness name>.json.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-T2 = REPO / "experiments/gh3/t2_skills/harnesses/t2_solvers.json"
+T2 = REPO / "results/qwen3-14b/gh3/t2_skills/harnesses/t2_solvers.json"
 SEEN = ["shortest_path", "connected_components", "cycle_detection", "diameter", "max_clique"]
 
 LIB_TAIL = '''
@@ -85,7 +85,7 @@ def main():
     missing = [t for t in SEEN if t not in srcs]
     if missing:
         raise SystemExit(f"missing programs: {missing}")
-    lib = REPO / "experiments/gh3/t5_hda/skills" / f"{name}_lib.py"
+    lib = REPO / "results/qwen3-14b/gh3/t5_hda/skills" / f"{name}_lib.py"
     lib.parent.mkdir(parents=True, exist_ok=True)
     head = (f'"""Model-written solvers (HDA, frozen from {_rel(pdir)}).\n'
             'Program sources are embedded verbatim; only the wrappers below are hand-written.\n"""\n')
@@ -100,7 +100,7 @@ def main():
     h["name"] = name
     h["notes"] = (f"T5 HDA skills: identical to t2_solvers (baseline_a_py_nolib + same helper doc) but the "
                   f"5 solvers are model-written programs frozen from {_rel(pdir)}.")
-    out = REPO / "experiments/gh3/t5_hda/harnesses" / f"{name}.json"
+    out = REPO / "results/qwen3-14b/gh3/t5_hda/harnesses" / f"{name}.json"
     out.write_text(json.dumps(h, indent=2) + "\n")
     print("wrote", lib, "and", out)
 
@@ -147,7 +147,7 @@ def main_all(pdir: Path, name: str):
     import re
     from hda_common import statement
     srcs = {p.stem: p.read_text() for p in sorted(pdir.glob("*.py"))}
-    lib = REPO / "experiments/gh3/t5_hda/skills" / f"{name}_lib.py"
+    lib = REPO / "results/qwen3-14b/gh3/t5_hda/skills" / f"{name}_lib.py"
     head = (f'"""Model-written solvers for all tasks (HDA, frozen from {_rel(pdir)}).\n'
             'Program sources are embedded verbatim; only hda_solve is hand-written.\n"""\n')
     lib.write_text(head + "_SRC = " + json.dumps(srcs, indent=1) + "\n" + ALL_TAIL, encoding="utf-8")
@@ -170,7 +170,7 @@ def main_all(pdir: Path, name: str):
     h["name"] = name
     h["notes"] = (f"T5 HDA all-task skills: baseline_a_py_nolib + one dispatcher hda_solve over the "
                   f"{len(srcs)} model-written programs frozen from {_rel(pdir)} (doc generated from statements).")
-    out = REPO / "experiments/gh3/t5_hda/harnesses" / f"{name}.json"
+    out = REPO / "results/qwen3-14b/gh3/t5_hda/harnesses" / f"{name}.json"
     out.write_text(json.dumps(h, indent=2) + "\n")
     print("wrote", lib, "and", out)
 

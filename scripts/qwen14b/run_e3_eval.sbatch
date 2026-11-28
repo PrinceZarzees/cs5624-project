@@ -12,13 +12,13 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E3 evaluation of one optimizer's best harness on test_small_fresh/medium/large/stress,
 # REPS (default 1 2 3); 3 x 450 = 1350 problems. Same METHOD/START/VARIANT as run_e3_optimize.
 # If no edit was accepted (best == start) it writes UNCHANGED.json and exits
 # without starting vLLM (use E1/E2 baseline runs instead).
 # Resumable: resubmit the same command after a timeout/preemption; finished
-# outputs are skipped and partial runs continue. Layout: experiments/qwen3_14b/LAYOUT.md
+# outputs are skipped and partial runs continue. Layout: results/qwen3-14b/harness_study/LAYOUT.md
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh

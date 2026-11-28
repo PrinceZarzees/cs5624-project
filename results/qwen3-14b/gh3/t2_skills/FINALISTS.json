@@ -1,0 +1,23 @@
+[
+  {
+    "path": "results/qwen3-14b/gh3/t2_skills/harnesses/t2_solvers.json",
+    "tier": "code",
+    "role": "ceiling reference",
+    "dev": {"val": "100.0+-0.0", "val_medium": "99.0+-0.0", "gh3_dev_large": "92.0+-0.0"},
+    "reason": "Ceiling for preloaded code: exact solvers for the 5 seen tasks, helpers used in 100% of problems, cheapest tokens (1409/1888/4910 per problem). Only covers seen tasks, so it is a reference, not a general harness. Its remaining misses are 5 diameter graphs where the model cannot retype a 100-400-node path (answer transport, not solving)."
+  },
+  {
+    "path": "results/qwen3-14b/gh3/t2_skills/harnesses/t2_mined.json",
+    "tier": "code",
+    "role": "best non-oracle code",
+    "dev": {"val": "93.1+-0.4", "val_medium": "87.0+-1.7", "gh3_dev_large": "82.7+-1.2"},
+    "reason": "4 skills mined automatically from baseline_a's own correct train code (BFS distances, BFS path, has_cycle bool, backtracking max_clique). Beats baseline_a_py_nolib (78.4/76.0/73.3) on all 3 dev splits (+14.7/+11.0/+9.4) at equal or lower token cost and ~40% less time. max_clique 100 on all splits. Weak spot: cycle_detection (has_cycle is bool only). The functions are generic, but the mining needs seen-task oracles, and the clique search is exponential."
+  },
+  {
+    "path": "results/qwen3-14b/gh3/t2_skills/harnesses/t2_prim_doc2.json",
+    "tier": "code",
+    "role": "best generic-primitive variant",
+    "dev": {"val": "90.4+-1.0", "val_medium": "83.7+-2.5", "gh3_dev_large": "72.7+-1.2"},
+    "reason": "Task-free primitives (BFS/DFS/components/union-find/cores) with a need-indexed doc that says what each recipe returns. Most likely of the three to transfer to unseen tasks. Beats baseline_a on val/val_medium (+12.0/+7.7) and ties on gh3_dev_large (-0.6). Beats prim_small on all 3 splits and flat-doc prim by +17.7/+11.4/+8.0 (it fixes the diameter endpoint-only priming: 110/180 -> 1/180). Cost: about +1200 prompt tokens per problem; large graphs 8051 tokens per problem."
+  }
+]

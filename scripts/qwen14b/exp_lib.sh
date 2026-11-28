@@ -7,14 +7,14 @@
 # Every helper is idempotent/resumable: a finished output is skipped, a partial
 # one is resumed (runner reuses predictions.jsonl; optimizers replay their
 # SQLite response cache), so a timed-out or preempted job can simply be
-# resubmitted with the same command. Layout: experiments/qwen3_14b/LAYOUT.md.
+# resubmitted with the same command. Layout: results/qwen3-14b/harness_study/LAYOUT.md.
 #
 # Tunables (env): WORKERS (32), MAX_STEPS (8), REPS ("1 2 3").
 
 : "${WORKERS:=32}"
 : "${MAX_STEPS:=8}"
 : "${REPS:=1 2 3}"
-export Q14="experiments/qwen3_14b"
+export Q14="results/qwen3-14b/harness_study"
 PY="${PY:-python}"
 
 # Dry-run hook (login node, no GPU): replace the vLLM server with any
@@ -143,7 +143,7 @@ run_optimizer() {
 # non-built-in start label (e.g. baseline_a_text, baseline_a_py_nolib).
 resolve_start() {
   local d
-  for d in experiments/review_tool_access/harnesses experiments/qwen3_14b/harnesses/tool_ladder; do
+  for d in results/qwen3-14b/harness_study/harnesses/tool_access results/qwen3-14b/harness_study/harnesses/tool_ladder; do
     if [[ -f "$d/$1.json" ]]; then echo "$d/$1.json"; return 0; fi
   done
   echo "$1"

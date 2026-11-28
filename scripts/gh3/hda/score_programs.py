@@ -3,12 +3,12 @@ no LLM.  Each program runs once per problem in the no-NetworkX sandbox
 (30 s wall / 2 GiB per problem) and is scored with the gh3 scorer.
 
     source scripts/qwen14b/env.sh
-    python scripts/gh3/hda/score_programs.py experiments/gh3/t5_hda/programs/<name> <split> \
+    python scripts/gh3/hda/score_programs.py results/qwen3-14b/gh3/t5_hda/programs/<name> <split> \
         [--out DIR] [--workers N] [--limit-per-task N] [--tasks t1 t2 ...]
 
 Writes DIR/summary.json (overall, by_task: acc, status counts, solve time) and
 DIR/scores.jsonl (one row per problem). Default DIR:
-experiments/gh3/t5_hda/scores/<programs dir name>/<split>.
+results/qwen3-14b/gh3/t5_hda/scores/<programs dir name>/<split>.
 Tasks of the split without a program file count as missing (score 0) in
 `overall_all_tasks`; `overall` covers only tasks that have a program.
 """
@@ -83,7 +83,7 @@ def main():
     progs = load_programs(pdir)
     if not progs:
         raise SystemExit(f"no <task>.py programs in {pdir}")
-    out = Path(a.out) if a.out else hc.REPO / "experiments/gh3/t5_hda/scores" / pdir.name / a.split
+    out = Path(a.out) if a.out else hc.REPO / "results/qwen3-14b/gh3/t5_hda/scores" / pdir.name / a.split
     out.mkdir(parents=True, exist_ok=True)
     summary, rows = score_split(progs, a.split, a.limit_per_task, a.workers, a.tasks)
     summary["programs_dir"] = str(pdir)

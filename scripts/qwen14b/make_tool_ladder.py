@@ -9,9 +9,9 @@ else (graph view, steps, limits, rule content) is copied from the level-3 harnes
 import json
 from pathlib import Path
 
-SRC = Path("experiments/review_tool_access/harnesses")
-NOLIB_V2 = Path("experiments/final/E10_lang_lib/harnesses/baseline_b_v2_py_nolib.json")
-OUT = Path("experiments/qwen3_14b/harnesses/tool_ladder")
+SRC = Path("results/qwen3-14b/harness_study/harnesses/tool_access")
+NOLIB_V2 = Path("results/qwen3-14b/harness_study/harnesses/tool_access/baseline_b_v2_py_nolib.json")
+OUT = Path("results/qwen3-14b/harness_study/harnesses/tool_ladder")
 
 A_PROMPTS = {
     "py_nolib": ("You are a graph reasoning assistant. Solve the problem accurately. You may use "

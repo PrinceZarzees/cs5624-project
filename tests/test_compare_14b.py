@@ -1,4 +1,4 @@
-"""Tests for scripts/qwen14b/compare (4B vs 14B comparison tooling).
+"""Tests for analysis/scripts/compare_4b_14b (4B vs 14B comparison tooling).
 
 A tiny synthetic fixture (two models, 2 tasks x 4 splits, 2 repeats) is written
 to tmp_path so every table/figure path is exercised without GPU results.  The
@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CMP = ROOT / "scripts" / "qwen14b" / "compare"
+CMP = ROOT / "analysis" / "scripts" / "compare_4b_14b"
 sys.path.insert(0, str(CMP))
 sys.path.insert(0, str(ROOT / "src"))
 

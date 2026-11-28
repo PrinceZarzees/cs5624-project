@@ -11,7 +11,7 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E15 tool-access ladder (levels 1 and 2; levels 0 and 3 are E2_tool_access):
 #   {baseline_a, baseline_b_v2} x {py_nolib (stdlib Python only),
 #                                  nx_graph_only (G object, NetworkX algorithms disabled)}
@@ -33,7 +33,7 @@ raise SystemExit(0 if s["sandbox_network_isolated"] else 1)
 PY
 exp_init "e15_tool_ladder_rep${REPS// /}"
 start_vllm "$VLLM_LOG" 32768
-HDIR=experiments/qwen3_14b/harnesses/tool_ladder
+HDIR=results/qwen3-14b/harness_study/harnesses/tool_ladder
 for R in $REPS; do
   for C in baseline_a_py_nolib baseline_b_v2_py_nolib baseline_a_nx_graph_only baseline_b_v2_nx_graph_only; do
     for S in test_small test_medium; do

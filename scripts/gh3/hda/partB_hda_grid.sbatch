@@ -7,18 +7,18 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=04:00:00
-#SBATCH --output=experiments/gh3/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/gh3/logs/%x_%j.out
 # T5 Part B: run the teammate's hda_pipeline given-statement grid (unchanged code,
 # 3 iterations, k=5, seed 0, temperature 0.2, as in experiments/hda) against our
 # vLLM server with Qwen3-14B BF16 (non-thinking). Data was regenerated with the
-# pipeline's own generators into experiments/gh3/t5_hda/partB/data_hda*.
+# pipeline's own generators into results/qwen3-14b/gh3/t5_hda/partB/data_hda*.
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh
 source scripts/qwen14b/common.sh
 export PYTHONDONTWRITEBYTECODE=1
-B="$REPO/experiments/gh3/t5_hda/partB"
-export VLLM_LOG="experiments/gh3/logs/vllm_${SLURM_JOB_NAME:-partB}_${SLURM_JOB_ID:-local}.log"
+B="$REPO/results/qwen3-14b/gh3/t5_hda/partB"
+export VLLM_LOG="results/qwen3-14b/gh3/logs/vllm_${SLURM_JOB_NAME:-partB}_${SLURM_JOB_ID:-local}.log"
 start_vllm "$VLLM_LOG" "${MAX_MODEL_LEN:-32768}"
 cd "$REPO/hda_pipeline"
 python -m hda.grid --tasks shortest_path reachability connected_components cycle_detection diameter \

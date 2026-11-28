@@ -108,7 +108,20 @@ data/gh3/*.jsonl
 experiments/**/data_hda/
 experiments/**/data_hda_phase2/
 # Keep per-problem results for the Qwen3-14B and gh3 studies (needed for paired tests)
-!experiments/qwen3_14b/**/scores.jsonl
-!experiments/qwen3_14b/**/predictions.jsonl
-!experiments/gh3/**/scores.jsonl
-!experiments/gh3/**/predictions.jsonl
+!results/qwen3-14b/harness_study/**/scores.jsonl
+!results/qwen3-14b/harness_study/**/predictions.jsonl
+!results/qwen3-14b/gh3/**/scores.jsonl
+!results/qwen3-14b/gh3/**/predictions.jsonl
+
+# results/<model>/...: keep summaries + per-problem scores/predictions; bulky artifacts stay on ARC
+results/**/trajectories/
+results/**/cache.sqlite
+results/**/cache.sqlite-*
+results/**/*.sqlite
+results/**/*.zip
+results/**/sandbox/
+results/**/sandbox*/
+results/**/logs/
+results/**/_cache/
+results/**/data_hda/
+results/**/data_hda_phase2/

@@ -16,7 +16,7 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E17 decomposition / exact-reduction view, no tools:
 #   text_guard   = baseline_a_text (adjacency list) + context guard: the full
 #                  adjacency list when it fits, else the reduced view, else a clean
@@ -28,7 +28,7 @@
 # Long prompts (up to ~31k tokens) do not fit many at once in the KV cache, so
 # WORKERS_LONG (default 8) is used on the large/stress splits, WORKERS (32) otherwise.
 # Resumable: resubmit the same command after a timeout/preemption.
-# Output: experiments/qwen3_14b/E17_decomp/rep<R>/<harness>/<split>/
+# Output: results/qwen3-14b/harness_study/E17_decomp/rep<R>/<harness>/<split>/
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 : "${REQUEST_TIMEOUT:=900}"
@@ -43,7 +43,7 @@ for f in data/test_large30.jsonl data/test_stress30.jsonl; do
 done
 exp_init "e17_decomp_rep${REPS// /}"
 start_vllm "$VLLM_LOG" 32768
-HDIR=experiments/qwen3_14b/harnesses/decomp
+HDIR=results/qwen3-14b/harness_study/harnesses/decomp
 WORKERS_SHORT="$WORKERS"
 for R in $REPS; do
   for C in $HARNESSES; do

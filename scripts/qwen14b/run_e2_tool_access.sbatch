@@ -12,12 +12,12 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E2 tool access at 32k context: {baseline_a,baseline_b_v2} x {tools,text}
 # on test_small (150), test_medium (150), test_large subset (5/task = 25).
 # One job per rep: sbatch --export=ALL,REPS=1 ...  Per rep: 4 x 325 = 1300 problems.
 # Resumable: resubmit the same command after a timeout/preemption; finished
-# outputs are skipped and partial runs continue. Layout: experiments/qwen3_14b/LAYOUT.md
+# outputs are skipped and partial runs continue. Layout: results/qwen3-14b/harness_study/LAYOUT.md
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 : "${REQUEST_TIMEOUT:=600}"   # long no-tools prompts queue behind each other
@@ -26,7 +26,7 @@ source scripts/qwen14b/common.sh
 source scripts/qwen14b/exp_lib.sh
 exp_init "e2_tool_access_rep${REPS// /}"
 start_vllm "$VLLM_LOG" 32768
-HDIR=experiments/review_tool_access/harnesses
+HDIR=results/qwen3-14b/harness_study/harnesses/tool_access
 for R in $REPS; do
   for C in baseline_a_tools baseline_b_v2_tools baseline_a_text baseline_b_v2_text; do
     for S in test_small test_medium; do

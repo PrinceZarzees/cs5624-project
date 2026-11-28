@@ -12,7 +12,7 @@ export GH3_DEV="val val_medium gh3_dev_large"
 export GH3_TEST_SEEN="test_small_fresh test_medium test_large30 test_stress30"
 export GH3_TEST_UNSEEN="gh3_unseen_small gh3_unseen_medium gh3_unseen_large gh3_unseen_np_medium"
 export GH3_TEST_BENCH="grapharena_easy grapharena_hard graphqa_test"
-export GH3="experiments/gh3"
+export GH3="results/qwen3-14b/gh3"
 
 gh3_data_dir() {
   case "$1" in

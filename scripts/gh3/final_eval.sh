@@ -3,7 +3,7 @@
 #
 #   bash scripts/gh3/final_eval.sh <harness.json> [<harness.json> ...]
 #
-# For each harness submits three jobs into experiments/gh3/final/runs:
+# For each harness submits three jobs into results/qwen3-14b/gh3/final/runs:
 #   seen   : test_small_fresh test_medium test_large30 test_stress30, REPS 1 2 3
 #   unseen : gh3_unseen_small gh3_unseen_medium gh3_unseen_large gh3_unseen_np_medium, REPS 1 2 3
 #   bench  : grapharena_easy grapharena_hard graphqa_test, 100/task, REP 1
@@ -12,8 +12,8 @@
 # (TRAJ=0 for the other reps would need separate jobs, so we keep TRAJ=1).
 set -euo pipefail
 cd "${REPO:-/home/zarzees5075/cs5624-qwen14b}"
-OUT="${OUT_OVERRIDE:-experiments/gh3/final/runs}"
-LOG="${LOG_OVERRIDE:-experiments/gh3/final/JOBS.md}"
+OUT="${OUT_OVERRIDE:-results/qwen3-14b/gh3/final/runs}"
+LOG="${LOG_OVERRIDE:-results/qwen3-14b/gh3/final/JOBS.md}"
 mkdir -p "$OUT"
 i=0
 for H in "$@"; do

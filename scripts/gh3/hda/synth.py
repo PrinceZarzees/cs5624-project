@@ -13,7 +13,7 @@ Both modes also get runtimes on 4 large unlabelled graphs built by the harness
 (300-2000 nodes). Dev splits are never shown to the model (see freeze.py).
 
     python scripts/gh3/hda/synth.py --mode labelled --tasks shortest_path ... \
-        --out experiments/gh3/t5_hda/runs/qwen_lab --base-url $BASE_URL --model qwen3-14b
+        --out results/qwen3-14b/gh3/t5_hda/runs/qwen_lab --base-url $BASE_URL --model qwen3-14b
 """
 from __future__ import annotations
 

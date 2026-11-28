@@ -1,7 +1,7 @@
 """Summaries for T5 runs: per task round curves, tokens, frozen dev scores.
 
     python scripts/gh3/hda/report.py <run name> [<run name> ...]
-(run names = dirs under experiments/gh3/t5_hda/runs; frozen programs and
+(run names = dirs under results/qwen3-14b/gh3/t5_hda/runs; frozen programs and
 scores are looked up under programs/<name> and scores/<name>.)
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-T5 = Path(__file__).resolve().parents[3] / "experiments/gh3/t5_hda"
+T5 = Path(__file__).resolve().parents[3] / "results/qwen3-14b/gh3/t5_hda"
 DEV = ["val", "val_medium", "gh3_dev_large"]
 
 

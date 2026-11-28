@@ -65,7 +65,7 @@ def test_existing_harness_hashes_unchanged():
     assert _harness_hash(BASELINE_A) == "4bced3e9f57fcc53"
     assert _harness_hash(BASELINE_B) == "50efa2281573a74e"
     assert _harness_hash(BASELINE_B_V2) == "c04118f6014ec649"
-    text = Harness.load("experiments/review_tool_access/harnesses/baseline_a_text.json")
+    text = Harness.load("results/qwen3-14b/harness_study/harnesses/tool_access/baseline_a_text.json")
     assert _harness_hash(text) == "a99faa84278fa965"
 
 
@@ -88,19 +88,19 @@ def test_scale_harness_roundtrip(tmp_path):
 
 
 def test_scale_jsons_differ_by_one_flag():
-    base = Harness.load("experiments/qwen3_14b/harnesses/scale/baseline_c_scale.json").to_dict()
+    base = Harness.load("results/qwen3-14b/harness_study/harnesses/scale/baseline_c_scale.json").to_dict()
     flags = {"no_answer_file": "answer_file", "no_size_aware": "size_aware",
              "no_never_empty": "never_empty", "no_verify": "verify_helpers"}
     for suffix, flag in flags.items():
-        h = Harness.load(f"experiments/qwen3_14b/harnesses/scale/baseline_c_scale_{suffix}.json")
+        h = Harness.load(f"results/qwen3-14b/harness_study/harnesses/scale/baseline_c_scale_{suffix}.json")
         assert getattr(h, flag) is False
         d = h.to_dict()
         diff = {k for k in set(base) | set(d) if base.get(k) != d.get(k)}
         assert diff == {"name", "notes", flag}
     for name in ("text_guard", "text_reduced"):
-        h = Harness.load(f"experiments/qwen3_14b/harnesses/decomp/{name}.json")
+        h = Harness.load(f"results/qwen3-14b/harness_study/harnesses/decomp/{name}.json")
         assert not h.allow_tools and h.context_guard
-    assert Harness.load("experiments/qwen3_14b/harnesses/decomp/text_reduced.json").graph_view == "reduced"
+    assert Harness.load("results/qwen3-14b/harness_study/harnesses/decomp/text_reduced.json").graph_view == "reduced"
 
 
 def test_invalid_combinations():
@@ -191,7 +191,7 @@ def test_guard_tools_text_view_falls_back_to_summary():
 
 
 def test_guard_notools_falls_back_to_reduced_then_overflow():
-    base = Harness.load("experiments/review_tool_access/harnesses/baseline_a_text.json")
+    base = Harness.load("results/qwen3-14b/harness_study/harnesses/tool_access/baseline_a_text.json")
     r = tail_record()
     h = base.copy(context_guard=True, context_budget_tokens=1500)
     msgs, meta = prepare_messages(h, r)
@@ -212,7 +212,7 @@ def test_guard_notools_falls_back_to_reduced_then_overflow():
 
 
 def test_guard_notools_overflow_scored_as_context_overflow(tmp_path):
-    base = Harness.load("experiments/review_tool_access/harnesses/baseline_a_text.json")
+    base = Harness.load("results/qwen3-14b/harness_study/harnesses/tool_access/baseline_a_text.json")
     r = big_record()
     r["split"] = "tiny"
     data = tmp_path / "data"
@@ -516,7 +516,7 @@ def test_heuristic_is_an_upper_bound_of_the_real_tokenizer(monkeypatch):
     from graphharness.data_loader import load_split
     monkeypatch.setenv("GRAPH_HARNESS_TOKENIZER", os.environ["GRAPH_HARNESS_TEST_TOKENIZER"])
     counter = get_token_counter()
-    base = Harness.load("experiments/review_tool_access/harnesses/baseline_a_text.json")
+    base = Harness.load("results/qwen3-14b/harness_study/harnesses/tool_access/baseline_a_text.json")
     for r in load_split("test_medium")[::10]:
         for h in (base, base.copy(graph_view="edge_list"), base.copy(graph_view="reduced"),
                   BASELINE_C_SCALE):

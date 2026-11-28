@@ -7,16 +7,16 @@
 #SBATCH --mem=96G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/gh3/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/gh3/logs/%x_%j.out
 # T5 (HDA): program synthesis with a local vLLM server, then dev-based freezing.
 #
 #   sbatch -M tinkercliffs -p a100_normal_q --qos=tc_a100_normal_short --job-name=gh3_t5_<what> \
 #     --export=ALL,SPECS="qwen_lab:labelled:seen qwen_so:statement_only:all" scripts/gh3/hda/synth.sbatch
 #
 # SPECS: space-separated name:mode:taskset (taskset = seen | unseen | all | t1,t2,...)
-#   runs go to experiments/gh3/t5_hda/runs/<name>, frozen programs to
-#   experiments/gh3/t5_hda/programs/<name>, dev scores (seen tasks only) to
-#   experiments/gh3/t5_hda/scores/<name>/<split>.
+#   runs go to results/qwen3-14b/gh3/t5_hda/runs/<name>, frozen programs to
+#   results/qwen3-14b/gh3/t5_hda/programs/<name>, dev scores (seen tasks only) to
+#   results/qwen3-14b/gh3/t5_hda/scores/<name>/<split>.
 # Env: THINKING (1), ROUNDS (5), MAX_TOKENS (28000), MODEL_PATH/SERVED_NAME, SEED (1),
 #      SYNTH_EXTRA (extra synth.py args)
 set -uo pipefail
@@ -33,10 +33,10 @@ from graphharness.sandbox import network_isolation_status
 s = network_isolation_status(); print("sandbox network:", s)
 raise SystemExit(0 if s["sandbox_network_isolated"] else 1)
 PY
-T5=experiments/gh3/t5_hda
+T5=results/qwen3-14b/gh3/t5_hda
 SEEN="shortest_path connected_components cycle_detection diameter max_clique"
 UNSEEN="reachability common_neighbors triangle_counting node_degree edge_existence edge_count disconnected_nodes max_independent_set min_vertex_cover hamiltonian_path"
-export VLLM_LOG="experiments/gh3/logs/vllm_${SLURM_JOB_NAME:-t5}_${SLURM_JOB_ID:-local}.log"
+export VLLM_LOG="results/qwen3-14b/gh3/logs/vllm_${SLURM_JOB_NAME:-t5}_${SLURM_JOB_ID:-local}.log"
 start_vllm "$VLLM_LOG" "${MAX_MODEL_LEN:-40960}"
 pids=()
 for spec in $SPECS; do

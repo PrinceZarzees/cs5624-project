@@ -16,14 +16,14 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=01:00:00
-#SBATCH --output=experiments/qwen3_14b/E0_smoke/slurm_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/E0_smoke/slurm_%j.out
 
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}"
 source scripts/qwen14b/env.sh
 source scripts/qwen14b/common.sh
 
-OUT=experiments/qwen3_14b/E0_smoke
+OUT=results/qwen3-14b/harness_study/E0_smoke
 mkdir -p "$OUT/logs"
 T0=$SECONDS
 echo "job=${SLURM_JOB_ID:-local} cluster=${SLURM_CLUSTER_NAME:-?} node=$(hostname)"

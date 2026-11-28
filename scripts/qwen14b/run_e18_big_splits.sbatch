@@ -12,7 +12,7 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=06:00:00
-#SBATCH --output=experiments/qwen3_14b/logs/%x_%j.out
+#SBATCH --output=results/qwen3-14b/harness_study/logs/%x_%j.out
 # E18 big splits: baseline_a, baseline_b, baseline_b_v2 and the best medium-validation
 # optimized harness (rrsi_baseline_a_valmed, chosen on val_medium only) on
 # test_large30 (180 = 6 tasks x 30, |V| 500-1000) and test_stress30 (180, |V| 2000).
@@ -23,9 +23,9 @@
 #   sbatch --export=ALL,REPS=2 scripts/qwen14b/run_e18_big_splits.sbatch
 #   sbatch --export=ALL,REPS=3 scripts/qwen14b/run_e18_big_splits.sbatch
 # Per rep: 4 harnesses x 360 = 1440 problems. Optional LABELS="baseline_a" subset.
-# Output: experiments/qwen3_14b/E18_big_splits/rep<R>/<label>/<split>/
+# Output: results/qwen3-14b/harness_study/E18_big_splits/rep<R>/<label>/<split>/
 # Resumable: resubmit the same command after a timeout/preemption; finished
-# outputs are skipped and partial runs continue. Layout: experiments/qwen3_14b/LAYOUT.md
+# outputs are skipped and partial runs continue. Layout: results/qwen3-14b/harness_study/LAYOUT.md
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-qwen14b}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh

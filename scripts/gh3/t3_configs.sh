@@ -15,8 +15,8 @@
 # Fixed for every T3 run: Qwen3-14B actor, max_steps 8,
 # --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view
 # --critic-max-tokens 3000.
-T3_START_C="experiments/gh3/harnesses/baselines/baseline_c_scale_nolib.json"
-T3_START_A="experiments/gh3/harnesses/baselines/baseline_a_py_nolib.json"
+T3_START_C="results/qwen3-14b/gh3/harnesses/baselines/baseline_c_scale_nolib.json"
+T3_START_A="results/qwen3-14b/gh3/harnesses/baselines/baseline_a_py_nolib.json"
 T3_START="$T3_START_C"
 T3_BIG="data/gh3/gh3_train_big"
 T3_MED="data/gh3/gh3_train_medium"
