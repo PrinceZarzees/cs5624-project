@@ -376,8 +376,15 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
 
 - **The 4B "GEPA accepted 0 edits" result is a bug, not a finding.** GEPA's critic
   never changed the system prompt, so every proposal was thrown away. This is
-  fixed in `src/graphharness/gepa.py`. The 4B report should not present it as
-  evidence about GEPA.
+  fixed in `src/graphharness/gepa.py`. We reran it on Nov 29 with the same
+  settings (`results/qwen3-4b/gepa_rerun/`): GEPA now proposes real prompts and
+  accepted 1 of 10 (validation 48% → 62%; it added task-specific recipes).
+  **But the rerun is not comparable to the other 4B rows:** in our environment the
+  4B's starting harness scores 48% on validation, versus ~100% in Samin's run on
+  the same problems. Part of the gap is Qwen3's thinking mode, which is on by
+  default and uses up the 768-token reply limit (62% with it off). The rest is
+  unexplained (likely vLLM/library versions). So: report the old 4B GEPA row as
+  invalid, and use the rerun only as evidence that the fixed GEPA does accept edits.
 - **The data has 5 tasks, not the 6 in the proposal.** Reachability exists only
   in the newer `*30` splits.
 - **The original stress split has only 10 problems per task**, so per-task numbers

@@ -1,0 +1,28 @@
+harness: baseline_b    model: qwen3-4b    split: val
+problems: 50    errors: 0    duration: 47.9s    tokens: 286875
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      10      24  100.0%     90.0%     90.0%
+val          cycle_detection           10      33  100.0%    100.0%    100.0%
+val          diameter                  10      25  100.0%     50.0%     20.0%
+val          max_clique                10      31  100.0%      0.0%      0.0%
+val          shortest_path             10      28  100.0%    100.0%    100.0%
+val          ALL                       50      28  100.0%     68.0%     62.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50          50       28   100.0%     68.0%     62.0%
+
+First failures:
+- connected_components/val/00008 (connected_components, n=4): two answer nodes are in the same component (e.g. 23)
+- diameter/val/00000 (diameter, n=4): unknown node(s): ['1', '2', '3']
+- diameter/val/00001 (diameter, n=47): unknown node(s): ['5']
+- diameter/val/00002 (diameter, n=11): distance 4, diameter is 5
+- diameter/val/00003 (diameter, n=26): unknown node(s): ['1', '2', '4', '5']
+- diameter/val/00004 (diameter, n=20): distance 4, diameter is 6
+- diameter/val/00005 (diameter, n=4): distance 0, diameter is 2
+- diameter/val/00006 (diameter, n=35): unknown node(s): ['1', '2', '3', '4', '5']
+- diameter/val/00008 (diameter, n=49): unknown node(s): ['10']
+- max_clique/val/00000 (max_clique, n=29): empty answer

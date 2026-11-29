@@ -1,0 +1,28 @@
+harness: baseline_b    model: qwen3-4b    split: val
+problems: 50    errors: 0    duration: 279.8s    tokens: 530032
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      10      24  100.0%     40.0%     30.0%
+val          cycle_detection           10      33   90.0%     70.0%     50.0%
+val          diameter                  10      25  100.0%     30.0%     30.0%
+val          max_clique                10      31   80.0%     30.0%     20.0%
+val          shortest_path             10      28  100.0%     70.0%     70.0%
+val          ALL                       50      28   94.0%     48.0%     40.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50          50       28    94.0%     48.0%     40.0%
+
+First failures:
+- shortest_path/val/00001 (shortest_path, n=16): empty answer
+- shortest_path/val/00003 (shortest_path, n=49): unknown node(s): ['a', 'b', 'c']
+- shortest_path/val/00008 (shortest_path, n=14): unknown node(s): ['a', 'b', 'c']
+- connected_components/val/00001 (connected_components, n=50): unknown node(s): ['next(iter(c)) for c in components']
+- connected_components/val/00002 (connected_components, n=9): unknown node(s): ['next(component) for component in components']
+- connected_components/val/00003 (connected_components, n=21): unknown node(s): ['a', 'b', 'c']
+- connected_components/val/00004 (connected_components, n=29): unknown node(s): ['next(iter(component)) for component in components']
+- connected_components/val/00006 (connected_components, n=41): gave 0 components, graph has 7
+- connected_components/val/00007 (connected_components, n=41): unknown node(s): ['a', 'b', 'c']
+- connected_components/val/00009 (connected_components, n=11): unknown node(s): ['next(c) for c in components']
