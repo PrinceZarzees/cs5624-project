@@ -15,9 +15,10 @@
 - **Finding 3, optimizers need to see hard cases:** validated on small graphs,
   optimizers change almost nothing. Validated on medium graphs, SkillOpt, GEPA
   and RRSI all raise stress accuracy (67% → 78–81%).
-- **Finding 4, no graph library needed:** good rules alone reach 99% on seen
-  tasks, matching full NetworkX. On 10 unseen tasks, the optimizer's harness
-  generalizes best.
+- **Finding 4, no graph library needed for new tasks:** on 10 tasks we never
+  prepared for, a harness without a graph library does as well as full NetworkX:
+  the model writes the algorithms itself. Hand-written task recipes give 99% on
+  the tasks they were written for, but only small gains on new tasks.
 - **Finding 5, harnesses are model-specific:** the same harnesses lose 13–38
   points on Gemma-4-12B. Hand-written rules transfer worst.
 
@@ -270,11 +271,17 @@ development. Accuracy in %:
 | *reference:* full NetworkX + scale-aware | 100 | **100** | 75 | 81 | 32 |
 
 What this shows:
-- **Good rules without a library match full NetworkX on the seen tasks**
-  (99 vs 100 on stress30).
-- **Hand-engineered rules transfer only partly to new tasks.** The optimizer's
-  harness generalizes better to unseen tasks.
-- **Unseen NP-hard tasks stay hard for everyone** (21–40%).
+- **On unseen tasks, the graph library doesn't help.** The bare starting point
+  (no library, no recipes) is about as good as full NetworkX: 71 vs 75 on unseen
+  small, 82 vs 81 on unseen large. The model writes the algorithms itself.
+- **The 99% on seen tasks is mostly the recipes.** `t1_s3` spells out how to
+  solve each of the 5 seen tasks, so it shows the model follows a given recipe
+  well, not that it solves new problems on its own.
+- **Recipes help less on new tasks.** On unseen small graphs they add 6 points
+  over the starting point (77 vs 71), while the optimizer's harness adds 15 (86).
+  On unseen large graphs the recipes harness is best (90 vs 86).
+- **Unseen NP-hard tasks stay hard for everyone** (21–40%). Most other unseen
+  tasks are simple (degree, edge count, triangles), so hard new tasks remain open.
 - **The scale-aware harness doesn't port directly to no-library mode:** that
   variant (`baseline_c_scale_nolib`) scores only 56% on stress30.
 - **Code-skill tier:** this harness preloads algorithm code, so it is
@@ -383,7 +390,7 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
 3. Bigger model ≠ fix (Figure 2).
 4. The failures are the harness's fault; the scale-aware fix (Figure 3).
 5. Optimizers need to see hard cases (Figure 4).
-6. No graph library: rules vs optimizer on unseen tasks (Figure 6).
+6. New tasks without a graph library: recipes vs optimizer vs NetworkX (Figure 6).
 7. Harnesses are model-specific (Figure 7).
 8. Lessons, caveats and the plan below.
 

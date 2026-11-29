@@ -157,7 +157,7 @@ def fig_optimizers():
 # ----------------------------------------------------------------- 6: gh3
 def fig_gh3():
     # Report §4.8 table (14B, no graph library except the reference row).
-    harn = ["starting point\n(Python, no NetworkX)", "hand-engineered\nrules (t1_s3)",
+    harn = ["starting point\n(Python, no NetworkX)", "hand-written task\nrecipes (t1_s3)",
             "optimizer output\n(SkillOpt)", "reference: full\nNetworkX + scale-aware"]
     seen = [71, 99, 89, 100]
     unseen_small = [71, 77, 86, 75]
@@ -174,7 +174,7 @@ def fig_gh3():
     ax.set_xticks(range(len(harn))); ax.set_xticklabels(harn, fontsize=7.8)
     ax.set_ylim(0, 112); ax.set_ylabel("accuracy (%)")
     ax.legend(frameon=False, fontsize=7.6, ncol=3, loc="upper left", bbox_to_anchor=(0, 1.02))
-    ax.set_title("gh3: rules match NetworkX on seen tasks; the optimizer generalizes best", pad=18)
+    ax.set_title("gh3: on unseen tasks, no library ≈ full NetworkX; the optimizer is best", pad=18)
     clean(ax)
     save(fig, "fig6_gh3.png")
 
