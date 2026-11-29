@@ -17,3 +17,5 @@ accepts strict improvements, so 0 accepted is expected again; the rerun makes th
   Thinking explains part of the gap to master's 100%; the rest is environment (vLLM 0.34, networkx 3.7).
   Conclusion: the rerun shows the fixed GEPA accepts edits; its numbers are NOT comparable
   to the other 4B optimizer rows from master.
+- 975439 test eval of the GEPA harness (3 reps, mean): test_small_fresh 45.3%, test_medium 46.7%,
+  test_large 50.7%, test_stress 34.0%. Same caveat: not comparable to master's 4B rows.

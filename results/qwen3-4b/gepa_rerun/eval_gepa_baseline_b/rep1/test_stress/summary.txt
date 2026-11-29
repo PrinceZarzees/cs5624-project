@@ -1,0 +1,28 @@
+harness: baseline_b-gepa-8-0    model: qwen3-4b    split: test_stress
+problems: 50    errors: 0    duration: 257.0s    tokens: 508466
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress  connected_components      10    2000  100.0%     10.0%     10.0%
+test_stress  cycle_detection           10    2000   80.0%     50.0%     50.0%
+test_stress  diameter                  10    2000   60.0%      0.0%      0.0%
+test_stress  max_clique                10    2000  100.0%     40.0%     40.0%
+test_stress  shortest_path             10    2000   90.0%     50.0%     50.0%
+test_stress  ALL                       50    2000   86.0%     30.0%     30.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+         50     2000    86.0%     30.0%     30.0%
+
+First failures:
+- shortest_path/test_stress/00000 (shortest_path, n=2000): no edge between 3627 and 14037
+- shortest_path/test_stress/00001 (shortest_path, n=2000): empty answer
+- shortest_path/test_stress/00002 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress/00006 (shortest_path, n=2000): empty answer
+- shortest_path/test_stress/00009 (shortest_path, n=2000): no edge between 10959 and 19352
+- connected_components/test_stress/00000 (connected_components, n=2000): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_stress/00001 (connected_components, n=2000): unknown node(s): ['next(iter(component)) for component in components']
+- connected_components/test_stress/00002 (connected_components, n=2000): unknown node(s): ['next(component) for component in components']
+- connected_components/test_stress/00003 (connected_components, n=2000): unknown node(s): ['next(iter(comp)) for comp in components']
+- connected_components/test_stress/00004 (connected_components, n=2000): unknown node(s): ['next(c) for c in components']

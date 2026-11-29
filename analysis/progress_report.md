@@ -379,6 +379,8 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
   fixed in `src/graphharness/gepa.py`. We reran it on Nov 29 with the same
   settings (`results/qwen3-4b/gepa_rerun/`): GEPA now proposes real prompts and
   accepted 1 of 10 (validation 48% → 62%; it added task-specific recipes).
+  On test (3 reps) the new harness scores 45% small, 47% medium, 51% large,
+  34% stress.
   **But the rerun is not comparable to the other 4B rows:** in our environment the
   4B's starting harness scores 48% on validation, versus ~100% in Samin's run on
   the same problems. Part of the gap is Qwen3's thinking mode, which is on by
