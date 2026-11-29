@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 194.4s    tokens: 1236124
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%     96.7%
+test_medium  cycle_detection           30     203  100.0%     60.0%     56.7%
+test_medium  diameter                  30     182   90.0%     53.3%     10.0%
+test_medium  max_clique                30     194  100.0%     93.3%     13.3%
+test_medium  shortest_path             30     189  100.0%     86.7%     86.7%
+test_medium  ALL                      150     191   98.0%     78.7%     52.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    98.0%     78.7%     52.7%
+
+First failures:
+- shortest_path/test_medium/00002 (shortest_path, n=163): no edge between 642 and 1022
+- shortest_path/test_medium/00006 (shortest_path, n=107): empty answer
+- shortest_path/test_medium/00007 (shortest_path, n=128): no edge between 445 and 1118
+- shortest_path/test_medium/00023 (shortest_path, n=276): no edge between 1902 and 944
+- connected_components/test_medium/00009 (connected_components, n=100): gave 5 components, graph has 7
+- cycle_detection/test_medium/00002 (cycle_detection, n=270): no edge from the last node back to the first
+- cycle_detection/test_medium/00003 (cycle_detection, n=156): no edge from the last node back to the first
+- cycle_detection/test_medium/00005 (cycle_detection, n=137): no edge from the last node back to the first
+- cycle_detection/test_medium/00011 (cycle_detection, n=146): no edge from the last node back to the first
+- cycle_detection/test_medium/00012 (cycle_detection, n=203): no edge from the last node back to the first

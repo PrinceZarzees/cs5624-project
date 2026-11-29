@@ -1,0 +1,29 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 0    duration: 278.0s    tokens: 1893295
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%     96.7%
+test_stress30 cycle_detection           30    2000  100.0%     63.3%     50.0%
+test_stress30 diameter                  30    2000   83.3%     63.3%      6.7%
+test_stress30 max_clique                30    2000   93.3%     80.0%     13.3%
+test_stress30 reachability              30    2000  100.0%     93.3%     93.3%
+test_stress30 shortest_path             30    2000  100.0%     66.7%     66.7%
+test_stress30 ALL                      180    2000   96.1%     77.8%     54.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    96.1%     77.8%     54.4%
+
+First failures:
+- shortest_path/test_stress30/00001 (shortest_path, n=2000): no edge between 14333 and 12789
+- shortest_path/test_stress30/00005 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00008 (shortest_path, n=2000): no edge between 3974 and 3783
+- shortest_path/test_stress30/00013 (shortest_path, n=2000): no edge between 10112 and 16331
+- shortest_path/test_stress30/00017 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no edge between 9324 and 8795
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00021 (shortest_path, n=2000): no edge between 853 and 14379
+- shortest_path/test_stress30/00026 (shortest_path, n=2000): no edge between 3805 and 4426
+- shortest_path/test_stress30/00027 (shortest_path, n=2000): no edge between 4496 and 8213

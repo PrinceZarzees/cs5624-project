@@ -27,7 +27,9 @@
 # Model code runs with NO network access (GRAPH_HARNESS_SANDBOX_NETWORK=require).
 # Trajectories are kept for rep(s) in TRAJ_REPS (default "1") only.
 # Resumable: resubmit the same command after a timeout/preemption.
-# Output: results/qwen3-14b/harness_study/E16_scale/rep<R>/<harness>/<split>/
+# Output: results/qwen3-14b/harness_study/$OUT_SUBDIR/rep<R>/<harness>/<split>/
+# (OUT_SUBDIR defaults to E16_scale; E16b_verify_fix = rerun after the check-helper
+# "VALID:" fix, so the original E16 results stay untouched).
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-zarzees}"; cd "$REPO" || exit 1
 source scripts/qwen14b/env.sh
@@ -36,6 +38,7 @@ source scripts/qwen14b/exp_lib.sh
 : "${HARNESSES:=baseline_c_scale baseline_c_scale_no_answer_file baseline_c_scale_no_size_aware baseline_c_scale_no_never_empty baseline_c_scale_no_verify}"
 : "${SPLITS:=test_small_fresh test_medium test_large30 test_stress30}"
 : "${TRAJ_REPS:=1}"
+: "${OUT_SUBDIR:=E16_scale}"
 export GRAPH_HARNESS_SANDBOX_NETWORK=require
 python - <<'PY' || { echo "network isolation unavailable on $(hostname); aborting" >&2; exit 2; }
 from graphharness.sandbox import network_isolation_status
@@ -45,7 +48,7 @@ PY
 for f in data/test_large30.jsonl data/test_stress30.jsonl; do
   [[ -s "$f" ]] || { echo "missing $f (build the 30/task splits first)" >&2; exit 2; }
 done
-exp_init "e16_scale_rep${REPS// /}"
+exp_init "${OUT_SUBDIR,,}_rep${REPS// /}"
 start_vllm "$VLLM_LOG" 32768
 HDIR=results/qwen3-14b/harness_study/harnesses/scale
 for R in $REPS; do
@@ -54,7 +57,7 @@ for R in $REPS; do
   for C in $HARNESSES; do
     for S in $SPLITS; do
       # shellcheck disable=SC2086
-      run_split "$Q14/E16_scale/rep$R/$C/$S" "$HDIR/$C.json" "$S" $TRAJ ${RUN_EXTRA_ARGS:-}
+      run_split "$Q14/$OUT_SUBDIR/rep$R/$C/$S" "$HDIR/$C.json" "$S" $TRAJ ${RUN_EXTRA_ARGS:-}
     done
   done
 done

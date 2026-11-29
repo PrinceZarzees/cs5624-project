@@ -373,10 +373,25 @@ def save_answer(value):
 """
 
 VERIFY_HELPERS = """\
+def _gh_shape_problem(nodes):
+    if (len(nodes) == 2 and isinstance(nodes[0], (list, tuple, set, frozenset))
+            and isinstance(nodes[1], (int, float)) and not isinstance(nodes[1], bool)):
+        return ("got a (nodes, weight) pair, not a node list; nx.max_weight_clique "
+                "returns (clique, weight), so pass only the first item")
+    for _v in nodes:
+        try:
+            hash(_v)
+        except TypeError:
+            return "every item must be a node id, but got %r" % (_v,)
+    return ""
+
 def _gh_path_problem(nodes, A):
     nodes = list(nodes)
     if not nodes:
         return "the list is empty"
+    why = _gh_shape_problem(nodes)
+    if why:
+        return why
     for _v in nodes:
         if _v not in A:
             return "%r is not a node of the graph" % (_v,)
@@ -397,7 +412,7 @@ def check_path(nodes, source=None, target=None):
         return "INVALID path: starts at %r, not at %r" % (nodes[0], source)
     if target is not None and nodes[-1] != target:
         return "INVALID path: ends at %r, not at %r" % (nodes[-1], target)
-    return "ok: a simple path with %d edges (optimality is not checked)" % (len(nodes) - 1)
+    return "VALID: a simple path with %d edges (optimality is not checked)" % (len(nodes) - 1)
 
 def check_diameter_path(nodes):
     \"\"\"Feasibility only: simple path that is a shortest path between its end points.\"\"\"
@@ -417,7 +432,7 @@ def check_diameter_path(nodes):
     if _dist.get(_dst) != len(nodes) - 1:
         return ("INVALID: the path has %d edges but its end points are %s apart"
                 % (len(nodes) - 1, _dist.get(_dst)))
-    return ("ok: a shortest path between its end points, %d edges (whether that is "
+    return ("VALID: a shortest path between its end points, %d edges (whether that is "
             "the diameter is not checked)" % (len(nodes) - 1))
 
 def check_cycle(nodes):
@@ -432,13 +447,16 @@ def check_cycle(nodes):
         return "INVALID cycle: " + why
     if nodes[0] not in A[nodes[-1]]:
         return "INVALID cycle: no edge from the last node back to the first"
-    return "ok: a cycle with %d nodes" % len(nodes)
+    return "VALID: a cycle with %d nodes" % len(nodes)
 
 def check_clique(nodes):
     \"\"\"Feasibility only: pairwise adjacency (maximality is NOT checked).\"\"\"
     A = _gh_adjsets(); nodes = list(nodes)
     if not nodes:
         return "INVALID clique: the list is empty"
+    why = _gh_shape_problem(nodes)
+    if why:
+        return "INVALID clique: " + why
     for _v in nodes:
         if _v not in A:
             return "INVALID clique: %r is not a node of the graph" % (_v,)
@@ -448,12 +466,15 @@ def check_clique(nodes):
         for _b in nodes[_i + 1:]:
             if _b not in A[_a]:
                 return "INVALID clique: %r and %r are not adjacent" % (_a, _b)
-    return ("ok: %d pairwise adjacent nodes (whether a larger clique exists is not "
+    return ("VALID: %d pairwise adjacent nodes (whether a larger clique exists is not "
             "checked)" % len(nodes))
 
 def check_components(reps):
     \"\"\"Feasibility only: representatives lie in distinct components (NOT completeness).\"\"\"
     A = _gh_adjsets(); reps = list(reps)
+    why = _gh_shape_problem(reps)
+    if why:
+        return "INVALID: " + why
     for _v in reps:
         if _v not in A:
             return "INVALID: %r is not a node of the graph" % (_v,)
@@ -475,7 +496,7 @@ def check_components(reps):
         if _r in _seen:
             return "INVALID: %r and %r are in the same component" % (_seen[_r], _v)
         _seen[_r] = _v
-    return ("ok: the %d nodes lie in %d different components (whether every "
+    return ("VALID: the %d nodes lie in %d different components (whether every "
             "component is represented is not checked)" % (len(reps), len(reps)))
 """
 

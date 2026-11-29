@@ -24,6 +24,8 @@
 #   CURVE_SPLITS ("val val_medium gh3_dev_large").
 # Outputs: results/qwen3-14b/gh3/t3_optimize/{opt/<run>, harnesses/<run>.json,
 #   runs/<run>/<split>/rep<R>, harnesses/curve/<run>__rNN.json, runs_curve/...}
+# Other actor model: MODEL_PATH=..., SERVED_NAME=..., T3_ROOT=results/<model>/gh3_t3_optimize
+#   (the critic defaults to the actor model).
 # Resumable: resubmit the same command (finished optimizers and run dirs are skipped).
 set -uo pipefail
 REPO="${REPO:-/home/zarzees5075/cs5624-zarzees}"; cd "$REPO" || exit 1
@@ -35,7 +37,7 @@ source scripts/gh3/t3_configs.sh
 : "${RUNS:?set RUNS}"; : "${PAR:=2}"; : "${EVAL:=1}"; : "${CURVE:=1}"
 : "${EVAL_SPLITS:=val val_medium gh3_dev_large}"; : "${EVAL_REPS:=1 2 3}"
 : "${CURVE_SPLITS:=val val_medium gh3_dev_large}"
-T3="$GH3/t3_optimize"
+T3="${T3_ROOT:-$GH3/t3_optimize}"  # T3_ROOT: another output root, e.g. for another actor model
 export GRAPH_HARNESS_SANDBOX_NETWORK=require
 python - <<'PY' || { echo "network isolation unavailable on $(hostname); aborting" >&2; exit 2; }
 from graphharness.sandbox import network_isolation_status

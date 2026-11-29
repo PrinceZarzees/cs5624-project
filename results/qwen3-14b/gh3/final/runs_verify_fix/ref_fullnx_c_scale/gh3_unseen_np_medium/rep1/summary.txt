@@ -1,0 +1,27 @@
+harness: ref_fullnx_c_scale    model: qwen3-14b    split: gh3_unseen_np_medium
+problems: 60    errors: 0    duration: 380.0s    tokens: 1168533
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79   40.0%     35.0%     20.0%
+gh3_unseen_np_medium max_independent_set       20      82  100.0%     75.0%     55.0%
+gh3_unseen_np_medium min_vertex_cover          20      76   90.0%     80.0%      0.0%
+gh3_unseen_np_medium ALL                       60      79   76.7%     63.3%     25.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78    75.9%     62.1%     22.4%
+100-300        2      100   100.0%    100.0%    100.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): independent set of size 28, maximum is 31
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): independent set of size 25, maximum is 28
+- max_independent_set/gh3_unseen_np_medium/00005 (max_independent_set, n=77): 402 and 111 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00006 (max_independent_set, n=65): independent set of size 22, maximum is 24
+- max_independent_set/gh3_unseen_np_medium/00008 (max_independent_set, n=89): 880 and 300 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00015 (max_independent_set, n=97): 251 and 780 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00016 (max_independent_set, n=85): independent set of size 39, maximum is 43
+- max_independent_set/gh3_unseen_np_medium/00017 (max_independent_set, n=70): 239 and 614 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00019 (max_independent_set, n=87): 424 and 0 are adjacent
+- min_vertex_cover/gh3_unseen_np_medium/00000 (min_vertex_cover, n=95): vertex cover of size 90, minimum is 45

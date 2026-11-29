@@ -1,6 +1,6 @@
 # Progress report: Harness Optimization for Graph Reasoning
 
-*CS 5624 project, status as of 2026-11-28. Branch `zarzees/experiments`.*
+*CS 5624 project, status as of 2026-11-29. Branch `zarzees/experiments`.*
 
 ## 1. The question
 
@@ -89,20 +89,42 @@ adds four parts:
 | Harness (14B, stress30, 5 tasks) | Accuracy |
 |---|---|
 | best hand-written baseline (v2) | 76.7 |
-| **scale-aware harness** | **91.8** |
-| scale-aware without size-aware rules | 70.7 |
-| scale-aware without the answer file | 82.9 |
-| scale-aware without the check helpers | **98.9** (surprise: the helpers hurt cycle detection; to be confirmed on validation) |
+| **scale-aware harness** | **100.0** |
+| scale-aware without size-aware rules | 68.2 |
+| scale-aware without the answer file | 97.6 |
+| scale-aware without "never return nothing" | 99.8 |
+| scale-aware without the check helpers | 98.1 (6 runs) |
+
+- **The size-aware rules do almost all the work:** without them, accuracy drops
+  to 68%.
+- The other three parts each add only 0–2 points on top.
+
+An earlier version of this table showed the check helpers *hurting* (91.8 with
+them, 98.9 without), and the answer file looking more important (82.9 without
+it). Both came from two bugs in the helpers, not real effects (see §5).
 
 ### 4.4 Optimizers work once they can *see* the large-graph problems
 - **Small-graph validation:** 14B already scores ~94–97%, so there is nothing
-  for the optimizer to improve and it accepts almost no edits.
+  to improve. SkillOpt, GEPA, RRSI and Meta-Harness each accepted only 0–2 edits.
 - **Medium-graph validation** (100–300 nodes, still smaller than the test
-  graphs): RRSI raised stress30 accuracy from **77.6% to 89.6%**, and max clique
-  on stress30 from **29% to 92%**.
-- **Optimizers can also overfit to small graphs.** One run switched the prompt to
-  a full edge list. That helped on small graphs and failed on every stress graph,
-  because the prompt no longer fit in the model's context.
+  graphs): all three optimizers we tried, started from baseline_a (full
+  NetworkX), improved stress accuracy by a similar amount:
+
+  | Harness (14B, old stress split, 10 problems/task) | Edits accepted | Stress accuracy |
+  |---|---|---|
+  | start: baseline_a | – | 66.7 |
+  | SkillOpt | 1/10 | **81.3** |
+  | GEPA | 3/10 | 78.0 |
+  | RRSI | 4/10 | 80.0 |
+
+  No optimizer clearly beats the others. Only the RRSI harness was rerun on the
+  bigger stress30 split: there it goes from **77.6% to 89.6%**, and max clique
+  from **29% to 92%** (test accuracy, 3 repeats; the optimizer only saw
+  medium validation graphs). Each optimizer is a single run (one seed).
+- **Optimizers can also overfit to small graphs.** SkillOpt, started from the
+  no-NetworkX harness, switched the prompt to a full edge list. That helped on
+  small graphs and failed on every stress graph (0%), because the prompt no
+  longer fit in the model's context.
 
 ### 4.5 How much does the graph library do? (14B, small graphs)
 
@@ -136,22 +158,21 @@ development. Accuracy in %:
 | Harness | small | stress30 | unseen small | unseen large | unseen NP-hard |
 |---|---|---|---|---|---|
 | starting point (Python, no NetworkX) | 78 | 71 | 71 | 82 | 24 |
-| hand-engineered rules (t1_s3) | 97 | **96** | 74 | 86 | 17 |
-| optimizer output (a_so_big6) | 98 | 89 | 86 | 86 | 35 |
-| thinking mode on (single run) | 95 | 89 | 85 | 89 | 40 |
+| hand-engineered rules (t1_s3) | 99 | **99** | 77 | **90** | 21 |
+| optimizer output, SkillOpt (a_so_big6) | 98 | 89 | **86** | 86 | 35 |
+| thinking mode on (single run) | 95 | 89 | 85 | 89 | **40** |
 | *code-skill tier:* hand-written solvers preloaded (t2_solvers) | 100 | 93 | 80 | 79 | 28 |
-| *code-skill tier:* model-written solvers preloaded (t5_hda) | 100 | 93 | **99** | 86 | **44** |
-| *reference:* full NetworkX + scale-aware | 96 | 94 | 78 | 82 | 25 |
+| *reference:* full NetworkX + scale-aware | 100 | **100** | 75 | 81 | 32 |
 
 What this shows:
-- **Good rules without a library match or beat full NetworkX on the seen tasks**
-  (96 vs 94 on stress30).
+- **Good rules without a library match full NetworkX on the seen tasks**
+  (99 vs 100 on stress30).
 - **Hand-engineered rules transfer only partly to new tasks.** The optimizer's
-  harness and the model-written solvers generalize better to unseen tasks.
-- **Unseen NP-hard tasks stay hard for everyone** (17–44%).
+  harness generalizes better to unseen tasks.
+- **Unseen NP-hard tasks stay hard for everyone** (21–40%).
 - **The scale-aware harness doesn't port directly to no-library mode:** that
-  variant (`baseline_c_scale_nolib`) scores only 49% on stress30.
-- **Code-skill tier:** these harnesses preload algorithm code, so they are
+  variant (`baseline_c_scale_nolib`) scores only 56% on stress30.
+- **Code-skill tier:** this harness preloads algorithm code, so it is
   reported separately from rules-only harnesses.
 
 Full table: run `python analysis/scripts/gh3_aggregate.py results/qwen3-14b/gh3/final/runs`.
@@ -164,16 +185,16 @@ Qwen numbers are 3-run averages). Accuracy in %:
 | Harness (built on Qwen3-14B) | Qwen small | Gemma small | Qwen stress30 | Gemma stress30 | Gemma unseen small | Gemma GraphArena hard |
 |---|---|---|---|---|---|---|
 | starting point (Python, no NetworkX) | 78 | 49 | 71 | 56 | 62 | 53 |
-| hand-engineered rules (t1_s3) | 97 | 65 | **96** | 61 | 69 | 89 |
-| optimizer output (a_so_train6) | 99 | 79 | 89 | **74** | 76 | 87 |
-| optimizer output (a_so_big6) | 98 | 80 | 89 | 73 | 73 | 86 |
+| hand-engineered rules (t1_s3) | 99 | 65 | **99** | 61 | 69 | 89 |
+| optimizer output, SkillOpt (a_so_train6) | 99 | 79 | 89 | **74** | 76 | 87 |
+| optimizer output, SkillOpt (a_so_big6) | 98 | 80 | 89 | 73 | 73 | 86 |
 | *code-skill tier:* hand-written solvers (t2_solvers) | 100 | 63 | 93 | **80** | 61 | 59 |
-| *reference:* full NetworkX + scale-aware | 96 | 69 | 94 | 69 | 62 | 77 |
+| *reference:* full NetworkX + scale-aware | 100 | 69 | 100 | 69 | 62 | 77 |
 
 What this shows:
 - **Every harness helps Gemma compared with its own starting point,** but Gemma
   is 13–37 points below Qwen with the same harness.
-- **Hand-engineered rules transfer worst.** They give 96% on Qwen but only 61%
+- **Hand-engineered rules transfer worst.** They give 99% on Qwen but only 61%
   on Gemma on stress30, because they were tuned to Qwen's behaviour.
 - **The optimizer's harnesses transfer best among rules-only harnesses**
   (73–74% on Gemma stress30). Preloaded solvers do best on stress30 (80%) but
@@ -198,6 +219,18 @@ sizes up to 1000 nodes:
 Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda/STATUS.md`.
 
 ## 5. Things to be careful about
+
+- **Two bugs in the check helpers lowered every harness that used them**
+  (scale-aware, `t1_s3`, the full-NetworkX reference). They are fixed in
+  `src/graphharness/sandbox.py`, and the affected runs were redone:
+  1. The helpers said `"ok: ..."`, but the model tested `== "VALID"`. Correct
+     cycles were then thrown away.
+  2. `check_clique` crashed when given the output of `nx.max_weight_clique`
+     (a clique and its size together). The model then switched to a method that
+     returns *a* clique, not the largest.
+
+  Both were found by reading test-set transcripts, but the fixes are general bug
+  fixes, not tuning. The Gemma runs were barely affected (1 problem).
 
 - **The 4B "GEPA accepted 0 edits" result is a bug, not a finding.** GEPA's critic
   never changed the system prompt, so every proposal was thrown away. This is
@@ -224,8 +257,9 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
    - (b) the HDA program-synthesis direction;
    - (c) the gh3 "general harness without a library" study;
    - or (a) as the main story with (b) and (c) as extensions.
-2. **Which "best harness" to report.** The variant without check helpers looks
-   best but was found on test data. Confirm it on validation first.
+2. **Which "best harness" to report.** With the helper bugs fixed, the full
+   scale-aware harness is best (100% on stress30), and the check helpers no
+   longer look harmful.
 3. **Combining branches.** This branch holds the Qwen3-14B and Gemma-4-12B work.
    The Qwen3-4B results are on `master` and Samin's branch. The results are to
    be combined later.

@@ -1,0 +1,217 @@
+{
+  "harness": "t1_s3",
+  "harness_config": {
+    "version": 1,
+    "name": "t1_s3",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running correct, efficient Python, never by guessing. Graphs have 4 to 2000 nodes; every problem below has an exact algorithm that runs in seconds in plain Python, so always compute the exact answer.\n\nWorkflow:\n1. Identify the task and the size (n, m) given in the task text.\n2. In ONE code block: build `N = {v: set(adj[v]) for v in adj}`, compute the answer with the method in the rules, call the matching check_* helper, call `save_answer(ans)`, and print only `len(ans)`, the check result and a short preview.\n3. If the check says VALID, reply exactly <answer>file</answer>. If it says INVALID or the code failed, fix the algorithm and run again.\nYour replies are cut off after about 700 tokens: reply with a single compact code block (no comments, no explanation).",
+    "rules": [
+      "Use `adj` (or `N`) for neighbours and iterate nodes with `for v in adj`; `edge_list` misses isolated nodes. Node ids are arbitrary labels: never sort, filter or index nodes by their numeric value. Use `collections.deque` for queues (never list.pop(0)) and sets/dicts for membership; write DFS iteratively (recursion depth limit).",
+      "Shortest path: BFS from `params['source']` with a parent dict, stop when `params['target']` is reached, walk parents back from the target and reverse. The answer starts with the source and ends with the target; if the target is never reached answer [].",
+      "Connected components: `seen=set(); reps=[]`; for every `s in adj` not in seen, append s to reps and BFS from s adding everything reached to seen. Isolated nodes are components too. Answer reps (one node per component).",
+      "Cycle detection: union-find over edge_list while building a forest `T` of accepted edges. The first edge (u, v) with find(u) == find(v) closes a cycle: BFS from u to v inside T, and the cycle is that u..v path (the edge v-u closes it). If no edge closes a cycle, the graph is a forest: answer []. Equivalent test: a cycle exists iff m > n - (number of components).",
+      "Diameter (graph is connected): BFS from EVERY node (n*(n+m) steps: a few seconds for n <= 2000 with deque and dicts). Keep the best triple together: `best=(-1,None,None)`; for each s: `d=bfs(s)`; `t=max(d,key=d.get)`; `if d[t]>best[0]: best=(d[t],s,t)`. Then rebuild the path with one more BFS from `s=best[1]` that starts with `par={s: None}` (the root must be in par, or the walk back never stops) and does `if w not in par: par[w]=u`; walk back from best[2] with `while v is not None: path.append(v); v=par[v]`, reverse, check it with check_diameter_path, save it. Never use a two-sweep shortcut or a sample of start nodes: they can miss the true diameter.",
+      "Maximum clique: always exact; Bron-Kerbosch with pivoting is fast on these sparse graphs (2000 nodes in under a second). Use: `best=[]` and `def bk(R,P,X):` `global best`; `if not P: if len(R)>len(best): best=R` then return; `if len(R)+len(P)<=len(best): return`; `u=max(P|X,key=lambda w:len(P&N[w]))`; `for v in list(P-N[u]): bk(R+[v],P&N[v],X&N[v]); P.discard(v); X.add(v)`. Call `bk([],set(N),set())` and answer best (a graph with an edge has a clique of size >= 2; with no edges answer one node). Never answer a greedy clique.",
+      "Always save the answer with save_answer(ans) and reply <answer>file</answer>; never type a long node list. Print only sizes, check results and at most 10 nodes.",
+      "If a run times out, the algorithm is too slow or loops forever: fix it (deque, sets, visited marks), do not rerun it unchanged. Once a check prints ok, stop and answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 12,
+    "tool_timeout_s": 60.0,
+    "memory_mb": 4096,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "T1 specific v3 = t1_s1a with only the diameter rule replaced (all-node BFS, (d,s,t) triple, rooted parent dict); no extra assert line; v1 cycle rule.",
+    "context_guard": true,
+    "answer_file": true,
+    "verify_helpers": true
+  },
+  "model": "qwen3-14b",
+  "split": "test_large30",
+  "started_at": "2026-11-29T04:41:42.478901+00:00",
+  "finished_at": "2026-11-29T04:46:49.494390+00:00",
+  "duration_s": 307.0154906429816,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 180,
+  "overall": {
+    "split": "test_large30",
+    "task": "ALL",
+    "n": 180,
+    "parsed": 1.0,
+    "feasible": 0.9888888888888889,
+    "accuracy": 0.9888888888888889,
+    "mean_nodes": 759.6277777777777
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 784.8333333333334,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 811.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 746.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 745.9666666666667,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "reachability",
+      "n": 30,
+      "mean_nodes": 728.2666666666667,
+      "parsed": 1.0,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 740.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 180,
+      "mean_nodes": 759.6277777777777,
+      "parsed": 1.0,
+      "feasible": 0.9888888888888889,
+      "accuracy": 0.9888888888888889
+    }
+  ],
+  "tokens": {
+    "prompt": 1945573,
+    "completion": 120523,
+    "total": 2066096,
+    "mean_total_per_problem": 11478.31111111111
+  },
+  "tool_calls": 559,
+  "mean_agent_duration_s": 39.95915227841858,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "reachability/test_large30/00012",
+      "task": "reachability",
+      "n_nodes": 682,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "reachability/test_large30/00017",
+      "task": "reachability",
+      "n_nodes": 899,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_large30",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 784.8333333333334
+    },
+    {
+      "split": "test_large30",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 811.5
+    },
+    {
+      "split": "test_large30",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 746.5
+    },
+    {
+      "split": "test_large30",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 745.9666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "reachability",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333,
+      "mean_nodes": 728.2666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 740.7
+    },
+    {
+      "split": "test_large30",
+      "task": "ALL",
+      "n": 180,
+      "parsed": 1.0,
+      "feasible": 0.9888888888888889,
+      "accuracy": 0.9888888888888889,
+      "mean_nodes": 759.6277777777777
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 180,
+    "view_used": {
+      "summary": 180
+    },
+    "answer_source": {
+      "file": 153
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 0,
+    "prompt_tokens_est_max": 2436,
+    "prompt_tokens_est_mean": 2398.7055555555557
+  }
+}

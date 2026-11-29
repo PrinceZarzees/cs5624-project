@@ -1,0 +1,19 @@
+harness: ref_fullnx_c_scale    model: qwen3-14b    split: test_medium
+problems: 150    errors: 0    duration: 62.6s    tokens: 699072
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%    100.0%    100.0%
+test_medium  diameter                  30     182  100.0%    100.0%     96.7%
+test_medium  max_clique                30     194  100.0%    100.0%    100.0%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%    100.0%     99.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%    100.0%     99.3%
+
+First failures:
+- diameter/test_medium/00011 (diameter, n=166): distance 26, diameter is 51
