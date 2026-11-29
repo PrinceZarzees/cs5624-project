@@ -1,0 +1,19 @@
+harness: gepa_baseline_b__round_04_01    model: qwen3-14b    split: val
+problems: 10    errors: 0    duration: 29.6s    tokens: 26710
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components       2      35  100.0%    100.0%    100.0%
+val          cycle_detection            2      36  100.0%    100.0%    100.0%
+val          diameter                   2      26  100.0%    100.0%    100.0%
+val          max_clique                 2      34  100.0%    100.0%     50.0%
+val          shortest_path              2      24  100.0%    100.0%    100.0%
+val          ALL                       10      31  100.0%    100.0%     90.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50          10       31   100.0%    100.0%     90.0%
+
+First failures:
+- max_clique/val/00000 (max_clique, n=29): clique of size 3, maximum is 4

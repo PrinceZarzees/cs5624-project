@@ -1,0 +1,30 @@
+{
+  "harness": "skillopt_baseline_a_valmed__round_06",
+  "harness_hash": "c03d22f1ce82c337",
+  "harness_config": {
+    "version": 1,
+    "name": "skillopt_baseline_a_valmed__round_06",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure your solution is complete and adheres to the problem constraints.",
+    "rules": [
+      "For maximum clique, use efficient algorithms and verify that every pair in the proposed clique is connected.",
+      "For connected components, ensure that your answer contains exactly one representative node from each component.",
+      "For cycle detection, ensure that the cycle you report is valid and that the edges between consecutive nodes (and from the last to the first) exist in the graph."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The model occasionally fails to find the maximum clique, suggesting a need for stronger guidance on verification. Rules are updated to emphasize completeness, correctness, and adherence to task constraints, ensuring generalizability to larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

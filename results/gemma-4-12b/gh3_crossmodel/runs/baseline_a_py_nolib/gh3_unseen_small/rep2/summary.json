@@ -1,0 +1,442 @@
+{
+  "harness": "baseline_a_py_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "E15 tool ladder level 1: derived from baseline_a_tools.json"
+  },
+  "model": "gemma-4-12b-it",
+  "split": "gh3_unseen_small",
+  "started_at": "2026-11-28T23:45:02.430785+00:00",
+  "finished_at": "2026-11-28T23:55:13.567613+00:00",
+  "duration_s": 611.136833133176,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 200,
+  "overall": {
+    "split": "gh3_unseen_small",
+    "task": "ALL",
+    "n": 200,
+    "parsed": 0.995,
+    "feasible": 0.745,
+    "accuracy": 0.64,
+    "mean_nodes": 26.845
+  },
+  "by_task": [
+    {
+      "task": "common_neighbors",
+      "n": 20,
+      "mean_nodes": 28.85,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "disconnected_nodes",
+      "n": 20,
+      "mean_nodes": 24.9,
+      "parsed": 1.0,
+      "feasible": 0.8,
+      "accuracy": 0.15
+    },
+    {
+      "task": "edge_count",
+      "n": 20,
+      "mean_nodes": 29.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "edge_existence",
+      "n": 20,
+      "mean_nodes": 27.15,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "hamiltonian_path",
+      "n": 20,
+      "mean_nodes": 25.85,
+      "parsed": 1.0,
+      "feasible": 0.75,
+      "accuracy": 0.7
+    },
+    {
+      "task": "max_independent_set",
+      "n": 20,
+      "mean_nodes": 23.25,
+      "parsed": 1.0,
+      "feasible": 0.65,
+      "accuracy": 0.4
+    },
+    {
+      "task": "min_vertex_cover",
+      "n": 20,
+      "mean_nodes": 29.15,
+      "parsed": 1.0,
+      "feasible": 0.15,
+      "accuracy": 0.15
+    },
+    {
+      "task": "node_degree",
+      "n": 20,
+      "mean_nodes": 29.0,
+      "parsed": 0.95,
+      "feasible": 0.95,
+      "accuracy": 0.95
+    },
+    {
+      "task": "reachability",
+      "n": 20,
+      "mean_nodes": 23.1,
+      "parsed": 1.0,
+      "feasible": 0.65,
+      "accuracy": 0.65
+    },
+    {
+      "task": "triangle_counting",
+      "n": 20,
+      "mean_nodes": 27.9,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 200,
+      "mean_nodes": 26.845,
+      "parsed": 0.995,
+      "feasible": 0.745,
+      "accuracy": 0.64
+    }
+  ],
+  "tokens": {
+    "prompt": 1565703,
+    "completion": 378637,
+    "total": 1944340,
+    "mean_total_per_problem": 9721.7
+  },
+  "tool_calls": 581,
+  "mean_agent_duration_s": 85.62507901716046,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "reachability/gh3_unseen_small/00002",
+      "task": "reachability",
+      "n_nodes": 17,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['101']"
+    },
+    {
+      "id": "reachability/gh3_unseen_small/00004",
+      "task": "reachability",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['101', '121']"
+    },
+    {
+      "id": "reachability/gh3_unseen_small/00006",
+      "task": "reachability",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '11']"
+    },
+    {
+      "id": "reachability/gh3_unseen_small/00007",
+      "task": "reachability",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '13', '14']"
+    },
+    {
+      "id": "reachability/gh3_unseen_small/00011",
+      "task": "reachability",
+      "n_nodes": 9,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "reachability/gh3_unseen_small/00013",
+      "task": "reachability",
+      "n_nodes": 31,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['110', '101']"
+    },
+    {
+      "id": "reachability/gh3_unseen_small/00016",
+      "task": "reachability",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['331', '391']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00000",
+      "task": "common_neighbors",
+      "n_nodes": 30,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '110']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00002",
+      "task": "common_neighbors",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00003",
+      "task": "common_neighbors",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['100', '210', '311', '351']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00006",
+      "task": "common_neighbors",
+      "n_nodes": 35,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['15', '290', '301', '311', '321']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00008",
+      "task": "common_neighbors",
+      "n_nodes": 16,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '11', '12', '13', '14']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00009",
+      "task": "common_neighbors",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '110']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00010",
+      "task": "common_neighbors",
+      "n_nodes": 13,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '11', '12']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00011",
+      "task": "common_neighbors",
+      "n_nodes": 37,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '14', '21', '25', '31']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00017",
+      "task": "common_neighbors",
+      "n_nodes": 39,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['101', '211']"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_small/00019",
+      "task": "common_neighbors",
+      "n_nodes": 22,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '13', '15']"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_small/00002",
+      "task": "triangle_counting",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 3, graph has 1 triangles"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_small/00016",
+      "task": "triangle_counting",
+      "n_nodes": 6,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 2, graph has 0 triangles"
+    },
+    {
+      "id": "node_degree/gh3_unseen_small/00017",
+      "task": "node_degree",
+      "n_nodes": 32,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_small/00000",
+      "task": "disconnected_nodes",
+      "n_nodes": 44,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 41"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_small/00001",
+      "task": "disconnected_nodes",
+      "n_nodes": 40,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 32"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_small/00002",
+      "task": "disconnected_nodes",
+      "n_nodes": 39,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 31"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_small/00003",
+      "task": "disconnected_nodes",
+      "n_nodes": 43,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 39"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_small/00005",
+      "task": "disconnected_nodes",
+      "n_nodes": 15,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 nodes, expected 12"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_unseen_small",
+      "task": "common_neighbors",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 28.85
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "disconnected_nodes",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.8,
+      "accuracy": 0.15,
+      "mean_nodes": 24.9
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "edge_count",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 29.3
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "edge_existence",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 27.15
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "hamiltonian_path",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.75,
+      "accuracy": 0.7,
+      "mean_nodes": 25.85
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "max_independent_set",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.65,
+      "accuracy": 0.4,
+      "mean_nodes": 23.25
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "min_vertex_cover",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.15,
+      "accuracy": 0.15,
+      "mean_nodes": 29.15
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "node_degree",
+      "n": 20,
+      "parsed": 0.95,
+      "feasible": 0.95,
+      "accuracy": 0.95,
+      "mean_nodes": 29.0
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "reachability",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 0.65,
+      "accuracy": 0.65,
+      "mean_nodes": 23.1
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "triangle_counting",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9,
+      "mean_nodes": 27.9
+    },
+    {
+      "split": "gh3_unseen_small",
+      "task": "ALL",
+      "n": 200,
+      "parsed": 0.995,
+      "feasible": 0.745,
+      "accuracy": 0.64,
+      "mean_nodes": 26.845
+    }
+  ]
+}

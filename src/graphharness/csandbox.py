@@ -39,6 +39,9 @@ typedef struct {
 } Graph;
 
 Graph load_graph(void);
+/* All node ids of the graph (arbitrary integers, NOT 0..n-1), including isolated
+   nodes that appear in no edge. Returns the count; *ids is malloc'ed. */
+int load_node_ids(int **ids);
 const char *get_param(const char *key);
 void free_graph(Graph *g);
 #endif
@@ -64,7 +67,24 @@ Graph load_graph(void) {
         if (g.ev[i] > g.max_id) g.max_id = g.ev[i];
     }
     fclose(f);
+    /* isolated nodes appear in no edge: take max_id over nodes.txt as well */
+    FILE *fn = fopen("nodes.txt", "r");
+    int k = 0;
+    if (fn && fscanf(fn, "%d", &k) == 1) {
+        for (int i = 0, v; i < k && fscanf(fn, "%d", &v) == 1; i++) if (v > g.max_id) g.max_id = v;
+    }
+    if (fn) fclose(fn);
     return g;
+}
+
+int load_node_ids(int **ids) {
+    FILE *f = fopen("nodes.txt", "r");
+    int n = 0;
+    if (!f || fscanf(f, "%d", &n) != 1) { if (f) fclose(f); *ids = NULL; return 0; }
+    *ids = malloc(sizeof(int) * (n > 0 ? n : 1));
+    for (int i = 0; i < n; i++) if (fscanf(f, "%d", &(*ids)[i]) != 1) { n = i; break; }
+    fclose(f);
+    return n;
 }
 
 const char *get_param(const char *key) {
@@ -105,6 +125,17 @@ GRAPH_ALGOS_C = r"""
 #include <stdlib.h>
 #include <string.h>
 
+/* present[i] = 1 if i is a real node id (from nodes.txt; all ids if the file is missing). */
+static char *present_mask(int n) {
+    char *pr = calloc(n > 0 ? n : 1, 1);
+    FILE *f = fopen("nodes.txt", "r");
+    int k = 0;
+    if (!f || fscanf(f, "%d", &k) != 1) { if (f) fclose(f); memset(pr, 1, n > 0 ? n : 1); return pr; }
+    for (int i = 0, v; i < k && fscanf(f, "%d", &v) == 1; i++) if (v >= 0 && v < n) pr[v] = 1;
+    fclose(f);
+    return pr;
+}
+
 static char *matrix(const Graph *g, int n, int complement) {
     char *A = calloc((size_t)n * n, 1);
     if (!A) return NULL;
@@ -118,8 +149,10 @@ static char *matrix(const Graph *g, int n, int complement) {
             for (int v = u + 1; v < n; v++)
                 if (!A[u*n+v]) { A[u*n+v] = 1; A[v*n+u] = 1; }
         /* fill complement properly from edges */
-        for (int u = 0; u < n; u++) for (int v = 0; v < n; v++) A[u*n+v] = 1;
+        char *pr = present_mask(n);
+        for (int u = 0; u < n; u++) for (int v = 0; v < n; v++) A[u*n+v] = (pr[u] && pr[v]) ? 1 : 0;
         for (int u = 0; u < n; u++) A[u*n+u] = 0;
+        free(pr);
         for (int i = 0; i < g->m; i++) {
             int u = g->eu[i], v = g->ev[i];
             if (u >= 0 && v >= 0 && u < n && v < n) { A[u*n+v] = 0; A[v*n+u] = 0; }
@@ -132,10 +165,11 @@ int ga_components(const Graph *g, int *comp) {
     int n = g->max_id + 1;
     char *A = matrix(g, n, 0);
     int *q = malloc(sizeof(int) * n);
+    char *pr = present_mask(n);
     for (int i = 0; i < n; i++) comp[i] = -1;
     int c = 0;
     for (int s = 0; s < n; s++) {
-        if (comp[s] != -1) continue;
+        if (comp[s] != -1 || !pr[s]) continue;
         int head = 0, tail = 0;
         q[tail++] = s; comp[s] = c;
         while (head < tail) {
@@ -144,7 +178,7 @@ int ga_components(const Graph *g, int *comp) {
         }
         c++;
     }
-    free(q); free(A);
+    free(q); free(A); free(pr);
     return c;
 }
 
@@ -169,8 +203,10 @@ int ga_diameter(const Graph *g) {
     int n = g->max_id + 1;
     char *A = matrix(g, n, 0);
     int *dist = malloc(sizeof(int) * n), *q = malloc(sizeof(int) * n);
+    char *pr = present_mask(n);
     int best = 0;
     for (int s = 0; s < n; s++) {
+        if (!pr[s]) continue;
         for (int i = 0; i < n; i++) dist[i] = -1;
         int head = 0, tail = 0;
         q[tail++] = s; dist[s] = 0;
@@ -181,11 +217,12 @@ int ga_diameter(const Graph *g) {
             }
         }
         for (int i = 0; i < n; i++) {
-            if (dist[i] < 0) { free(dist); free(q); free(A); return -1; }
+            if (!pr[i]) continue;
+            if (dist[i] < 0) { free(dist); free(q); free(A); free(pr); return -1; }
             if (dist[i] > best) best = dist[i];
         }
     }
-    free(dist); free(q); free(A);
+    free(dist); free(q); free(A); free(pr);
     return best;
 }
 
@@ -225,9 +262,12 @@ static void bk(const char *A, int n, int *R, int r, int *P, int p, int *X, int x
 
 static int clique_of(const char *A, int n, int *out, int cap) {
     int *R = malloc(sizeof(int) * n), *P = malloc(sizeof(int) * n), *X = malloc(sizeof(int) * n);
-    for (int i = 0; i < n; i++) P[i] = i;
+    char *pr = present_mask(n);
+    int np0 = 0;
+    for (int i = 0; i < n; i++) if (pr[i]) P[np0++] = i;
+    free(pr);
     int bestn = 0, *best = malloc(sizeof(int) * n);
-    bk(A, n, R, 0, P, n, X, 0, best, &bestn);
+    bk(A, n, R, 0, P, np0, X, 0, best, &bestn);
     int k = bestn < cap ? bestn : cap;
     memcpy(out, best, sizeof(int) * k);
     free(R); free(P); free(X); free(best);
@@ -255,12 +295,12 @@ int ga_min_vertex_cover(const Graph *g, int *out, int cap) {
     char *A = matrix(g, n, 1);
     int *is = malloc(sizeof(int) * n);
     int k = clique_of(A, n, is, n);
-    char *in_is = calloc(n, 1);
+    char *in_is = calloc(n, 1), *pr = present_mask(n);
     for (int i = 0; i < k; i++) in_is[is[i]] = 1;
-    int c = 0;
-    for (int v = 0; v < n && c < cap; v++) if (!in_is[v]) out[c++] = v;
-    free(in_is); free(is); free(A);
-    return n - k;
+    int c = 0, total = 0;
+    for (int v = 0; v < n; v++) if (pr[v]) { total++; if (!in_is[v] && c < cap) out[c++] = v; }
+    free(in_is); free(is); free(A); free(pr);
+    return total - k;
 }
 """
 
@@ -317,6 +357,8 @@ class CSandbox:
         for u, v in edges:
             lines.append(f"{u} {v} {weights.get((u, v), 1)}")
         (self.workdir / "graph.txt").write_text("\n".join(lines) + "\n")
+        # every node id, including isolated ones (ids are arbitrary, not 0..n-1)
+        (self.workdir / "nodes.txt").write_text(f"{len(nodes)}\n" + " ".join(str(v) for v in nodes) + "\n")
         params = self.record.get("params") or {}
         lines = []
         for k, v in params.items():

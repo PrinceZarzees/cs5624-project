@@ -1,0 +1,27 @@
+harness: gepa_baseline_b__round_06_01    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 0    duration: 292.5s    tokens: 368476
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780  100.0%    100.0%    100.0%
+proxy_large  cycle_detection           10     841   90.0%     40.0%     40.0%
+proxy_large  diameter                  10     747   80.0%     80.0%     80.0%
+proxy_large  max_clique                10     726  100.0%    100.0%     90.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   94.0%     84.0%     82.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    94.0%     84.0%     82.0%
+
+First failures:
+- cycle_detection/proxy_large/00001 (cycle_detection, n=933): no prediction
+- cycle_detection/proxy_large/00005 (cycle_detection, n=591): no edge between 4025 and 55
+- cycle_detection/proxy_large/00006 (cycle_detection, n=883): unknown node(s): ['Cycle exists']
+- cycle_detection/proxy_large/00007 (cycle_detection, n=861): unknown node(s): ['(7693', '7812)', '(7812', '6386)', '(6386']
+- cycle_detection/proxy_large/00008 (cycle_detection, n=837): unknown node(s): ['(3263', '7070)', '(7070', '6177)', '(6177']
+- cycle_detection/proxy_large/00009 (cycle_detection, n=824): unknown node(s): ['(209', '5571)', '(5571', '5947)', '(5947']
+- diameter/proxy_large/00005 (diameter, n=808): no prediction
+- diameter/proxy_large/00009 (diameter, n=979): no prediction
+- max_clique/proxy_large/00000 (max_clique, n=587): clique of size 5, maximum is 9

@@ -1,0 +1,29 @@
+{
+  "harness": "rrsi_baseline_a_valmed__round_02",
+  "harness_hash": "1aad7dcb1dc1f024",
+  "harness_config": {
+    "version": 1,
+    "name": "rrsi_baseline_a_valmed__round_02",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "If the task is to find a maximum clique, ensure the solution includes all nodes in the clique, not just a subset.",
+      "When finding a maximum clique, verify the solution by checking that every pair of nodes in the returned set is connected by an edge."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Adding a verification rule ensures the model's solution is complete and correct, addressing the pattern of incomplete cliques returned in training cases. This rule is transferable to larger graphs as it focuses on algorithmic correctness rather than specific graph details."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

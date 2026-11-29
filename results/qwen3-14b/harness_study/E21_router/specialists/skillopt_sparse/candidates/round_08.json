@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use a standard algorithm for connected components, such as BFS or DFS, to ensure correctness and scalability.",
+    "For cycle detection, use a standard algorithm like DFS with a recursion stack to detect back edges, ensuring correctness and scalability."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model successfully identified connected components and cycles using standard algorithms. Adding rules about standard algorithms ensures consistency and scalability for larger graphs."
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "For connected components, return exactly one representative node from each component, ensuring the count matches the number of components.",
+    "For cycle detection, return an empty list if no cycle exists, or a valid cycle as a list of nodes in traversal order."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model successfully handled connected components and cycle detection tasks but sometimes failed to return the correct diameter path. Adding general rules ensures consistent handling of component representatives and cycle detection, which are transferable to larger graphs."
+}

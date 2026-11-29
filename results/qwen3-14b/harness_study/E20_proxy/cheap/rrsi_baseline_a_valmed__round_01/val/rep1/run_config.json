@@ -1,0 +1,28 @@
+{
+  "harness": "rrsi_baseline_a_valmed__round_01",
+  "harness_hash": "b653a37d7fc3a6fc",
+  "harness_config": {
+    "version": 1,
+    "name": "rrsi_baseline_a_valmed__round_01",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "If the task is to find a maximum clique, ensure the solution includes all nodes in the clique, not just a subset."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The model consistently returned cliques of smaller size than the maximum, suggesting it may have stopped early or failed to verify completeness. This rule encourages thoroughness in finding the full maximum clique."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

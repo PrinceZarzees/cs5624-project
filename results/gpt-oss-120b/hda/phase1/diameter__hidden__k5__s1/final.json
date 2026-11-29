@@ -1,0 +1,441 @@
+{
+  "task": "diameter",
+  "condition": "hidden",
+  "k": 5,
+  "seed": 1,
+  "no_compiler": false,
+  "best_it": 3,
+  "best_val_acc": 0.95,
+  "final_statement": "Interpret the input as an undirected, unweighted graph (ignore both the directed and weighted flags). Compute the diameter (greatest shortest\u2011path distance in terms of edge count) of each connected component and output the maximum diameter among all components (0 if the graph has no edges).",
+  "val_curve": [
+    0.76,
+    0.72,
+    0.95
+  ],
+  "statements": [
+    "Compute the maximum distance (diameter) among all connected components of the given undirected, unweighted graph. The diameter of a component is the length (in edges) of the longest shortest\u2011path between any two vertices in that component. Output this maximum diameter (0 for isolated vertices).",
+    "Interpret the input as an undirected graph (ignore the directed flag). Each edge weight is 1 unless the weighted flag is\u202f1, in which case the given weight is used. For every connected component compute its exact weighted diameter \u2013 the maximum among all shortest\u2011path distances between any two vertices in that component. Output the largest diameter over all components (0 if there are no edges).",
+    "Interpret the input as an undirected, unweighted graph (ignore both the directed and weighted flags). Compute the diameter (greatest shortest\u2011path distance in terms of edge count) of each connected component and output the maximum diameter among all components (0 if the graph has no edges)."
+  ],
+  "tokens": {
+    "prompt": 80734,
+    "completion": 27238
+  },
+  "statement_judge": "EQUIVALENT",
+  "test": {
+    "test_small": {
+      "n": 40,
+      "accuracy": 0.825,
+      "verdicts": {
+        "AC": 33,
+        "WA": 7
+      },
+      "by_bucket": {
+        "small": {
+          "n": 33,
+          "acc": 0.8182
+        },
+        "tiny": {
+          "n": 7,
+          "acc": 0.8571
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "components": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "dense": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "er": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "path_like": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "tree": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 4,
+          "acc": 0.25
+        }
+      },
+      "by_density": {
+        "dense": {
+          "n": 10,
+          "acc": 0.9
+        },
+        "medium": {
+          "n": 10,
+          "acc": 0.7
+        },
+        "sparse": {
+          "n": 20,
+          "acc": 0.85
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 24,
+          "acc": 0.75
+        },
+        "true": {
+          "n": 16,
+          "acc": 0.9375
+        }
+      },
+      "max_cpu_s": 0.006,
+      "median_cpu_s": 0.005,
+      "invariance": {
+        "tried": 5,
+        "failed": 1
+      }
+    },
+    "test_medium": {
+      "n": 30,
+      "accuracy": 0.8,
+      "verdicts": {
+        "AC": 24,
+        "WA": 6
+      },
+      "by_bucket": {
+        "medium": {
+          "n": 30,
+          "acc": 0.8
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "components": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "dense": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "er": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 3,
+          "acc": 0.6667
+        },
+        "path_like": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "regular": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "tree": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 3,
+          "acc": 0.6667
+        }
+      },
+      "by_density": {
+        "dense": {
+          "n": 10,
+          "acc": 0.7
+        },
+        "medium": {
+          "n": 10,
+          "acc": 0.7
+        },
+        "sparse": {
+          "n": 10,
+          "acc": 1.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 18,
+          "acc": 0.7778
+        },
+        "true": {
+          "n": 12,
+          "acc": 0.8333
+        }
+      },
+      "max_cpu_s": 0.0061,
+      "median_cpu_s": 0.005050000000000001,
+      "invariance": {
+        "tried": 5,
+        "failed": 2
+      }
+    },
+    "test_large": {
+      "n": 30,
+      "accuracy": 0.9,
+      "verdicts": {
+        "AC": 27,
+        "WA": 3
+      },
+      "by_bucket": {
+        "large": {
+          "n": 30,
+          "acc": 0.9
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "components": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "dense": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "er": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 3,
+          "acc": 0.6667
+        },
+        "path_like": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 3,
+          "acc": 0.6667
+        },
+        "tree": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 3,
+          "acc": 0.6667
+        }
+      },
+      "by_density": {
+        "dense": {
+          "n": 10,
+          "acc": 0.9
+        },
+        "medium": {
+          "n": 10,
+          "acc": 0.9
+        },
+        "sparse": {
+          "n": 10,
+          "acc": 0.9
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 18,
+          "acc": 0.8333
+        },
+        "true": {
+          "n": 12,
+          "acc": 1.0
+        }
+      },
+      "max_cpu_s": 0.0172,
+      "median_cpu_s": 0.0054,
+      "invariance": {
+        "tried": 5,
+        "failed": 1
+      }
+    },
+    "test_xl": {
+      "n": 20,
+      "accuracy": 0.75,
+      "verdicts": {
+        "AC": 15,
+        "WA": 5
+      },
+      "by_bucket": {
+        "xl": {
+          "n": 20,
+          "acc": 0.75
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "components": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "er": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 2,
+          "acc": 0.5
+        },
+        "path_like": {
+          "n": 2,
+          "acc": 0.5
+        },
+        "powerlaw": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "tree": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 2,
+          "acc": 0.5
+        }
+      },
+      "by_density": {
+        "medium": {
+          "n": 10,
+          "acc": 0.8
+        },
+        "sparse": {
+          "n": 10,
+          "acc": 0.7
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "true": {
+          "n": 10,
+          "acc": 1.0
+        }
+      },
+      "max_cpu_s": 0.0064,
+      "median_cpu_s": 0.00575,
+      "invariance": {
+        "tried": 5,
+        "failed": 1
+      }
+    },
+    "test_stress": {
+      "n": 10,
+      "accuracy": 0.8,
+      "verdicts": {
+        "AC": 8,
+        "WA": 2
+      },
+      "by_bucket": {
+        "stress": {
+          "n": 10,
+          "acc": 0.8
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "components": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "er": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "path_like": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "powerlaw": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "tree": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 1,
+          "acc": 1.0
+        }
+      },
+      "by_density": {
+        "sparse": {
+          "n": 10,
+          "acc": 0.8
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "true": {
+          "n": 5,
+          "acc": 1.0
+        }
+      },
+      "max_cpu_s": 0.0062,
+      "median_cpu_s": 0.00575,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    }
+  }
+}

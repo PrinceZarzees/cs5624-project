@@ -1,0 +1,439 @@
+{
+  "task": "common_neighbors",
+  "condition": "hidden",
+  "k": 5,
+  "seed": 2,
+  "no_compiler": false,
+  "best_it": 3,
+  "best_val_acc": 0.775,
+  "final_statement": "Given an undirected version of the input graph (ignore the directed flag), let\u202fs and\u202ft be the two query vertices specified by the last line (which starts with\u202f2\u202ffollowed by\u202fs\u202fand\u202ft). Output the number of vertices that are adjacent to both\u202fs\u202fand\u202ft, plus one additional unit if there is an edge directly connecting\u202fs\u202fand\u202ft.",
+  "val_curve": [
+    0.125,
+    0.18,
+    0.775
+  ],
+  "statements": [
+    "Count the number of distinct shortest paths between the two query nodes (given as the last line with k\u202f=\u202f2) in the graph. The graph may be directed/undirected and weighted/unweighted as indicated by the flags; edge weights are non\u2011negative. Output the exact number (0 if the target is unreachable).",
+    "Determine the number of connected components in the given graph (treat the graph as undirected regardless of the \u201cdirected\u201d flag). Output this integer on a single line.",
+    "Given an undirected version of the input graph (ignore the directed flag), let\u202fs and\u202ft be the two query vertices specified by the last line (which starts with\u202f2\u202ffollowed by\u202fs\u202fand\u202ft). Output the number of vertices that are adjacent to both\u202fs\u202fand\u202ft, plus one additional unit if there is an edge directly connecting\u202fs\u202fand\u202ft."
+  ],
+  "tokens": {
+    "prompt": 48779,
+    "completion": 19738
+  },
+  "statement_judge": "WRONG",
+  "test": {
+    "test_small": {
+      "n": 40,
+      "accuracy": 0.825,
+      "verdicts": {
+        "WA": 7,
+        "AC": 33
+      },
+      "by_bucket": {
+        "small": {
+          "n": 29,
+          "acc": 0.8276
+        },
+        "tiny": {
+          "n": 11,
+          "acc": 0.8182
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "components": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "dense": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "er": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "grid": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "path_like": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 4,
+          "acc": 0.25
+        },
+        "tree": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 4,
+          "acc": 0.75
+        }
+      },
+      "by_density": {
+        "dense": {
+          "n": 10,
+          "acc": 0.8
+        },
+        "medium": {
+          "n": 10,
+          "acc": 0.8
+        },
+        "sparse": {
+          "n": 20,
+          "acc": 0.85
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 24,
+          "acc": 0.7917
+        },
+        "true": {
+          "n": 16,
+          "acc": 0.875
+        }
+      },
+      "max_cpu_s": 0.0058,
+      "median_cpu_s": 0.005,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    },
+    "test_medium": {
+      "n": 30,
+      "accuracy": 0.9,
+      "verdicts": {
+        "AC": 27,
+        "WA": 3
+      },
+      "by_bucket": {
+        "medium": {
+          "n": 30,
+          "acc": 0.9
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "components": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "dense": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "er": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "path_like": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 3,
+          "acc": 0.6667
+        },
+        "regular": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "tree": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 3,
+          "acc": 1.0
+        }
+      },
+      "by_density": {
+        "dense": {
+          "n": 10,
+          "acc": 0.8
+        },
+        "medium": {
+          "n": 10,
+          "acc": 0.9
+        },
+        "sparse": {
+          "n": 10,
+          "acc": 1.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 18,
+          "acc": 0.8333
+        },
+        "true": {
+          "n": 12,
+          "acc": 1.0
+        }
+      },
+      "max_cpu_s": 0.008,
+      "median_cpu_s": 0.005350000000000001,
+      "invariance": {
+        "tried": 5,
+        "failed": 1
+      }
+    },
+    "test_large": {
+      "n": 30,
+      "accuracy": 0.9667,
+      "verdicts": {
+        "AC": 29,
+        "WA": 1
+      },
+      "by_bucket": {
+        "large": {
+          "n": 30,
+          "acc": 0.9667
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "components": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "dense": {
+          "n": 3,
+          "acc": 0.6667
+        },
+        "er": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "path_like": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "tree": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 3,
+          "acc": 1.0
+        }
+      },
+      "by_density": {
+        "dense": {
+          "n": 10,
+          "acc": 1.0
+        },
+        "medium": {
+          "n": 10,
+          "acc": 1.0
+        },
+        "sparse": {
+          "n": 10,
+          "acc": 0.9
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 18,
+          "acc": 0.9444
+        },
+        "true": {
+          "n": 12,
+          "acc": 1.0
+        }
+      },
+      "max_cpu_s": 0.0598,
+      "median_cpu_s": 0.0055,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    },
+    "test_xl": {
+      "n": 20,
+      "accuracy": 1.0,
+      "verdicts": {
+        "AC": 20
+      },
+      "by_bucket": {
+        "xl": {
+          "n": 20,
+          "acc": 1.0
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "components": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "er": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "path_like": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "tree": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 2,
+          "acc": 1.0
+        }
+      },
+      "by_density": {
+        "medium": {
+          "n": 10,
+          "acc": 1.0
+        },
+        "sparse": {
+          "n": 10,
+          "acc": 1.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 10,
+          "acc": 1.0
+        },
+        "true": {
+          "n": 10,
+          "acc": 1.0
+        }
+      },
+      "max_cpu_s": 0.0069,
+      "median_cpu_s": 0.005549999999999999,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    },
+    "test_stress": {
+      "n": 10,
+      "accuracy": 1.0,
+      "verdicts": {
+        "AC": 10
+      },
+      "by_bucket": {
+        "stress": {
+          "n": 10,
+          "acc": 1.0
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "components": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "er": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "grid": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "path_like": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "powerlaw": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "regular": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "tree": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "ws": {
+          "n": 1,
+          "acc": 1.0
+        }
+      },
+      "by_density": {
+        "sparse": {
+          "n": 10,
+          "acc": 1.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "true": {
+          "n": 5,
+          "acc": 1.0
+        }
+      },
+      "max_cpu_s": 0.0549,
+      "median_cpu_s": 0.0318,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    }
+  }
+}

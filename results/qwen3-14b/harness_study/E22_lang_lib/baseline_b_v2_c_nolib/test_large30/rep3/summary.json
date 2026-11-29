@@ -1,0 +1,389 @@
+{
+  "harness": "baseline_b_v2_c_nolib",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_b_v2_c_nolib",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use integer node ids and `load_graph()` from graph_io.h; the graph is in graph.txt.",
+      "No graph library is available: implement BFS, DFS, union-find or branch and bound yourself in C.",
+      "For maximum clique, enumerate only on small graphs; on large graphs use a heuristic and verify pairwise adjacency.",
+      "Check feasibility before answering: path endpoints and edges, one representative per component, cycle closure, or clique pairwise adjacency.",
+      "Keep program output short: print only the result, its length/size, and a small check.",
+      "If compilation or execution fails, change the program instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, run BFS/DFS and print one node per component.",
+      "For diameter, run BFS from each node, find a farthest pair, and print a shortest path between them.",
+      "Always print the value you need.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary.",
+      "Free nothing you still need; allocate arrays sized from the node count.",
+      "Prefer iterative BFS/DFS over recursion on large graphs to avoid stack overflow."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "c",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "C backend, no graph library (E10 2x2 cell)."
+  },
+  "model": "qwen3-14b",
+  "split": "test_large30",
+  "started_at": "2026-11-29T02:57:54.739275+00:00",
+  "finished_at": "2026-11-29T03:20:44.576868+00:00",
+  "duration_s": 1369.8375982753932,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 180,
+  "overall": {
+    "split": "test_large30",
+    "task": "ALL",
+    "n": 180,
+    "parsed": 0.9388888888888889,
+    "feasible": 0.46111111111111114,
+    "accuracy": 0.3333333333333333,
+    "mean_nodes": 759.6277777777777
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 784.8333333333334,
+      "parsed": 0.6333333333333333,
+      "feasible": 0.2,
+      "accuracy": 0.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 811.5,
+      "parsed": 1.0,
+      "feasible": 0.6666666666666666,
+      "accuracy": 0.36666666666666664
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 746.5,
+      "parsed": 1.0,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 745.9666666666667,
+      "parsed": 1.0,
+      "feasible": 0.26666666666666666,
+      "accuracy": 0.0
+    },
+    {
+      "task": "reachability",
+      "n": 30,
+      "mean_nodes": 728.2666666666667,
+      "parsed": 1.0,
+      "feasible": 0.7,
+      "accuracy": 0.7
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 740.7,
+      "parsed": 1.0,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 180,
+      "mean_nodes": 759.6277777777777,
+      "parsed": 0.9388888888888889,
+      "feasible": 0.46111111111111114,
+      "accuracy": 0.3333333333333333
+    }
+  ],
+  "tokens": {
+    "prompt": 2925202,
+    "completion": 454018,
+    "total": 3379220,
+    "mean_total_per_problem": 18878.32402234637
+  },
+  "tool_calls": 455,
+  "mean_agent_duration_s": 220.8978780790976,
+  "errors": 1,
+  "failures": [
+    {
+      "id": "shortest_path/test_large30/00021",
+      "task": "shortest_path",
+      "n_nodes": 738,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['rear++']"
+    },
+    {
+      "id": "shortest_path/test_large30/00025",
+      "task": "shortest_path",
+      "n_nodes": 797,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "connected_components/test_large30/00000",
+      "task": "connected_components",
+      "n_nodes": 822,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '2', '3', '4', '5']"
+    },
+    {
+      "id": "connected_components/test_large30/00001",
+      "task": "connected_components",
+      "n_nodes": 746,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large30/00002",
+      "task": "connected_components",
+      "n_nodes": 686,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1']"
+    },
+    {
+      "id": "connected_components/test_large30/00003",
+      "task": "connected_components",
+      "n_nodes": 894,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 6"
+    },
+    {
+      "id": "connected_components/test_large30/00004",
+      "task": "connected_components",
+      "n_nodes": 709,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large30/00005",
+      "task": "connected_components",
+      "n_nodes": 838,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 9"
+    },
+    {
+      "id": "connected_components/test_large30/00006",
+      "task": "connected_components",
+      "n_nodes": 927,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '1', '2', '3', '4']"
+    },
+    {
+      "id": "connected_components/test_large30/00007",
+      "task": "connected_components",
+      "n_nodes": 658,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/test_large30/00008",
+      "task": "connected_components",
+      "n_nodes": 650,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large30/00009",
+      "task": "connected_components",
+      "n_nodes": 844,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/test_large30/00010",
+      "task": "connected_components",
+      "n_nodes": 943,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 components, graph has 12"
+    },
+    {
+      "id": "connected_components/test_large30/00011",
+      "task": "connected_components",
+      "n_nodes": 787,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large30/00012",
+      "task": "connected_components",
+      "n_nodes": 851,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 11"
+    },
+    {
+      "id": "connected_components/test_large30/00013",
+      "task": "connected_components",
+      "n_nodes": 744,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 9"
+    },
+    {
+      "id": "connected_components/test_large30/00014",
+      "task": "connected_components",
+      "n_nodes": 557,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1']"
+    },
+    {
+      "id": "connected_components/test_large30/00015",
+      "task": "connected_components",
+      "n_nodes": 848,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/test_large30/00016",
+      "task": "connected_components",
+      "n_nodes": 716,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '1', '2', '3', '4']"
+    },
+    {
+      "id": "connected_components/test_large30/00017",
+      "task": "connected_components",
+      "n_nodes": 933,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large30/00018",
+      "task": "connected_components",
+      "n_nodes": 702,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '1', '2', '3', '4']"
+    },
+    {
+      "id": "connected_components/test_large30/00019",
+      "task": "connected_components",
+      "n_nodes": 717,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0', '1', '2', '3', '4']"
+    },
+    {
+      "id": "connected_components/test_large30/00020",
+      "task": "connected_components",
+      "n_nodes": 925,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large30/00021",
+      "task": "connected_components",
+      "n_nodes": 988,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_large30/00022",
+      "task": "connected_components",
+      "n_nodes": 595,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_large30",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 0.6333333333333333,
+      "feasible": 0.2,
+      "accuracy": 0.0,
+      "mean_nodes": 784.8333333333334
+    },
+    {
+      "split": "test_large30",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.6666666666666666,
+      "accuracy": 0.36666666666666664,
+      "mean_nodes": 811.5
+    },
+    {
+      "split": "test_large30",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 746.5
+    },
+    {
+      "split": "test_large30",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.26666666666666666,
+      "accuracy": 0.0,
+      "mean_nodes": 745.9666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "reachability",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.7,
+      "accuracy": 0.7,
+      "mean_nodes": 728.2666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333,
+      "mean_nodes": 740.7
+    },
+    {
+      "split": "test_large30",
+      "task": "ALL",
+      "n": 180,
+      "parsed": 0.9388888888888889,
+      "feasible": 0.46111111111111114,
+      "accuracy": 0.3333333333333333,
+      "mean_nodes": 759.6277777777777
+    }
+  ]
+}

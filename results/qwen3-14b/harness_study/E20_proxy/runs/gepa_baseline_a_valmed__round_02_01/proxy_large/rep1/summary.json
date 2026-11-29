@@ -1,0 +1,261 @@
+{
+  "harness": "gepa_baseline_a_valmed__round_02_01",
+  "harness_config": {
+    "version": 1,
+    "name": "gepa_baseline_a_valmed__round_02_01",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying appropriate graph algorithms and verifying your results. When finding cliques, ensure that every pair of nodes in your answer is connected by an edge. When finding the diameter, confirm that the path you provide is indeed the longest shortest path. Use Python with NetworkX in the sandbox as needed, and always double-check your output against the problem requirements before finalizing your answer.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "model": "qwen3-14b",
+  "split": "proxy_large",
+  "started_at": "2026-11-29T01:21:18.909921+00:00",
+  "finished_at": "2026-11-29T01:26:01.033274+00:00",
+  "duration_s": 282.12335517595056,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 50,
+  "overall": {
+    "split": "proxy_large",
+    "task": "ALL",
+    "n": 50,
+    "parsed": 0.96,
+    "feasible": 0.92,
+    "accuracy": 0.74,
+    "mean_nodes": 774.66
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 10,
+      "mean_nodes": 780.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 10,
+      "mean_nodes": 840.9,
+      "parsed": 0.9,
+      "feasible": 0.8,
+      "accuracy": 0.8
+    },
+    {
+      "task": "diameter",
+      "n": 10,
+      "mean_nodes": 747.2,
+      "parsed": 0.9,
+      "feasible": 0.9,
+      "accuracy": 0.0
+    },
+    {
+      "task": "max_clique",
+      "n": 10,
+      "mean_nodes": 726.4,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.9
+    },
+    {
+      "task": "shortest_path",
+      "n": 10,
+      "mean_nodes": 778.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 50,
+      "mean_nodes": 774.66,
+      "parsed": 0.96,
+      "feasible": 0.92,
+      "accuracy": 0.74
+    }
+  ],
+  "tokens": {
+    "prompt": 186709,
+    "completion": 25196,
+    "total": 211905,
+    "mean_total_per_problem": 4238.1
+  },
+  "tool_calls": 75,
+  "mean_agent_duration_s": 30.139708223862108,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/proxy_large/00001",
+      "task": "cycle_detection",
+      "n_nodes": 933,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00005",
+      "task": "cycle_detection",
+      "n_nodes": 591,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['(4025', '3917)', '(3917', '3541)', '(3541']"
+    },
+    {
+      "id": "diameter/proxy_large/00000",
+      "task": "diameter",
+      "n_nodes": 752,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 14, diameter is 27"
+    },
+    {
+      "id": "diameter/proxy_large/00001",
+      "task": "diameter",
+      "n_nodes": 977,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 41, diameter is 82"
+    },
+    {
+      "id": "diameter/proxy_large/00002",
+      "task": "diameter",
+      "n_nodes": 899,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 50, diameter is 99"
+    },
+    {
+      "id": "diameter/proxy_large/00003",
+      "task": "diameter",
+      "n_nodes": 664,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 47, diameter is 93"
+    },
+    {
+      "id": "diameter/proxy_large/00004",
+      "task": "diameter",
+      "n_nodes": 604,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 7, diameter is 11"
+    },
+    {
+      "id": "diameter/proxy_large/00005",
+      "task": "diameter",
+      "n_nodes": 808,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 66, diameter is 132"
+    },
+    {
+      "id": "diameter/proxy_large/00006",
+      "task": "diameter",
+      "n_nodes": 653,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 4, diameter is 6"
+    },
+    {
+      "id": "diameter/proxy_large/00007",
+      "task": "diameter",
+      "n_nodes": 632,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 2, diameter is 5"
+    },
+    {
+      "id": "diameter/proxy_large/00008",
+      "task": "diameter",
+      "n_nodes": 504,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 46, diameter is 92"
+    },
+    {
+      "id": "diameter/proxy_large/00009",
+      "task": "diameter",
+      "n_nodes": 979,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/proxy_large/00003",
+      "task": "max_clique",
+      "n_nodes": 533,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    }
+  ],
+  "rows": [
+    {
+      "split": "proxy_large",
+      "task": "connected_components",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 780.3
+    },
+    {
+      "split": "proxy_large",
+      "task": "cycle_detection",
+      "n": 10,
+      "parsed": 0.9,
+      "feasible": 0.8,
+      "accuracy": 0.8,
+      "mean_nodes": 840.9
+    },
+    {
+      "split": "proxy_large",
+      "task": "diameter",
+      "n": 10,
+      "parsed": 0.9,
+      "feasible": 0.9,
+      "accuracy": 0.0,
+      "mean_nodes": 747.2
+    },
+    {
+      "split": "proxy_large",
+      "task": "max_clique",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.9,
+      "mean_nodes": 726.4
+    },
+    {
+      "split": "proxy_large",
+      "task": "shortest_path",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 778.5
+    },
+    {
+      "split": "proxy_large",
+      "task": "ALL",
+      "n": 50,
+      "parsed": 0.96,
+      "feasible": 0.92,
+      "accuracy": 0.74,
+      "mean_nodes": 774.66
+    }
+  ]
+}

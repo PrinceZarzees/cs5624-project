@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification steps. Use Python with NetworkX in the sandbox when needed. Focus on scalable strategies that work for graphs of any size. Give the final answer in the required format.",
+  "rules": [
+    "Use known algorithms for finding maximum cliques, such as Bron\u2013Kerbosch or branch-and-bound methods.",
+    "Verify the solution by checking that every pair of nodes in the proposed clique is connected by an edge.",
+    "If the algorithm returns a clique smaller than expected, consider restarting with different parameters or exploring alternative algorithms.",
+    "Avoid assumptions about specific node identities or graph structures; focus on general properties.",
+    "Ensure the solution is feasible and matches the problem's requirements."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model often returned suboptimal cliques, indicating a need for better algorithm guidance and verification. Using adjacency lists enables more precise checks of clique validity, while general rules ensure scalability to larger graphs."
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always verify the completeness of your solution and consider alternative strategies if the initial approach fails to find the maximum clique.",
+  "rules": [
+    "If the tool returns a clique, verify that every pair of nodes in the clique is connected by an edge.",
+    "If the tool returns a clique smaller than the expected maximum size, consider that the tool may have found a suboptimal solution and try alternative methods.",
+    "Use multiple approaches, such as brute-force search, heuristic algorithms, or backtracking, to increase the likelihood of finding the maximum clique.",
+    "Verify the size of the returned clique against the theoretical maximum size based on the graph's properties."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model often returns suboptimal cliques, suggesting that the tool may not always find the maximum clique. Adding rules to explore alternative methods and verify completeness will improve reliability on larger graphs."
+}

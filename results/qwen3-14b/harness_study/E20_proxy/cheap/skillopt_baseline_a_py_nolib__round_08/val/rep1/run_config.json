@@ -1,0 +1,35 @@
+{
+  "harness": "skillopt_baseline_a_py_nolib__round_08",
+  "harness_hash": "5b454573ab348bc0",
+  "harness_config": {
+    "version": 1,
+    "name": "skillopt_baseline_a_py_nolib__round_08",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification steps. Always validate that the reported paths or cliques are fully connected according to the graph's edges. Use the tools when they help, then give the final answer in the required format. When detecting cycles, ensure that the reported cycle is valid and includes all necessary edges. When finding cliques, ensure that all pairs of nodes are connected and that the clique is maximal. Avoid repeating nodes in cycles and ensure that your reported answers are concise and accurate.",
+    "rules": [
+      "For cycle detection, ensure the cycle contains at least three nodes and that all consecutive nodes in the cycle are connected by edges, including the last and first nodes.",
+      "For maximum clique detection, confirm that the reported clique has no missing edges between any pair of nodes and that it is the largest such set.",
+      "For connected components, ensure that each representative node belongs to a distinct component and that no additional nodes are included.",
+      "Always verify the existence of edges between consecutive nodes in reported paths or cycles.",
+      "For cycle detection, if no cycle is found, explicitly confirm that no such cycle exists in the graph.",
+      "When reporting a maximum clique, ensure that no larger clique exists in the graph.",
+      "Avoid repeating nodes in cycles as this invalidates the cycle definition.",
+      "Ensure reported answers are concise and do not include unnecessary or duplicate nodes."
+    ],
+    "graph_view": "edge_list",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures were due to cycles with repeated nodes and incomplete clique detection. The revised rules emphasize explicit verification of edges, cycle validity, and clique maximality, while avoiding node repetition and ensuring concise answers that scale to larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

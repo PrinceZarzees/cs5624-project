@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: test_medium
+problems: 150    errors: 0    duration: 2135.1s    tokens: 1836037
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     96.7%     86.7%
+test_medium  diameter                  30     182   96.7%     60.0%     56.7%
+test_medium  max_clique                30     194   96.7%     13.3%     13.3%
+test_medium  shortest_path             30     189  100.0%     83.3%     83.3%
+test_medium  ALL                      150     191   98.7%     70.7%     68.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    98.7%     70.7%     68.0%
+
+First failures:
+- shortest_path/test_medium/00003 (shortest_path, n=135): unknown node(s): ['100', '110', '121']
+- shortest_path/test_medium/00010 (shortest_path, n=122): unknown node(s): ['1010']
+- shortest_path/test_medium/00017 (shortest_path, n=169): unknown node(s): ['110', '100', '140']
+- shortest_path/test_medium/00024 (shortest_path, n=189): unknown node(s): ['110', '100']
+- shortest_path/test_medium/00026 (shortest_path, n=275): unknown node(s): ['101', '1501']
+- cycle_detection/test_medium/00011 (cycle_detection, n=146): unknown node(s): ['101', '102', '103']
+- cycle_detection/test_medium/00016 (cycle_detection, n=285): said no cycle, but the graph has one
+- cycle_detection/test_medium/00027 (cycle_detection, n=273): said no cycle, but the graph has one
+- cycle_detection/test_medium/00028 (cycle_detection, n=182): said no cycle, but the graph has one
+- diameter/test_medium/00002 (diameter, n=174): unknown node(s): ['10', '141', '11', '130', '12']

@@ -1,0 +1,29 @@
+harness: baseline_a-candidate-candidate-candidate-candidate    model: qwen3-32b    split: test_large30
+problems: 180    errors: 0    duration: 370.3s    tokens: 543178
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     83.3%     80.0%
+test_large30 diameter                  30     746   96.7%     93.3%     56.7%
+test_large30 max_clique                30     746  100.0%     96.7%     86.7%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%     96.7%     96.7%
+test_large30 ALL                      180     760   99.4%     95.0%     86.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    99.4%     95.0%     86.7%
+
+First failures:
+- shortest_path/test_large30/00009 (shortest_path, n=592): no edge between 968 and 1283
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): unknown node(s): ['1', '2', '3']
+- cycle_detection/test_large30/00011 (cycle_detection, n=529): said no cycle, but the graph has one
+- cycle_detection/test_large30/00014 (cycle_detection, n=649): unknown node(s): ['2']
+- cycle_detection/test_large30/00019 (cycle_detection, n=767): unknown node(s): ['0', '1', '2']
+- cycle_detection/test_large30/00020 (cycle_detection, n=712): unknown node(s): ['0', '1', '2']
+- cycle_detection/test_large30/00023 (cycle_detection, n=850): unknown node(s): ['0', '1', '2', '0']
+- diameter/test_large30/00001 (diameter, n=931): no edge between 9122 and 3096
+- diameter/test_large30/00002 (diameter, n=811): distance 12, diameter is 35
+- diameter/test_large30/00005 (diameter, n=618): distance 1, diameter is 11

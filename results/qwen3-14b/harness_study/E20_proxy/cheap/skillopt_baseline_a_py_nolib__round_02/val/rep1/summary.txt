@@ -1,0 +1,24 @@
+harness: skillopt_baseline_a_py_nolib__round_02    model: qwen3-14b    split: val
+problems: 10    errors: 0    duration: 46.9s    tokens: 43462
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components       2      35  100.0%     50.0%     50.0%
+val          cycle_detection            2      36  100.0%     50.0%      0.0%
+val          diameter                   2      26  100.0%     50.0%     50.0%
+val          max_clique                 2      34  100.0%      0.0%      0.0%
+val          shortest_path              2      24  100.0%    100.0%    100.0%
+val          ALL                       10      31  100.0%     50.0%     40.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50          10       31   100.0%     50.0%     40.0%
+
+First failures:
+- connected_components/val/00001 (connected_components, n=50): unknown node(s): ['106: 245', '113: (no neighbors)', '115: 252', '117: 353', '132: 224']
+- cycle_detection/val/00000 (cycle_detection, n=29): said no cycle, but the graph has one
+- cycle_detection/val/00001 (cycle_detection, n=42): path repeats a node
+- diameter/val/00001 (diameter, n=47): no edge between 0 and 102
+- max_clique/val/00000 (max_clique, n=29): unknown node(s): ['node']
+- max_clique/val/00001 (max_clique, n=38): empty answer

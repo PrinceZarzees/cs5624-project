@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use connected components algorithms to identify separate subgraphs.",
+    "Verify that the number of components matches the expected count.",
+    "Choose one representative node per component, ensuring it is valid.",
+    "For cycle detection, use depth-first search (DFS) or other standard algorithms.",
+    "If no cycle is found, return an empty list as specified.",
+    "Ensure your solution is scalable for larger graphs."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model successfully identified connected components and detected cycles on small graphs, but no explicit rules were provided. Adding general rules about graph algorithms and verification ensures scalability and robustness for larger graphs."
+}

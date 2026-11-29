@@ -1,0 +1,28 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: test_medium
+problems: 150    errors: 0    duration: 1504.8s    tokens: 1650820
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188   90.0%     90.0%     90.0%
+test_medium  cycle_detection           30     203  100.0%    100.0%    100.0%
+test_medium  diameter                  30     182  100.0%     63.3%     63.3%
+test_medium  max_clique                30     194  100.0%     63.3%     63.3%
+test_medium  shortest_path             30     189   93.3%     46.7%     46.7%
+test_medium  ALL                      150     191   96.7%     72.7%     72.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    96.7%     72.7%     72.7%
+
+First failures:
+- shortest_path/test_medium/00000 (shortest_path, n=130): empty answer
+- shortest_path/test_medium/00001 (shortest_path, n=231): empty answer
+- shortest_path/test_medium/00002 (shortest_path, n=163): unknown node(s): ['1330']
+- shortest_path/test_medium/00003 (shortest_path, n=135): no prediction
+- shortest_path/test_medium/00005 (shortest_path, n=224): empty answer
+- shortest_path/test_medium/00006 (shortest_path, n=107): no prediction
+- shortest_path/test_medium/00009 (shortest_path, n=141): empty answer
+- shortest_path/test_medium/00011 (shortest_path, n=114): empty answer
+- shortest_path/test_medium/00013 (shortest_path, n=246): no edge between 1535 and 190
+- shortest_path/test_medium/00014 (shortest_path, n=101): unknown node(s): ['10', '13']

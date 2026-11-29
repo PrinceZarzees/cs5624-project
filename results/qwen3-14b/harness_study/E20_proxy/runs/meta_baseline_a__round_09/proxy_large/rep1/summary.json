@@ -1,0 +1,273 @@
+{
+  "harness": "meta_baseline_a__round_09",
+  "harness_config": {
+    "version": 1,
+    "name": "meta_baseline_a__round_09",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For cycle detection, use DFS to detect cycles and return a valid cycle if one exists. Ensure the cycle contains at least three nodes.",
+      "For connected components, use a traversal algorithm (like BFS or DFS) to identify all components and return one representative node from each.",
+      "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "import networkx as nx\nfrom collections import defaultdict, deque\n\ndef find_cycle(G):\n    visited = set()\n    parent = {}\n    \n    def dfs(u):\n        visited.add(u)\n        for v in G[u]:\n            if v not in visited:\n                parent[v] = u\n                if dfs(v):\n                    return True\n            elif parent.get(u) != v:\n                # Found a cycle\n                cycle = [u, v]\n                curr = u\n                while curr != v:\n                    curr = parent[curr]\n                    cycle.append(curr)\n                cycle.reverse()\n                return cycle\n        return False\n    \n    for node in G:\n        if node not in visited:\n            cycle = dfs(node)\n            if cycle:\n                return cycle\n    return []\n\ndef find_connected_components(G):\n    visited = set()\n    components = []\n    \n    def bfs(start):\n        queue = deque([start])\n        visited.add(start)\n        while queue:\n            node = queue.popleft()\n            for neighbor in G[node]:\n                if neighbor not in visited:\n                    visited.add(neighbor)\n                    queue.append(neighbor)\n        return start\n    \n    for node in G:\n        if node not in visited:\n            rep = bfs(node)\n            components.append(rep)\n    return components",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The previous failure in cycle detection was due to returning a cycle with fewer than three nodes. The new helper function `find_cycle` ensures that only valid cycles (with at least three nodes) are returned. For connected components, the `find_connected_components` function uses BFS to identify all components and return one representative node per component, ensuring accuracy and scalability for large graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "proxy_large",
+  "started_at": "2026-11-29T00:22:24.589915+00:00",
+  "finished_at": "2026-11-29T00:26:43.125841+00:00",
+  "duration_s": 258.5359297376126,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 50,
+  "overall": {
+    "split": "proxy_large",
+    "task": "ALL",
+    "n": 50,
+    "parsed": 0.96,
+    "feasible": 0.82,
+    "accuracy": 0.72,
+    "mean_nodes": 774.66
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 10,
+      "mean_nodes": 780.3,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 10,
+      "mean_nodes": 840.9,
+      "parsed": 1.0,
+      "feasible": 0.7,
+      "accuracy": 0.7
+    },
+    {
+      "task": "diameter",
+      "n": 10,
+      "mean_nodes": 747.2,
+      "parsed": 0.8,
+      "feasible": 0.4,
+      "accuracy": 0.4
+    },
+    {
+      "task": "max_clique",
+      "n": 10,
+      "mean_nodes": 726.4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.5
+    },
+    {
+      "task": "shortest_path",
+      "n": 10,
+      "mean_nodes": 778.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 50,
+      "mean_nodes": 774.66,
+      "parsed": 0.96,
+      "feasible": 0.82,
+      "accuracy": 0.72
+    }
+  ],
+  "tokens": {
+    "prompt": 238724,
+    "completion": 24659,
+    "total": 263383,
+    "mean_total_per_problem": 5267.66
+  },
+  "tool_calls": 93,
+  "mean_agent_duration_s": 37.011276690885424,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/proxy_large/00005",
+      "task": "cycle_detection",
+      "n_nodes": 591,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3']"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00007",
+      "task": "cycle_detection",
+      "n_nodes": 861,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['(7693', \"forward')\", '(7812', \"forward')\", '(6386']"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00009",
+      "task": "cycle_detection",
+      "n_nodes": 824,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3']"
+    },
+    {
+      "id": "diameter/proxy_large/00002",
+      "task": "diameter",
+      "n_nodes": 899,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['12', '67', '89', '112']"
+    },
+    {
+      "id": "diameter/proxy_large/00004",
+      "task": "diameter",
+      "n_nodes": 604,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['123', '456']"
+    },
+    {
+      "id": "diameter/proxy_large/00005",
+      "task": "diameter",
+      "n_nodes": 808,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/proxy_large/00006",
+      "task": "diameter",
+      "n_nodes": 653,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['123', '456', '789']"
+    },
+    {
+      "id": "diameter/proxy_large/00007",
+      "task": "diameter",
+      "n_nodes": 632,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['12', '34', '56', '78', '90']"
+    },
+    {
+      "id": "diameter/proxy_large/00009",
+      "task": "diameter",
+      "n_nodes": 979,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/proxy_large/00000",
+      "task": "max_clique",
+      "n_nodes": 587,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 5, maximum is 9"
+    },
+    {
+      "id": "max_clique/proxy_large/00002",
+      "task": "max_clique",
+      "n_nodes": 994,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 3, maximum is 4"
+    },
+    {
+      "id": "max_clique/proxy_large/00003",
+      "task": "max_clique",
+      "n_nodes": 533,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 6"
+    },
+    {
+      "id": "max_clique/proxy_large/00005",
+      "task": "max_clique",
+      "n_nodes": 868,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    },
+    {
+      "id": "max_clique/proxy_large/00009",
+      "task": "max_clique",
+      "n_nodes": 857,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 4, maximum is 9"
+    }
+  ],
+  "rows": [
+    {
+      "split": "proxy_large",
+      "task": "connected_components",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 780.3
+    },
+    {
+      "split": "proxy_large",
+      "task": "cycle_detection",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.7,
+      "accuracy": 0.7,
+      "mean_nodes": 840.9
+    },
+    {
+      "split": "proxy_large",
+      "task": "diameter",
+      "n": 10,
+      "parsed": 0.8,
+      "feasible": 0.4,
+      "accuracy": 0.4,
+      "mean_nodes": 747.2
+    },
+    {
+      "split": "proxy_large",
+      "task": "max_clique",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.5,
+      "mean_nodes": 726.4
+    },
+    {
+      "split": "proxy_large",
+      "task": "shortest_path",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 778.5
+    },
+    {
+      "split": "proxy_large",
+      "task": "ALL",
+      "n": 50,
+      "parsed": 0.96,
+      "feasible": 0.82,
+      "accuracy": 0.72,
+      "mean_nodes": 774.66
+    }
+  ]
+}

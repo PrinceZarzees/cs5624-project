@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use the correct graph algorithm for the task, such as connected_components, shortest_path, or cycle detection.",
+    "Verify that the output format matches the required structure, such as a list of nodes or an empty list for no cycle.",
+    "Ensure the answer contains exactly one representative node from each connected component.",
+    "For cycle detection, return a list of nodes forming a cycle, or an empty list if no cycle exists.",
+    "For diameter calculation, identify the longest shortest path and return the path as a list of nodes.",
+    "Avoid making assumptions about specific node IDs or graph structures not provided in the task.",
+    "Always double-check that your answer adheres to the problem constraints and format."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding general rules about graph algorithms, output verification, and format adherence improves accuracy and ensures scalability to larger graphs."
+}

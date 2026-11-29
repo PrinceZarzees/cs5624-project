@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general principles of graph theory and verification. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "A clique is a subset of nodes where every pair of nodes is connected by an edge.",
+    "If a clique is not maximal, there exists at least one node in the graph that can be added to it while maintaining the clique property.",
+    "Use the NetworkX function `max_clique` to find a maximum clique, and verify its size by checking all pairwise connections.",
+    "If the maximum clique size is known, ensure the returned set matches that size.",
+    "When the size of the returned clique is less than the expected maximum, recheck the graph for potential larger cliques.",
+    "Avoid making assumptions about node identities or graph structure not explicitly provided in the problem."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures suggest the model occasionally returns suboptimal cliques, likely due to incomplete exploration of the graph. Adding rules about clique properties and verification ensures the model systematically identifies the correct maximum clique, which is transferable to larger graphs."
+}

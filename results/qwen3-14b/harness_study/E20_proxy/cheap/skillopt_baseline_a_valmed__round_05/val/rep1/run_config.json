@@ -1,0 +1,31 @@
+{
+  "harness": "skillopt_baseline_a_valmed__round_05",
+  "harness_hash": "9372bc3d8c2d3018",
+  "harness_config": {
+    "version": 1,
+    "name": "skillopt_baseline_a_valmed__round_05",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure that your solution is verified and complete.",
+    "rules": [
+      "For diameter, compute all-pairs shortest paths and find the maximum distance. Verify the path exists and is valid.",
+      "For maximum clique, use efficient algorithms and verify that every pair in the proposed clique is connected.",
+      "For connected components, ensure the list contains exactly one representative from each component and that all components are accounted for.",
+      "For cycle detection, use a standard algorithm like DFS to detect cycles and verify that the returned cycle is valid."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The model failed to find maximum cliques of the correct size, suggesting the need for explicit verification of the solution's completeness. Adding rules for connected components and cycle detection ensures robustness and correctness for larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

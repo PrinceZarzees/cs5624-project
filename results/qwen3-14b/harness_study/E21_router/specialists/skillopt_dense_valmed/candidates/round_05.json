@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use connected components algorithms to identify groups of nodes that are reachable from each other.",
+    "For cycle detection, use depth-first search (DFS) or similar methods to identify back edges.",
+    "For diameter calculation, compute shortest paths between all pairs of nodes and find the maximum distance.",
+    "Always verify that the output format matches the required specification.",
+    "Ensure the answer contains exactly one representative node per connected component.",
+    "When reporting a cycle, provide a valid sequence of nodes that forms the cycle.",
+    "When reporting a diameter, provide the longest shortest path between any two nodes."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding general rules about graph algorithms and verification ensures the model can scale to larger graphs. These rules provide transferable strategies for connected components, cycle detection, and diameter calculation."
+}

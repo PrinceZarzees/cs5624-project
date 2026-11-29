@@ -1,0 +1,29 @@
+harness: baseline_b    model: qwen3-32b    split: test_large30
+problems: 180    errors: 0    duration: 382.9s    tokens: 884861
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   96.7%     96.7%     63.3%
+test_large30 max_clique                30     746  100.0%     50.0%     20.0%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   99.4%     91.1%     80.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    99.4%     91.1%     80.6%
+
+First failures:
+- diameter/test_large30/00002 (diameter, n=811): distance 12, diameter is 35
+- diameter/test_large30/00005 (diameter, n=618): distance 1, diameter is 11
+- diameter/test_large30/00006 (diameter, n=880): distance 11, diameter is 13
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00008 (diameter, n=749): distance 6, diameter is 8
+- diameter/test_large30/00009 (diameter, n=597): distance 4, diameter is 7
+- diameter/test_large30/00011 (diameter, n=811): distance 60, diameter is 98
+- diameter/test_large30/00016 (diameter, n=889): distance 2, diameter is 202
+- diameter/test_large30/00018 (diameter, n=613): distance 7, diameter is 33
+- diameter/test_large30/00023 (diameter, n=817): distance 8, diameter is 11

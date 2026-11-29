@@ -1,0 +1,34 @@
+{
+  "harness": "gepa_baseline_b__round_03_00",
+  "harness_hash": "090f3bc7a07f7ff2",
+  "harness_config": {
+    "version": 1,
+    "name": "gepa_baseline_b__round_03_00",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label. When detecting cycles, ensure you handle the output format correctly and verify the result against the expected structure. Always validate that your answer is feasible by checking node existence and adjacency, especially for tasks like diameter, cliques, and connected components. Avoid assumptions about node labels or graph structure not explicitly provided by the system.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Human expert harness with explicit graph-algorithm best practices."
+  },
+  "model": "qwen3-14b",
+  "split": "proxy_large",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

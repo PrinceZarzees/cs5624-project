@@ -1,0 +1,29 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 670.2s    tokens: 2479482
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000  100.0%     90.0%     70.0%
+test_stress30 diameter                  30    2000  100.0%     70.0%     43.3%
+test_stress30 max_clique                30    2000  100.0%     23.3%     23.3%
+test_stress30 reachability              30    2000   96.7%     96.7%     96.7%
+test_stress30 shortest_path             30    2000   96.7%     73.3%     73.3%
+test_stress30 ALL                      180    2000   98.9%     75.6%     67.8%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    98.9%     75.6%     67.8%
+
+First failures:
+- shortest_path/test_stress30/00003 (shortest_path, n=2000): unknown node(s): ['neighbor']
+- shortest_path/test_stress30/00004 (shortest_path, n=2000): unknown node(s): ['1222']
+- shortest_path/test_stress30/00006 (shortest_path, n=2000): unknown node(s): ['110', '1401', '1901']
+- shortest_path/test_stress30/00013 (shortest_path, n=2000): unknown node(s): ['1540']
+- shortest_path/test_stress30/00022 (shortest_path, n=2000): unknown node(s): ['345']
+- shortest_path/test_stress30/00024 (shortest_path, n=2000): unknown node(s): ['13591']
+- shortest_path/test_stress30/00027 (shortest_path, n=2000): unknown node(s): ['1490', '1100', '1000']
+- shortest_path/test_stress30/00028 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress30/00003 (cycle_detection, n=2000): no edge from the last node back to the first
+- cycle_detection/test_stress30/00007 (cycle_detection, n=2000): unknown node(s): ['104', '103', '102', '101', '100']

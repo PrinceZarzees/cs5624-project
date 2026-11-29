@@ -1,0 +1,28 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: test_medium
+problems: 150    errors: 0    duration: 512.5s    tokens: 1860617
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     83.3%     83.3%
+test_medium  diameter                  30     182   93.3%     70.0%     66.7%
+test_medium  max_clique                30     194  100.0%      6.7%      6.7%
+test_medium  shortest_path             30     189   96.7%     86.7%     86.7%
+test_medium  ALL                      150     191   98.0%     69.3%     68.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    98.0%     69.3%     68.7%
+
+First failures:
+- shortest_path/test_medium/00003 (shortest_path, n=135): unknown node(s): ['100', '110', '121']
+- shortest_path/test_medium/00008 (shortest_path, n=127): no prediction
+- shortest_path/test_medium/00013 (shortest_path, n=246): unknown node(s): ['100', '110']
+- shortest_path/test_medium/00020 (shortest_path, n=299): empty answer
+- cycle_detection/test_medium/00001 (cycle_detection, n=219): unknown node(s): ['100', '101', '102']
+- cycle_detection/test_medium/00002 (cycle_detection, n=270): no edge from the last node back to the first
+- cycle_detection/test_medium/00010 (cycle_detection, n=122): unknown node(s): ['11', '12']
+- cycle_detection/test_medium/00016 (cycle_detection, n=285): unknown node(s): ['10', '22']
+- cycle_detection/test_medium/00025 (cycle_detection, n=280): unknown node(s): ['10', '15', '22']
+- diameter/test_medium/00004 (diameter, n=245): no prediction

@@ -1,0 +1,28 @@
+harness: skillopt_baseline_a_py_nolib__round_03    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 2    duration: 1270.0s    tokens: 2827790
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780   90.0%     90.0%     90.0%
+proxy_large  cycle_detection           10     841  100.0%     80.0%     40.0%
+proxy_large  diameter                  10     747   90.0%     40.0%     40.0%
+proxy_large  max_clique                10     726   80.0%     50.0%     20.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   92.0%     72.0%     58.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    92.0%     72.0%     58.0%
+
+First failures:
+- connected_components/proxy_large/00005 (connected_components, n=977): no prediction
+- cycle_detection/proxy_large/00001 (cycle_detection, n=933): said no cycle, but the graph has one
+- cycle_detection/proxy_large/00005 (cycle_detection, n=591): said no cycle, but the graph has one
+- cycle_detection/proxy_large/00006 (cycle_detection, n=883): said no cycle, but the graph has one
+- cycle_detection/proxy_large/00007 (cycle_detection, n=861): no edge between 1 and 3576
+- cycle_detection/proxy_large/00008 (cycle_detection, n=837): no edge from the last node back to the first
+- cycle_detection/proxy_large/00009 (cycle_detection, n=824): said no cycle, but the graph has one
+- diameter/proxy_large/00001 (diameter, n=977): no edge between 2103 and 4212
+- diameter/proxy_large/00003 (diameter, n=664): unknown node(s): ['a', 'b', 'c']
+- diameter/proxy_large/00005 (diameter, n=808): no prediction

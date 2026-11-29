@@ -1,0 +1,28 @@
+harness: gepa_baseline_a_py_nolib__round_08_00    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 0    duration: 300.0s    tokens: 244096
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780  100.0%    100.0%    100.0%
+proxy_large  cycle_detection           10     841  100.0%     40.0%     40.0%
+proxy_large  diameter                  10     747   80.0%     60.0%     50.0%
+proxy_large  max_clique                10     726  100.0%    100.0%     40.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   96.0%     80.0%     66.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    96.0%     80.0%     66.0%
+
+First failures:
+- cycle_detection/proxy_large/00001 (cycle_detection, n=933): path repeats a node
+- cycle_detection/proxy_large/00005 (cycle_detection, n=591): no edge between 1002 and 1003
+- cycle_detection/proxy_large/00006 (cycle_detection, n=883): path repeats a node
+- cycle_detection/proxy_large/00007 (cycle_detection, n=861): path repeats a node
+- cycle_detection/proxy_large/00008 (cycle_detection, n=837): path repeats a node
+- cycle_detection/proxy_large/00009 (cycle_detection, n=824): path repeats a node
+- diameter/proxy_large/00000 (diameter, n=752): no edge between 5019 and 6482
+- diameter/proxy_large/00005 (diameter, n=808): no prediction
+- diameter/proxy_large/00007 (diameter, n=632): distance 4, diameter is 5
+- diameter/proxy_large/00008 (diameter, n=504): no edge between 1008 and 3466

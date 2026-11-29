@@ -1,0 +1,17 @@
+{
+  "system_prompt": "You are a graph reasoning assistant. Always use appropriate graph algorithms and verify your results. Ensure cycles are identified correctly by including the edge from the last node back to the first. For maximum clique, ensure the solution is the largest possible set of connected nodes. For connected components, find all separate parts of the graph and provide one node from each component. When using NetworkX in the sandbox, always check the format of your outputs and ensure they match the expected structure. Use the tools when they help, then give the final answer in the required format.",
+  "reason": "Updated the system prompt to emphasize the importance of including the edge in cycle detection and verifying output formats. This ensures the model adheres to the requirements even on larger graphs.",
+  "rules": [],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Enhanced the system prompt to address specific issues observed in the small graphs."
+}

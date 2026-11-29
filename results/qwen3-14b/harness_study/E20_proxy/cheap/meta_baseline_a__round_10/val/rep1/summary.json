@@ -1,0 +1,185 @@
+{
+  "harness": "meta_baseline_a__round_10",
+  "harness_config": {
+    "version": 1,
+    "name": "meta_baseline_a__round_10",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and reasoning strategies. Use the tools when they help, then give the final answer in the required format. Prioritize efficiency and correctness, especially for larger graphs.",
+    "rules": [
+      "For maximum clique tasks, use a heuristic or algorithm that explores subsets of nodes systematically to find the largest clique, ensuring all pairs are connected.",
+      "For connected components, use a breadth-first search (BFS) or depth-first search (DFS) to identify all components and select one representative node from each.",
+      "For cycle detection, use DFS to detect cycles and return a valid cycle if one exists."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "import networkx as nx\nfrom collections import deque\n\ndef find_connected_components(G):\n    visited = set()\n    components = []\n    for node in G.nodes():\n        if node not in visited:\n            queue = deque([node])\n            visited.add(node)\n            component = []\n            while queue:\n                current = queue.popleft()\n                component.append(current)\n                for neighbor in G.neighbors(current):\n                    if neighbor not in visited:\n                        visited.add(neighbor)\n                        queue.append(neighbor)\n            components.append(component)\n    return [component[0] for component in components]\n\ndef detect_cycle(G):\n    visited = set()\n    recursion_stack = set()\n    cycle = []\n    def dfs(node, parent):\n        visited.add(node)\n        recursion_stack.add(node)\n        for neighbor in G.neighbors(node):\n            if neighbor not in visited:\n                if dfs(neighbor, node):\n                    cycle.append(neighbor)\n                    return True\n            elif neighbor in recursion_stack and neighbor != parent:\n                cycle.append(node)\n                cycle.append(neighbor)\n                return True\n        recursion_stack.remove(node)\n        return False\n    for node in G.nodes():\n        if node not in visited:\n            if dfs(node, -1):\n                cycle.append(cycle[0])\n                return cycle\n    return []",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": ""
+  },
+  "model": "qwen3-14b",
+  "split": "val",
+  "started_at": "2026-11-28T23:44:42.995690+00:00",
+  "finished_at": "2026-11-28T23:45:35.017009+00:00",
+  "duration_s": 52.02132026851177,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 10,
+  "overall": {
+    "split": "val",
+    "task": "ALL",
+    "n": 10,
+    "parsed": 1.0,
+    "feasible": 0.8,
+    "accuracy": 0.7,
+    "mean_nodes": 30.8
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 2,
+      "mean_nodes": 35.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 2,
+      "mean_nodes": 35.5,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "diameter",
+      "n": 2,
+      "mean_nodes": 25.5,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5
+    },
+    {
+      "task": "max_clique",
+      "n": 2,
+      "mean_nodes": 33.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.5
+    },
+    {
+      "task": "shortest_path",
+      "n": 2,
+      "mean_nodes": 24.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 10,
+      "mean_nodes": 30.8,
+      "parsed": 1.0,
+      "feasible": 0.8,
+      "accuracy": 0.7
+    }
+  ],
+  "tokens": {
+    "prompt": 58953,
+    "completion": 2155,
+    "total": 61108,
+    "mean_total_per_problem": 6110.8
+  },
+  "tool_calls": 19,
+  "mean_agent_duration_s": 12.458801160380244,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "cycle_detection/val/00000",
+      "task": "cycle_detection",
+      "n_nodes": 29,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 1 and 249"
+    },
+    {
+      "id": "diameter/val/00000",
+      "task": "diameter",
+      "n_nodes": 4,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['a', 'b', 'c']"
+    },
+    {
+      "id": "max_clique/val/00000",
+      "task": "max_clique",
+      "n_nodes": 29,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 3, maximum is 4"
+    }
+  ],
+  "rows": [
+    {
+      "split": "val",
+      "task": "connected_components",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 35.0
+    },
+    {
+      "split": "val",
+      "task": "cycle_detection",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 35.5
+    },
+    {
+      "split": "val",
+      "task": "diameter",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 0.5,
+      "accuracy": 0.5,
+      "mean_nodes": 25.5
+    },
+    {
+      "split": "val",
+      "task": "max_clique",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.5,
+      "mean_nodes": 33.5
+    },
+    {
+      "split": "val",
+      "task": "shortest_path",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 24.5
+    },
+    {
+      "split": "val",
+      "task": "ALL",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.8,
+      "accuracy": 0.7,
+      "mean_nodes": 30.8
+    }
+  ]
+}

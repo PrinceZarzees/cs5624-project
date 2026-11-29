@@ -1,0 +1,29 @@
+harness: baseline_b_v2_py_nolib    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 119.0s    tokens: 586770
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     93.3%     93.3%
+test_large30 diameter                  30     746  100.0%     96.7%      6.7%
+test_large30 max_clique                30     746  100.0%    100.0%     23.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760  100.0%     98.3%     70.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     98.3%     70.6%
+
+First failures:
+- cycle_detection/test_large30/00015 (cycle_detection, n=966): path repeats a node
+- cycle_detection/test_large30/00016 (cycle_detection, n=967): path repeats a node
+- diameter/test_large30/00000 (diameter, n=513): distance 4, diameter is 6
+- diameter/test_large30/00001 (diameter, n=931): distance 49, diameter is 87
+- diameter/test_large30/00002 (diameter, n=811): distance 30, diameter is 35
+- diameter/test_large30/00003 (diameter, n=976): empty answer
+- diameter/test_large30/00004 (diameter, n=690): distance 28, diameter is 54
+- diameter/test_large30/00005 (diameter, n=618): distance 9, diameter is 11
+- diameter/test_large30/00006 (diameter, n=880): distance 11, diameter is 13
+- diameter/test_large30/00007 (diameter, n=586): distance 70, diameter is 130

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always verify the completeness of your solution and consider alternative strategies if the initial approach fails to find the maximum clique. Prioritize methods that scale well to larger graphs.",
+  "rules": [
+    "If the tool returns a clique, verify that every pair of nodes in the clique is connected by an edge.",
+    "If the tool returns a clique smaller than the expected maximum size, consider that the tool may have found a suboptimal solution and try alternative methods.",
+    "Use multiple approaches, such as heuristic algorithms, backtracking, or branch-and-bound, to increase the likelihood of finding the maximum clique.",
+    "Verify the size of the returned clique against the theoretical maximum size based on the graph's properties.",
+    "If the graph is large, prioritize algorithms with better time complexity, such as Bron\u2013Kerbosch with pivoting or other optimized clique-finding methods.",
+    "When verifying cliques, ensure that the algorithm is not missing nodes due to early termination or pruning."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model frequently returns suboptimal cliques, indicating that the tool may not always find the maximum clique. Adding rules that encourage the use of scalable algorithms and rigorous verification will improve reliability on larger graphs."
+}

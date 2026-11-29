@@ -1,0 +1,31 @@
+{
+  "harness": "baseline_a-candidate-candidate-candidate-candidate",
+  "harness_hash": "d9de45e98df977af",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "If the task is to find a maximum clique, ensure the solution includes all nodes in the clique, not just a subset.",
+      "When finding a maximum clique, verify the solution by checking that every pair of nodes in the returned set is connected by an edge.",
+      "If the task is to find a maximum clique and the solution is incomplete, consider using a more exhaustive algorithm or increasing the search depth.",
+      "For connected components, ensure the number of nodes in the answer matches the expected number of components, and verify that each node comes from a distinct component."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Adding a rule about connected components ensures the model verifies that the number of nodes in the answer matches the number of components and that each node comes from a distinct component, which is critical for correctness on larger graphs."
+  },
+  "model": "qwen3-32b",
+  "split": "test_large30",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

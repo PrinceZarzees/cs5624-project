@@ -1,0 +1,28 @@
+harness: baseline_b_v2    model: qwen3-14b    split: val_medium
+problems: 100    errors: 0    duration: 173.7s    tokens: 406426
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     95.0%     95.0%
+val_medium   diameter                  20     210   95.0%     95.0%     95.0%
+val_medium   max_clique                20     176  100.0%     50.0%     35.0%
+val_medium   shortest_path             20     196  100.0%     95.0%     95.0%
+val_medium   ALL                      100     193   99.0%     87.0%     84.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    99.0%     87.0%     84.0%
+
+First failures:
+- shortest_path/val_medium/00008 (shortest_path, n=279): empty answer
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): unknown node(s): ['1', '2']
+- diameter/val_medium/00017 (diameter, n=295): no prediction
+- max_clique/val_medium/00004 (max_clique, n=141): empty answer
+- max_clique/val_medium/00005 (max_clique, n=136): clique of size 3, maximum is 6
+- max_clique/val_medium/00006 (max_clique, n=159): empty answer
+- max_clique/val_medium/00007 (max_clique, n=114): empty answer
+- max_clique/val_medium/00008 (max_clique, n=196): empty answer
+- max_clique/val_medium/00009 (max_clique, n=282): clique of size 2, maximum is 3
+- max_clique/val_medium/00010 (max_clique, n=146): empty answer

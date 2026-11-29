@@ -1,0 +1,294 @@
+{
+  "harness": "skillopt_baseline_a_py_nolib__round_10",
+  "harness_config": {
+    "version": 1,
+    "name": "skillopt_baseline_a_py_nolib__round_10",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification steps. Always validate that the reported paths or cliques are fully connected according to the graph's edges. Use the tools when they help, then give the final answer in the required format. When detecting cycles, ensure that the reported cycle is valid and includes all necessary edges. When finding cliques, ensure that all pairs of nodes are connected and that the clique is maximal. For paths, ensure that each consecutive pair of nodes in the path is connected by an edge, and that the path is indeed the shortest possible.",
+    "rules": [
+      "For cycle detection, ensure the cycle contains at least three nodes and that all consecutive nodes in the cycle are connected by edges, including the last and first nodes.",
+      "For maximum clique detection, confirm that the reported clique has no missing edges between any pair of nodes and that it is the largest such set.",
+      "For connected components, ensure that each representative node belongs to a distinct component and that no additional nodes are included.",
+      "Always verify the existence of edges between consecutive nodes in reported paths or cycles.",
+      "For cycle detection, if no cycle is found, explicitly confirm that no such cycle exists in the graph.",
+      "When reporting a maximum clique, ensure that no larger clique exists in the graph.",
+      "For path validation, ensure that the path is the shortest possible and that each consecutive pair of nodes is connected by an edge.",
+      "When reporting a diameter, ensure that the path provided is indeed the longest shortest path and that all consecutive nodes in the path are connected by edges."
+    ],
+    "graph_view": "edge_list",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures occurred due to incomplete validation of paths and cliques. Adding explicit rules for path validation and ensuring maximality of cliques will improve accuracy on larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "proxy_large",
+  "started_at": "2026-11-29T02:58:43.263103+00:00",
+  "finished_at": "2026-11-29T03:26:35.368056+00:00",
+  "duration_s": 1672.1049549430609,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 50,
+  "overall": {
+    "split": "proxy_large",
+    "task": "ALL",
+    "n": 50,
+    "parsed": 0.86,
+    "feasible": 0.74,
+    "accuracy": 0.68,
+    "mean_nodes": 774.66
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 10,
+      "mean_nodes": 780.3,
+      "parsed": 0.9,
+      "feasible": 0.9,
+      "accuracy": 0.9
+    },
+    {
+      "task": "cycle_detection",
+      "n": 10,
+      "mean_nodes": 840.9,
+      "parsed": 0.8,
+      "feasible": 0.4,
+      "accuracy": 0.3
+    },
+    {
+      "task": "diameter",
+      "n": 10,
+      "mean_nodes": 747.2,
+      "parsed": 0.8,
+      "feasible": 0.8,
+      "accuracy": 0.8
+    },
+    {
+      "task": "max_clique",
+      "n": 10,
+      "mean_nodes": 726.4,
+      "parsed": 0.8,
+      "feasible": 0.6,
+      "accuracy": 0.4
+    },
+    {
+      "task": "shortest_path",
+      "n": 10,
+      "mean_nodes": 778.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 50,
+      "mean_nodes": 774.66,
+      "parsed": 0.86,
+      "feasible": 0.74,
+      "accuracy": 0.68
+    }
+  ],
+  "tokens": {
+    "prompt": 3168155,
+    "completion": 62493,
+    "total": 3230648,
+    "mean_total_per_problem": 68737.1914893617
+  },
+  "tool_calls": 115,
+  "mean_agent_duration_s": 664.919809104201,
+  "errors": 3,
+  "failures": [
+    {
+      "id": "connected_components/proxy_large/00005",
+      "task": "connected_components",
+      "n_nodes": 977,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00001",
+      "task": "cycle_detection",
+      "n_nodes": 933,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['6227']"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00002",
+      "task": "cycle_detection",
+      "n_nodes": 932,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00005",
+      "task": "cycle_detection",
+      "n_nodes": 591,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 491 and 1003"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00006",
+      "task": "cycle_detection",
+      "n_nodes": 883,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00007",
+      "task": "cycle_detection",
+      "n_nodes": 861,
+      "parsed": true,
+      "feasible": false,
+      "note": "path repeats a node"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00008",
+      "task": "cycle_detection",
+      "n_nodes": 837,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/proxy_large/00009",
+      "task": "cycle_detection",
+      "n_nodes": 824,
+      "parsed": true,
+      "feasible": false,
+      "note": "no edge between 209 and 759"
+    },
+    {
+      "id": "diameter/proxy_large/00005",
+      "task": "diameter",
+      "n_nodes": 808,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/proxy_large/00009",
+      "task": "diameter",
+      "n_nodes": 979,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/proxy_large/00002",
+      "task": "max_clique",
+      "n_nodes": 994,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/proxy_large/00003",
+      "task": "max_clique",
+      "n_nodes": 533,
+      "parsed": true,
+      "feasible": false,
+      "note": "1895 and 3040 are not connected, not a clique"
+    },
+    {
+      "id": "max_clique/proxy_large/00004",
+      "task": "max_clique",
+      "n_nodes": 699,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 1, maximum is 7"
+    },
+    {
+      "id": "max_clique/proxy_large/00006",
+      "task": "max_clique",
+      "n_nodes": 563,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 3"
+    },
+    {
+      "id": "max_clique/proxy_large/00008",
+      "task": "max_clique",
+      "n_nodes": 588,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/proxy_large/00009",
+      "task": "max_clique",
+      "n_nodes": 857,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    }
+  ],
+  "rows": [
+    {
+      "split": "proxy_large",
+      "task": "connected_components",
+      "n": 10,
+      "parsed": 0.9,
+      "feasible": 0.9,
+      "accuracy": 0.9,
+      "mean_nodes": 780.3
+    },
+    {
+      "split": "proxy_large",
+      "task": "cycle_detection",
+      "n": 10,
+      "parsed": 0.8,
+      "feasible": 0.4,
+      "accuracy": 0.3,
+      "mean_nodes": 840.9
+    },
+    {
+      "split": "proxy_large",
+      "task": "diameter",
+      "n": 10,
+      "parsed": 0.8,
+      "feasible": 0.8,
+      "accuracy": 0.8,
+      "mean_nodes": 747.2
+    },
+    {
+      "split": "proxy_large",
+      "task": "max_clique",
+      "n": 10,
+      "parsed": 0.8,
+      "feasible": 0.6,
+      "accuracy": 0.4,
+      "mean_nodes": 726.4
+    },
+    {
+      "split": "proxy_large",
+      "task": "shortest_path",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 778.5
+    },
+    {
+      "split": "proxy_large",
+      "task": "ALL",
+      "n": 50,
+      "parsed": 0.86,
+      "feasible": 0.74,
+      "accuracy": 0.68,
+      "mean_nodes": 774.66
+    }
+  ]
+}

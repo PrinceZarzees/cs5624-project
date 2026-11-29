@@ -1,0 +1,159 @@
+{
+  "harness": "skillopt_baseline_a_valmed__round_03",
+  "harness_config": {
+    "version": 1,
+    "name": "skillopt_baseline_a_valmed__round_03",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For diameter, compute all-pairs shortest paths and find the maximum distance. Verify the path exists and is valid.",
+      "For maximum clique, use efficient algorithms and verify that every pair in the proposed clique is connected."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The failures suggest that the model needs explicit guidance on algorithmic steps and verification. These rules ensure correctness and generalizability for larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "started_at": "2026-11-29T01:36:45.924687+00:00",
+  "finished_at": "2026-11-29T01:37:01.578957+00:00",
+  "duration_s": 15.654274495318532,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 10,
+  "overall": {
+    "split": "val_medium",
+    "task": "ALL",
+    "n": 10,
+    "parsed": 1.0,
+    "feasible": 1.0,
+    "accuracy": 1.0,
+    "mean_nodes": 189.7
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 2,
+      "mean_nodes": 272.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 2,
+      "mean_nodes": 166.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 2,
+      "mean_nodes": 143.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "max_clique",
+      "n": 2,
+      "mean_nodes": 176.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 2,
+      "mean_nodes": 191.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "100-300",
+      "n": 10,
+      "mean_nodes": 189.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "tokens": {
+    "prompt": 15400,
+    "completion": 1553,
+    "total": 16953,
+    "mean_total_per_problem": 1695.3
+  },
+  "tool_calls": 12,
+  "mean_agent_duration_s": 7.376641804911197,
+  "errors": 0,
+  "failures": [],
+  "rows": [
+    {
+      "split": "val_medium",
+      "task": "connected_components",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 272.5
+    },
+    {
+      "split": "val_medium",
+      "task": "cycle_detection",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 166.0
+    },
+    {
+      "split": "val_medium",
+      "task": "diameter",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 143.0
+    },
+    {
+      "split": "val_medium",
+      "task": "max_clique",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 176.0
+    },
+    {
+      "split": "val_medium",
+      "task": "shortest_path",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 191.0
+    },
+    {
+      "split": "val_medium",
+      "task": "ALL",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 189.7
+    }
+  ]
+}

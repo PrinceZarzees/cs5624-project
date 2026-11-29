@@ -1,0 +1,31 @@
+{
+  "harness": "skillopt_baseline_a_py_nolib__round_03",
+  "harness_hash": "dc5dbfcc6680493d",
+  "harness_config": {
+    "version": 1,
+    "name": "skillopt_baseline_a_py_nolib__round_03",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification steps. Use the tools when they help, then give the final answer in the required format. Ensure that all reported solutions are valid by verifying the output against the graph structure.",
+    "rules": [
+      "For cycle detection, ensure the cycle contains at least three nodes and that all consecutive nodes in the cycle are connected by edges.",
+      "For maximum clique detection, confirm that all pairs of nodes in the reported clique are connected by edges and that the clique is of maximum possible size.",
+      "For connected components, ensure that each representative node belongs to a distinct component and that all nodes in the component are reachable from the representative.",
+      "Always verify that the output adheres to the problem requirements and that the solution is valid given the graph structure."
+    ],
+    "graph_view": "edge_list",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The failures occurred due to incomplete verification of the output against the graph structure. By explicitly requiring verification and using edge lists, the model can better ensure correctness for larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

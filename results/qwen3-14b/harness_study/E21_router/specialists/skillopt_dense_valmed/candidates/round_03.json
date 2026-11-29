@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. Use Python with NetworkX in the sandbox when necessary. Always ensure your solution is generalizable and scalable to larger graphs.",
+  "rules": [
+    "Use connected_components to find all connected components and select one representative node from each.",
+    "For cycle detection, use algorithms like DFS or Union-Find to identify cycles and return one cycle if present.",
+    "For diameter calculation, compute the shortest paths between all pairs of nodes and find the longest shortest path.",
+    "Verify your results by cross-checking with alternative methods or properties of the graph.",
+    "Ensure your answer is in the correct format and contains only the required information."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding rules about general graph algorithms ensures the model applies scalable strategies that work for both small and large graphs."
+}

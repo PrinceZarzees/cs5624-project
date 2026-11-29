@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification strategies. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use standard graph algorithms like BFS or DFS for connected components, cycle detection, or shortest paths.",
+    "Verify the correctness of your answer by cross-checking results with multiple methods or by ensuring they align with the problem's constraints."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding general rules about graph algorithms and verification ensures the model applies transferable strategies to larger graphs, avoiding reliance on specific examples or node details."
+}

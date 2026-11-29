@@ -1,0 +1,28 @@
+harness: gepa_baseline_a_py_nolib__round_03_00    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 0    duration: 287.3s    tokens: 183230
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780  100.0%    100.0%    100.0%
+proxy_large  cycle_detection           10     841   90.0%     60.0%     60.0%
+proxy_large  diameter                  10     747   90.0%     90.0%     40.0%
+proxy_large  max_clique                10     726  100.0%    100.0%     70.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   96.0%     90.0%     74.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    96.0%     90.0%     74.0%
+
+First failures:
+- cycle_detection/proxy_large/00005 (cycle_detection, n=591): path repeats a node
+- cycle_detection/proxy_large/00006 (cycle_detection, n=883): no edge between 864 and 3745
+- cycle_detection/proxy_large/00008 (cycle_detection, n=837): no [ ... ] answer found
+- cycle_detection/proxy_large/00009 (cycle_detection, n=824): path repeats a node
+- diameter/proxy_large/00000 (diameter, n=752): distance 18, diameter is 27
+- diameter/proxy_large/00001 (diameter, n=977): distance 73, diameter is 82
+- diameter/proxy_large/00002 (diameter, n=899): distance 95, diameter is 99
+- diameter/proxy_large/00005 (diameter, n=808): distance 60, diameter is 132
+- diameter/proxy_large/00006 (diameter, n=653): distance 5, diameter is 6
+- diameter/proxy_large/00009 (diameter, n=979): no prediction

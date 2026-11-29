@@ -1,0 +1,171 @@
+{
+  "harness": "rrsi_baseline_a_valmed__round_10",
+  "harness_config": {
+    "version": 1,
+    "name": "rrsi_baseline_a_valmed__round_10",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "If the task is to find a maximum clique, ensure the solution includes all nodes in the clique, not just a subset.",
+      "When finding a maximum clique, verify the solution by checking that every pair of nodes in the returned set is connected by an edge.",
+      "If the task is to find a maximum clique and the solution is incomplete, consider using a more exhaustive algorithm or increasing the search depth.",
+      "For connected components, ensure the number of nodes in the answer matches the expected number of components, and verify that each node comes from a distinct component.",
+      "When finding a maximum clique, prioritize algorithms that are guaranteed to find the optimal solution, such as brute-force or branch-and-bound, especially on graphs where the maximum clique size is large."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Adding a rule about prioritizing optimal algorithms for maximum clique ensures the model is more likely to find the correct solution on larger graphs, where heuristic approaches may fail."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "started_at": "2026-11-29T00:36:59.171218+00:00",
+  "finished_at": "2026-11-29T00:37:41.216873+00:00",
+  "duration_s": 42.045655416324735,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 10,
+  "overall": {
+    "split": "val_medium",
+    "task": "ALL",
+    "n": 10,
+    "parsed": 1.0,
+    "feasible": 1.0,
+    "accuracy": 0.9,
+    "mean_nodes": 189.7
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 2,
+      "mean_nodes": 272.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 2,
+      "mean_nodes": 166.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 2,
+      "mean_nodes": 143.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "max_clique",
+      "n": 2,
+      "mean_nodes": 176.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.5
+    },
+    {
+      "task": "shortest_path",
+      "n": 2,
+      "mean_nodes": 191.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "100-300",
+      "n": 10,
+      "mean_nodes": 189.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9
+    }
+  ],
+  "tokens": {
+    "prompt": 26490,
+    "completion": 2291,
+    "total": 28781,
+    "mean_total_per_problem": 2878.1
+  },
+  "tool_calls": 18,
+  "mean_agent_duration_s": 12.846284591965377,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "max_clique/val_medium/00000",
+      "task": "max_clique",
+      "n_nodes": 245,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 3, maximum is 4"
+    }
+  ],
+  "rows": [
+    {
+      "split": "val_medium",
+      "task": "connected_components",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 272.5
+    },
+    {
+      "split": "val_medium",
+      "task": "cycle_detection",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 166.0
+    },
+    {
+      "split": "val_medium",
+      "task": "diameter",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 143.0
+    },
+    {
+      "split": "val_medium",
+      "task": "max_clique",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.5,
+      "mean_nodes": 176.0
+    },
+    {
+      "split": "val_medium",
+      "task": "shortest_path",
+      "n": 2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 191.0
+    },
+    {
+      "split": "val_medium",
+      "task": "ALL",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9,
+      "mean_nodes": 189.7
+    }
+  ]
+}

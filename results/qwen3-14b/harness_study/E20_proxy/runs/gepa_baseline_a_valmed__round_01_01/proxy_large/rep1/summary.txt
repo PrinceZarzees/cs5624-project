@@ -1,0 +1,28 @@
+harness: gepa_baseline_a_valmed__round_01_01    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 7    duration: 239.1s    tokens: 207405
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780  100.0%    100.0%    100.0%
+proxy_large  cycle_detection           10     841  100.0%     70.0%     70.0%
+proxy_large  diameter                  10     747   30.0%     30.0%     30.0%
+proxy_large  max_clique                10     726  100.0%    100.0%     80.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   86.0%     80.0%     76.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    86.0%     80.0%     76.0%
+
+First failures:
+- cycle_detection/proxy_large/00001 (cycle_detection, n=933): a cycle needs at least 3 nodes
+- cycle_detection/proxy_large/00006 (cycle_detection, n=883): path repeats a node
+- cycle_detection/proxy_large/00007 (cycle_detection, n=861): unknown node(s): ['(7693', '7812)', '(7812', '6386)', '(6386']
+- diameter/proxy_large/00000 (diameter, n=752): no prediction
+- diameter/proxy_large/00001 (diameter, n=977): no prediction
+- diameter/proxy_large/00002 (diameter, n=899): no prediction
+- diameter/proxy_large/00005 (diameter, n=808): no prediction
+- diameter/proxy_large/00006 (diameter, n=653): no prediction
+- diameter/proxy_large/00008 (diameter, n=504): no prediction
+- diameter/proxy_large/00009 (diameter, n=979): no prediction

@@ -1,0 +1,31 @@
+{
+  "harness": "baseline_a-candidate-candidate",
+  "harness_hash": "b8203634095d72e8",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general principles of graph algorithms. Use Python with NetworkX in the sandbox when appropriate, and verify your results. Give the final answer in the required format.",
+    "rules": [
+      "If a clique is not maximal, try adding nodes that are connected to all members of the clique.",
+      "Verify that every pair of nodes in the final clique is connected by an edge.",
+      "Use NetworkX's built-in functions for finding cliques, such as nx.find_cliques or nx.maximal_clique enumeration.",
+      "Ensure that the final answer is a list of node identifiers, not edges or tuples."
+    ],
+    "graph_view": "adjacency_list",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The model failed to use NetworkX's correct functions and returned invalid formats like edges instead of nodes. Adding rules to use the correct functions and verify node-level connectivity will improve accuracy on larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "test_stress30",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

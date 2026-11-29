@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification strategies. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use the connected_components function to identify all connected components of the graph and return one representative node from each component.",
+    "For cycle detection, use depth-first search (DFS) or a cycle detection algorithm to find a cycle, if one exists, and return it as a list of nodes.",
+    "For diameter calculation, first confirm the graph is connected. Then, compute the shortest paths between all pairs of nodes and find the longest shortest path, returning the corresponding path."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The current harness lacks explicit rules for solving graph tasks, which can lead to inconsistent or incorrect results. Adding general rules ensures the model applies consistent strategies that scale to larger graphs."
+}

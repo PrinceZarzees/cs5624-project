@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification strategies. You may use Python with NetworkX in the sandbox. Prioritize correctness and completeness, and give the final answer in the required format.",
+  "rules": [
+    "For connected components, use a breadth-first search (BFS) or depth-first search (DFS) to identify all components and select one representative node from each.",
+    "For cycle detection, use DFS to detect back edges that indicate cycles, and return one such cycle if it exists."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model performed well on connected components and cycle detection tasks, but failed on the diameter task by returning a partial path. Adding rules about general graph algorithms ensures correctness and scalability for larger graphs."
+}

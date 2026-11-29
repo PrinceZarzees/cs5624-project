@@ -1,0 +1,29 @@
+harness: baseline_c_scale    model: qwen3-14b    split: disconnected120
+problems: 120    errors: 0    duration: 797.0s    tokens: 3074356
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+disconnected120 connected_components      30    1133  100.0%    100.0%    100.0%
+disconnected120 max_clique                30    1133  100.0%    100.0%     90.0%
+disconnected120 max_independent_set       30    1133   86.7%     13.3%      0.0%
+disconnected120 min_vertex_cover          30    1133   86.7%     16.7%      0.0%
+disconnected120 ALL                      120    1133   93.3%     57.5%     47.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+301-499       40      400    87.5%     52.5%     42.5%
+500-1000      40     1000    97.5%     60.0%     50.0%
+1000+         40     2000    95.0%     60.0%     50.0%
+
+First failures:
+- max_clique/disc400/004 (max_clique, n=400): clique of size 2, maximum is 4
+- max_clique/disc400/007 (max_clique, n=400): clique of size 2, maximum is 4
+- max_clique/disc400/009 (max_clique, n=400): clique of size 3, maximum is 4
+- max_independent_set/disc400/000 (max_independent_set, n=400): 0 and 9 are adjacent
+- max_independent_set/disc400/001 (max_independent_set, n=400): 0 and 1 are adjacent
+- max_independent_set/disc400/002 (max_independent_set, n=400): 0 and 2 are adjacent
+- max_independent_set/disc400/003 (max_independent_set, n=400): 0 and 8 are adjacent
+- max_independent_set/disc400/004 (max_independent_set, n=400): no prediction
+- max_independent_set/disc400/005 (max_independent_set, n=400): no prediction
+- max_independent_set/disc400/006 (max_independent_set, n=400): no prediction

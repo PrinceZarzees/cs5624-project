@@ -1,0 +1,29 @@
+harness: baseline_b_v2    model: qwen3-14b    split: disconnected120
+problems: 120    errors: 0    duration: 2795.9s    tokens: 4388424
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+disconnected120 connected_components      30    1133  100.0%    100.0%    100.0%
+disconnected120 max_clique                30    1133  100.0%    100.0%     33.3%
+disconnected120 max_independent_set       30    1133   33.3%      6.7%      0.0%
+disconnected120 min_vertex_cover          30    1133   16.7%      0.0%      0.0%
+disconnected120 ALL                      120    1133   62.5%     51.7%     33.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+301-499       40      400    70.0%     55.0%     47.5%
+500-1000      40     1000    62.5%     50.0%     27.5%
+1000+         40     2000    55.0%     50.0%     25.0%
+
+First failures:
+- max_clique/disc400/008 (max_clique, n=400): clique of size 2, maximum is 4
+- max_independent_set/disc400/000 (max_independent_set, n=400): no prediction
+- max_independent_set/disc400/001 (max_independent_set, n=400): no prediction
+- max_independent_set/disc400/002 (max_independent_set, n=400): independent set of size 131, maximum is 178
+- max_independent_set/disc400/003 (max_independent_set, n=400): independent set of size 22, maximum is 221
+- max_independent_set/disc400/004 (max_independent_set, n=400): 103 and 104 are adjacent
+- max_independent_set/disc400/005 (max_independent_set, n=400): 188 and 234 are adjacent
+- max_independent_set/disc400/006 (max_independent_set, n=400): no prediction
+- max_independent_set/disc400/007 (max_independent_set, n=400): 91 and 92 are adjacent
+- max_independent_set/disc400/008 (max_independent_set, n=400): 122 and 106 are adjacent

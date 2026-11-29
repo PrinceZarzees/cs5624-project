@@ -1,0 +1,28 @@
+harness: gepa_baseline_a_py_nolib__round_05_00    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 0    duration: 306.2s    tokens: 204869
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780  100.0%    100.0%    100.0%
+proxy_large  cycle_detection           10     841  100.0%     90.0%     80.0%
+proxy_large  diameter                  10     747   80.0%     60.0%     60.0%
+proxy_large  max_clique                10     726  100.0%    100.0%     50.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   96.0%     90.0%     78.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    96.0%     90.0%     78.0%
+
+First failures:
+- cycle_detection/proxy_large/00001 (cycle_detection, n=933): said no cycle, but the graph has one
+- cycle_detection/proxy_large/00005 (cycle_detection, n=591): no edge between 640 and 4738
+- diameter/proxy_large/00000 (diameter, n=752): unknown node(s): ['a', 'b']
+- diameter/proxy_large/00005 (diameter, n=808): no prediction
+- diameter/proxy_large/00008 (diameter, n=504): no edge between 1008 and 3466
+- diameter/proxy_large/00009 (diameter, n=979): no prediction
+- max_clique/proxy_large/00000 (max_clique, n=587): clique of size 5, maximum is 9
+- max_clique/proxy_large/00002 (max_clique, n=994): clique of size 3, maximum is 4
+- max_clique/proxy_large/00003 (max_clique, n=533): clique of size 5, maximum is 6
+- max_clique/proxy_large/00005 (max_clique, n=868): clique of size 2, maximum is 3

@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 783.9s    tokens: 2384180
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%     63.3%     46.7%
+test_large30 cycle_detection           30     812  100.0%     96.7%     90.0%
+test_large30 diameter                  30     746  100.0%     20.0%     20.0%
+test_large30 max_clique                30     746  100.0%     46.7%     43.3%
+test_large30 reachability              30     728  100.0%     73.3%     73.3%
+test_large30 shortest_path             30     741  100.0%     80.0%     80.0%
+test_large30 ALL                      180     760  100.0%     63.3%     58.9%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     63.3%     58.9%
+
+First failures:
+- shortest_path/test_large30/00001 (shortest_path, n=729): unknown node(s): ['1000', '110']
+- shortest_path/test_large30/00006 (shortest_path, n=685): unknown node(s): ['v']
+- shortest_path/test_large30/00016 (shortest_path, n=982): unknown node(s): ['3901', '1901']
+- shortest_path/test_large30/00019 (shortest_path, n=960): unknown node(s): ['330', '431', '1101', '334']
+- shortest_path/test_large30/00021 (shortest_path, n=738): unknown node(s): ['1000', '3100']
+- shortest_path/test_large30/00028 (shortest_path, n=775): unknown node(s): ['100', '456', '21']
+- connected_components/test_large30/00001 (connected_components, n=746): unknown node(s): ['0']
+- connected_components/test_large30/00002 (connected_components, n=686): unknown node(s): ['0']
+- connected_components/test_large30/00003 (connected_components, n=894): gave 1 components, graph has 6
+- connected_components/test_large30/00004 (connected_components, n=709): unknown node(s): ['1', '11', '21', '31', '41']

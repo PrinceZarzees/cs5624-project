@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification steps. Use Python with NetworkX in the sandbox when needed, and ensure your solution is verified for correctness. Give the final answer in the required format.",
+  "rules": [
+    "Use a general algorithm for finding maximum cliques, such as Bron\u2013Kerbosch or branch-and-bound, and verify the result.",
+    "Ensure the solution is a valid clique by checking that every pair of nodes in the output is connected by an edge."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred because the model did not verify the size of the cliques it found. Adding rules to ensure general algorithms are used and results are verified will improve accuracy on larger graphs."
+}

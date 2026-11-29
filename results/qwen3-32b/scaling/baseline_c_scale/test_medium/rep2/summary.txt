@@ -1,0 +1,28 @@
+harness: baseline_c_scale    model: qwen3-32b    split: test_medium
+problems: 150    errors: 0    duration: 115.3s    tokens: 584395
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     86.7%     86.7%
+test_medium  diameter                  30     182  100.0%     93.3%     90.0%
+test_medium  max_clique                30     194  100.0%    100.0%     56.7%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%     96.0%     86.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     96.0%     86.7%
+
+First failures:
+- cycle_detection/test_medium/00012 (cycle_detection, n=203): no edge from the last node back to the first
+- cycle_detection/test_medium/00013 (cycle_detection, n=140): no edge from the last node back to the first
+- cycle_detection/test_medium/00014 (cycle_detection, n=270): no edge from the last node back to the first
+- cycle_detection/test_medium/00016 (cycle_detection, n=285): no edge from the last node back to the first
+- diameter/test_medium/00006 (diameter, n=123): no edge between 638 and 427
+- diameter/test_medium/00016 (diameter, n=185): distance 4, diameter is 32
+- diameter/test_medium/00020 (diameter, n=138): no edge between 215 and 684
+- max_clique/test_medium/00001 (max_clique, n=189): clique of size 5, maximum is 8
+- max_clique/test_medium/00005 (max_clique, n=197): clique of size 5, maximum is 9
+- max_clique/test_medium/00008 (max_clique, n=127): clique of size 5, maximum is 9

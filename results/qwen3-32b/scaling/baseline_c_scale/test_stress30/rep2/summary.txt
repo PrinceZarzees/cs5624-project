@@ -1,0 +1,29 @@
+harness: baseline_c_scale    model: qwen3-32b    split: test_stress30
+problems: 180    errors: 0    duration: 144.3s    tokens: 868410
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%     96.7%
+test_stress30 cycle_detection           30    2000  100.0%     66.7%     66.7%
+test_stress30 diameter                  30    2000  100.0%     73.3%     73.3%
+test_stress30 max_clique                30    2000  100.0%    100.0%     96.7%
+test_stress30 reachability              30    2000  100.0%     90.0%     90.0%
+test_stress30 shortest_path             30    2000  100.0%     63.3%     63.3%
+test_stress30 ALL                      180    2000  100.0%     82.2%     81.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000   100.0%     82.2%     81.1%
+
+First failures:
+- shortest_path/test_stress30/00001 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00002 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00005 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00011 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00013 (shortest_path, n=2000): no edge between 10112 and 16331
+- shortest_path/test_stress30/00016 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no edge between 9324 and 19725
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no edge between 7234 and 19730
+- shortest_path/test_stress30/00022 (shortest_path, n=2000): no edge between 14568 and 7455
+- shortest_path/test_stress30/00027 (shortest_path, n=2000): no edge between 4496 and 3794

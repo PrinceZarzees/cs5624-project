@@ -1,0 +1,371 @@
+{
+  "harness": "baseline_b_v2",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_b_v2",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, print `list(nx.connected_components(G))` and return one node from each component.",
+      "For diameter, find a pair of nodes whose shortest-path distance equals the diameter (for example with nx.all_pairs_shortest_path_length), then return nx.shortest_path between that pair. Do not index the node list by distance.",
+      "Always call print(...) on the value you need. The sandbox also echoes a bare final expression, but explicit output is safer.",
+      "For maximum clique on small graphs, print `nx.max_weight_clique(G, weight=None)` and return the clique; on large graphs use a verified heuristic.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags; do not rerun identical code.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary and may be larger than the graph size.",
+      "Materialize NetworkX generators with list(...) or dict(...) before iterating them more than once; exhausted generators silently produce empty results."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Baseline B plus explicit connected-components, diameter-witness and print rules."
+  },
+  "model": "qwen3-14b",
+  "split": "disconnected120",
+  "started_at": "2026-11-29T00:38:22.305803+00:00",
+  "finished_at": "2026-11-29T01:26:15.212924+00:00",
+  "duration_s": 2872.907123295008,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 120,
+  "overall": {
+    "split": "disconnected120",
+    "task": "ALL",
+    "n": 120,
+    "parsed": 0.625,
+    "feasible": 0.5333333333333333,
+    "accuracy": 0.35833333333333334,
+    "mean_nodes": 1133.3333333333333
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 1133.3333333333333,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 1133.3333333333333,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.43333333333333335
+    },
+    {
+      "task": "max_independent_set",
+      "n": 30,
+      "mean_nodes": 1133.3333333333333,
+      "parsed": 0.3333333333333333,
+      "feasible": 0.13333333333333333,
+      "accuracy": 0.0
+    },
+    {
+      "task": "min_vertex_cover",
+      "n": 30,
+      "mean_nodes": 1133.3333333333333,
+      "parsed": 0.16666666666666666,
+      "feasible": 0.0,
+      "accuracy": 0.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "301-499",
+      "n": 40,
+      "mean_nodes": 400.0,
+      "parsed": 0.675,
+      "feasible": 0.575,
+      "accuracy": 0.475
+    },
+    {
+      "size_bin": "500-1000",
+      "n": 40,
+      "mean_nodes": 1000.0,
+      "parsed": 0.675,
+      "feasible": 0.525,
+      "accuracy": 0.325
+    },
+    {
+      "size_bin": "1000+",
+      "n": 40,
+      "mean_nodes": 2000.0,
+      "parsed": 0.525,
+      "feasible": 0.5,
+      "accuracy": 0.275
+    }
+  ],
+  "tokens": {
+    "prompt": 4100944,
+    "completion": 335816,
+    "total": 4436760,
+    "mean_total_per_problem": 36973.0
+  },
+  "tool_calls": 289,
+  "mean_agent_duration_s": 636.1548051136982,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "max_clique/disc400/007",
+      "task": "max_clique",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 4"
+    },
+    {
+      "id": "max_independent_set/disc400/000",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_independent_set/disc400/001",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_independent_set/disc400/002",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 131, maximum is 178"
+    },
+    {
+      "id": "max_independent_set/disc400/003",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_independent_set/disc400/004",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": false,
+      "note": "338 and 332 are adjacent"
+    },
+    {
+      "id": "max_independent_set/disc400/005",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 159, maximum is 194"
+    },
+    {
+      "id": "max_independent_set/disc400/006",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 4, maximum is 198"
+    },
+    {
+      "id": "max_independent_set/disc400/007",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_independent_set/disc400/008",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": false,
+      "note": "122 and 106 are adjacent"
+    },
+    {
+      "id": "max_independent_set/disc400/009",
+      "task": "max_independent_set",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/000",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": false,
+      "note": "edge 268-272 is not covered"
+    },
+    {
+      "id": "min_vertex_cover/disc400/001",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/002",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": true,
+      "feasible": false,
+      "note": "edge 240-241 is not covered"
+    },
+    {
+      "id": "min_vertex_cover/disc400/003",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/004",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/005",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/006",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/007",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/008",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "min_vertex_cover/disc400/009",
+      "task": "min_vertex_cover",
+      "n_nodes": 400,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/disc1000/001",
+      "task": "max_clique",
+      "n_nodes": 1000,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 4"
+    },
+    {
+      "id": "max_clique/disc1000/002",
+      "task": "max_clique",
+      "n_nodes": 1000,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 2, maximum is 4"
+    },
+    {
+      "id": "max_clique/disc1000/003",
+      "task": "max_clique",
+      "n_nodes": 1000,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 3, maximum is 5"
+    },
+    {
+      "id": "max_clique/disc1000/004",
+      "task": "max_clique",
+      "n_nodes": 1000,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 3, maximum is 4"
+    }
+  ],
+  "rows": [
+    {
+      "split": "disconnected120",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 1133.3333333333333
+    },
+    {
+      "split": "disconnected120",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.43333333333333335,
+      "mean_nodes": 1133.3333333333333
+    },
+    {
+      "split": "disconnected120",
+      "task": "max_independent_set",
+      "n": 30,
+      "parsed": 0.3333333333333333,
+      "feasible": 0.13333333333333333,
+      "accuracy": 0.0,
+      "mean_nodes": 1133.3333333333333
+    },
+    {
+      "split": "disconnected120",
+      "task": "min_vertex_cover",
+      "n": 30,
+      "parsed": 0.16666666666666666,
+      "feasible": 0.0,
+      "accuracy": 0.0,
+      "mean_nodes": 1133.3333333333333
+    },
+    {
+      "split": "disconnected120",
+      "task": "ALL",
+      "n": 120,
+      "parsed": 0.625,
+      "feasible": 0.5333333333333333,
+      "accuracy": 0.35833333333333334,
+      "mean_nodes": 1133.3333333333333
+    }
+  ]
+}

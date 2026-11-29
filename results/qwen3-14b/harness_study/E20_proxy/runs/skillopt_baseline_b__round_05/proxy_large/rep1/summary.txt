@@ -1,0 +1,28 @@
+harness: skillopt_baseline_b__round_05    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 2    duration: 859.8s    tokens: 2912354
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780   90.0%     90.0%     90.0%
+proxy_large  cycle_detection           10     841  100.0%    100.0%     90.0%
+proxy_large  diameter                  10     747  100.0%     70.0%     30.0%
+proxy_large  max_clique                10     726   90.0%     40.0%     40.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   96.0%     80.0%     70.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    96.0%     80.0%     70.0%
+
+First failures:
+- connected_components/proxy_large/00005 (connected_components, n=977): no prediction
+- cycle_detection/proxy_large/00005 (cycle_detection, n=591): said no cycle, but the graph has one
+- diameter/proxy_large/00000 (diameter, n=752): empty answer
+- diameter/proxy_large/00001 (diameter, n=977): distance 8, diameter is 82
+- diameter/proxy_large/00002 (diameter, n=899): empty answer
+- diameter/proxy_large/00003 (diameter, n=664): empty answer
+- diameter/proxy_large/00005 (diameter, n=808): distance 79, diameter is 132
+- diameter/proxy_large/00007 (diameter, n=632): distance 4, diameter is 5
+- diameter/proxy_large/00009 (diameter, n=979): distance 11, diameter is 311
+- max_clique/proxy_large/00000 (max_clique, n=587): empty answer

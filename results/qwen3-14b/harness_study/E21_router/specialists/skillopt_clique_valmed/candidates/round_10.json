@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always verify the completeness of your solution and consider alternative strategies if the initial approach fails to find the maximum clique. Prioritize algorithms that scale well with larger graphs and ensure robustness through verification.",
+  "rules": [
+    "If the tool returns a clique, verify that every pair of nodes in the clique is connected by an edge.",
+    "If the tool returns a clique smaller than the expected maximum size, consider that the tool may have found a suboptimal solution and try alternative methods.",
+    "Use multiple approaches, such as heuristic algorithms or backtracking, to increase the likelihood of finding the maximum clique.",
+    "Verify the size of the returned clique against the theoretical maximum size based on the graph's properties.",
+    "When the graph is large, prioritize algorithms with polynomial time complexity over brute-force methods.",
+    "If the clique size is significantly smaller than expected, consider checking for disconnected components or isolated nodes.",
+    "Ensure the solution is robust by cross-verifying results using multiple algorithms.",
+    "If the initial algorithm fails to find a clique of expected size, try iteratively expanding smaller cliques by adding nodes that are connected to all existing members.",
+    "Ensure that the algorithm explores multiple branches of the graph to avoid getting stuck in local optima."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model frequently returns suboptimal cliques, suggesting the need for more robust strategies to avoid local optima and ensure completeness. Using adjacency lists provides more explicit connectivity information, aiding in verification and expansion of cliques."
+}

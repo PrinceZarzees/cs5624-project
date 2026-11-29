@@ -1,0 +1,26 @@
+{
+  "harness": "gepa_baseline_a_valmed__round_08_01",
+  "harness_hash": "459f2806267d0312",
+  "harness_config": {
+    "version": 1,
+    "name": "gepa_baseline_a_valmed__round_08_01",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by using the correct graph algorithms and verifying your results. For example, when finding the diameter, ensure the path you provide is indeed the longest shortest path. When finding a maximum clique, confirm that your answer is the largest possible set of mutually connected nodes by checking if adding any other node to the set would violate the clique condition. When finding connected components, make sure you report exactly one representative per component. When detecting cycles, ensure your cycle list is non-empty if a cycle exists and empty otherwise. Always verify that your answer meets the required size or count, and if not, refine your search to find a complete solution. Prioritize completeness over speed, and ensure your algorithm is robust for graphs of any size.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

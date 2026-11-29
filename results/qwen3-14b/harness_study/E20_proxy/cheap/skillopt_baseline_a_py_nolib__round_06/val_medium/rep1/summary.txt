@@ -1,0 +1,21 @@
+harness: skillopt_baseline_a_py_nolib__round_06    model: qwen3-14b    split: val_medium
+problems: 10    errors: 0    duration: 134.5s    tokens: 193984
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components       2     272  100.0%    100.0%    100.0%
+val_medium   cycle_detection            2     166  100.0%     50.0%      0.0%
+val_medium   diameter                   2     143  100.0%    100.0%    100.0%
+val_medium   max_clique                 2     176  100.0%     50.0%     50.0%
+val_medium   shortest_path              2     191  100.0%    100.0%    100.0%
+val_medium   ALL                       10     190  100.0%     80.0%     70.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300       10      190   100.0%     80.0%     70.0%
+
+First failures:
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): unknown node(s): ['int(v)']
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): said no cycle, but the graph has one
+- max_clique/val_medium/00000 (max_clique, n=245): empty answer

@@ -1,0 +1,30 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 641.4s    tokens: 2591097
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%     75.0%     40.0%
+gh3_unseen_medium disconnected_nodes        20     200   85.0%     85.0%      0.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%     95.0%
+gh3_unseen_medium reachability              20     198   95.0%     65.0%     65.0%
+gh3_unseen_medium triangle_counting         20     216  100.0%    100.0%     20.0%
+gh3_unseen_medium ALL                      140     205   97.1%     89.3%     60.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205    97.1%     89.3%     60.0%
+
+First failures:
+- reachability/gh3_unseen_medium/00002 (reachability, n=110): unknown node(s): ['100', '108', '110', '103', '109']
+- reachability/gh3_unseen_medium/00003 (reachability, n=104): empty answer
+- reachability/gh3_unseen_medium/00007 (reachability, n=190): empty answer
+- reachability/gh3_unseen_medium/00010 (reachability, n=246): no prediction
+- reachability/gh3_unseen_medium/00012 (reachability, n=150): unknown node(s): ['110', '120']
+- reachability/gh3_unseen_medium/00016 (reachability, n=262): unknown node(s): ['110']
+- reachability/gh3_unseen_medium/00018 (reachability, n=264): unknown node(s): ['100', '130', '150']
+- common_neighbors/gh3_unseen_medium/00001 (common_neighbors, n=228): unknown node(s): ['190']
+- common_neighbors/gh3_unseen_medium/00002 (common_neighbors, n=190): unknown node(s): ['101', '141']
+- common_neighbors/gh3_unseen_medium/00003 (common_neighbors, n=245): gave 0 common neighbors, graph has 1

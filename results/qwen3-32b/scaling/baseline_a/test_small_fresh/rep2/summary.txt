@@ -1,0 +1,28 @@
+harness: baseline_a    model: qwen3-32b    split: test_small_fresh
+problems: 150    errors: 0    duration: 100.9s    tokens: 284059
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     96.7%
+test_small_fresh cycle_detection           30      28  100.0%     96.7%     93.3%
+test_small_fresh diameter                  30      30  100.0%    100.0%     46.7%
+test_small_fresh max_clique                30      27  100.0%    100.0%     70.0%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     98.7%     81.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     98.7%     81.3%
+
+First failures:
+- connected_components/test_small_fresh/00000 (connected_components, n=22): two answer nodes are in the same component (e.g. 118)
+- cycle_detection/test_small_fresh/00002 (cycle_detection, n=8): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00006 (cycle_detection, n=4): unknown node(s): ['0', '1', '2']
+- diameter/test_small_fresh/00001 (diameter, n=10): distance 4, diameter is 5
+- diameter/test_small_fresh/00002 (diameter, n=40): distance 2, diameter is 4
+- diameter/test_small_fresh/00003 (diameter, n=11): distance 1, diameter is 3
+- diameter/test_small_fresh/00008 (diameter, n=15): distance 2, diameter is 4
+- diameter/test_small_fresh/00009 (diameter, n=26): distance 2, diameter is 4
+- diameter/test_small_fresh/00011 (diameter, n=16): distance 2, diameter is 3
+- diameter/test_small_fresh/00012 (diameter, n=39): distance 6, diameter is 7

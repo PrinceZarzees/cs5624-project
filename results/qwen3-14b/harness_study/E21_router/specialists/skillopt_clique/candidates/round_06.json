@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general principles of graph algorithms. Use Python with NetworkX in the sandbox when appropriate, and verify your results. Give the final answer in the required format, ensuring the list contains only node identifiers and not edges or tuples.",
+  "rules": [
+    "If a clique is not maximal, try adding nodes that are connected to all members of the clique.",
+    "Verify that every pair of nodes in the final clique is connected by an edge.",
+    "Use NetworkX's built-in functions for finding cliques, such as nx.find_cliques or nx.maximal_clique enumeration.",
+    "Ensure that the final answer is a list of node identifiers, not edges or tuples.",
+    "Avoid assuming specific node identities or graph structures; focus on general graph properties."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model consistently returned correct cliques in the required format, but general rules were added to ensure robustness and transferability to larger graphs, avoiding assumptions about specific node identities or graph structures."
+}

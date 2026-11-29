@@ -1,0 +1,182 @@
+// ---------------------------------------------------------------------------
+// HDA graph-loading template (given verbatim to the Harness Developing Agent).
+// Input format (stdin):
+//   line 1 : n m directed weighted      (directed, weighted are 0/1)
+//   next m : u v        (weighted == 0)   or   u v w   (weighted == 1)
+//            nodes are 0 .. n-1, no self-loops, no duplicate edges
+//            (for directed graphs u->v and v->u may both appear)
+//   last   : k q1 q2 ... qk               (k = NUMBER of query arguments; not a type code)
+// Output (stdout): exactly one line holding the answer.
+// Rules: C++17, standard library only, no file I/O, no threads, single file.
+// ---------------------------------------------------------------------------
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Edge { int u, v; long long w; };
+
+struct Graph {
+    int n = 0;
+    long long m = 0;
+    bool directed = false, weighted = false;
+    vector<Edge> edges;
+    int query_k = 0;
+    vector<long long> query;
+};
+
+static Graph read_graph() {
+    Graph g;
+    int d = 0, w = 0;
+    if (!(cin >> g.n >> g.m >> d >> w)) return g;
+    g.directed = d; g.weighted = w;
+    g.edges.resize(g.m);
+    for (auto &e : g.edges) {
+        cin >> e.u >> e.v;
+        e.w = 1;
+        if (g.weighted) cin >> e.w;
+    }
+    int k = 0;
+    if (cin >> k) { g.query_k = k; g.query.resize(k); for (auto &q : g.query) cin >> q; }
+    return g;
+}
+
+// unweighted BFS on directed adjacency
+pair<int, vector<int>> bfs_unweighted(const vector<vector<int>>& adj, int src) {
+    vector<int> dist(adj.size(), -1);
+    queue<int> q;
+    q.push(src);
+    dist[src] = 0;
+    int far = src;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        far = u;
+        for (int v : adj[u]) if (dist[v] == -1) {
+            dist[v] = dist[u] + 1;
+            q.push(v);
+        }
+    }
+    return {far, std::move(dist)};
+}
+
+// weighted Dijkstra on directed adjacency
+pair<int, vector<long long>> dijkstra(const vector<vector<pair<int,long long>>>& adj,
+                                      int src) {
+    const long long INF = LLONG_MAX/4;
+    vector<long long> dist(adj.size(), INF);
+    using P = pair<long long,int>;
+    priority_queue<P, vector<P>, greater<P>> pq;
+    dist[src] = 0;
+    pq.emplace(0, src);
+    int far = src;
+    while (!pq.empty()) {
+        auto [d,u] = pq.top(); pq.pop();
+        if (d != dist[u]) continue;
+        far = u;
+        for (auto [v,w] : adj[u]) if (dist[v] > d + w) {
+            dist[v] = d + w;
+            pq.emplace(dist[v], v);
+        }
+    }
+    return {far, std::move(dist)};
+}
+
+// exact diameter for a small component (size <= LIMIT)
+long long exact_diameter(const vector<int>& comp,
+                         const vector<vector<int>>& adjU,
+                         const vector<vector<pair<int,long long>>>& adjW,
+                         bool weighted) {
+    const int LIMIT = 1000;
+    long long best = 0;
+    if (!weighted) {
+        for (int s : comp) {
+            auto [far, dist] = bfs_unweighted(adjU, s);
+            for (int v : comp) if (dist[v] != -1) best = max(best, (long long)dist[v]);
+        }
+    } else {
+        for (int s : comp) {
+            auto [far, dist] = dijkstra(adjW, s);
+            for (int v : comp) if (dist[v] != LLONG_MAX/4) best = max(best, dist[v]);
+        }
+    }
+    return best;
+}
+
+// approximate diameter for large component (double sweep)
+long long approx_diameter(int start,
+                          const vector<vector<int>>& adjU,
+                          const vector<vector<pair<int,long long>>>& adjW,
+                          bool weighted) {
+    if (!weighted) {
+        auto [far1, _] = bfs_unweighted(adjU, start);
+        auto [far2, dist2] = bfs_unweighted(adjU, far1);
+        long long dia = 0;
+        for (long long d : dist2) if (d > dia) dia = d;
+        return dia;
+    } else {
+        auto [far1, _] = dijkstra(adjW, start);
+        auto [far2, dist2] = dijkstra(adjW, far1);
+        long long dia = 0;
+        for (long long d : dist2) if (d != LLONG_MAX/4 && d > dia) dia = d;
+        return dia;
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    Graph g = read_graph();
+
+    // directed adjacency (respecting direction)
+    vector<vector<int>> adjU(g.n);
+    vector<vector<pair<int,long long>>> adjW(g.n);
+    // undirected adjacency for component discovery
+    vector<vector<int>> undAdj(g.n);
+
+    for (const auto &e : g.edges) {
+        if (g.weighted) {
+            adjW[e.u].push_back({e.v, e.w});
+            undAdj[e.u].push_back(e.v);
+            undAdj[e.v].push_back(e.u);
+            if (!g.directed) {
+                adjW[e.v].push_back({e.u, e.w});
+            }
+        } else {
+            adjU[e.u].push_back(e.v);
+            undAdj[e.u].push_back(e.v);
+            undAdj[e.v].push_back(e.u);
+            if (!g.directed) {
+                adjU[e.v].push_back(e.u);
+            }
+        }
+    }
+
+    vector<char> seen(g.n, 0);
+    long long answer = 0;
+    const int SMALL_LIMIT = 1000;
+
+    for (int i = 0; i < g.n; ++i) if (!seen[i]) {
+        // collect weakly connected component using undirected adjacency
+        vector<int> comp;
+        queue<int> q;
+        q.push(i);
+        seen[i] = 1;
+        while (!q.empty()) {
+            int u = q.front(); q.pop();
+            comp.push_back(u);
+            for (int v : undAdj[u]) if (!seen[v]) {
+                seen[v] = 1;
+                q.push(v);
+            }
+        }
+
+        if ((int)comp.size() <= SMALL_LIMIT) {
+            long long dia = exact_diameter(comp, adjU, adjW, g.weighted);
+            answer = max(answer, dia);
+        } else {
+            long long dia = approx_diameter(comp[0], adjU, adjW, g.weighted);
+            answer = max(answer, dia);
+        }
+    }
+
+    cout << answer << '\n';
+    return 0;
+}

@@ -1,0 +1,25 @@
+harness: skillopt_baseline_a_py_nolib__round_02    model: qwen3-14b    split: val_medium
+problems: 10    errors: 0    duration: 85.6s    tokens: 170628
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components       2     272  100.0%     50.0%     50.0%
+val_medium   cycle_detection            2     166  100.0%      0.0%      0.0%
+val_medium   diameter                   2     143  100.0%     50.0%     50.0%
+val_medium   max_clique                 2     176  100.0%     50.0%     50.0%
+val_medium   shortest_path              2     191  100.0%      0.0%      0.0%
+val_medium   ALL                       10     190  100.0%     30.0%     30.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300       10      190   100.0%     30.0%     30.0%
+
+First failures:
+- shortest_path/val_medium/00000 (shortest_path, n=126): path does not start/end at the given nodes
+- shortest_path/val_medium/00001 (shortest_path, n=256): no edge between 1407 and 1460
+- connected_components/val_medium/00001 (connected_components, n=286): two answer nodes are in the same component (e.g. 2243)
+- cycle_detection/val_medium/00000 (cycle_detection, n=135): no edge between 386 and 676
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): a cycle needs at least 3 nodes
+- diameter/val_medium/00001 (diameter, n=164): no edge between 1069 and 597
+- max_clique/val_medium/00001 (max_clique, n=107): 421 and 581 are not connected, not a clique

@@ -1,0 +1,30 @@
+{
+  "harness": "rrsi_baseline_a_py_nolib__round_08",
+  "harness_hash": "01bab854e8172f3f",
+  "harness_config": {
+    "version": 1,
+    "name": "rrsi_baseline_a_py_nolib__round_08",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "Verify that any path you provide satisfies the problem's constraints (e.g., edges must exist between consecutive nodes, all nodes in a clique must be connected).",
+      "Ensure that all nodes in a proposed solution are valid and exist in the graph.",
+      "When reporting paths or cycles, ensure the entire sequence forms a valid path or cycle with existing edges."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "Adding a rule to explicitly verify that entire paths or cycles are valid ensures correctness even when individual edges or nodes are valid, which is critical for larger graphs where errors may be less obvious."
+  },
+  "model": "qwen3-14b",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

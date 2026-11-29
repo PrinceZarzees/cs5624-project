@@ -1,0 +1,29 @@
+harness: ref_fullnx_c_scale    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 589.3s    tokens: 2674425
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000   70.0%     70.0%     70.0%
+test_stress30 cycle_detection           30    2000  100.0%     93.3%     76.7%
+test_stress30 diameter                  30    2000  100.0%     56.7%     53.3%
+test_stress30 max_clique                30    2000  100.0%     46.7%     46.7%
+test_stress30 reachability              30    2000  100.0%     73.3%     73.3%
+test_stress30 shortest_path             30    2000   96.7%     76.7%     76.7%
+test_stress30 ALL                      180    2000   94.4%     69.4%     66.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    94.4%     69.4%     66.1%
+
+First failures:
+- shortest_path/test_stress30/00000 (shortest_path, n=2000): empty answer
+- shortest_path/test_stress30/00001 (shortest_path, n=2000): unknown node(s): ['18001']
+- shortest_path/test_stress30/00007 (shortest_path, n=2000): unknown node(s): ['110', '1401']
+- shortest_path/test_stress30/00010 (shortest_path, n=2000): empty answer
+- shortest_path/test_stress30/00016 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00023 (shortest_path, n=2000): unknown node(s): ['1301']
+- shortest_path/test_stress30/00024 (shortest_path, n=2000): unknown node(s): ['13600']
+- connected_components/test_stress30/00000 (connected_components, n=2000): no prediction
+- connected_components/test_stress30/00001 (connected_components, n=2000): no prediction
+- connected_components/test_stress30/00003 (connected_components, n=2000): no prediction

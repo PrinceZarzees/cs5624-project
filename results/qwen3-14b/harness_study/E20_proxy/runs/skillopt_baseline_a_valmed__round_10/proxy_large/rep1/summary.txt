@@ -1,0 +1,28 @@
+harness: skillopt_baseline_a_valmed__round_10    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 0    duration: 349.3s    tokens: 500975
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780  100.0%    100.0%    100.0%
+proxy_large  cycle_detection           10     841  100.0%     40.0%     40.0%
+proxy_large  diameter                  10     747   80.0%     80.0%     80.0%
+proxy_large  max_clique                10     726   90.0%     70.0%     60.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775   94.0%     78.0%     76.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775    94.0%     78.0%     76.0%
+
+First failures:
+- cycle_detection/proxy_large/00001 (cycle_detection, n=933): path repeats a node
+- cycle_detection/proxy_large/00005 (cycle_detection, n=591): path repeats a node
+- cycle_detection/proxy_large/00006 (cycle_detection, n=883): path repeats a node
+- cycle_detection/proxy_large/00007 (cycle_detection, n=861): path repeats a node
+- cycle_detection/proxy_large/00008 (cycle_detection, n=837): path repeats a node
+- cycle_detection/proxy_large/00009 (cycle_detection, n=824): path repeats a node
+- diameter/proxy_large/00005 (diameter, n=808): no prediction
+- diameter/proxy_large/00009 (diameter, n=979): no prediction
+- max_clique/proxy_large/00000 (max_clique, n=587): clique of size 5, maximum is 9
+- max_clique/proxy_large/00003 (max_clique, n=533): empty answer

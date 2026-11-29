@@ -1,0 +1,33 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: gh3_unseen_small
+problems: 200    errors: 0    duration: 546.5s    tokens: 2176510
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          20      29  100.0%     65.0%     65.0%
+gh3_unseen_small disconnected_nodes        20      25  100.0%     75.0%     15.0%
+gh3_unseen_small edge_count                20      29  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            20      27  100.0%    100.0%     95.0%
+gh3_unseen_small hamiltonian_path          20      26  100.0%     90.0%     85.0%
+gh3_unseen_small max_independent_set       20      23  100.0%    100.0%     90.0%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     35.0%     35.0%
+gh3_unseen_small node_degree               20      29  100.0%    100.0%    100.0%
+gh3_unseen_small reachability              20      23  100.0%     80.0%     80.0%
+gh3_unseen_small triangle_counting         20      28  100.0%    100.0%     60.0%
+gh3_unseen_small ALL                      200      27  100.0%     84.5%     72.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         200       27   100.0%     84.5%     72.5%
+
+First failures:
+- reachability/gh3_unseen_small/00007 (reachability, n=44): unknown node(s): ['10', '13']
+- reachability/gh3_unseen_small/00009 (reachability, n=44): empty answer
+- reachability/gh3_unseen_small/00013 (reachability, n=31): unknown node(s): ['102']
+- reachability/gh3_unseen_small/00015 (reachability, n=18): empty answer
+- common_neighbors/gh3_unseen_small/00001 (common_neighbors, n=28): unknown node(s): ['15']
+- common_neighbors/gh3_unseen_small/00009 (common_neighbors, n=37): unknown node(s): ['10', '25']
+- common_neighbors/gh3_unseen_small/00011 (common_neighbors, n=37): unknown node(s): ['10', '15', '21', '32']
+- common_neighbors/gh3_unseen_small/00015 (common_neighbors, n=33): unknown node(s): ['201', '231', '251', '261', '273']
+- common_neighbors/gh3_unseen_small/00016 (common_neighbors, n=4): unknown node(s): ['21', '42']
+- common_neighbors/gh3_unseen_small/00018 (common_neighbors, n=23): unknown node(s): ['101', '105', '112']

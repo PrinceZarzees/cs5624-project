@@ -1,0 +1,29 @@
+harness: baseline_a-candidate-candidate-candidate-candidate    model: qwen3-32b    split: test_stress30
+problems: 180    errors: 0    duration: 809.6s    tokens: 1374114
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000   93.3%     90.0%     90.0%
+test_stress30 diameter                  30    2000   76.7%     76.7%     20.0%
+test_stress30 max_clique                30    2000   96.7%     90.0%     63.3%
+test_stress30 reachability              30    2000   96.7%     96.7%     96.7%
+test_stress30 shortest_path             30    2000   93.3%     93.3%     93.3%
+test_stress30 ALL                      180    2000   92.8%     91.1%     77.2%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    92.8%     91.1%     77.2%
+
+First failures:
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): no prediction
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): no prediction
+- cycle_detection/test_stress30/00029 (cycle_detection, n=2000): path repeats a node
+- diameter/test_stress30/00000 (diameter, n=2000): no prediction
+- diameter/test_stress30/00001 (diameter, n=2000): distance 4, diameter is 6
+- diameter/test_stress30/00002 (diameter, n=2000): distance 9, diameter is 12
+- diameter/test_stress30/00003 (diameter, n=2000): no prediction
+- diameter/test_stress30/00005 (diameter, n=2000): no prediction

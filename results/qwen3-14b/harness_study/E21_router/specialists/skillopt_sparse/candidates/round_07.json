@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and principles. Use Python with NetworkX in the sandbox when needed, and ensure your approach scales to large graphs. Give the final answer in the required format.",
+  "rules": [
+    "Use connected components algorithms to identify groups of nodes that are reachable from each other.",
+    "For cycle detection, use depth-first search (DFS) or breadth-first search (BFS) to detect back edges that indicate cycles.",
+    "Ensure that your solution works for large graphs by avoiding brute-force or memory-intensive approaches."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model successfully identified connected components and cycles on small graphs, but no explicit rules were provided. Adding general algorithmic rules ensures scalability and consistency for larger graphs."
+}

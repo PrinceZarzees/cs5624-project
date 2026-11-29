@@ -1,0 +1,29 @@
+harness: baseline_b_v2_c_lib    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 523.3s    tokens: 2356741
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785   93.3%     73.3%      0.0%
+test_large30 cycle_detection           30     812  100.0%     83.3%     43.3%
+test_large30 diameter                  30     746  100.0%      3.3%      0.0%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%     36.7%     36.7%
+test_large30 shortest_path             30     741  100.0%     53.3%     46.7%
+test_large30 ALL                      180     760   98.9%     58.3%     37.8%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     58.3%     37.8%
+
+First failures:
+- shortest_path/test_large30/00001 (shortest_path, n=729): path has 12 edges, shortest is 4
+- shortest_path/test_large30/00002 (shortest_path, n=646): no edge between 5741 and 1422
+- shortest_path/test_large30/00003 (shortest_path, n=500): unknown node(s): ['path_len - 1 - i']
+- shortest_path/test_large30/00005 (shortest_path, n=848): empty answer
+- shortest_path/test_large30/00006 (shortest_path, n=685): empty answer
+- shortest_path/test_large30/00007 (shortest_path, n=710): unknown node(s): ['0']
+- shortest_path/test_large30/00009 (shortest_path, n=592): no edge between 968 and 1283
+- shortest_path/test_large30/00014 (shortest_path, n=559): no edge between 4887 and 0
+- shortest_path/test_large30/00015 (shortest_path, n=533): no edge between 3162 and 2696
+- shortest_path/test_large30/00016 (shortest_path, n=982): no edge between 6251 and 9761

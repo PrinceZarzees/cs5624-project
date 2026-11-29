@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. Use Python with NetworkX in the sandbox when appropriate, and ensure your approach scales to larger graphs. Provide the final answer in the required format.",
+  "rules": [
+    "Use efficient graph traversal algorithms like BFS or DFS for connected components.",
+    "For cycle detection, use DFS-based methods to identify back edges and ensure cycles have at least three nodes.",
+    "For diameter calculation, compute all-pairs shortest paths and find the maximum distance.",
+    "Always verify the correctness of your output by checking if it satisfies the problem constraints.",
+    "When returning representatives of connected components, ensure they are valid nodes from distinct components.",
+    "Ensure that the output for cycle detection includes at least three nodes to form a valid cycle."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added a rule to ensure cycle detection includes at least three nodes, addressing the failure in the cycle detection task. This rule is general and will remain applicable for larger graphs."
+}

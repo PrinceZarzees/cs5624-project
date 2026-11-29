@@ -1,0 +1,28 @@
+harness: rrsi_baseline_a_py_nolib__round_10    model: qwen3-14b    split: proxy_large
+problems: 50    errors: 0    duration: 158.4s    tokens: 493215
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+proxy_large  connected_components      10     780  100.0%    100.0%    100.0%
+proxy_large  cycle_detection           10     841  100.0%    100.0%     80.0%
+proxy_large  diameter                  10     747  100.0%     70.0%     40.0%
+proxy_large  max_clique                10     726  100.0%     30.0%     20.0%
+proxy_large  shortest_path             10     778  100.0%    100.0%    100.0%
+proxy_large  ALL                       50     775  100.0%     80.0%     68.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      775   100.0%     80.0%     68.0%
+
+First failures:
+- cycle_detection/proxy_large/00001 (cycle_detection, n=933): said no cycle, but the graph has one
+- cycle_detection/proxy_large/00008 (cycle_detection, n=837): said no cycle, but the graph has one
+- diameter/proxy_large/00001 (diameter, n=977): distance 74, diameter is 82
+- diameter/proxy_large/00002 (diameter, n=899): no edge between 1049 and 932
+- diameter/proxy_large/00005 (diameter, n=808): distance 79, diameter is 132
+- diameter/proxy_large/00006 (diameter, n=653): no edge between 2373 and 3941
+- diameter/proxy_large/00007 (diameter, n=632): no edge between 6293 and 5534
+- diameter/proxy_large/00009 (diameter, n=979): distance 11, diameter is 311
+- max_clique/proxy_large/00000 (max_clique, n=587): clique of size 2, maximum is 9
+- max_clique/proxy_large/00001 (max_clique, n=816): 1000 and 1006 are not connected, not a clique

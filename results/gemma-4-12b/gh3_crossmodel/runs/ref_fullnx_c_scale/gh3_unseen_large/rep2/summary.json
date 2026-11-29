@@ -1,0 +1,402 @@
+{
+  "harness": "ref_fullnx_c_scale",
+  "harness_config": {
+    "version": 1,
+    "name": "ref_fullnx_c_scale",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, print `list(nx.connected_components(G))` and return one node from each component.",
+      "For diameter, find a pair of nodes whose shortest-path distance equals the diameter (for example with nx.all_pairs_shortest_path_length), then return nx.shortest_path between that pair. Do not index the node list by distance.",
+      "Always call print(...) on the value you need. The sandbox also echoes a bare final expression, but explicit output is safer.",
+      "For maximum clique on small graphs, print `nx.max_weight_clique(G, weight=None)` and return the clique; on large graphs use a verified heuristic.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags; do not rerun identical code.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary and may be larger than the graph size.",
+      "Materialize NetworkX generators with list(...) or dict(...) before iterating them more than once; exhausted generators silently produce empty results."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "baseline_b_v2 + scale components (answer_file, size_aware, never_empty, verify_helpers) + context guard; flip one flag to ablate a component.",
+    "context_guard": true,
+    "answer_file": true,
+    "size_aware": true,
+    "never_empty": true,
+    "verify_helpers": true
+  },
+  "model": "gemma-4-12b-it",
+  "split": "gh3_unseen_large",
+  "started_at": "2026-11-29T17:23:59.780075+00:00",
+  "finished_at": "2026-11-29T17:29:21.980781+00:00",
+  "duration_s": 322.20070805214345,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 70,
+  "overall": {
+    "split": "gh3_unseen_large",
+    "task": "ALL",
+    "n": 70,
+    "parsed": 0.9571428571428572,
+    "feasible": 0.9,
+    "accuracy": 0.6857142857142857,
+    "mean_nodes": 740.9857142857143
+  },
+  "by_task": [
+    {
+      "task": "common_neighbors",
+      "n": 10,
+      "mean_nodes": 749.8,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.7
+    },
+    {
+      "task": "disconnected_nodes",
+      "n": 10,
+      "mean_nodes": 738.3,
+      "parsed": 0.8,
+      "feasible": 0.8,
+      "accuracy": 0.1
+    },
+    {
+      "task": "edge_count",
+      "n": 10,
+      "mean_nodes": 749.9,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "edge_existence",
+      "n": 10,
+      "mean_nodes": 741.2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "node_degree",
+      "n": 10,
+      "mean_nodes": 670.0,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "reachability",
+      "n": 10,
+      "mean_nodes": 730.0,
+      "parsed": 0.9,
+      "feasible": 0.6,
+      "accuracy": 0.6
+    },
+    {
+      "task": "triangle_counting",
+      "n": 10,
+      "mean_nodes": 807.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.4
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 70,
+      "mean_nodes": 740.9857142857143,
+      "parsed": 0.9571428571428572,
+      "feasible": 0.9,
+      "accuracy": 0.6857142857142857
+    }
+  ],
+  "tokens": {
+    "prompt": 1056958,
+    "completion": 144841,
+    "total": 1201799,
+    "mean_total_per_problem": 17168.557142857142
+  },
+  "tool_calls": 217,
+  "mean_agent_duration_s": 98.84394422061742,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "reachability/gh3_unseen_large/00001",
+      "task": "reachability",
+      "n_nodes": 551,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "reachability/gh3_unseen_large/00005",
+      "task": "reachability",
+      "n_nodes": 678,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "reachability/gh3_unseen_large/00006",
+      "task": "reachability",
+      "n_nodes": 868,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "reachability/gh3_unseen_large/00008",
+      "task": "reachability",
+      "n_nodes": 677,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_large/00001",
+      "task": "common_neighbors",
+      "n_nodes": 622,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 common neighbors, graph has 1"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_large/00002",
+      "task": "common_neighbors",
+      "n_nodes": 629,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 common neighbors, graph has 1"
+    },
+    {
+      "id": "common_neighbors/gh3_unseen_large/00009",
+      "task": "common_neighbors",
+      "n_nodes": 669,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1100', '3410']"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_large/00001",
+      "task": "triangle_counting",
+      "n_nodes": 857,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 110, graph has 4 triangles"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_large/00004",
+      "task": "triangle_counting",
+      "n_nodes": 507,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 6, graph has 0 triangles"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_large/00005",
+      "task": "triangle_counting",
+      "n_nodes": 983,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 1110, graph has 77 triangles"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_large/00006",
+      "task": "triangle_counting",
+      "n_nodes": 634,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 12, graph has 0 triangles"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_large/00007",
+      "task": "triangle_counting",
+      "n_nodes": 502,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 12, graph has 0 triangles"
+    },
+    {
+      "id": "triangle_counting/gh3_unseen_large/00008",
+      "task": "triangle_counting",
+      "n_nodes": 994,
+      "parsed": true,
+      "feasible": true,
+      "note": "answered 110, graph has 0 triangles"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00000",
+      "task": "disconnected_nodes",
+      "n_nodes": 722,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00001",
+      "task": "disconnected_nodes",
+      "n_nodes": 588,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 580"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00002",
+      "task": "disconnected_nodes",
+      "n_nodes": 760,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 758"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00003",
+      "task": "disconnected_nodes",
+      "n_nodes": 656,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 654"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00004",
+      "task": "disconnected_nodes",
+      "n_nodes": 790,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00006",
+      "task": "disconnected_nodes",
+      "n_nodes": 974,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 38 nodes, expected 970"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00007",
+      "task": "disconnected_nodes",
+      "n_nodes": 724,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 45 nodes, expected 717"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00008",
+      "task": "disconnected_nodes",
+      "n_nodes": 633,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 630"
+    },
+    {
+      "id": "disconnected_nodes/gh3_unseen_large/00009",
+      "task": "disconnected_nodes",
+      "n_nodes": 565,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 nodes, expected 558"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_unseen_large",
+      "task": "common_neighbors",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.9,
+      "accuracy": 0.7,
+      "mean_nodes": 749.8
+    },
+    {
+      "split": "gh3_unseen_large",
+      "task": "disconnected_nodes",
+      "n": 10,
+      "parsed": 0.8,
+      "feasible": 0.8,
+      "accuracy": 0.1,
+      "mean_nodes": 738.3
+    },
+    {
+      "split": "gh3_unseen_large",
+      "task": "edge_count",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 749.9
+    },
+    {
+      "split": "gh3_unseen_large",
+      "task": "edge_existence",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 741.2
+    },
+    {
+      "split": "gh3_unseen_large",
+      "task": "node_degree",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 670.0
+    },
+    {
+      "split": "gh3_unseen_large",
+      "task": "reachability",
+      "n": 10,
+      "parsed": 0.9,
+      "feasible": 0.6,
+      "accuracy": 0.6,
+      "mean_nodes": 730.0
+    },
+    {
+      "split": "gh3_unseen_large",
+      "task": "triangle_counting",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.4,
+      "mean_nodes": 807.7
+    },
+    {
+      "split": "gh3_unseen_large",
+      "task": "ALL",
+      "n": 70,
+      "parsed": 0.9571428571428572,
+      "feasible": 0.9,
+      "accuracy": 0.6857142857142857,
+      "mean_nodes": 740.9857142857143
+    }
+  ],
+  "harness_meta": {
+    "n_with_meta": 70,
+    "view_used": {
+      "summary": 70
+    },
+    "answer_source": {
+      "file": 4
+    },
+    "context_fallback": 0,
+    "context_overflow": 0,
+    "context_overflow_mid_run": 0,
+    "format_retry": 6,
+    "prompt_tokens_est_max": 2213,
+    "prompt_tokens_est_mean": 2141.457142857143
+  }
+}

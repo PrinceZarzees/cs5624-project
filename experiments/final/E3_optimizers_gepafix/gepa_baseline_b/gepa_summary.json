@@ -1,0 +1,215 @@
+{
+  "start_harness": {
+    "version": 1,
+    "name": "baseline_b",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Human expert harness with explicit graph-algorithm best practices."
+  },
+  "best_harness": {
+    "version": 1,
+    "name": "baseline_b-gepa-2-1",
+    "system_prompt": "You are an expert graph algorithms engineer. Always validate your results against the problem constraints and use the NetworkX library correctly. For connected components, ensure that you select one representative node from each component without hard-coding node IDs. For cycle detection, provide cycles in the format specified and avoid returning incorrect cycles. For diameter, make sure the path is valid and matches the given constraints.",
+    "rules": [
+      "Use the NetworkX `G` object directly; never infer edges or distances from node ids.",
+      "Prefer exact library routines: nx.shortest_path, nx.connected_components, nx.find_cycle, nx.is_connected and nx.diameter.",
+      "For maximum clique, run exact search only when the graph is small; on large graphs use a heuristic and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per connected component, cycle closure, clique pairwise adjacency, or diameter distance.",
+      "Keep sandbox output short: print only the result, its length/size, and a small check.",
+      "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Human expert harness with explicit graph-algorithm best practices."
+  },
+  "config": {
+    "rounds": 6,
+    "candidates_per_round": 2,
+    "train_per_task": 4,
+    "val_per_task": 10,
+    "max_steps": 8,
+    "workers": 32,
+    "seed": 5624,
+    "critic_temperature": 0.8,
+    "critic_style": "default",
+    "example_select": "first",
+    "balance_sources": false,
+    "max_examples": 12
+  },
+  "initial_val_accuracy": 0.96,
+  "best_val_accuracy": 0.98,
+  "total_tokens": 4064541,
+  "duration_s": 1169.389852995053,
+  "started_at": "2026-11-28T23:10:47.908123+00:00",
+  "history": [
+    {
+      "round": 0,
+      "role": "initial",
+      "val_accuracy": 0.96,
+      "best_val_accuracy": 0.96,
+      "tokens": 168212
+    },
+    {
+      "round": 1,
+      "train_accuracy": 0.95,
+      "candidates": [
+        {
+          "accuracy": 0.96,
+          "reason": "Revised system prompt to emphasize the importance of importing necessary libraries and verifying the correctness of solutions. This ensures the model doesn't face runtime errors due to missing imports and can perform feasibility checks more effectively."
+        },
+        {
+          "accuracy": 0.88,
+          "reason": "Added the requirement for explicit imports and verified that the graph is correctly passed to functions. This ensures the model doesn't encounter undefined names like `nx` and avoids common runtime errors."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "Revised system prompt to emphasize the importance of importing necessary libraries and verifying the correctness of solutions. This ensures the model doesn't face runtime errors due to missing imports and can perform feasibility checks more effectively.",
+      "val_accuracy": 0.96,
+      "best_val_accuracy": 0.96,
+      "tokens": 669576,
+      "n_train": 20,
+      "train_problems_seen": 20
+    },
+    {
+      "round": 2,
+      "train_accuracy": 1.0,
+      "candidates": [
+        {
+          "accuracy": 0.92,
+          "reason": "Clarified the need for correctness and matching problem requirements, addressing the issue of providing invalid outputs."
+        },
+        {
+          "accuracy": 0.98,
+          "reason": "Enhance the system prompt to address specific failures, ensuring the model adheres to constraints and avoids common pitfalls."
+        }
+      ],
+      "accepted": true,
+      "rejected": [],
+      "reason": "Enhance the system prompt to address specific failures, ensuring the model adheres to constraints and avoids common pitfalls.",
+      "val_accuracy": 0.98,
+      "best_val_accuracy": 0.98,
+      "tokens": 1118272,
+      "n_train": 20,
+      "train_problems_seen": 40
+    },
+    {
+      "round": 3,
+      "train_accuracy": 0.95,
+      "candidates": [
+        {
+          "accuracy": 0.92,
+          "reason": "Revised system prompt to emphasize the importance of correctness on larger graphs and to avoid hard-coded solutions or incorrect approximations."
+        },
+        {
+          "accuracy": 0.94,
+          "reason": "Revised the system prompt to address specific failures such as incorrect cycles and heuristics for large graphs. Added more detail to ensure robustness across different graph sizes."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "Revised the system prompt to address specific failures such as incorrect cycles and heuristics for large graphs. Added more detail to ensure robustness across different graph sizes.",
+      "val_accuracy": 0.94,
+      "best_val_accuracy": 0.98,
+      "tokens": 1619069,
+      "n_train": 20,
+      "train_problems_seen": 60
+    },
+    {
+      "round": 4,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.84,
+          "reason": "Revised system prompt to explicitly address the issues with maximum clique solutions and to ensure that all solutions adhere strictly to the problem constraints, even on larger graphs."
+        },
+        {
+          "accuracy": 0.86,
+          "reason": "Revised system prompt includes a default strategy for connected components and clarifies the handling of cycles and paths. This ensures better generalization to larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "Revised system prompt includes a default strategy for connected components and clarifies the handling of cycles and paths. This ensures better generalization to larger graphs.",
+      "val_accuracy": 0.86,
+      "best_val_accuracy": 0.98,
+      "tokens": 2386483,
+      "n_train": 20,
+      "train_problems_seen": 80
+    },
+    {
+      "round": 5,
+      "train_accuracy": 0.85,
+      "candidates": [
+        {
+          "accuracy": 0.86,
+          "reason": "Updated system prompt to emphasize avoiding direct use of node IDs in answers and to focus on graph structure and properties, which will be more transferable to larger graphs."
+        },
+        {
+          "accuracy": 0.92,
+          "reason": "Revised system prompt to address specific failures such as incorrect node IDs, incomplete cycles, and incorrect paths. Emphasizes avoiding hard-coded solutions and generalizing strategies for larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "Revised system prompt to address specific failures such as incorrect node IDs, incomplete cycles, and incorrect paths. Emphasizes avoiding hard-coded solutions and generalizing strategies for larger graphs.",
+      "val_accuracy": 0.92,
+      "best_val_accuracy": 0.98,
+      "tokens": 3230107,
+      "n_train": 20,
+      "train_problems_seen": 100
+    },
+    {
+      "round": 6,
+      "train_accuracy": 0.85,
+      "candidates": [
+        {
+          "accuracy": 0.84,
+          "reason": "Updated the system prompt to address the failures in cycle detection and connected components, ensuring a consistent method for selecting representatives and handling large graphs."
+        },
+        {
+          "accuracy": 0.88,
+          "reason": "Addressed the issues of selecting incorrect representatives and handling cycle detection failures. Emphasized efficiency and avoiding unnecessary computations for larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "Addressed the issues of selecting incorrect representatives and handling cycle detection failures. Emphasized efficiency and avoiding unnecessary computations for larger graphs.",
+      "val_accuracy": 0.88,
+      "best_val_accuracy": 0.98,
+      "tokens": 4064541,
+      "n_train": 20,
+      "train_problems_seen": 120
+    }
+  ],
+  "optimizer": "gepa"
+}

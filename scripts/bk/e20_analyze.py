@@ -68,7 +68,7 @@ def pairwise(x, y, gap=0.04):
     for i in range(len(x)):
         for j in range(i + 1, len(x)):
             if abs(y[i] - y[j]) < gap: continue
-            t += 1; c += (x[i] - x[j]) * (y[i] - y[j]) > 0
+            t += 1; d = (x[i] - x[j]) * (y[i] - y[j]); c += 1.0 if d > 0 else (0.5 if x[i] == x[j] else 0.0)
     return c / t if t else float("nan")
 
 

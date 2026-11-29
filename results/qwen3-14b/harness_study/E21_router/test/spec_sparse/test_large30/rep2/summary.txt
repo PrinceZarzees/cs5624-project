@@ -1,0 +1,29 @@
+harness: baseline_a    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 225.4s    tokens: 713688
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   93.3%     93.3%     93.3%
+test_large30 max_clique                30     746   93.3%     70.0%     23.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%     96.7%     96.7%
+test_large30 ALL                      180     760   97.8%     93.3%     85.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    97.8%     93.3%     85.6%
+
+First failures:
+- shortest_path/test_large30/00007 (shortest_path, n=710): empty answer
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- max_clique/test_large30/00000 (max_clique, n=630): clique of size 3, maximum is 9
+- max_clique/test_large30/00002 (max_clique, n=825): clique of size 2, maximum is 3
+- max_clique/test_large30/00003 (max_clique, n=770): no prediction
+- max_clique/test_large30/00004 (max_clique, n=774): empty answer
+- max_clique/test_large30/00005 (max_clique, n=627): empty answer
+- max_clique/test_large30/00006 (max_clique, n=555): clique of size 9, maximum is 10
+- max_clique/test_large30/00009 (max_clique, n=518): clique of size 6, maximum is 7

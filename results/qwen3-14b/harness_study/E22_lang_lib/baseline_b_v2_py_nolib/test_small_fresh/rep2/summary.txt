@@ -1,0 +1,28 @@
+harness: baseline_b_v2_py_nolib    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 88.6s    tokens: 416907
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     96.7%
+test_small_fresh cycle_detection           30      28  100.0%     83.3%     83.3%
+test_small_fresh diameter                  30      30  100.0%     86.7%     33.3%
+test_small_fresh max_clique                30      27  100.0%    100.0%     73.3%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     93.3%     77.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     93.3%     77.3%
+
+First failures:
+- connected_components/test_small_fresh/00000 (connected_components, n=22): two answer nodes are in the same component (e.g. 118)
+- cycle_detection/test_small_fresh/00001 (cycle_detection, n=36): no edge between 81 and 197
+- cycle_detection/test_small_fresh/00018 (cycle_detection, n=37): path repeats a node
+- cycle_detection/test_small_fresh/00024 (cycle_detection, n=14): path repeats a node
+- cycle_detection/test_small_fresh/00026 (cycle_detection, n=39): path repeats a node
+- cycle_detection/test_small_fresh/00027 (cycle_detection, n=39): path repeats a node
+- diameter/test_small_fresh/00000 (diameter, n=44): distance 4, diameter is 5
+- diameter/test_small_fresh/00004 (diameter, n=22): empty answer
+- diameter/test_small_fresh/00005 (diameter, n=37): distance 19, diameter is 22
+- diameter/test_small_fresh/00007 (diameter, n=40): distance 10, diameter is 13

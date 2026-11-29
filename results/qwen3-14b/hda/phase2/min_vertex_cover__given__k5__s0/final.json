@@ -1,0 +1,426 @@
+{
+  "task": "min_vertex_cover",
+  "condition": "given",
+  "k": 5,
+  "seed": 0,
+  "no_compiler": false,
+  "best_it": 3,
+  "best_val_acc": 0.4676,
+  "final_statement": "Given an undirected simple graph, print the nodes of a minimum vertex cover as a list in square brackets. Every edge must have at least one endpoint in the list. Any minimum cover is accepted.",
+  "val_curve": [
+    0.4676,
+    0.4676,
+    0.4676
+  ],
+  "statements": [
+    "Given an undirected simple graph, print the nodes of a minimum vertex cover as a list in square brackets. Every edge must have at least one endpoint in the list. Any minimum cover is accepted.",
+    "Given an undirected simple graph, print the nodes of a minimum vertex cover as a list in square brackets. Every edge must have at least one endpoint in the list. Any minimum cover is accepted.",
+    "Given an undirected simple graph, print the nodes of a minimum vertex cover as a list in square brackets. Every edge must have at least one endpoint in the list. Any minimum cover is accepted."
+  ],
+  "tokens": {
+    "prompt": 83242,
+    "completion": 10526
+  },
+  "test": {
+    "test_small": {
+      "n": 20,
+      "quality": 0.4998,
+      "feasible": 1.0,
+      "optimal": 0.0,
+      "verdicts": {
+        "FEAS": 20
+      },
+      "by_bucket": {
+        "small": {
+          "n": 16,
+          "quality": 0.483,
+          "feasible": 1.0
+        },
+        "tiny": {
+          "n": 4,
+          "quality": 0.5667,
+          "feasible": 1.0
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 2,
+          "quality": 0.4411,
+          "feasible": 1.0
+        },
+        "components": {
+          "n": 2,
+          "quality": 0.4478,
+          "feasible": 1.0
+        },
+        "dense": {
+          "n": 2,
+          "quality": 0.6056,
+          "feasible": 1.0
+        },
+        "er": {
+          "n": 2,
+          "quality": 0.4753,
+          "feasible": 1.0
+        },
+        "grid": {
+          "n": 2,
+          "quality": 0.4782,
+          "feasible": 1.0
+        },
+        "path_like": {
+          "n": 2,
+          "quality": 0.455,
+          "feasible": 1.0
+        },
+        "powerlaw": {
+          "n": 2,
+          "quality": 0.4292,
+          "feasible": 1.0
+        },
+        "regular": {
+          "n": 2,
+          "quality": 0.6061,
+          "feasible": 1.0
+        },
+        "tree": {
+          "n": 2,
+          "quality": 0.4695,
+          "feasible": 1.0
+        },
+        "ws": {
+          "n": 2,
+          "quality": 0.59,
+          "feasible": 1.0
+        }
+      },
+      "by_density": {
+        "medium": {
+          "n": 10,
+          "quality": 0.5478,
+          "feasible": 1.0
+        },
+        "sparse": {
+          "n": 10,
+          "quality": 0.4518,
+          "feasible": 1.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 12,
+          "quality": 0.5273,
+          "feasible": 1.0
+        },
+        "true": {
+          "n": 8,
+          "quality": 0.4584,
+          "feasible": 1.0
+        }
+      },
+      "max_cpu_s": 0.0039,
+      "median_cpu_s": 0.0032,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    },
+    "test_medium": {
+      "n": 10,
+      "quality": 0.4883,
+      "feasible": 1.0,
+      "optimal": 0.0,
+      "verdicts": {
+        "FEAS": 10
+      },
+      "by_bucket": {
+        "medium": {
+          "n": 10,
+          "quality": 0.4883,
+          "feasible": 1.0
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 1,
+          "quality": 0.2905,
+          "feasible": 1.0
+        },
+        "components": {
+          "n": 1,
+          "quality": 0.3776,
+          "feasible": 1.0
+        },
+        "dense": {
+          "n": 1,
+          "quality": 0.9561,
+          "feasible": 1.0
+        },
+        "er": {
+          "n": 1,
+          "quality": 0.4356,
+          "feasible": 1.0
+        },
+        "grid": {
+          "n": 1,
+          "quality": 0.5781,
+          "feasible": 1.0
+        },
+        "path_like": {
+          "n": 1,
+          "quality": 0.4776,
+          "feasible": 1.0
+        },
+        "powerlaw": {
+          "n": 1,
+          "quality": 0.2972,
+          "feasible": 1.0
+        },
+        "regular": {
+          "n": 1,
+          "quality": 0.5492,
+          "feasible": 1.0
+        },
+        "tree": {
+          "n": 1,
+          "quality": 0.4414,
+          "feasible": 1.0
+        },
+        "ws": {
+          "n": 1,
+          "quality": 0.4793,
+          "feasible": 1.0
+        }
+      },
+      "by_density": {
+        "sparse": {
+          "n": 10,
+          "quality": 0.4883,
+          "feasible": 1.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 6,
+          "quality": 0.5563,
+          "feasible": 1.0
+        },
+        "true": {
+          "n": 4,
+          "quality": 0.3863,
+          "feasible": 1.0
+        }
+      },
+      "max_cpu_s": 0.0044,
+      "median_cpu_s": 0.0033,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    },
+    "test_large": {
+      "n": 8,
+      "quality": 0.0,
+      "feasible": 0.0,
+      "optimal": 0.0,
+      "verdicts": {
+        "WA": 8
+      },
+      "by_bucket": {
+        "large": {
+          "n": 8,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "components": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "dense": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "er": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "grid": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "path_like": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "tree": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "ws": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_density": {
+        "sparse": {
+          "n": 8,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 4,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "true": {
+          "n": 4,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "max_cpu_s": 0.0121,
+      "median_cpu_s": 0.0033499999999999997,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    },
+    "test_xl": {
+      "n": 5,
+      "quality": 0.0,
+      "feasible": 0.0,
+      "optimal": 0.0,
+      "verdicts": {
+        "WA": 5
+      },
+      "by_bucket": {
+        "xl": {
+          "n": 5,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "components": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "er": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "tree": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "ws": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_density": {
+        "sparse": {
+          "n": 5,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_seen_family": {
+        "false": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "true": {
+          "n": 4,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "max_cpu_s": 0.0038,
+      "median_cpu_s": 0.0037,
+      "invariance": {
+        "tried": 5,
+        "failed": 0
+      }
+    },
+    "test_stress": {
+      "n": 3,
+      "quality": 0.0,
+      "feasible": 0.0,
+      "optimal": 0.0,
+      "verdicts": {
+        "WA": 3
+      },
+      "by_bucket": {
+        "stress": {
+          "n": 3,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_family": {
+        "ba": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "er": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        },
+        "tree": {
+          "n": 1,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_density": {
+        "sparse": {
+          "n": 3,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "by_seen_family": {
+        "true": {
+          "n": 3,
+          "quality": 0.0,
+          "feasible": 0.0
+        }
+      },
+      "max_cpu_s": 0.0073,
+      "median_cpu_s": 0.0061,
+      "invariance": {
+        "tried": 3,
+        "failed": 0
+      }
+    }
+  }
+}

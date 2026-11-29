@@ -1,0 +1,29 @@
+harness: baseline_b_v2_c_nolib    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 1621.2s    tokens: 3994389
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785   53.3%      3.3%      0.0%
+test_large30 cycle_detection           30     812  100.0%     73.3%     40.0%
+test_large30 diameter                  30     746  100.0%      0.0%      0.0%
+test_large30 max_clique                30     746  100.0%     23.3%      0.0%
+test_large30 reachability              30     728  100.0%     66.7%     66.7%
+test_large30 shortest_path             30     741  100.0%     86.7%     86.7%
+test_large30 ALL                      180     760   92.2%     42.2%     32.2%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    92.2%     42.2%     32.2%
+
+First failures:
+- shortest_path/test_large30/00014 (shortest_path, n=559): empty answer
+- shortest_path/test_large30/00016 (shortest_path, n=982): empty answer
+- shortest_path/test_large30/00021 (shortest_path, n=738): empty answer
+- shortest_path/test_large30/00025 (shortest_path, n=797): empty answer
+- connected_components/test_large30/00000 (connected_components, n=822): unknown node(s): ['0', '2', '3', '4', '5']
+- connected_components/test_large30/00001 (connected_components, n=746): no prediction
+- connected_components/test_large30/00002 (connected_components, n=686): unknown node(s): ['0', '1', '2', '3', '4']
+- connected_components/test_large30/00003 (connected_components, n=894): no prediction
+- connected_components/test_large30/00004 (connected_components, n=709): unknown node(s): ['0']
+- connected_components/test_large30/00005 (connected_components, n=838): unknown node(s): ['0', '2', '4', '5', '6']
