@@ -6,10 +6,12 @@
 
 Supports what the report uses: # / ## / ### headings, paragraphs, "- " bullets
 (nested by indentation), "1. " numbered items, pipe tables, **bold**, *italic*,
-`code` and [links](url).
+`code`, [links](url) and figures: a line `![caption](path.png)` (path relative to
+the Markdown file) becomes a full-width image with the caption under it.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 
@@ -20,7 +22,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (KeepTogether, ListFlowable, ListItem, Paragraph,
+from reportlab.platypus import (Image, KeepTogether, ListFlowable, ListItem, Paragraph,
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
 FONT_DIR = "/usr/share/fonts/dejavu-sans-fonts"
@@ -36,6 +38,8 @@ RULE = colors.HexColor("#BFC9D4")
 SHADE = colors.HexColor("#EEF2F6")
 
 BASE = ParagraphStyle("base", fontName="DV", fontSize=9.6, leading=13.4, alignment=TA_LEFT, spaceAfter=5)
+CAPTION = ParagraphStyle("caption", parent=BASE, fontName="DV-I", fontSize=8.2, leading=11,
+                         textColor=colors.HexColor("#555555"), spaceAfter=10)
 CELL = ParagraphStyle("cell", parent=BASE, fontSize=8.4, leading=10.8, spaceAfter=0)
 CELL_H = ParagraphStyle("cellh", parent=CELL, fontName="DV-B", textColor=colors.white)
 STY = {
@@ -88,7 +92,15 @@ def make_table(lines: list[str], width: float):
     return t
 
 
-def parse(md: str, width: float):
+def figure(path: str, caption: str, width: float):
+    from reportlab.lib.utils import ImageReader
+    iw, ih = ImageReader(path).getSize()
+    w = min(width, iw * 72 / 200)  # figures are saved at 200 dpi: print at natural size
+    img = Image(path, width=w, height=w * ih / iw, hAlign="CENTER")
+    return KeepTogether([Spacer(1, 4), img, Spacer(1, 3), Paragraph(inline(caption), CAPTION)])
+
+
+def parse(md: str, width: float, base_dir: str = "."):
     story, lines, i = [], md.splitlines(), 0
 
     def list_block(start: int):
@@ -139,6 +151,10 @@ def parse(md: str, width: float):
                                    style=[("LINEBELOW", (0, 0), (-1, -1), 1.2, ACCENT)]))
                 story.append(Spacer(1, 6))
             i += 1; continue
+        m = re.match(r"^!\[(.*)\]\((.+)\)\s*$", l.strip())
+        if m:
+            story.append(figure(os.path.join(base_dir, m.group(2)), m.group(1), width))
+            i += 1; continue
         if l.lstrip().startswith("|"):
             j = i
             while j < len(lines) and lines[j].lstrip().startswith("|"):
@@ -166,7 +182,7 @@ def main(src: str, out: str):
                             topMargin=0.75 * inch, bottomMargin=0.75 * inch,
                             title="CS 5624 progress report", author="CS 5624 team")
     width = letter[0] - 1.6 * inch
-    story = parse(open(src, encoding="utf-8").read(), width)
+    story = parse(open(src, encoding="utf-8").read(), width, os.path.dirname(os.path.abspath(src)))
 
     def footer(canvas, d):
         canvas.saveState()
