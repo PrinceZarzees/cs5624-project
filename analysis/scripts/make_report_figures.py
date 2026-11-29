@@ -156,25 +156,26 @@ def fig_optimizers():
 
 # ----------------------------------------------------------------- 6: gh3
 def fig_gh3():
-    # Report §4.8 table (14B, no graph library except the reference row).
+    # Report §5.8 table (14B, no graph library except the reference row).
     harn = ["starting point\n(Python, no NetworkX)", "hand-written task\nrecipes (t1_s3)",
             "optimizer output\n(SkillOpt)", "reference: full\nNetworkX + scale-aware"]
     seen = [71, 99, 89, 100]
     unseen_small = [71, 77, 86, 75]
+    unseen_large = [82, 90, 86, 81]
     unseen_np = [24, 21, 35, 32]
     series = [("seen tasks, stress30", seen, BLUE), ("unseen tasks, small", unseen_small, ORANGE),
-              ("unseen NP-hard", unseen_np, AQUA)]
+              ("unseen tasks, large", unseen_large, GRAY), ("unseen NP-hard", unseen_np, AQUA)]
     fig, ax = plt.subplots(figsize=(7.0, 3.0))
-    w = 0.25
+    w = 0.2
     for k, (lab, vals, c) in enumerate(series):
-        xs = [i + (k - 1) * (w + 0.02) for i in range(len(harn))]
+        xs = [i + (k - 1.5) * (w + 0.015) for i in range(len(harn))]
         ax.bar(xs, vals, width=w, color=c, label=lab)
         for xv, v in zip(xs, vals):
             ax.text(xv, v + 1.5, f"{v}", ha="center", fontsize=7)
     ax.set_xticks(range(len(harn))); ax.set_xticklabels(harn, fontsize=7.8)
     ax.set_ylim(0, 112); ax.set_ylabel("accuracy (%)")
-    ax.legend(frameon=False, fontsize=7.6, ncol=3, loc="upper left", bbox_to_anchor=(0, 1.02))
-    ax.set_title("gh3: on unseen tasks, no library ≈ full NetworkX; the optimizer is best", pad=18)
+    ax.legend(frameon=False, fontsize=7.0, ncol=4, loc="upper left", bbox_to_anchor=(0, 1.02), handlelength=1.2, columnspacing=1.0)
+    ax.set_title("gh3: on unseen tasks, no library ≈ full NetworkX", pad=18)
     clean(ax)
     save(fig, "fig6_gh3.png")
 

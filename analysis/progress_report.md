@@ -282,7 +282,10 @@ What this shows:
   well, not that it solves new problems on its own.
 - **Recipes help less on new tasks.** On unseen small graphs they add 6 points
   over the starting point (77 vs 71), while the optimizer's harness adds 15 (86).
-  On unseen large graphs the recipes harness is best (90 vs 86).
+  On unseen large graphs the two tie on 6 of the 7 tasks (all 100%). The recipes
+  harness leads (90 vs 86) only because of "disconnected nodes" (30% vs 0%), a
+  task whose answer lists hundreds of nodes. That comes from t1_s3's general rule
+  "save the answer to a file, never type a long node list", not from a task recipe.
 - **Unseen NP-hard tasks stay hard for everyone** (21–40%). Most other unseen
   tasks are simple (degree, edge count, triangles), so hard new tasks remain open.
 - **The scale-aware harness doesn't port directly to no-library mode:** that
@@ -290,7 +293,7 @@ What this shows:
 - **Code-skill tier:** this harness preloads algorithm code, so it is
   reported separately from rules-only harnesses.
 
-![Figure 6. gh3 on Qwen3-14B: seen tasks on 2000-node graphs, unseen small tasks and unseen NP-hard tasks (3 repeats).](figures/fig6_gh3.png)
+![Figure 6. gh3 on Qwen3-14B: seen tasks on 2000-node graphs, unseen tasks on small and large graphs, and unseen NP-hard tasks (3 repeats).](figures/fig6_gh3.png)
 
 Full table: run `python analysis/scripts/gh3_aggregate.py results/qwen3-14b/gh3/final/runs`.
 
