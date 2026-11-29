@@ -1,0 +1,23 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: val
+problems: 150    errors: 0    duration: 263.1s    tokens: 1129385
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val          connected_components      30      27  100.0%    100.0%    100.0%
+val          cycle_detection           30      27  100.0%     96.7%     96.7%
+val          diameter                  30      26  100.0%     90.0%     90.0%
+val          max_clique                30      29  100.0%     96.7%     96.7%
+val          shortest_path             30      23  100.0%    100.0%    100.0%
+val          ALL                      150      27  100.0%     96.7%     96.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.7%     96.7%
+
+First failures:
+- cycle_detection/val/00022 (cycle_detection, n=5): unknown node(s): ['1', '2']
+- diameter/val/00000 (diameter, n=4): unknown node(s): ['2']
+- diameter/val/00012 (diameter, n=7): unknown node(s): ['A', 'B', 'C', 'D']
+- diameter/val/00016 (diameter, n=4): unknown node(s): ['0', '1', '2']
+- max_clique/val/00018 (max_clique, n=5): empty answer

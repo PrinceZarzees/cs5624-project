@@ -14,7 +14,7 @@
   size-aware rules do almost all of the work.
 - **Finding 3, optimizers need to see hard cases:** validated on small graphs,
   optimizers change almost nothing. Validated on medium graphs, SkillOpt, GEPA
-  and RRSI all raise stress accuracy (67% → 78–81%).
+  and RRSI all raise accuracy on 2000-node graphs (78% → 88–90%).
 - **Finding 4, no graph library needed for new tasks:** on 10 tasks we never
   prepared for, a harness without a graph library does as well as full NetworkX:
   the model writes the algorithms itself. Hand-written task recipes give 99% on
@@ -212,19 +212,20 @@ it). Both came from two bugs in the helpers, not real effects (see §6).
   graphs): all three optimizers we tried, started from baseline_a (full
   NetworkX), improved stress accuracy by a similar amount:
 
-  | Harness (14B, old stress split, 10 problems/task) | Edits accepted | Stress accuracy |
-  |---|---|---|
-  | start: baseline_a | – | 66.7 |
-  | SkillOpt | 1/10 | **81.3** |
-  | GEPA | 3/10 | 78.0 |
-  | RRSI | 4/10 | 80.0 |
+  | Harness (14B) | Edits accepted | stress30 (2000 nodes) | max clique on stress30 | old stress split |
+  |---|---|---|---|---|
+  | start: baseline_a | – | 77.6 | 29 | 66.7 |
+  | SkillOpt | 1/10 | **90.4** | 94 | **81.3** |
+  | GEPA | 3/10 | 88.0 | 94 | 78.0 |
+  | RRSI | 4/10 | 89.6 | 92 | 80.0 |
 
-  No optimizer clearly beats the others. Only the RRSI harness was rerun on the
-  bigger stress30 split: there it goes from **77.6% to 89.6%**, and max clique
-  from **29% to 92%** (test accuracy, 3 repeats; the optimizer only saw
-  medium validation graphs). Each optimizer is a single run (one seed).
+  All numbers are test accuracy, mean of 3 repeats; the optimizers only saw
+  medium validation graphs. On stress30 all three gain **10–13 points**, and
+  max clique jumps from 29% to 92–94%. No optimizer clearly beats the others,
+  and each is a single optimizer run (one seed).
 
-![Figure 4. Stress accuracy after optimizing with medium-graph validation (14B, start baseline_a, old stress split, 3 repeats per harness, one optimizer run each). SkillOpt and GEPA are being rerun on stress30 for a like-for-like comparison with RRSI.](figures/fig4_optimizers.png)
+![Figure 4. Accuracy on 2000-node graphs (stress30, 3 repeats) after optimizing with medium-graph validation (14B, start baseline_a, one optimizer run each).](figures/fig4_optimizers.png)
+
 - **Optimizers can also overfit to small graphs.** SkillOpt, started from the
   no-NetworkX harness, switched the prompt to a full edge list. That helped on
   small graphs and failed on every stress graph (0%), because the prompt no
@@ -395,14 +396,12 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
 8. Lessons, caveats and the plan below.
 
 **Running now (Nov 29):**
-- SkillOpt optimizing directly on Gemma (2 seeds), and repeats 2–3 for the Gemma
-  comparison rows. Question: does a harness tuned *on Gemma* beat one tuned on Qwen?
-- SkillOpt's and GEPA's medium-validation harnesses on stress30 (3 repeats), so
-  all three optimizers are compared on the same test split.
+- SkillOpt was run directly on Gemma with 2 seeds. Seed 2 was picked on
+  validation only (val 98% vs 76% for seed 1) and is now on the test splits
+  (3 repeats). Question: does a harness tuned *on Gemma* beat one tuned on Qwen?
 
 **To finish by Dec 11:**
-- Pick the better Gemma seed on validation only, test it, and add it to §5.9.
-- Add the SkillOpt and GEPA stress30 numbers to §5.4.
+- Add the Gemma-optimized harness's test results to §5.9.
 - Decide the paper's main story (§7). Suggested: "harnesses tuned on small graphs
   vs large graphs" as the main line, with gh3 and HDA as extensions.
 - Merge the 4B results with this branch, and rewrite the AI-DRAFT report sections.

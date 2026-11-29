@@ -1,0 +1,33 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 389.2s    tokens: 1802581
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%     88.9%     88.9%
+gh3_unseen_small disconnected_nodes        20      25  100.0%     95.0%     25.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%     94.7%
+gh3_unseen_small hamiltonian_path          20      26  100.0%     75.0%     75.0%
+gh3_unseen_small max_independent_set       16      28  100.0%     50.0%     37.5%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     20.0%     15.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%     83.3%
+gh3_unseen_small reachability              20      23  100.0%     85.0%     85.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%    100.0%
+gh3_unseen_small ALL                      189      28  100.0%     81.5%     70.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28   100.0%     81.5%     70.4%
+
+First failures:
+- reachability/gh3_unseen_small/00002 (reachability, n=17): unknown node(s): ['10']
+- reachability/gh3_unseen_small/00004 (reachability, n=16): unknown node(s): ['10']
+- reachability/gh3_unseen_small/00006 (reachability, n=13): unknown node(s): ['10']
+- common_neighbors/gh3_unseen_small/00004 (common_neighbors, n=28): unknown node(s): ['130', '140', '150', '160', '170']
+- common_neighbors/gh3_unseen_small/00013 (common_neighbors, n=40): unknown node(s): ['300']
+- node_degree/gh3_unseen_small/00012 (node_degree, n=48): answered 10, degree is 4
+- node_degree/gh3_unseen_small/00016 (node_degree, n=50): answered 3, degree is 1
+- node_degree/gh3_unseen_small/00017 (node_degree, n=32): answered 4, degree is 1
+- edge_existence/gh3_unseen_small/00014 (edge_existence, n=10): answered False, correct is True
+- disconnected_nodes/gh3_unseen_small/00000 (disconnected_nodes, n=44): gave 0 nodes, expected 41

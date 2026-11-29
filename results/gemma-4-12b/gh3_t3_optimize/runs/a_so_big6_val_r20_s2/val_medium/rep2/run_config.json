@@ -1,0 +1,43 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_hash": "73ccf894528476f8",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "Always implement your own graph algorithms (BFS, DFS, Union-Find, Dijkstra, etc.) using the provided 'adj', 'edge_list', and 'nodes' variables.",
+      "For shortest paths, use BFS for unweighted graphs or Dijkstra's algorithm for weighted graphs. Store predecessors to reconstruct the path.",
+      "For connected components, use BFS/DFS or Union-Find to identify all disjoint sets and pick one representative from each.",
+      "For cycle detection, use DFS and keep track of the recursion stack (nodes currently in the path) to identify back-edges.",
+      "For maximum clique, use a backtracking algorithm (like Bron-Kerbosch). For large graphs, ensure the implementation is efficient by using adjacency sets for fast intersection.",
+      "For diameter, compute all-pairs shortest paths (or BFS from every node) and find the maximum distance and the corresponding path.",
+      "Ensure all node IDs in your final answer are valid IDs from the 'nodes' list.",
+      "Do not define helper functions outside the script unless you call them; ensure all logic is self-contained within the Python block.",
+      "Avoid using 'next(iter(...))' or complex set operations that might lead to SyntaxErrors in the sandbox.",
+      "Verify that all variables used in set operations (like 'r', 'p', 'x') are explicitly initialized as sets to avoid AttributeErrors.",
+      "Check the output of your code carefully before providing the final answer to ensure it matches the required format exactly.",
+      "When searching for a path or clique, always verify that the returned nodes are actually connected as required by the specific problem.",
+      "For large graphs, use efficient data structures like dictionaries for adjacency lookups and sets for membership tests to keep complexity linear or near-linear.",
+      "If the question asks for a specific count or specific set of representatives, ensure your code explicitly calculates those values before answering.",
+      "When asked for a cycle, ensure the list of nodes represents a simple cycle where the last node connects back to the first.",
+      "For large graphs (n > 500), avoid O(N^2) algorithms like all-pairs shortest paths; use targeted BFS/Dijkstra instead."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The current harness is performing well, but I added a rule to prevent O(N^2) complexity for very large graphs to ensure the agent stays within time limits when n approaches 2000."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "val_medium",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

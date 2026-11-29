@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 559.0s    tokens: 2576092
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000   96.7%     70.0%     56.7%
+test_stress30 cycle_detection           30    2000   93.3%     66.7%     53.3%
+test_stress30 diameter                  30    2000   93.3%      6.7%      6.7%
+test_stress30 max_clique                30    2000  100.0%     16.7%     16.7%
+test_stress30 reachability              30    2000   96.7%     90.0%     90.0%
+test_stress30 shortest_path             30    2000   93.3%     86.7%     86.7%
+test_stress30 ALL                      180    2000   95.6%     56.1%     51.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    95.6%     56.1%     51.7%
+
+First failures:
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00022 (shortest_path, n=2000): unknown node(s): ['1101', '1390', '4030']
+- shortest_path/test_stress30/00026 (shortest_path, n=2000): unknown node(s): ['1110', '1010']
+- connected_components/test_stress30/00001 (connected_components, n=2000): gave 0 components, graph has 6
+- connected_components/test_stress30/00002 (connected_components, n=2000): unknown node(s): ['1']
+- connected_components/test_stress30/00007 (connected_components, n=2000): unknown node(s): ['0']
+- connected_components/test_stress30/00012 (connected_components, n=2000): no prediction
+- connected_components/test_stress30/00016 (connected_components, n=2000): unknown node(s): ['0']
+- connected_components/test_stress30/00017 (connected_components, n=2000): gave 1 components, graph has 10

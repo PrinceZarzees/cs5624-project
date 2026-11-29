@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a_py_nolib-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Always implement your own graph algorithms (BFS, DFS, Union-Find, Dijkstra, etc.) using the provided 'adj', 'edge_list', and 'nodes' variables.",
+    "For shortest paths, use BFS for unweighted graphs or Dijkstra's algorithm for weighted graphs. Store predecessors to reconstruct the path.",
+    "For connected components, use BFS/DFS or Union-Find to identify all disjoint sets and pick one representative from each.",
+    "For cycle detection, use DFS and keep track of the recursion stack (nodes currently in the path) to identify back-edges.",
+    "For maximum clique, use a backtracking algorithm (like Bron-Kerbosch) or a heuristic if the graph is large, but ensure it finds the maximum size.",
+    "For diameter, compute all-pairs shortest paths (or BFS from every node) and find the maximum distance and the corresponding path.",
+    "Ensure all node IDs in your final answer are valid IDs from the 'nodes' list.",
+    "Do not define helper functions outside the script unless you call them; ensure all logic is self-contained within the Python block.",
+    "Avoid using 'next(iter(...))' or complex set operations that might lead to SyntaxErrors in the sandbox.",
+    "Check the output of your code carefully before providing the final answer to ensure it matches the required format exactly."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": true,
+  "c_library": false,
+  "notes": "The failures were caused by missing algorithm implementations (NameErrors), syntax/indentation errors, and incorrect logic (missing cycles or wrong components). These rules enforce robust manual implementations of standard graph algorithms and ensure output validity."
+}

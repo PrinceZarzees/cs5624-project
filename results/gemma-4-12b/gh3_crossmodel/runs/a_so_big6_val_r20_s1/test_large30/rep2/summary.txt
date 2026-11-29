@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 356.8s    tokens: 1533900
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%     96.7%     96.7%
+test_large30 cycle_detection           30     812  100.0%     93.3%     93.3%
+test_large30 diameter                  30     746   93.3%     63.3%     60.0%
+test_large30 max_clique                30     746  100.0%     46.7%     40.0%
+test_large30 reachability              30     728  100.0%     93.3%     93.3%
+test_large30 shortest_path             30     741   96.7%     90.0%     90.0%
+test_large30 ALL                      180     760   98.3%     80.6%     78.9%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.3%     80.6%     78.9%
+
+First failures:
+- shortest_path/test_large30/00012 (shortest_path, n=937): no prediction
+- shortest_path/test_large30/00021 (shortest_path, n=738): unknown node(s): ['1001', '3456']
+- shortest_path/test_large30/00025 (shortest_path, n=797): unknown node(s): ['6101', '3900', '4401']
+- connected_components/test_large30/00017 (connected_components, n=933): unknown node(s): ['1', '10', '21', '35', '48']
+- cycle_detection/test_large30/00005 (cycle_detection, n=652): unknown node(s): ['u']
+- cycle_detection/test_large30/00020 (cycle_detection, n=712): unknown node(s): ['idx']
+- diameter/test_large30/00005 (diameter, n=618): unknown node(s): ['0']
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00011 (diameter, n=811): unknown node(s): ['farthest_node']
+- diameter/test_large30/00016 (diameter, n=889): no prediction

@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 493.3s    tokens: 2134912
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%     83.3%     60.0%
+test_large30 cycle_detection           30     812  100.0%     93.3%     83.3%
+test_large30 diameter                  30     746  100.0%     30.0%     23.3%
+test_large30 max_clique                30     746  100.0%     26.7%     26.7%
+test_large30 reachability              30     728  100.0%     93.3%     93.3%
+test_large30 shortest_path             30     741  100.0%     76.7%     76.7%
+test_large30 ALL                      180     760  100.0%     67.2%     60.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     67.2%     60.6%
+
+First failures:
+- shortest_path/test_large30/00001 (shortest_path, n=729): unknown node(s): ['100', '110']
+- shortest_path/test_large30/00007 (shortest_path, n=710): unknown node(s): ['4901', '300', '1501']
+- shortest_path/test_large30/00013 (shortest_path, n=1000): unknown node(s): ['400', '100']
+- shortest_path/test_large30/00016 (shortest_path, n=982): unknown node(s): ['3901', '1901']
+- shortest_path/test_large30/00019 (shortest_path, n=960): unknown node(s): ['110', '403', '330']
+- shortest_path/test_large30/00022 (shortest_path, n=853): unknown node(s): ['100', '300']
+- shortest_path/test_large30/00028 (shortest_path, n=775): unknown node(s): ['100', '456', '21']
+- connected_components/test_large30/00003 (connected_components, n=894): gave 0 components, graph has 6
+- connected_components/test_large30/00005 (connected_components, n=838): gave 0 components, graph has 9
+- connected_components/test_large30/00007 (connected_components, n=658): gave 0 components, graph has 2

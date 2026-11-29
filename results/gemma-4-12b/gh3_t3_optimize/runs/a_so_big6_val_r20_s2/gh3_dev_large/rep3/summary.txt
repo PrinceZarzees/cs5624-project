@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: gh3_dev_large
+problems: 50    errors: 0    duration: 204.8s    tokens: 716273
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758   90.0%     90.0%     90.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809   60.0%     50.0%     50.0%
+gh3_dev_large max_clique                10     693  100.0%     20.0%     20.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742   90.0%     72.0%     72.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742    90.0%     72.0%     72.0%
+
+First failures:
+- connected_components/gh3_dev_large/00008 (connected_components, n=609): no prediction
+- diameter/gh3_dev_large/00001 (diameter, n=875): no prediction
+- diameter/gh3_dev_large/00002 (diameter, n=957): no prediction
+- diameter/gh3_dev_large/00005 (diameter, n=952): unknown node(s): ['curr']
+- diameter/gh3_dev_large/00006 (diameter, n=601): no prediction
+- diameter/gh3_dev_large/00009 (diameter, n=726): no prediction
+- max_clique/gh3_dev_large/00000 (max_clique, n=852): unknown node(s): ['w']
+- max_clique/gh3_dev_large/00001 (max_clique, n=576): empty answer
+- max_clique/gh3_dev_large/00003 (max_clique, n=797): unknown node(s): ['v']
+- max_clique/gh3_dev_large/00005 (max_clique, n=559): unknown node(s): ['pivot']

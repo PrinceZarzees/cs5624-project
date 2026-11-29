@@ -12,3 +12,10 @@ Same config as Qwen's a_so_big6_val_r20 (SkillOpt, start baseline_a_py_nolib, gh
 - unseen: Submitted batch job 972743 on cluster falcon
 
 ## Moved to tinkercliffs (falcon queue was slow): 972742 -> Submitted batch job 9110515 on cluster tinkercliffs ; 972743 -> Submitted batch job 9110516 on cluster tinkercliffs
+
+## Result and test eval (2026-11-29)
+Dev (3 reps): s1 val 75.6 / val_medium 77.7 / dev_large 64.7; s2 val 98.2 / val_medium 98.0 / dev_large 76.0.
+Picked s2 on dev only; copied to harnesses/gemma_opt_so_big6_s2.json (distinct name: the crossmodel
+runs dir already has the Qwen-optimized a_so_big6_val_r20_s1). Test, 3 reps, OUT_ROOT=results/gemma-4-12b/gh3_crossmodel/runs:
+- seen (test_small_fresh test_medium test_large30 test_stress30): Submitted batch job 9121293 on cluster tinkercliffs
+- unseen (gh3_unseen_small/medium/large/np_medium): Submitted batch job 9121294 on cluster tinkercliffs

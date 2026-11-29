@@ -1,0 +1,30 @@
+[opt] skillopt start=results/qwen3-14b/gh3/harnesses/baselines/baseline_a_py_nolib.json out=results/gemma-4-12b/gh3_t3_optimize/opt/a_so_big6_val_r20_s1 rounds=20 train/task=6 val/task=30 --train-split data/gh3/gh3_train_big --val-split val --critic-style nolib --example-select balanced --max-examples 12 --freeze-graph-view --critic-max-tokens 3000
+<unknown>:16: SyntaxWarning: invalid escape sequence '\c'
+round  1/20: train 0.533 val 0.700 best 0.700 [ACCEPT] The agent failed due to indentation errors, missing definitions, and failing to correctly 
+round  2/20: train 0.933 val 0.680 best 0.700 [reject] The model failed on small maximum clique tasks by hallucinating nodes not in the graph or 
+<unknown>:15: SyntaxWarning: invalid escape sequence '\c'
+round  3/20: train 0.800 val 0.707 best 0.707 [ACCEPT] Added rules to handle RecursionError in large graphs by suggesting iterative implementatio
+<unknown>:18: SyntaxWarning: invalid escape sequence '\c'
+round  4/20: train 0.700 val 0.667 best 0.707 [reject] Added rules to prevent indentation/formatting errors in the sandbox, ensure path validity 
+<unknown>:15: SyntaxWarning: invalid escape sequence '\c'
+round  5/20: train 0.633 val 0.733 best 0.733 [ACCEPT] Added rules to prevent common errors seen in the logs: returning placeholder variables (li
+round  6/20: train 0.833 val 0.780 best 0.780 [ACCEPT] Added a rule for efficient lookups (sets/dicts) to handle larger graphs better and ensured
+round  7/20: train 0.733 val 0.740 best 0.780 [reject] The previous failures were primarily due to SyntaxErrors (unmatched parentheses) and the m
+round  8/20: train 0.833 val 0.727 best 0.780 [reject] The failures showed the model hallucinating node IDs (e.g., '10') not present in the graph
+round  9/20: train 0.833 val 0.780 best 0.780 [reject] The failures were primarily due to syntax errors (unmatched parentheses) and indentation e
+round 10/20: train 0.767 val 0.787 best 0.787 [ACCEPT] The failures were caused by syntax errors, indentation errors, and returning placeholder v
+round 11/20: train 0.833 val 0.767 best 0.787 [reject] The failures were primarily due to SyntaxErrors in the Python code (unmatched parentheses)
+round 12/20: train 0.833 val 0.780 best 0.787 [reject] The failures were primarily due to syntax errors (unmatched parentheses) and failing to fi
+round 13/20: train 0.867 val 0.747 best 0.787 [reject] The failures were due to syntax errors, indentation errors, and incorrect logic in compone
+round 14/20: train 0.700 val 0.760 best 0.787 [reject] The agent struggled with syntax errors (unmatched parentheses), indentation errors, and pa
+round 15/20: train 0.867 val 0.753 best 0.787 [reject] The failures were primarily due to syntax errors (unmatched parentheses) and indentation e
+round 16/20: train 0.800 val 0.740 best 0.787 [reject] The failures were primarily due to SyntaxErrors (unmatched parentheses) and IndentationErr
+round 17/20: train 0.700 val 0.760 best 0.787 [reject] The failures were caused by syntax errors, indentation errors, and returning placeholder v
+round 18/20: train 0.733 val 0.740 best 0.787 [reject] Added a specific rule to prevent returning placeholder variables like 'v' or 'pivot' as fi
+round 19/20: train 0.733 val 0.760 best 0.787 [reject] The failures were primarily due to SyntaxErrors (unmatched parentheses) and IndentationErr
+round 20/20: train 0.733 val 0.753 best 0.787 [reject] The existing rules already cover the necessary algorithmic strategies and constraints. The
+
+best validation accuracy: 0.787
+initial validation accuracy: 0.560
+total tokens: 52472353
+best harness: results/gemma-4-12b/gh3_t3_optimize/opt/a_so_big6_val_r20_s1/best_harness.json

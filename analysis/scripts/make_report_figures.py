@@ -140,16 +140,16 @@ def fig_tools():
 
 # -------------------------------------------------------------- 5: optimizers
 def fig_optimizers():
-    # Report §4.4 table (14B, start baseline_a, medium-graph validation, old stress split).
-    rows = [("start\n(baseline_a)", 66.7, GRAY), ("SkillOpt", 81.3, BLUE), ("GEPA", 78.0, BLUE),
-            ("RRSI", 80.0, BLUE)]
+    # Report §5.4 table (14B, start baseline_a, medium-graph validation, stress30, 3 repeats).
+    rows = [("start\n(baseline_a)", 77.6, GRAY), ("SkillOpt", 90.4, BLUE), ("GEPA", 88.0, BLUE),
+            ("RRSI", 89.6, BLUE)]
     fig, ax = plt.subplots(figsize=(5.0, 2.6))
     for i, (lab, v, c) in enumerate(rows):
         ax.bar(i, v, width=0.55, color=c)
         ax.text(i, v + 2, f"{v:.1f}", ha="center", fontsize=8.4)
     ax.set_xticks(range(len(rows))); ax.set_xticklabels([r[0] for r in rows])
-    ax.set_ylim(0, 100); ax.set_ylabel("stress accuracy (%)")
-    ax.set_title("With medium-graph validation, all 3 optimizers help")
+    ax.set_ylim(0, 105); ax.set_ylabel("accuracy on stress30 (%)")
+    ax.set_title("With medium-graph validation, all 3 optimizers gain 10–13 points")
     clean(ax)
     save(fig, "fig4_optimizers.png")
 
