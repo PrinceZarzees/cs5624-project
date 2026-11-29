@@ -181,10 +181,10 @@ def fig_gh3():
 
 # ------------------------------------------------------- 7: Qwen vs Gemma
 def fig_gemma():
-    # Report §4.9 table (stress30; Gemma = single runs, Qwen = 3-run means).
-    rows = [("starting point (Python, no NetworkX)", 71, 56),
+    # Report §5.9 table (stress30; Qwen = 3-run means; Gemma start and a_so_big6 = 3-run means, others single runs).
+    rows = [("starting point (Python, no NetworkX)", 71, 54),
             ("hand-engineered rules (t1_s3)", 99, 61),
-            ("optimizer output, SkillOpt (a_so_big6)", 89, 73),
+            ("optimizer output, SkillOpt (a_so_big6)", 89, 72),
             ("hand-written solvers (t2_solvers)", 93, 80),
             ("reference: full NetworkX + scale-aware", 100, 69)]
     fig, ax = plt.subplots(figsize=(6.6, 2.7))

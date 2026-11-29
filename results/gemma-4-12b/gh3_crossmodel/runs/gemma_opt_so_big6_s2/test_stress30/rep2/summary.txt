@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: test_stress30
+problems: 180    errors: 0    duration: 460.7s    tokens: 2369289
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%     96.7%     96.7%
+test_stress30 cycle_detection           30    2000   93.3%     93.3%     93.3%
+test_stress30 diameter                  30    2000   73.3%     66.7%     33.3%
+test_stress30 max_clique                30    2000  100.0%     16.7%     16.7%
+test_stress30 reachability              30    2000   96.7%     96.7%     96.7%
+test_stress30 shortest_path             30    2000   93.3%     90.0%     90.0%
+test_stress30 ALL                      180    2000   92.8%     76.7%     71.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    92.8%     76.7%     71.1%
+
+First failures:
+- shortest_path/test_stress30/00007 (shortest_path, n=2000): unknown node(s): ['1891', '1892', '1893', '1894', '1895']
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- connected_components/test_stress30/00020 (connected_components, n=2000): unknown node(s): ['0']
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): no prediction
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): no prediction
+- diameter/test_stress30/00000 (diameter, n=2000): no prediction
+- diameter/test_stress30/00002 (diameter, n=2000): distance 11, diameter is 12
+- diameter/test_stress30/00003 (diameter, n=2000): no prediction
+- diameter/test_stress30/00004 (diameter, n=2000): distance 7, diameter is 8

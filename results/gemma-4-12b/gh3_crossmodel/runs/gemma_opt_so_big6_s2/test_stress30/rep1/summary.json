@@ -1,0 +1,391 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "Always implement your own graph algorithms (BFS, DFS, Union-Find, Dijkstra, etc.) using the provided 'adj', 'edge_list', and 'nodes' variables.",
+      "For shortest paths, use BFS for unweighted graphs or Dijkstra's algorithm for weighted graphs. Store predecessors to reconstruct the path.",
+      "For connected components, use BFS/DFS or Union-Find to identify all disjoint sets and pick one representative from each.",
+      "For cycle detection, use DFS and keep track of the recursion stack (nodes currently in the path) to identify back-edges.",
+      "For maximum clique, use a backtracking algorithm (like Bron-Kerbosch). For large graphs, ensure the implementation is efficient by using adjacency sets for fast intersection.",
+      "For diameter, compute all-pairs shortest paths (or BFS from every node) and find the maximum distance and the corresponding path.",
+      "Ensure all node IDs in your final answer are valid IDs from the 'nodes' list.",
+      "Do not define helper functions outside the script unless you call them; ensure all logic is self-contained within the Python block.",
+      "Avoid using 'next(iter(...))' or complex set operations that might lead to SyntaxErrors in the sandbox.",
+      "Verify that all variables used in set operations (like 'r', 'p', 'x') are explicitly initialized as sets to avoid AttributeErrors.",
+      "Check the output of your code carefully before providing the final answer to ensure it matches the required format exactly.",
+      "When searching for a path or clique, always verify that the returned nodes are actually connected as required by the specific problem.",
+      "For large graphs, use efficient data structures like dictionaries for adjacency lookups and sets for membership tests to keep complexity linear or near-linear.",
+      "If the question asks for a specific count or specific set of representatives, ensure your code explicitly calculates those values before answering.",
+      "When asked for a cycle, ensure the list of nodes represents a simple cycle where the last node connects back to the first.",
+      "For large graphs (n > 500), avoid O(N^2) algorithms like all-pairs shortest paths; use targeted BFS/Dijkstra instead."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The current harness is performing well, but I added a rule to prevent O(N^2) complexity for very large graphs to ensure the agent stays within time limits when n approaches 2000."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "test_stress30",
+  "started_at": "2026-11-29T16:21:22.562285+00:00",
+  "finished_at": "2026-11-29T16:28:37.268949+00:00",
+  "duration_s": 434.7066644690931,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 180,
+  "overall": {
+    "split": "test_stress30",
+    "task": "ALL",
+    "n": 180,
+    "parsed": 0.9333333333333333,
+    "feasible": 0.7666666666666667,
+    "accuracy": 0.7277777777777777,
+    "mean_nodes": 2000.0
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 1.0,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.7666666666666667,
+      "feasible": 0.5333333333333333,
+      "accuracy": 0.3
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 1.0,
+      "feasible": 0.26666666666666666,
+      "accuracy": 0.26666666666666666
+    },
+    {
+      "task": "reachability",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "1000+",
+      "n": 180,
+      "mean_nodes": 2000.0,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.7666666666666667,
+      "accuracy": 0.7277777777777777
+    }
+  ],
+  "tokens": {
+    "prompt": 1845675,
+    "completion": 315486,
+    "total": 2161161,
+    "mean_total_per_problem": 12006.45
+  },
+  "tool_calls": 448,
+  "mean_agent_duration_s": 61.931949619897125,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/test_stress30/00018",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "shortest_path/test_stress30/00019",
+      "task": "shortest_path",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_stress30/00026",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['100', '145', '182', '210', '255']"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00001",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00014",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00000",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00002",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['start_node']"
+    },
+    {
+      "id": "diameter/test_stress30/00003",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00004",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 7, diameter is 8"
+    },
+    {
+      "id": "diameter/test_stress30/00005",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "diameter/test_stress30/00006",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 7, diameter is 8"
+    },
+    {
+      "id": "diameter/test_stress30/00007",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 9, diameter is 10"
+    },
+    {
+      "id": "diameter/test_stress30/00008",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00010",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 11, diameter is 12"
+    },
+    {
+      "id": "diameter/test_stress30/00013",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['u']"
+    },
+    {
+      "id": "diameter/test_stress30/00015",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00016",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 8, diameter is 9"
+    },
+    {
+      "id": "diameter/test_stress30/00017",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00018",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['100', '200', '300', '350', '400']"
+    },
+    {
+      "id": "diameter/test_stress30/00020",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['v']"
+    },
+    {
+      "id": "diameter/test_stress30/00021",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 12, diameter is 13"
+    },
+    {
+      "id": "diameter/test_stress30/00023",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00024",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['u', 'v']"
+    },
+    {
+      "id": "diameter/test_stress30/00025",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_stress30/00026",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['curr']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_stress30",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 0.7666666666666667,
+      "feasible": 0.5333333333333333,
+      "accuracy": 0.3,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.26666666666666666,
+      "accuracy": 0.26666666666666666,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "reachability",
+      "n": 30,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9333333333333333,
+      "accuracy": 0.9333333333333333,
+      "mean_nodes": 2000.0
+    },
+    {
+      "split": "test_stress30",
+      "task": "ALL",
+      "n": 180,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.7666666666666667,
+      "accuracy": 0.7277777777777777,
+      "mean_nodes": 2000.0
+    }
+  ]
+}

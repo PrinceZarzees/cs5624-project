@@ -19,3 +19,9 @@ Picked s2 on dev only; copied to harnesses/gemma_opt_so_big6_s2.json (distinct n
 runs dir already has the Qwen-optimized a_so_big6_val_r20_s1). Test, 3 reps, OUT_ROOT=results/gemma-4-12b/gh3_crossmodel/runs:
 - seen (test_small_fresh test_medium test_large30 test_stress30): Submitted batch job 9121293 on cluster tinkercliffs
 - unseen (gh3_unseen_small/medium/large/np_medium): Submitted batch job 9121294 on cluster tinkercliffs
+
+## Test results (Nov 29, jobs 9121293/9121294 COMPLETED)
+gemma_opt_so_big6_s2 on Gemma, 3 reps: small 96.4, medium 93.6, large30 83.5, stress30 71.7,
+unseen small 78.0, medium 81.4, large 80.0, np_medium 24.4.
+Qwen-tuned a_so_big6_val_r20_s1 on Gemma (3 reps): 78.7 / 82.2 / 79.1 / 72.0 / 70.9 / 78.8 / 79.0 / 41.7.
+Summary: tuning on Gemma wins up to medium size, ties on stress30, loses on unseen NP-hard. Report §5.9.

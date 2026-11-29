@@ -20,7 +20,9 @@
   the model writes the algorithms itself. Hand-written task recipes give 99% on
   the tasks they were written for, but only small gains on new tasks.
 - **Finding 5, harnesses are model-specific:** the same harnesses lose 13–38
-  points on Gemma-4-12B. Hand-written rules transfer worst.
+  points on Gemma-4-12B. Hand-written rules transfer worst. Optimizing directly
+  on Gemma recovers most of the gap on small and medium graphs (+11 to +18
+  points), but not on 2000-node graphs.
 
 ## 1. What is our project?
 
@@ -294,15 +296,16 @@ Full table: run `python analysis/scripts/gh3_aggregate.py results/qwen3-14b/gh3/
 
 ### 5.9 Other models: do these harnesses work on Gemma-4-12B?
 We took gh3 harnesses that were built and tuned on Qwen3-14B and ran them
-unchanged on a different model, **Gemma-4-12B-it**. These are single runs (the
-Qwen numbers are 3-run averages). Accuracy in %:
+unchanged on a different model, **Gemma-4-12B-it**. Rows marked * are 3-run
+averages on Gemma; the others are single runs (Qwen numbers are 3-run averages).
+Accuracy in %:
 
 | Harness (built on Qwen3-14B) | Qwen small | Gemma small | Qwen stress30 | Gemma stress30 | Gemma unseen small | Gemma GraphArena hard |
 |---|---|---|---|---|---|---|
-| starting point (Python, no NetworkX) | 78 | 49 | 71 | 56 | 62 | 53 |
+| starting point (Python, no NetworkX)* | 78 | 50 | 71 | 54 | 61 | 53 |
 | hand-engineered rules (t1_s3) | 99 | 65 | **99** | 61 | 69 | 89 |
 | optimizer output, SkillOpt (a_so_train6) | 99 | 79 | 89 | **74** | 76 | 87 |
-| optimizer output, SkillOpt (a_so_big6) | 98 | 80 | 89 | 73 | 73 | 86 |
+| optimizer output, SkillOpt (a_so_big6)* | 98 | 79 | 89 | 72 | 71 | 86 |
 | *code-skill tier:* hand-written solvers (t2_solvers) | 100 | 63 | 93 | **80** | 61 | 59 |
 | *reference:* full NetworkX + scale-aware | 100 | 69 | 100 | 69 | 62 | 77 |
 
@@ -317,7 +320,26 @@ What this shows:
 - **Even full NetworkX doesn't rescue Gemma** (69%). The weak point is how the
   model uses the tools, not the tools themselves.
 
-![Figure 7. The same harnesses on Qwen3-14B (where they were built) and on Gemma-4-12B, 2000-node graphs. Gemma numbers are single runs.](figures/fig7_gemma.png)
+**Optimizing directly on Gemma.** We then ran SkillOpt with Gemma as both actor
+and critic (same setup as a_so_big6, 2 seeds). Seed 2 was picked on validation
+only (98% vs 76%). It changed only the rules; NetworkX stayed blocked. Test
+results on Gemma, 3-run averages, accuracy in %:
+
+| Harness, run on Gemma | small | medium | large30 | stress30 | unseen small | unseen medium | unseen large | unseen NP-hard |
+|---|---|---|---|---|---|---|---|---|
+| starting point (no NetworkX) | 50 | 59 | 56 | 54 | 61 | 76 | 71 | 16 |
+| tuned on Qwen (a_so_big6) | 79 | 82 | 79 | **72** | 71 | 79 | 79 | **42** |
+| **tuned on Gemma** (gemma_opt_so_big6_s2) | **96** | **94** | **84** | **72** | **78** | **81** | **80** | 24 |
+
+- **Tuning on the target model helps a lot on seen tasks at small and medium
+  size** (+18 and +11 points over the Qwen-tuned harness), and a little on
+  unseen small tasks (+7).
+- **The gain shrinks with graph size:** +4 on large30 and none on stress30. The
+  same pattern as Finding 3: the validation graphs were small to medium.
+- **It is worse on unseen NP-hard tasks** (24% vs 42%), so some of the new rules
+  are tuned to the training tasks.
+
+![Figure 7. The same harnesses on Qwen3-14B (where they were built) and on Gemma-4-12B, 2000-node graphs. Gemma numbers for the starting point and a_so_big6 are 3-run averages, the others single runs.](figures/fig7_gemma.png)
 
 **Writing programs instead of answering (HDA, with Gemma).** In gh3's HDA track,
 the model writes one Python program per task, and the frozen program is then
@@ -395,13 +417,11 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
 7. Harnesses are model-specific (Figure 7).
 8. Lessons, caveats and the plan below.
 
-**Running now (Nov 29):**
-- SkillOpt was run directly on Gemma with 2 seeds. Seed 2 was picked on
-  validation only (val 98% vs 76% for seed 1) and is now on the test splits
-  (3 repeats). Question: does a harness tuned *on Gemma* beat one tuned on Qwen?
+**Done Nov 29:** the Gemma-optimized harness was tested (3 repeats, §5.9).
+Tuning on Gemma beats the Qwen-tuned harness up to medium size, ties at 2000
+nodes, and loses on unseen NP-hard tasks.
 
 **To finish by Dec 11:**
-- Add the Gemma-optimized harness's test results to §5.9.
 - Decide the paper's main story (§7). Suggested: "harnesses tuned on small graphs
   vs large graphs" as the main line, with gh3 and HDA as extensions.
 - Merge the 4B results with this branch, and rewrite the AI-DRAFT report sections.

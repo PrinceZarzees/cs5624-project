@@ -1,0 +1,26 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: test_medium
+problems: 150    errors: 0    duration: 317.8s    tokens: 1156078
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%    100.0%    100.0%
+test_medium  diameter                  30     182  100.0%    100.0%    100.0%
+test_medium  max_clique                30     194  100.0%     73.3%     73.3%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%     94.7%     94.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     94.7%     94.7%
+
+First failures:
+- max_clique/test_medium/00000 (max_clique, n=269): unknown node(s): ['v']
+- max_clique/test_medium/00004 (max_clique, n=205): unknown node(s): ['v']
+- max_clique/test_medium/00006 (max_clique, n=282): unknown node(s): ['j']
+- max_clique/test_medium/00009 (max_clique, n=272): unknown node(s): ['n for n in candidates if n != v']
+- max_clique/test_medium/00013 (max_clique, n=211): empty answer
+- max_clique/test_medium/00014 (max_clique, n=296): unknown node(s): ['n']
+- max_clique/test_medium/00027 (max_clique, n=107): unknown node(s): ['v']
+- max_clique/test_medium/00028 (max_clique, n=237): unknown node(s): ['v']
