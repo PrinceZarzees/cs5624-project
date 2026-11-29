@@ -51,7 +51,7 @@ large ones?
 | Nov 20–22 | Samin | **First full experiments with Qwen3-4B:** baselines, scaling, tools on/off, all optimizers, ablation, router, costs. Plus **HDA**, where the model writes one C++ program per task. Draft report in `report/` |
 | Nov 22–23 | Zarzees | **Rerun with Qwen3-14B**, plus fixes for the large-graph failures: no-network sandbox, tool ladder, optimizers started where there is room to improve, scale-aware harness, decomposition, bigger test splits, full GraphArena/GraphQA |
 | Nov 24–27 | Zarzees | **gh3 study:** a harness *without* a graph library, tested on 10 tasks never used in development. Cross-model check on **Gemma-4-12B-it** |
-| Nov 28–29 | Zarzees | Found and fixed two bugs in the answer-check helpers and reran everything they touched. Started optimizing directly on Gemma |
+| Nov 28–29 | Zarzees | Found and fixed two bugs in the answer-check helpers and reran everything they touched. Optimized directly on Gemma and tested the result. Fixed the GEPA critic bug and reran the 4B GEPA run |
 
 ## 2. Datasets: what we use and how we built it
 
@@ -159,7 +159,8 @@ published ideas, so they share one evaluation loop:
 - **Tools matter enormously.** With NetworkX, large graphs score 84–92%; without
   tools, 0–11%.
 - **The optimizers barely changed anything** (0–1 accepted edits). Two reasons:
-  validation was already at ~100%, and GEPA had a bug (see §6).
+  validation was already at ~100%, and GEPA had a bug. The bug is fixed and the
+  4B GEPA run was redone on Nov 29 (see §6).
 - **HDA (C++ programs):** 8 of 10 easy tasks were perfect at every size. Max flow
   was perfect up to 2,000 nodes and dropped to 30% at 10–20k nodes. NP-hard tasks
   lose quality at scale.
@@ -431,7 +432,8 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
 
 **Done Nov 29:** the Gemma-optimized harness was tested (3 repeats, §5.9).
 Tuning on Gemma beats the Qwen-tuned harness up to medium size, ties at 2000
-nodes, and loses on unseen NP-hard tasks.
+nodes, and loses on unseen NP-hard tasks. The 4B GEPA run was redone with the fixed
+critic and tested (§6). **No experiments are still running.**
 
 **To finish by Dec 11:**
 - Decide the paper's main story (§7). Suggested: "harnesses tuned on small graphs
@@ -464,6 +466,7 @@ and `analysis/` for everything that combines them (including this report).
 | 4B vs 14B tables and figures | `analysis/compare_4b_14b/SUMMARY.md` |
 | Newer 14B experiments | `analysis/compare_4b_14b/NEW_EXPERIMENTS.md` |
 | gh3 plan and per-track notes | `results/qwen3-14b/gh3/PLAN.md`, `results/qwen3-14b/gh3/*/STATUS.md` |
+| Qwen3-4B GEPA rerun (fixed critic) | `results/qwen3-4b/gepa_rerun/JOBS.md` |
 | Gemma-4-12B cross-model results | `results/gemma-4-12b/gh3_crossmodel/runs/` (summarize with `analysis/scripts/gh3_aggregate.py`) |
 | How to run jobs on VT ARC | `scripts/qwen14b/README.md` |
 | Benchmark contents | `data/bench/README.md` |
