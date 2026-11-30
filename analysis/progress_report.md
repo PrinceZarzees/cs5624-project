@@ -224,6 +224,12 @@ harness-related causes:
   answer file 86.0, without "never return nothing" 92.8, without check helpers 99.7.
 - C also reaches 100% on all 6 tasks of stress30 and 99.8% on small graphs, so it
   does not trade small-graph accuracy for large-graph accuracy.
+- **C relies on NetworkX.** Its size-aware rules are short recipes for the 5 tasks
+  that call fast NetworkX routines (for example `nx.k_core` before exact max-clique
+  search). With NetworkX blocked, only the general rule "use scalable algorithms,
+  print summaries" can remain, and C scores just **56%** on stress30. On unseen
+  tasks, where its recipes do not apply, full NetworkX + C is no better than the
+  no-library start (§3.6).
 
 ### 3.3 Do optimizers tuned on small graphs carry over? Only with medium validation.
 
