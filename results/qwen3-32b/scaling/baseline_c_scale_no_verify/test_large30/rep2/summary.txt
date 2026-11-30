@@ -1,0 +1,29 @@
+harness: baseline_c_scale_no_verify    model: qwen3-32b    split: test_large30
+problems: 180    errors: 0    duration: 100.5s    tokens: 658409
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     73.3%     73.3%
+test_large30 diameter                  30     746  100.0%    100.0%    100.0%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%     93.3%     93.3%
+test_large30 shortest_path             30     741  100.0%     93.3%     93.3%
+test_large30 ALL                      180     760  100.0%     93.3%     93.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     93.3%     93.3%
+
+First failures:
+- shortest_path/test_large30/00020 (shortest_path, n=704): path does not start/end at the given nodes
+- shortest_path/test_large30/00026 (shortest_path, n=617): path does not start/end at the given nodes
+- cycle_detection/test_large30/00005 (cycle_detection, n=652): path repeats a node
+- cycle_detection/test_large30/00007 (cycle_detection, n=959): no edge from the last node back to the first
+- cycle_detection/test_large30/00009 (cycle_detection, n=994): no edge from the last node back to the first
+- cycle_detection/test_large30/00013 (cycle_detection, n=890): no edge from the last node back to the first
+- cycle_detection/test_large30/00015 (cycle_detection, n=966): no edge from the last node back to the first
+- cycle_detection/test_large30/00019 (cycle_detection, n=767): no edge from the last node back to the first
+- cycle_detection/test_large30/00023 (cycle_detection, n=850): no edge from the last node back to the first
+- cycle_detection/test_large30/00027 (cycle_detection, n=992): no edge from the last node back to the first

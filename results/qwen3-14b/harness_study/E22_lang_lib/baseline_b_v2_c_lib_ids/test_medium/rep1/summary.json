@@ -1,0 +1,374 @@
+{
+  "harness": "baseline_b_v2_c_lib_ids",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_b_v2_c_lib_ids",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use integer node ids and `load_graph()` from graph_io.h; the graph is in graph.txt.",
+      "Node ids are arbitrary integers, not 0..n-1: call load_node_ids(&ids) to get all n of them (isolated nodes appear in no edge but are nodes); index arrays by id up to g.max_id and print the real ids in your answer.",
+      "ga_components(&g, comp) fills comp[id] for every node id (-1 for ids that are not nodes) and returns the number of components.",
+      "Prefer graph_algos.h: ga_components, ga_has_cycle, ga_diameter, ga_max_clique, ga_max_independent_set, ga_min_vertex_cover.",
+      "For maximum clique, call ga_max_clique and verify that every returned pair is adjacent.",
+      "Check feasibility before answering: path endpoints and edges, one representative per component, cycle closure, or clique pairwise adjacency.",
+      "Keep program output short: print only the result, its length/size, and a small check.",
+      "If compilation or execution fails, change the program instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, call ga_components and print one node per component.",
+      "For diameter, call ga_diameter and print a witness pair; do not guess.",
+      "Always print the value you need with printf.",
+      "Include both \"graph_io.h\" and \"graph_algos.h\".",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags.",
+      "Never sort or index nodes by numeric value when the ids are arbitrary; here ids are 0..n-1.",
+      "Free the graph with free_graph before exiting."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "c",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": true,
+    "notes": "C backend with graph_algos library. Fixed interface: node-id list (nodes.txt / load_node_ids)."
+  },
+  "model": "qwen3-14b",
+  "split": "test_medium",
+  "started_at": "2026-11-29T19:32:29.059940+00:00",
+  "finished_at": "2026-11-29T19:36:32.419332+00:00",
+  "duration_s": 243.35939279943705,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 150,
+  "overall": {
+    "split": "test_medium",
+    "task": "ALL",
+    "n": 150,
+    "parsed": 0.98,
+    "feasible": 0.44,
+    "accuracy": 0.37333333333333335,
+    "mean_nodes": 191.23333333333332
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 188.2,
+      "parsed": 1.0,
+      "feasible": 0.26666666666666666,
+      "accuracy": 0.26666666666666666
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 202.83333333333334,
+      "parsed": 1.0,
+      "feasible": 0.6333333333333333,
+      "accuracy": 0.5333333333333333
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 182.06666666666666,
+      "parsed": 0.9,
+      "feasible": 0.06666666666666667,
+      "accuracy": 0.0
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 194.16666666666666,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 188.9,
+      "parsed": 1.0,
+      "feasible": 0.23333333333333334,
+      "accuracy": 0.06666666666666667
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "100-300",
+      "n": 150,
+      "mean_nodes": 191.23333333333332,
+      "parsed": 0.98,
+      "feasible": 0.44,
+      "accuracy": 0.37333333333333335
+    }
+  ],
+  "tokens": {
+    "prompt": 940100,
+    "completion": 150141,
+    "total": 1090241,
+    "mean_total_per_problem": 7268.2733333333335
+  },
+  "tool_calls": 347,
+  "mean_agent_duration_s": 35.65663089959572,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/test_medium/00000",
+      "task": "shortest_path",
+      "n_nodes": 130,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['i']"
+    },
+    {
+      "id": "shortest_path/test_medium/00001",
+      "task": "shortest_path",
+      "n_nodes": 231,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['i']"
+    },
+    {
+      "id": "shortest_path/test_medium/00002",
+      "task": "shortest_path",
+      "n_nodes": 163,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00003",
+      "task": "shortest_path",
+      "n_nodes": 135,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['current']"
+    },
+    {
+      "id": "shortest_path/test_medium/00004",
+      "task": "shortest_path",
+      "n_nodes": 141,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 6 edges, shortest is 3"
+    },
+    {
+      "id": "shortest_path/test_medium/00005",
+      "task": "shortest_path",
+      "n_nodes": 224,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00007",
+      "task": "shortest_path",
+      "n_nodes": 128,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00008",
+      "task": "shortest_path",
+      "n_nodes": 127,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 5 edges, shortest is 4"
+    },
+    {
+      "id": "shortest_path/test_medium/00009",
+      "task": "shortest_path",
+      "n_nodes": 141,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00010",
+      "task": "shortest_path",
+      "n_nodes": 122,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00011",
+      "task": "shortest_path",
+      "n_nodes": 114,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 5 edges, shortest is 4"
+    },
+    {
+      "id": "shortest_path/test_medium/00012",
+      "task": "shortest_path",
+      "n_nodes": 281,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00013",
+      "task": "shortest_path",
+      "n_nodes": 246,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00014",
+      "task": "shortest_path",
+      "n_nodes": 101,
+      "parsed": true,
+      "feasible": false,
+      "note": "path does not start/end at the given nodes"
+    },
+    {
+      "id": "shortest_path/test_medium/00015",
+      "task": "shortest_path",
+      "n_nodes": 129,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 5 edges, shortest is 3"
+    },
+    {
+      "id": "shortest_path/test_medium/00016",
+      "task": "shortest_path",
+      "n_nodes": 268,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00017",
+      "task": "shortest_path",
+      "n_nodes": 169,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00018",
+      "task": "shortest_path",
+      "n_nodes": 218,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00020",
+      "task": "shortest_path",
+      "n_nodes": 299,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00021",
+      "task": "shortest_path",
+      "n_nodes": 209,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00022",
+      "task": "shortest_path",
+      "n_nodes": 146,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['path_len - 1 - i']"
+    },
+    {
+      "id": "shortest_path/test_medium/00023",
+      "task": "shortest_path",
+      "n_nodes": 276,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "shortest_path/test_medium/00024",
+      "task": "shortest_path",
+      "n_nodes": 189,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['i']"
+    },
+    {
+      "id": "shortest_path/test_medium/00025",
+      "task": "shortest_path",
+      "n_nodes": 264,
+      "parsed": true,
+      "feasible": true,
+      "note": "path has 5 edges, shortest is 2"
+    },
+    {
+      "id": "shortest_path/test_medium/00026",
+      "task": "shortest_path",
+      "n_nodes": 275,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_medium",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.26666666666666666,
+      "accuracy": 0.26666666666666666,
+      "mean_nodes": 188.2
+    },
+    {
+      "split": "test_medium",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.6333333333333333,
+      "accuracy": 0.5333333333333333,
+      "mean_nodes": 202.83333333333334
+    },
+    {
+      "split": "test_medium",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 0.9,
+      "feasible": 0.06666666666666667,
+      "accuracy": 0.0,
+      "mean_nodes": 182.06666666666666
+    },
+    {
+      "split": "test_medium",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 194.16666666666666
+    },
+    {
+      "split": "test_medium",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.23333333333333334,
+      "accuracy": 0.06666666666666667,
+      "mean_nodes": 188.9
+    },
+    {
+      "split": "test_medium",
+      "task": "ALL",
+      "n": 150,
+      "parsed": 0.98,
+      "feasible": 0.44,
+      "accuracy": 0.37333333333333335,
+      "mean_nodes": 191.23333333333332
+    }
+  ]
+}

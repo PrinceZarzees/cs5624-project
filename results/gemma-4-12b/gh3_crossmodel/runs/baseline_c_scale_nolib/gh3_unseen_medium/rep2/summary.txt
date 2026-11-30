@@ -1,0 +1,30 @@
+harness: baseline_c_scale_nolib    model: gemma-4-12b-it    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 2247.5s    tokens: 2021123
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%     80.0%     60.0%
+gh3_unseen_medium disconnected_nodes        20     200   90.0%     90.0%      0.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%     80.0%
+gh3_unseen_medium reachability              20     198  100.0%     75.0%     75.0%
+gh3_unseen_medium triangle_counting         20     216   90.0%     90.0%     50.0%
+gh3_unseen_medium ALL                      140     205   97.1%     90.7%     66.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205    97.1%     90.7%     66.4%
+
+First failures:
+- reachability/gh3_unseen_medium/00008 (reachability, n=215): empty answer
+- reachability/gh3_unseen_medium/00009 (reachability, n=243): unknown node(s): ['102', '154']
+- reachability/gh3_unseen_medium/00014 (reachability, n=290): empty answer
+- reachability/gh3_unseen_medium/00015 (reachability, n=108): empty answer
+- reachability/gh3_unseen_medium/00017 (reachability, n=174): empty answer
+- common_neighbors/gh3_unseen_medium/00003 (common_neighbors, n=245): unknown node(s): ['100']
+- common_neighbors/gh3_unseen_medium/00006 (common_neighbors, n=215): unknown node(s): ['1100']
+- common_neighbors/gh3_unseen_medium/00009 (common_neighbors, n=227): unknown node(s): ['102', '1500']
+- common_neighbors/gh3_unseen_medium/00010 (common_neighbors, n=262): unknown node(s): ['1001']
+- common_neighbors/gh3_unseen_medium/00013 (common_neighbors, n=198): gave 0 common neighbors, graph has 1

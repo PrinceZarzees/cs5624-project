@@ -1,0 +1,42 @@
+{
+  "harness": "baseline_b_v2_c_nolib_ids",
+  "harness_hash": "2e2b587b0b8784fa",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_b_v2_c_nolib_ids",
+    "system_prompt": "You are an expert graph algorithms engineer. You solve graph problems by writing and running code, never by guessing from a node's numeric label.",
+    "rules": [
+      "Use integer node ids and `load_graph()` from graph_io.h; the graph is in graph.txt.",
+      "Node ids are arbitrary integers, not 0..n-1: call load_node_ids(&ids) to get all n of them (isolated nodes appear in no edge but are nodes); index arrays by id up to g.max_id and print the real ids in your answer.",
+      "No graph library is available: implement BFS, DFS, union-find or branch and bound yourself in C.",
+      "For maximum clique, enumerate only on small graphs; on large graphs use a heuristic and verify pairwise adjacency.",
+      "Check feasibility before answering: path endpoints and edges, one representative per component, cycle closure, or clique pairwise adjacency.",
+      "Keep program output short: print only the result, its length/size, and a small check.",
+      "If compilation or execution fails, change the program instead of rerunning it unchanged.",
+      "Put only the final node list inside <answer></answer>; use [] for a negative answer.",
+      "For connected components, run BFS/DFS and print one node per component.",
+      "For diameter, run BFS from each node, find a farthest pair, and print a shortest path between them.",
+      "Always print the value you need.",
+      "Once a successful run prints a feasible result, stop and give that result in <answer> tags.",
+      "Never filter, sort, or index nodes by numeric value; node ids are arbitrary.",
+      "Free nothing you still need; allocate arrays sized from the node count.",
+      "Prefer iterative BFS/DFS over recursion on large graphs to avoid stack overflow."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "c",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "C backend, no graph library (E10 2x2 cell). Fixed interface: node-id list (nodes.txt / load_node_ids)."
+  },
+  "model": "qwen3-14b",
+  "split": "test_large30",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

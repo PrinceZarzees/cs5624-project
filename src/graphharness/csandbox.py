@@ -117,6 +117,15 @@ int ga_diameter(const Graph *g);
 int ga_max_clique(const Graph *g, int *out, int cap);
 int ga_max_independent_set(const Graph *g, int *out, int cap);
 int ga_min_vertex_cover(const Graph *g, int *out, int cap);
+/* Shortest path (fewest edges) from s to t: writes the node ids s..t into out, returns the
+   number of nodes on the path, or -1 if t is unreachable. */
+int ga_shortest_path(const Graph *g, int s, int t, int *out, int cap);
+/* A diameter witness: writes the node ids of one longest shortest path into out and returns the
+   number of nodes on it (diameter = return value - 1); -1 if the graph is disconnected. */
+int ga_diameter_path(const Graph *g, int *out, int cap);
+/* One cycle: writes its node ids in visiting order into out (the edge from the last node back to
+   the first is implied) and returns the number of nodes; 0 if the graph has no cycle. */
+int ga_find_cycle(const Graph *g, int *out, int cap);
 #endif
 """
 
@@ -301,6 +310,111 @@ int ga_min_vertex_cover(const Graph *g, int *out, int cap) {
     for (int v = 0; v < n; v++) if (pr[v]) { total++; if (!in_is[v] && c < cap) out[c++] = v; }
     free(in_is); free(is); free(A); free(pr);
     return total - k;
+}
+/* adjacency lists (CSR) over ids 0..max_id, for the BFS-based functions */
+static void csr(const Graph *g, int n, int **off, int **adj) {
+    int *deg = calloc(n + 1, sizeof(int));
+    for (int i = 0; i < g->m; i++) {
+        int u = g->eu[i], v = g->ev[i];
+        if (u < 0 || v < 0 || u >= n || v >= n || u == v) continue;
+        deg[u]++; deg[v]++;
+    }
+    *off = malloc(sizeof(int) * (n + 1)); (*off)[0] = 0;
+    for (int i = 0; i < n; i++) (*off)[i + 1] = (*off)[i] + deg[i];
+    *adj = malloc(sizeof(int) * ((*off)[n] > 0 ? (*off)[n] : 1));
+    for (int i = 0; i < n; i++) deg[i] = (*off)[i];
+    for (int i = 0; i < g->m; i++) {
+        int u = g->eu[i], v = g->ev[i];
+        if (u < 0 || v < 0 || u >= n || v >= n || u == v) continue;
+        (*adj)[deg[u]++] = v; (*adj)[deg[v]++] = u;
+    }
+    free(deg);
+}
+
+/* BFS from s; fills dist (-1 = unreached) and par; returns the farthest reached node. */
+static int bfs(int n, const int *off, const int *adj, int s, int *dist, int *par, int *q) {
+    for (int i = 0; i < n; i++) { dist[i] = -1; par[i] = -1; }
+    int head = 0, tail = 0, far = s;
+    q[tail++] = s; dist[s] = 0;
+    while (head < tail) {
+        int u = q[head++];
+        if (dist[u] > dist[far]) far = u;
+        for (int j = off[u]; j < off[u + 1]; j++) {
+            int v = adj[j];
+            if (dist[v] == -1) { dist[v] = dist[u] + 1; par[v] = u; q[tail++] = v; }
+        }
+    }
+    return far;
+}
+
+static int path_to(const int *par, int s, int t, int *out, int cap) {
+    int len = 0;
+    for (int v = t; v != -1; v = par[v]) len++;
+    int i = len - 1;
+    for (int v = t; v != -1; v = par[v], i--) if (i < cap) out[i] = v;
+    (void)s;
+    return len;
+}
+
+int ga_shortest_path(const Graph *g, int s, int t, int *out, int cap) {
+    int n = g->max_id + 1;
+    if (s < 0 || t < 0 || s >= n || t >= n) return -1;
+    int *off, *adj; csr(g, n, &off, &adj);
+    int *dist = malloc(sizeof(int) * n), *par = malloc(sizeof(int) * n), *q = malloc(sizeof(int) * n);
+    bfs(n, off, adj, s, dist, par, q);
+    int len = dist[t] < 0 ? -1 : path_to(par, s, t, out, cap);
+    free(off); free(adj); free(dist); free(par); free(q);
+    return len;
+}
+
+int ga_diameter_path(const Graph *g, int *out, int cap) {
+    int n = g->max_id + 1;
+    int *off, *adj; csr(g, n, &off, &adj);
+    int *dist = malloc(sizeof(int) * n), *par = malloc(sizeof(int) * n), *q = malloc(sizeof(int) * n);
+    char *pr = present_mask(n);
+    int best = -1, bs = -1, bt = -1, ok = 1;
+    for (int s = 0; s < n && ok; s++) {
+        if (!pr[s]) continue;
+        int far = bfs(n, off, adj, s, dist, par, q);
+        for (int i = 0; i < n; i++) if (pr[i] && dist[i] < 0) { ok = 0; break; }
+        if (ok && dist[far] > best) { best = dist[far]; bs = s; bt = far; }
+    }
+    int len = -1;
+    if (ok && bs >= 0) { bfs(n, off, adj, bs, dist, par, q); len = path_to(par, bs, bt, out, cap); }
+    free(off); free(adj); free(dist); free(par); free(q); free(pr);
+    return len;
+}
+int ga_find_cycle(const Graph *g, int *out, int cap) {
+    int n = g->max_id + 1;
+    int *p = malloc(sizeof(int) * n);
+    for (int i = 0; i < n; i++) p[i] = i;
+    Graph f = {0, 0, g->max_id, malloc(sizeof(int) * (g->m > 0 ? g->m : 1)),
+               malloc(sizeof(int) * (g->m > 0 ? g->m : 1)), NULL};
+    int cu = -1, cv = -1;
+    for (int i = 0; i < g->m; i++) {
+        int u = g->eu[i], v = g->ev[i];
+        if (u < 0 || v < 0 || u >= n || v >= n || u == v) continue;
+        int a = uf_find(p, u), b = uf_find(p, v);
+        if (a == b) {
+            /* skip a repeated edge: it closes no simple cycle of length >= 3 */
+            int dup = 0;
+            for (int j = 0; j < f.m; j++)
+                if ((f.eu[j] == u && f.ev[j] == v) || (f.eu[j] == v && f.ev[j] == u)) { dup = 1; break; }
+            if (dup) continue;
+            cu = u; cv = v; break;
+        }
+        p[a] = b; f.eu[f.m] = u; f.ev[f.m] = v; f.m++;
+    }
+    int len = 0;
+    if (cu >= 0) {   /* cycle = forest path cu..cv, closed by the edge (cv, cu) */
+        int *off, *adj; csr(&f, n, &off, &adj);
+        int *dist = malloc(sizeof(int) * n), *par = malloc(sizeof(int) * n), *q = malloc(sizeof(int) * n);
+        bfs(n, off, adj, cu, dist, par, q);
+        len = path_to(par, cu, cv, out, cap);
+        free(off); free(adj); free(dist); free(par); free(q);
+    }
+    free(p); free(f.eu); free(f.ev);
+    return len;
 }
 """
 

@@ -91,3 +91,62 @@ int main() {
         r = box.run(code)
     assert r.ok, r.stderr
     assert r.stdout.split() == ["2", "-1"]   # 2 components (path + isolated 77); disconnected -> -1
+
+
+def test_c_library_paths():
+    code = r'''
+#include "graph_algos.h"
+int main() {
+    Graph g = load_graph();
+    int out[16];
+    int k = ga_shortest_path(&g, 12, 33, out, 16);
+    printf("%d", k); for (int i = 0; i < k; i++) printf(" %d", out[i]);
+    printf(" | %d %d\n", ga_shortest_path(&g, 12, 77, out, 16), ga_diameter_path(&g, out, 16));
+    return 0;
+}
+'''
+    with CSandbox(_random_id_record(), library=True) as box:
+        r = box.run(code)
+    assert r.ok, r.stderr
+    # path 12-40-7-33; 77 is isolated -> unreachable (-1); graph disconnected -> no diameter (-1)
+    assert r.stdout.split() == ["4", "12", "40", "7", "33", "|", "-1", "-1"]
+
+
+def test_c_library_diameter_path_connected():
+    rec = _random_id_record()
+    rec["graph"]["nodes"] = [12, 40, 7, 33]
+    code = r'''
+#include "graph_algos.h"
+int main() {
+    Graph g = load_graph();
+    int out[16]; int k = ga_diameter_path(&g, out, 16);
+    printf("%d %d %d\n", k, out[0], out[k - 1]);
+    return 0;
+}
+'''
+    with CSandbox(rec, library=True) as box:
+        r = box.run(code)
+    assert r.ok, r.stderr
+    k, a, b = r.stdout.split()
+    assert k == "4" and {a, b} == {"12", "33"}
+
+
+def test_c_library_find_cycle():
+    rec = _random_id_record()
+    code = r'''
+#include "graph_algos.h"
+int main() {
+    Graph g = load_graph();
+    int out[16]; printf("%d\n", ga_find_cycle(&g, out, 16));
+    return 0;
+}
+'''
+    with CSandbox(rec, library=True) as box:
+        r = box.run(code)
+    assert r.ok, r.stderr
+    assert r.stdout.split() == ["0"]           # a path plus an isolated node: no cycle
+    rec["graph"]["edges"].append([12, 33])     # closes 12-40-7-33
+    with CSandbox(rec, library=True) as box:
+        r = box.run(code)
+    assert r.ok, r.stderr
+    assert r.stdout.split() == ["4"]

@@ -1,0 +1,28 @@
+harness: baseline_b_v2_c_lib_ids    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 222.9s    tokens: 1125958
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     33.3%     33.3%
+test_small_fresh cycle_detection           30      28  100.0%     50.0%     43.3%
+test_small_fresh diameter                  30      30  100.0%      0.0%      0.0%
+test_small_fresh max_clique                30      27  100.0%    100.0%    100.0%
+test_small_fresh shortest_path             30      24  100.0%     16.7%      3.3%
+test_small_fresh ALL                      150      27  100.0%     40.0%     36.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     40.0%     36.0%
+
+First failures:
+- shortest_path/test_small_fresh/00000 (shortest_path, n=35): empty answer
+- shortest_path/test_small_fresh/00001 (shortest_path, n=30): unknown node(s): ['path_len - 1 - i']
+- shortest_path/test_small_fresh/00002 (shortest_path, n=26): unknown node(s): ['i']
+- shortest_path/test_small_fresh/00003 (shortest_path, n=28): unknown node(s): ['path_len - 1 - i']
+- shortest_path/test_small_fresh/00004 (shortest_path, n=34): empty answer
+- shortest_path/test_small_fresh/00005 (shortest_path, n=9): no edge between 5 and 2
+- shortest_path/test_small_fresh/00006 (shortest_path, n=12): empty answer
+- shortest_path/test_small_fresh/00007 (shortest_path, n=22): empty answer
+- shortest_path/test_small_fresh/00008 (shortest_path, n=42): unknown node(s): ['i']
+- shortest_path/test_small_fresh/00009 (shortest_path, n=15): empty answer

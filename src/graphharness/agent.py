@@ -163,8 +163,14 @@ In addition to `graph_io.h`, the sandbox provides `graph_algos.h` with:
 - `int ga_max_clique(const Graph *g, int *out, int cap)` -> clique size
 - `int ga_max_independent_set(const Graph *g, int *out, int cap)` -> IS size
 - `int ga_min_vertex_cover(const Graph *g, int *out, int cap)` -> cover size
+- `int ga_find_cycle(const Graph *g, int *out, int cap)` -> nodes of one cycle
+  in visiting order written to `out`; returns their count (0 = no cycle)
+- `int ga_shortest_path(const Graph *g, int s, int t, int *out, int cap)` ->
+  path s..t (fewest edges) written to `out`; returns its node count (-1 = unreachable)
+- `int ga_diameter_path(const Graph *g, int *out, int cap)` -> one longest
+  shortest path written to `out`; returns its node count (-1 = disconnected)
 
-Include both headers and compile with `#include "graph_algos.h"`.
+`out` arrays hold real node ids. Include both headers and compile with `#include "graph_algos.h"`.
 """
 
 @dataclass

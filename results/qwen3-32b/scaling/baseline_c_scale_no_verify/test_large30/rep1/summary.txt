@@ -1,0 +1,29 @@
+harness: baseline_c_scale_no_verify    model: qwen3-32b    split: test_large30
+problems: 180    errors: 0    duration: 87.4s    tokens: 648862
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%     96.7%
+test_large30 cycle_detection           30     812  100.0%     86.7%     86.7%
+test_large30 diameter                  30     746  100.0%    100.0%    100.0%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%     96.7%     96.7%
+test_large30 shortest_path             30     741  100.0%     86.7%     86.7%
+test_large30 ALL                      180     760  100.0%     95.0%     94.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     95.0%     94.4%
+
+First failures:
+- shortest_path/test_large30/00016 (shortest_path, n=982): no edge between 9191 and 9761
+- shortest_path/test_large30/00020 (shortest_path, n=704): path does not start/end at the given nodes
+- shortest_path/test_large30/00026 (shortest_path, n=617): no edge between 3949 and 3960
+- shortest_path/test_large30/00028 (shortest_path, n=775): path does not start/end at the given nodes
+- connected_components/test_large30/00018 (connected_components, n=702): gave 10 components, graph has 11
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): no edge from the last node back to the first
+- cycle_detection/test_large30/00009 (cycle_detection, n=994): no edge from the last node back to the first
+- cycle_detection/test_large30/00014 (cycle_detection, n=649): no edge from the last node back to the first
+- cycle_detection/test_large30/00024 (cycle_detection, n=601): no edge from the last node back to the first
+- reachability/test_large30/00025 (reachability, n=597): no edge between 5448 and 3655

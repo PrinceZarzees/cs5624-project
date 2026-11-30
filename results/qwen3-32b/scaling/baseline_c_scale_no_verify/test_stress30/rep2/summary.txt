@@ -1,0 +1,29 @@
+harness: baseline_c_scale_no_verify    model: qwen3-32b    split: test_stress30
+problems: 180    errors: 0    duration: 120.0s    tokens: 842637
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000  100.0%     96.7%     96.7%
+test_stress30 diameter                  30    2000  100.0%    100.0%    100.0%
+test_stress30 max_clique                30    2000  100.0%     96.7%     93.3%
+test_stress30 reachability              30    2000  100.0%     83.3%     83.3%
+test_stress30 shortest_path             30    2000  100.0%     83.3%     83.3%
+test_stress30 ALL                      180    2000  100.0%     93.3%     92.8%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000   100.0%     93.3%     92.8%
+
+First failures:
+- shortest_path/test_stress30/00002 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00008 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00013 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00014 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00027 (shortest_path, n=2000): no edge between 4496 and 3794
+- cycle_detection/test_stress30/00023 (cycle_detection, n=2000): no edge from the last node back to the first
+- max_clique/test_stress30/00012 (max_clique, n=2000): empty answer
+- max_clique/test_stress30/00015 (max_clique, n=2000): clique of size 1, maximum is 2
+- reachability/test_stress30/00003 (reachability, n=2000): path does not start/end at the given nodes
+- reachability/test_stress30/00004 (reachability, n=2000): path does not start/end at the given nodes
