@@ -1,0 +1,28 @@
+harness: baseline_a-gepa-1-1-gepa-4-0    model: qwen3-4b    split: test_medium
+problems: 150    errors: 2    duration: 165.4s    tokens: 831547
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     93.3%     90.0%
+test_medium  diameter                  30     182   86.7%     83.3%     83.3%
+test_medium  max_clique                30     194  100.0%    100.0%     96.7%
+test_medium  shortest_path             30     189   93.3%     40.0%     40.0%
+test_medium  ALL                      150     191   96.0%     83.3%     82.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    96.0%     83.3%     82.0%
+
+First failures:
+- shortest_path/test_medium/00000 (shortest_path, n=130): empty answer
+- shortest_path/test_medium/00003 (shortest_path, n=135): no edge between 707 and 866
+- shortest_path/test_medium/00005 (shortest_path, n=224): no edge between 236 and 1535
+- shortest_path/test_medium/00006 (shortest_path, n=107): no edge between 1043 and 261
+- shortest_path/test_medium/00008 (shortest_path, n=127): unknown node(s): ['702']
+- shortest_path/test_medium/00009 (shortest_path, n=141): empty answer
+- shortest_path/test_medium/00010 (shortest_path, n=122): no edge between 956 and 995
+- shortest_path/test_medium/00011 (shortest_path, n=114): unknown node(s): ['342']
+- shortest_path/test_medium/00012 (shortest_path, n=281): no edge between 417 and 2061
+- shortest_path/test_medium/00014 (shortest_path, n=101): no edge between 798 and 631

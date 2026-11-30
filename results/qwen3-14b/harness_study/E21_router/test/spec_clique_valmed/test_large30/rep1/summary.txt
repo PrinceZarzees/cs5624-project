@@ -1,0 +1,29 @@
+harness: baseline_a-candidate-candidate-candidate    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 313.6s    tokens: 668836
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   96.7%     96.7%      6.7%
+test_large30 max_clique                30     746  100.0%     93.3%     93.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%     76.7%     76.7%
+test_large30 ALL                      180     760   99.4%     94.4%     79.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    99.4%     94.4%     79.4%
+
+First failures:
+- shortest_path/test_large30/00002 (shortest_path, n=646): empty answer
+- shortest_path/test_large30/00003 (shortest_path, n=500): empty answer
+- shortest_path/test_large30/00006 (shortest_path, n=685): empty answer
+- shortest_path/test_large30/00012 (shortest_path, n=937): empty answer
+- shortest_path/test_large30/00013 (shortest_path, n=1000): empty answer
+- shortest_path/test_large30/00016 (shortest_path, n=982): empty answer
+- shortest_path/test_large30/00023 (shortest_path, n=508): empty answer
+- diameter/test_large30/00000 (diameter, n=513): distance 3, diameter is 6
+- diameter/test_large30/00001 (diameter, n=931): distance 44, diameter is 87
+- diameter/test_large30/00002 (diameter, n=811): distance 17, diameter is 35

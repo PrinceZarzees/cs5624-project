@@ -100,6 +100,10 @@ def main():
 
     def rule(t, c, suf=""):
         if t == "max_clique": return "spec_clique" + suf
+        if suf == "_valmed":
+            # the sparse/dense valmed optimizers accepted 0 edits, so their best harness IS the
+            # start harness baseline_a (checked: best_harness.json name == baseline_a)
+            return "baseline_a"
         return ("spec_sparse" if c == "sparse" else "spec_dense") + suf
 
     def rule_gen(t, c):

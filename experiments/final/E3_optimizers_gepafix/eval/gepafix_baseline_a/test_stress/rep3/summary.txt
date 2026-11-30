@@ -1,0 +1,28 @@
+harness: baseline_a-gepa-1-1-gepa-4-0    model: qwen3-4b    split: test_stress
+problems: 50    errors: 4    duration: 146.3s    tokens: 477292
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress  connected_components      10    2000   90.0%     90.0%     90.0%
+test_stress  cycle_detection           10    2000   90.0%     70.0%     60.0%
+test_stress  diameter                  10    2000   20.0%     20.0%     10.0%
+test_stress  max_clique                10    2000  100.0%    100.0%    100.0%
+test_stress  shortest_path             10    2000   90.0%     70.0%     70.0%
+test_stress  ALL                       50    2000   78.0%     70.0%     66.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+         50     2000    78.0%     70.0%     66.0%
+
+First failures:
+- shortest_path/test_stress/00000 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress/00007 (shortest_path, n=2000): no edge between 4987 and 17032
+- shortest_path/test_stress/00009 (shortest_path, n=2000): no edge between 10959 and 19352
+- connected_components/test_stress/00001 (connected_components, n=2000): no prediction
+- cycle_detection/test_stress/00000 (cycle_detection, n=2000): unknown node(s): ['a', 'b', 'c']
+- cycle_detection/test_stress/00001 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress/00004 (cycle_detection, n=2000): a cycle needs at least 3 nodes
+- cycle_detection/test_stress/00007 (cycle_detection, n=2000): no prediction
+- diameter/test_stress/00000 (diameter, n=2000): no prediction
+- diameter/test_stress/00001 (diameter, n=2000): no prediction

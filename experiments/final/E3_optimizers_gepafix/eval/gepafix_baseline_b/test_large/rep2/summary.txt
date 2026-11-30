@@ -1,0 +1,28 @@
+harness: baseline_b-gepa-2-1    model: qwen3-4b    split: test_large
+problems: 100    errors: 0    duration: 163.9s    tokens: 688748
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%    100.0%    100.0%
+test_large   cycle_detection           20     722  100.0%     95.0%     95.0%
+test_large   diameter                  20     712  100.0%     75.0%     70.0%
+test_large   max_clique                20     830  100.0%     95.0%     75.0%
+test_large   shortest_path             20     780  100.0%    100.0%    100.0%
+test_large   ALL                      100     741  100.0%     93.0%     88.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741   100.0%     93.0%     88.0%
+
+First failures:
+- cycle_detection/test_large/00017 (cycle_detection, n=886): a cycle needs at least 3 nodes
+- diameter/test_large/00001 (diameter, n=643): unknown node(s): ['1', '2', '3']
+- diameter/test_large/00009 (diameter, n=882): distance 5, diameter is 7
+- diameter/test_large/00012 (diameter, n=966): unknown node(s): ['1', '2', '3']
+- diameter/test_large/00013 (diameter, n=971): unknown node(s): ['1', '2', '3', '4', '5']
+- diameter/test_large/00015 (diameter, n=601): unknown node(s): ['0', '1', '2', '3', '4']
+- diameter/test_large/00016 (diameter, n=992): unknown node(s): ['1', '3']
+- max_clique/test_large/00002 (max_clique, n=922): clique of size 2, maximum is 3
+- max_clique/test_large/00003 (max_clique, n=663): clique of size 3, maximum is 9
+- max_clique/test_large/00012 (max_clique, n=628): unknown node(s): ['1', '2', '3']

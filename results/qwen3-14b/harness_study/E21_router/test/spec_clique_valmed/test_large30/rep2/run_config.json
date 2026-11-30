@@ -1,0 +1,34 @@
+{
+  "harness": "baseline_a-candidate-candidate-candidate",
+  "harness_hash": "f5e27925f4c7e28c",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always verify the completeness of your solution and consider alternative strategies if the initial approach fails to find the maximum clique. Prioritize algorithms that scale well with larger graphs.",
+    "rules": [
+      "If the tool returns a clique, verify that every pair of nodes in the clique is connected by an edge.",
+      "If the tool returns a clique smaller than the expected maximum size, consider that the tool may have found a suboptimal solution and try alternative methods.",
+      "Use multiple approaches, such as heuristic algorithms or backtracking, to increase the likelihood of finding the maximum clique.",
+      "Verify the size of the returned clique against the theoretical maximum size based on the graph's properties.",
+      "When the graph is large, prioritize algorithms with polynomial time complexity over brute-force methods.",
+      "If the clique size is significantly smaller than expected, consider checking for disconnected components or isolated nodes.",
+      "Ensure the solution is robust by cross-verifying results using multiple algorithms."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The model consistently returns suboptimal cliques on small graphs, indicating that the initial approach may not scale well. Adding rules that prioritize scalability and robustness will improve performance on larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "test_large30",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

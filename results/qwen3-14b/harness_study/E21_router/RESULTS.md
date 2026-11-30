@@ -1,6 +1,6 @@
 # C7/E21: specialists + routers (Qwen3-14B)
 
-Dev accuracy (val + val_medium + gh3_dev_large): baseline_c_scale 98.7, rrsi_baseline_a_valmed 94.7, baseline_b 93.3, spec_clique 92.7, baseline_b_v2 91.7, baseline_a 90.7, spec_sparse 90.3, spec_dense 80.7
+Dev accuracy (val + val_medium + gh3_dev_large): baseline_c_scale 98.7, rrsi_baseline_a_valmed 94.7, baseline_b 93.3, spec_clique 92.7, baseline_b_v2 91.7, baseline_a 90.7, spec_sparse 90.3, spec_clique_valmed 83.7, spec_dense 80.7
 Best single harness on dev: **baseline_c_scale**
 
 Learned router (best dev harness per task x class): connected_components/dense -> baseline_a; connected_components/sparse -> baseline_a; cycle_detection/dense -> baseline_a; cycle_detection/sparse -> baseline_a; diameter/dense -> baseline_a; diameter/sparse -> baseline_c_scale; max_clique/dense -> baseline_c_scale; max_clique/sparse -> baseline_c_scale; shortest_path/dense -> baseline_a; shortest_path/sparse -> baseline_a
@@ -9,7 +9,7 @@ Learned router (best dev harness per task x class): connected_components/dense -
 |---|---|---:|---:|---:|---:|
 | test_large30 | best_single | 97.8 | 98.9 | 100.0 | 98.9 |
 | test_large30 | rule | 90.6 | 89.4 | 90.6 | 90.2 |
-| test_large30 | rule_valmed | 97.8 | 98.9 | 100.0 | 98.9 |
+| test_large30 | rule_valmed | 97.8 | 96.1 | 97.2 | 97.0 |
 | test_large30 | rule+general | 97.8 | 98.3 | 100.0 | 98.7 |
 | test_large30 | learned | 100.0 | 97.2 | 98.9 | 98.7 |
 | test_large30 | oracle | 100.0 | 100.0 | 100.0 | 100.0 |
@@ -21,9 +21,10 @@ Learned router (best dev harness per task x class): connected_components/dense -
 | test_large30 | single:spec_sparse | 84.4 | 85.6 | 84.4 | 84.8 |
 | test_large30 | single:spec_dense | 70.0 | 69.4 | 70.6 | 70.0 |
 | test_large30 | single:spec_clique | 85.0 | 85.0 | 83.9 | 84.6 |
+| test_large30 | single:spec_clique_valmed | 79.4 | 80.6 | 81.7 | 80.6 |
 | test_stress30 | best_single | 93.3 | 92.2 | 93.9 | 93.1 |
 | test_stress30 | rule | 25.0 | 25.6 | 25.6 | 25.4 |
-| test_stress30 | rule_valmed | 93.3 | 92.2 | 93.9 | 93.1 |
+| test_stress30 | rule_valmed | 90.6 | 92.8 | 92.8 | 92.0 |
 | test_stress30 | rule+general | 92.2 | 92.8 | 92.8 | 92.6 |
 | test_stress30 | learned | 97.2 | 97.8 | 97.8 | 97.6 |
 | test_stress30 | oracle | 100.0 | 99.4 | 100.0 | 99.8 |
@@ -35,6 +36,7 @@ Learned router (best dev harness per task x class): connected_components/dense -
 | test_stress30 | single:spec_sparse | 79.4 | 78.3 | 78.9 | 78.9 |
 | test_stress30 | single:spec_dense | 0.0 | 0.0 | 0.0 | 0.0 |
 | test_stress30 | single:spec_clique | 0.0 | 0.0 | 0.0 | 0.0 |
+| test_stress30 | single:spec_clique_valmed | 76.1 | 80.6 | 77.8 | 78.1 |
 
 ## Decomposition on disconnected120 (no ground truth used)
 
@@ -70,7 +72,12 @@ Learned router (best dev harness per task x class): connected_components/dense -
   0% on test_stress30 ("no prediction" on all 180 problems). The rule router that uses them falls to 25.4%.
 - **Medium-graph validation avoids this.** With val_medium of the same class, sparse and dense accepted
   nothing (already 97-100%), and max clique accepted 3 edits (65 -> 90%) while keeping the compact
-  `summary` view. Its large/stress evaluation is job 975548.
+  `summary` view. Evaluated (job 975548, 3 reps): max clique on test_stress30 **93%** (rep1) vs 37% for
+  baseline A and 0% for the small-graph clique specialist; overall 80.6 / 78.1 on large30 / stress30
+  (it was tuned for max clique only, so it is weak on diameter). The valmed rule router (max clique ->
+  valmed clique specialist, everything else -> baseline A, since the sparse/dense valmed runs kept A)
+  reaches 97.0 / 92.0 on large30 / stress30, close to the best single harness (98.9 / 93.1) and far
+  above the small-graph rule router (90.2 / 25.4).
 - **A learned router over the general harnesses does help at scale.** Fitted on dev splits only (best dev
   harness per task x graph class), it sends cycle detection, components and shortest path to baseline A and
   diameter and max clique to the scale-aware harness: test_stress30 **97.6%** vs 93.1% for the best single

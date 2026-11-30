@@ -1,0 +1,28 @@
+harness: baseline_a-candidate-candidate-candidate    model: qwen3-14b    split: gh3_dev_large
+problems: 50    errors: 0    duration: 274.9s    tokens: 192181
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_dev_large connected_components      10     758  100.0%    100.0%    100.0%
+gh3_dev_large cycle_detection           10     739  100.0%    100.0%    100.0%
+gh3_dev_large diameter                  10     809  100.0%    100.0%      0.0%
+gh3_dev_large max_clique                10     693  100.0%     80.0%     70.0%
+gh3_dev_large shortest_path             10     709  100.0%    100.0%    100.0%
+gh3_dev_large ALL                       50     742  100.0%     96.0%     74.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000      50      742   100.0%     96.0%     74.0%
+
+First failures:
+- diameter/gh3_dev_large/00000 (diameter, n=563): distance 9, diameter is 18
+- diameter/gh3_dev_large/00001 (diameter, n=875): distance 80, diameter is 159
+- diameter/gh3_dev_large/00002 (diameter, n=957): distance 129, diameter is 279
+- diameter/gh3_dev_large/00003 (diameter, n=882): distance 9, diameter is 17
+- diameter/gh3_dev_large/00004 (diameter, n=994): distance 11, diameter is 21
+- diameter/gh3_dev_large/00005 (diameter, n=952): distance 3, diameter is 7
+- diameter/gh3_dev_large/00006 (diameter, n=601): distance 72, diameter is 143
+- diameter/gh3_dev_large/00007 (diameter, n=862): distance 5, diameter is 8
+- diameter/gh3_dev_large/00008 (diameter, n=680): distance 4, diameter is 6
+- diameter/gh3_dev_large/00009 (diameter, n=726): distance 67, diameter is 134

@@ -1,0 +1,28 @@
+harness: baseline_b-gepa-2-1    model: qwen3-4b    split: test_small_fresh
+problems: 150    errors: 0    duration: 120.4s    tokens: 550065
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     90.0%     86.7%
+test_small_fresh diameter                  30      30  100.0%     93.3%     93.3%
+test_small_fresh max_clique                30      27  100.0%     90.0%     86.7%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     94.7%     93.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     94.7%     93.3%
+
+First failures:
+- cycle_detection/test_small_fresh/00007 (cycle_detection, n=16): unknown node(s): ['1', '3']
+- cycle_detection/test_small_fresh/00015 (cycle_detection, n=41): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00019 (cycle_detection, n=41): no edge from the last node back to the first
+- cycle_detection/test_small_fresh/00023 (cycle_detection, n=29): unknown node(s): ['1', '2', '3']
+- diameter/test_small_fresh/00013 (diameter, n=5): unknown node(s): ['1', '2', '3']
+- diameter/test_small_fresh/00015 (diameter, n=26): unknown node(s): ['1', '2', '3', '5']
+- max_clique/test_small_fresh/00000 (max_clique, n=32): 123 and 139 are not connected, not a clique
+- max_clique/test_small_fresh/00015 (max_clique, n=28): empty answer
+- max_clique/test_small_fresh/00018 (max_clique, n=5): unknown node(s): ['1', '2', '3', '4', '5']
+- max_clique/test_small_fresh/00025 (max_clique, n=14): clique of size 7, maximum is 8
