@@ -104,8 +104,8 @@ def fig_size():
 # -------------------------------------------------- 3: scale-aware ablation
 def fig_ablation():
     # Report §4.3 table (stress30, 14B).
-    rows = [("best hand-written baseline (v2)", 76.7, GRAY),
-            ("scale-aware harness (all 4 parts)", 100.0, BLUE),
+    rows = [("B v2 (best hand-written)", 76.7, GRAY),
+            ("C, scale-aware (all 4 parts)", 100.0, BLUE),
             ("  − size-aware rules", 68.2, ORANGE),
             ("  − answer file", 97.6, BLUE),
             ("  − check helpers", 98.1, BLUE),
@@ -141,7 +141,7 @@ def fig_tools():
 # -------------------------------------------------------------- 5: optimizers
 def fig_optimizers():
     # Report §5.4 table (14B, start baseline_a, medium-graph validation, stress30, 3 repeats).
-    rows = [("start\n(baseline_a)", 77.6, GRAY), ("SkillOpt", 90.4, BLUE), ("GEPA", 88.0, BLUE),
+    rows = [("A (start)", 77.6, GRAY), ("SkillOpt", 90.4, BLUE), ("GEPA", 88.0, BLUE),
             ("RRSI", 89.6, BLUE)]
     fig, ax = plt.subplots(figsize=(5.0, 2.6))
     for i, (lab, v, c) in enumerate(rows):
@@ -157,13 +157,13 @@ def fig_optimizers():
 # ----------------------------------------------------------------- 6: gh3
 def fig_gh3():
     # Report §5.8 table (14B, no graph library except the reference row).
-    harn = ["starting point\n(Python, no NetworkX)", "hand-written task\nrecipes (t1_s3)",
-            "optimizer output\n(SkillOpt)", "reference: full\nNetworkX + scale-aware"]
+    harn = ["no-library start", "hand-written\nrecipes",
+            "SkillOpt output", "reference: full\nNetworkX + C"]
     seen = [71, 99, 89, 100]
     unseen_small = [71, 77, 86, 75]
     unseen_large = [82, 90, 86, 81]
     unseen_np = [24, 21, 35, 32]
-    series = [("seen tasks, stress30", seen, BLUE), ("unseen tasks, small", unseen_small, ORANGE),
+    series = [("main tasks, stress30", seen, BLUE), ("unseen tasks, small", unseen_small, ORANGE),
               ("unseen tasks, large", unseen_large, GRAY), ("unseen NP-hard", unseen_np, AQUA)]
     fig, ax = plt.subplots(figsize=(7.0, 3.0))
     w = 0.2
@@ -175,20 +175,19 @@ def fig_gh3():
     ax.set_xticks(range(len(harn))); ax.set_xticklabels(harn, fontsize=7.8)
     ax.set_ylim(0, 112); ax.set_ylabel("accuracy (%)")
     ax.legend(frameon=False, fontsize=7.0, ncol=4, loc="upper left", bbox_to_anchor=(0, 1.02), handlelength=1.2, columnspacing=1.0)
-    ax.set_title("gh3: on unseen tasks, no library ≈ full NetworkX", pad=18)
+    ax.set_title("On unseen tasks, no library ≈ full NetworkX", pad=18)
     clean(ax)
     save(fig, "fig6_gh3.png")
 
 
 # ------------------------------------------------------- 7: Qwen vs Gemma
 def fig_gemma():
-    # Report §5.9 table (stress30; Qwen = 3-run means; Gemma start and a_so_big6 = 3-run means, others single runs).
-    rows = [("starting point (Python, no NetworkX)", 71, 54),
-            ("hand-engineered rules (t1_s3)", 99, 61),
-            ("optimizer output, SkillOpt (a_so_big6)", 89, 72),
-            ("hand-written solvers (t2_solvers)", 93, 80),
-            ("reference: full NetworkX + scale-aware", 100, 69)]
-    fig, ax = plt.subplots(figsize=(6.6, 2.7))
+    # Report §3.7 table (stress30; Qwen = 3-run means; Gemma = 2-3-run means).
+    rows = [("no-library start", 71, 54),
+            ("hand-written recipes", 99, 61),
+            ("SkillOpt output", 89, 72),
+            ("reference: full NetworkX + C", 100, 65)]
+    fig, ax = plt.subplots(figsize=(6.6, 2.4))
     y = list(range(len(rows)))[::-1]
     for yi, (lab, q, g) in zip(y, rows):
         ax.plot([g, q], [yi, yi], color=GRID, lw=3, solid_capstyle="round", zorder=1)
@@ -201,7 +200,7 @@ def fig_gemma():
     ax.legend(frameon=False, fontsize=7.6, ncol=2, loc="upper left", bbox_to_anchor=(0, 1.13))
     ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows], fontsize=7.8)
     ax.set_xlim(45, 108); ax.set_xlabel("accuracy on stress30 (%)")
-    ax.set_title("Harnesses tuned on Qwen lose 13–38 points on Gemma", pad=22)
+    ax.set_title("Harnesses tuned on Qwen lose 17–38 points on Gemma", pad=22)
     clean(ax, "x")
     save(fig, "fig7_gemma.png")
 
