@@ -387,7 +387,8 @@ Harnesses built on Qwen3-14B, run unchanged on **Gemma-4-12B-it** (2–3 repeats
 
 Here the model writes **one C++ program per task** from 5 input/output examples,
 with a compiler tool. The frozen program is then run on every test graph with no
-LLM. Accuracy averaged over 10 tasks, 3 seeds and 5 graph sizes up to 20,000 nodes:
+LLM. The table covers the **10 polynomial tasks only** (bipartite check, shortest
+path, max flow, etc.), averaged over 3 seeds and 5 graph sizes up to 20,000 nodes:
 
 | Model | task statement given | task inferred from examples |
 |---|---|---|
@@ -400,8 +401,10 @@ LLM. Accuracy averaged over 10 tasks, 3 seeds and 5 graph sizes up to 20,000 nod
 - **Correct programs scale:** with the statement given, accuracy barely changes
   from small graphs to 20,000 nodes.
 - **Guessing the task from examples is the hard part** for the Qwen models.
-- **NP-hard tasks remain hard:** even gpt-oss-120b's max independent set programs
-  reach only 18% of the best known value at 2,000 nodes.
+- **NP-hard tasks are tested separately and remain hard** (max clique, max
+  independent set, min vertex cover; not in the table). Score = answer size /
+  best known. gpt-oss-120b stays at 0.92–1.00 on max clique, but its max
+  independent set programs reach only 0.18 at 2,000 nodes.
 - **The compiler tool matters:** without it, 4B's failed submissions rise from 4
   to 17 of 60.
 
