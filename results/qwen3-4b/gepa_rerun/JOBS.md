@@ -19,3 +19,7 @@ accepts strict improvements, so 0 accepted is expected again; the rerun makes th
   to the other 4B optimizer rows from master.
 - 975439 test eval of the GEPA harness (3 reps, mean): test_small_fresh 45.3%, test_medium 46.7%,
   test_large 50.7%, test_stress 34.0%. Same caveat: not comparable to master's 4B rows.
+
+Superseded (Nov 30): these runs used `Qwen3-4B` (the thinking checkpoint), not Samin's
+`Qwen3-4B-Instruct-2507`, which explains the 48% start. Bikash's rerun with the right model is in
+`experiments/final/E3_optimizers_gepafix/RESULTS.md`; use that one.

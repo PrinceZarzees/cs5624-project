@@ -1,20 +1,25 @@
 # Progress report: Harness Optimization for Graph Reasoning
 
-*CS 5624 project, status as of 2026-11-29 (presentation Dec 1, final deadline Dec 11). Branch `zarzees/experiments`.*
+*CS 5624 project, status as of 2026-11-30 (presentation Dec 1, final deadline Dec 11). Branch `zarzees/experiments`,
+now including Bikash's merge of all branches and his checkpoint runs C1–C8 (`bk/merge-zarzees-1129`; his own
+combined report is `analysis/progress_report_all.md`).*
 
 ## At a glance
 
 - **The question:** if we tune the instructions and tools around an LLM (its
   *harness*) on small graphs, does the tuning still work on big graphs (up to
   2000 nodes)?
-- **Finding 1, bigger model ≠ fix:** Qwen3-4B and Qwen3-14B both score ~96–100%
-  on small graphs and drop to ~65–75% on 2000-node graphs.
+- **Finding 1, bigger model ≠ fix:** Qwen3-4B, 14B and 32B all score ~95–100%
+  on small graphs with a good hand-written harness and drop to ~66–84% on
+  2000-node graphs. 14B → 32B changes 2000-node accuracy by only −3 to +7 points.
 - **Finding 2, the failures are the harness's fault:** a *scale-aware*
   harness (same budget) takes 14B from 77% to **100%** on 2000-node graphs. Its
   size-aware rules do almost all of the work.
 - **Finding 3, optimizers need to see hard cases:** validated on small graphs,
-  optimizers change almost nothing. Validated on medium graphs, SkillOpt, GEPA
-  and RRSI all raise accuracy on 2000-node graphs (78% → 88–90%).
+  optimizers change almost nothing, or make large graphs worse (4B GEPA, rerun
+  with the bug fixed: validation up, test down on every split). Validated on
+  medium graphs, SkillOpt, GEPA and RRSI all raise accuracy on 2000-node graphs
+  (78% → 88–90%).
 - **Finding 4, no graph library needed for new tasks:** on 10 tasks we never
   prepared for, a harness without a graph library does as well as full NetworkX:
   the model writes the algorithms itself. Hand-written task recipes give 99% on
@@ -23,6 +28,17 @@
   points on Gemma-4-12B. Hand-written rules transfer worst. Optimizing directly
   on Gemma recovers most of the gap on small and medium graphs (+11 to +18
   points), but not on 2000-node graphs.
+- **Finding 6, small-graph scores are a poor guide for large graphs:** over 170
+  candidate harnesses, the optimizer's own validation score correlates only 0.33
+  with large-graph accuracy. Ten medium-graph problems do better (0.57) at 1/7 of
+  the cost of a large-graph test. LLM-judged rubrics did not help.
+- **Finding 7, specialists and routing:** specialists tuned on small graphs of one
+  kind break at scale (0% on 2000-node graphs). A max-clique specialist tuned on
+  *medium* graphs gets 93% on 2000-node max clique (start: 37%).
+- **Finding 8, writing programs (HDA):** when the model writes one program per
+  task and it is run on graphs up to 10–20k nodes, 4B, 14B and gpt-oss-120b reach
+  95–99% if given the task statement. If the task must be inferred from 5
+  examples, only gpt-oss-120b stays at 99% (4B 57%, 14B 41%).
 
 ## 1. What is our project?
 
@@ -51,7 +67,8 @@ large ones?
 | Nov 20–22 | Samin | **First full experiments with Qwen3-4B:** baselines, scaling, tools on/off, all optimizers, ablation, router, costs. Plus **HDA**, where the model writes one C++ program per task. Draft report in `report/` |
 | Nov 22–23 | Zarzees | **Rerun with Qwen3-14B**, plus fixes for the large-graph failures: no-network sandbox, tool ladder, optimizers started where there is room to improve, scale-aware harness, decomposition, bigger test splits, full GraphArena/GraphQA |
 | Nov 24–27 | Zarzees | **gh3 study:** a harness *without* a graph library, tested on 10 tasks never used in development. Cross-model check on **Gemma-4-12B-it** |
-| Nov 28–29 | Zarzees | Found and fixed two bugs in the answer-check helpers and reran everything they touched. Optimized directly on Gemma and tested the result. Fixed the GEPA critic bug and reran the 4B GEPA run |
+| Nov 28–29 | Zarzees | Found and fixed two bugs in the answer-check helpers and reran everything they touched. Optimized directly on Gemma and tested the result. Fixed the GEPA critic bug |
+| Nov 28–29 | Bikash | **Merged all branches** (`bk/merge-zarzees-1129`). Checkpoints C1–C8: best harness chosen on dev data only, 4B GEPA rerun with Samin's exact 4B model, **Qwen3-32B**, HDA with **Qwen3-14B and gpt-oss-120b**, **cheap proxies** for large-graph accuracy, **specialists + router + decomposition**, **Python vs C × library**, Gemma repeats. Fixed the C sandbox and C library |
 
 ## 2. Datasets: what we use and how we built it
 
@@ -86,14 +103,21 @@ size:
 | test_large | 500–1000 | 100 (20/task) | test |
 | test_stress | 2000 | 50 (10/task) | test (noisy: only 10/task) |
 | test_large30 / test_stress30 | 500–1000 / 2000 | 180 (30/task, 6 tasks) | test, the more reliable large splits |
+| proxy_large (Bikash, C6) | 500–994 | 50 (10/task) | label for the proxy study; no overlap with test |
+| train/val _sparse, _dense (Bikash, C7) | as train/val/val_medium | split by graph class | training class specialists |
+| disconnected120 | 400–2000, 5–20 components | 120 | decomposition test |
 
 **gh3 data (no-library study).** The same 5 tasks are the *seen* tasks
 (training pool of 1,429 small problems). **10 unseen tasks** are used only for
 the final test: reachability, common neighbors, triangle counting, node degree,
 edge existence, edge count, disconnected nodes, and three NP-hard ones (max
 independent set, min vertex cover, Hamiltonian path). Unseen splits: small
-(189 problems, 6–50 nodes), medium (140), large (70, 500–1000 nodes) and NP-hard
-medium (60, 61–100 nodes).
+(200 problems, 4–50 nodes; one Gemma run scored only 189 of them), medium (140),
+large (70, 500–1000 nodes) and NP-hard medium (60, 61–100 nodes).
+
+**HDA data (program writing).** Phase 1: 10 polynomial tasks with 5 examples for
+the model, tested on graphs from small up to 10k–20k nodes. Phase 2: max clique,
+max independent set, min vertex cover, scored as quality = value / best known.
 
 **Public benchmarks** (converted, full test sets, no sampling): GraphArena easy
 (1,000) and hard (998), and GraphQA (1,500). Their graphs have at most 50 nodes,
@@ -103,9 +127,11 @@ so they only check that our harnesses are not broken on standard data.
 
 | Role | Model | Used in |
 |---|---|---|
-| Actor (solves problems) | **Qwen3-4B** | Samin's first experiments |
+| Actor (solves problems) | **Qwen3-4B-Instruct-2507** | Samin's first experiments, HDA 4B, the 4B GEPA rerun |
 | Critic (proposes edits) | Qwen2.5-7B-Instruct | 4B optimizer runs |
 | Actor and critic | **Qwen3-14B** | all 14B and gh3 experiments (the critic is the same model) |
+| Actor | **Qwen3-32B** | scaling check (Bikash, C4) |
+| Actor | **gpt-oss-120b** | HDA program writing (Bikash, C5) |
 | Actor (and critic when optimizing on it) | **Gemma-4-12B-it** | cross-model check, Gemma optimizer runs |
 
 - All models are open-weight and run locally, with **no API calls**.
@@ -119,7 +145,8 @@ the agent loop of Figure 1 runs; then the scorer compares the answer with the
 exact solution and writes per-problem scores.
 
 **Compute.** Everything runs on Virginia Tech's ARC cluster as Slurm jobs, one
-GPU per job (an L40S on *falcon* or an A100 on *tinkercliffs*). Each job starts
+GPU per job (an L40S on *falcon* or an A100 on *tinkercliffs*; 32B and
+gpt-oss-120b use 2–4 GPUs with tensor parallelism). Each job starts
 its own vLLM server for the model, then runs the harnesses against it. Jobs are
 resumable after a timeout.
 
@@ -160,7 +187,9 @@ published ideas, so they share one evaluation loop:
   tools, 0–11%.
 - **The optimizers barely changed anything** (0–1 accepted edits). Two reasons:
   validation was already at ~100%, and GEPA had a bug. The bug is fixed and the
-  4B GEPA run was redone on Nov 29 (see §6).
+  4B GEPA run was redone (§5.12).
+- **Overfitting probe:** with a 10-problem acceptance batch, validation rose
+  92.7 → 98.7% while large-graph accuracy *fell* 95.0 → 90.0%.
 - **HDA (C++ programs):** 8 of 10 easy tasks were perfect at every size. Max flow
   was perfect up to 2,000 nodes and dropped to 30% at 10–20k nodes. NP-hard tasks
   lose quality at scale.
@@ -343,6 +372,18 @@ results on Gemma, 3-run averages, accuracy in %:
 - **It is worse on unseen NP-hard tasks** (24% vs 42%), so some of the new rules
   are tuned to the training tasks.
 
+**More Gemma repeats (Bikash, C3).** Three rows that were single runs are now
+multi-run:
+
+| Harness on Gemma (runs) | small | medium | large30 | stress30 | unseen small | unseen NP-hard |
+|---|---|---|---|---|---|---|
+| hand-engineered rules `t1_s3` (2) | 63.0 | 67.0 | 61.7 | 61.2 | 67.9 | 18.4 |
+| full NetworkX + scale-aware (3) | 70.9 | 72.2 | 66.1 | 65.0 | 63.8 | 31.1 |
+| scale-aware without library (3) | 80.4 | 66.4 | 63.0 | 64.6 | 71.3 | 28.9 |
+
+The conclusions above do not change. The added repeats used the check helpers
+before the fix, which changes Gemma results by about one problem.
+
 ![Figure 7. The same harnesses on Qwen3-14B (where they were built) and on Gemma-4-12B, 2000-node graphs. Gemma numbers for the starting point and a_so_big6 are 3-run averages, the others single runs.](figures/fig7_gemma.png)
 
 **Writing programs instead of answering (HDA, with Gemma).** In gh3's HDA track,
@@ -361,6 +402,146 @@ sizes up to 1000 nodes:
 
 Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda/STATUS.md`.
 
+### 5.10 Qwen3-32B: does an even bigger model fix large graphs? (Bikash, C4)
+Same harnesses and splits, 3 repeats, 5 tasks:
+
+| Harness | small fresh (32B) | medium (32B) | large30 14B → 32B | stress30 14B → 32B |
+|---|---|---|---|---|
+| A | 82.2 | 85.1 | 84.0 → 87.3 | 77.6 → 75.6 |
+| B | 84.7 | 84.2 | 78.9 → 76.2 | 74.7 → 71.3 |
+| B v2 | 96.2 | 92.9 | 92.9 → 90.9 | 76.7 → **83.6** |
+| RRSI (optimized on 14B, medium validation) | 92.4 | 86.2 | 95.8 → 85.3 | 89.6 → 72.7 |
+| scale-aware, no check helpers | **99.6** | **99.3** | 99.6 → **93.6** | 98.1 → **93.3** |
+| scale-aware, full | 97.6 | 87.1 | rerun pending | rerun pending |
+
+- **32B does not fix large graphs on its own:** with hand-written harnesses it is
+  within −3 to +7 points of 14B at 2000 nodes.
+- **The scale-aware design carries over (93% at 2000 nodes),** but harnesses tuned
+  on 14B lose some of their gain on 32B: the RRSI harness drops 17 points.
+- The full scale-aware row used the buggy check helpers and is being rerun.
+
+![Figure 8. Qwen3-14B vs Qwen3-32B on the same harnesses (large30 and stress30, 5 tasks, 3 repeats).](figures_all/figA_14b_vs_32b.png)
+
+### 5.11 Picking the best harness on dev data only (Bikash, C1)
+"Scale-aware without check helpers" had first been chosen on test data. Checked
+again on dev splits only (val, val_medium, a 500–1000-node dev split; 14B, 3 repeats):
+
+| Variant | dev mean |
+|---|---|
+| without check helpers | 99.7 |
+| full scale-aware | 99.2 (buggy helpers; rerun pending) |
+| without "never return nothing" | 92.8 |
+| without answer file | 86.0 |
+| without size-aware rules | 72.4 |
+
+The ranking of the parts matches the test ranking: size-aware rules matter most.
+
+### 5.12 The 4B GEPA rerun (Bikash, C2)
+Rerun with the fixed GEPA and **Samin's exact model** (Qwen3-4B-Instruct-2507,
+critic Qwen2.5-7B), 10 rounds, small-graph validation, 3 test repeats:
+
+| Harness (4B) | small fresh | medium | large | stress |
+|---|---|---|---|---|
+| baseline A | 88.4 | 86.2 | 84.3 | 66.0 |
+| GEPA from A (2 edits, val 92 → 96) | 84.4 | 85.6 | 80.3 | 66.7 |
+| baseline B | 93.8 | 92.0 | 90.7 | 74.5 |
+| GEPA from B (1 edit, val 96 → 98) | 91.8 | 90.7 | 85.7 | 68.7 |
+
+- GEPA now accepts edits that raise validation accuracy, but **test accuracy goes
+  down on almost every split**, most on large graphs (−4 to −5 points): the same
+  overfitting pattern as the probe in §5.1.
+- Our earlier rerun (`results/qwen3-4b/gepa_rerun/`) used the wrong checkpoint
+  (`Qwen3-4B`, the thinking model), which explains its 48% start. Use this one.
+
+### 5.13 Cheap proxies for large-graph accuracy (Bikash, C6)
+Can we rank harnesses for large graphs without testing on large graphs? 170
+candidate harnesses (all from the 14B optimizers), labeled by accuracy on 50 new
+500–994-node problems:
+
+| Proxy | Spearman (all 170) | cost per candidate |
+|---|---|---|
+| 10 medium-graph problems | **0.57** | ~70k tokens (with 10 small) |
+| static harness features | 0.45 | none |
+| optimizer's own validation score | 0.33 | already paid |
+| LLM rubric, evolved (SkillLift-style) | 0.29 | ~0.8k tokens per judgment + training |
+| LLM rubric, zero-shot | 0.24 | ~0.8k tokens per judgment |
+| 10 small-graph problems | 0.18 | (in the 70k above) |
+| full large-graph test (the label) | 1 | 496k tokens |
+
+- **A few medium-graph problems are the best cheap signal,** at 1/7 of the cost.
+- The LLM judge (14B) rewards long, careful-sounding harnesses, which often do
+  worse on large graphs.
+
+![Figure 9. How well each cheap signal ranks 170 candidate harnesses by large-graph accuracy (Spearman, 95% bootstrap interval).](figures_all/figC_proxies.png)
+
+### 5.14 Specialists, routers and decomposition (Bikash, C7)
+**Specialists** = SkillOpt run on one graph class (sparse, dense, max clique).
+**Routers** pick one harness per problem from cheap features; fitted on dev data,
+tested on large30/stress30 (14B, 3 repeats):
+
+| Router (14B) | large30 | stress30 |
+|---|---|---|
+| best single harness on dev (scale-aware, buggy helpers) | 98.9 | 93.1 |
+| rule router with small-graph specialists | 90.2 | 25.4 |
+| rule router with medium-validated specialists | 97.0 | 92.0 |
+| **learned router** | 98.7 | **97.6** |
+| oracle (upper bound, not a method) | 100 | 99.8 |
+
+- Specialists validated on small graphs switched to a full edge-list view and
+  score **0%** on 2000-node graphs (the prompt no longer fits).
+- The medium-validated max-clique specialist gets **93%** on 2000-node max clique
+  (baseline A: 37%).
+- The router's gain came from moving cycle detection away from the scale-aware
+  harness. With the helper fix that harness alone gets 100% on stress30, so the
+  gain will likely disappear; it is being recomputed.
+- **Decomposition** (each connected component solved separately): max clique with
+  the scale-aware harness goes 91 → **100%**; max independent set and min vertex
+  cover stay near 0%, because each component is still NP-hard.
+
+### 5.15 Python vs C, with and without a library (Bikash, C8)
+Does NetworkX make the tasks trivial? 14B, harness B v2, 3 repeats:
+
+| Language / library | small fresh | medium | large30 |
+|---|---|---|---|
+| Python + NetworkX | 99.3 | 96.2 | 96.5 |
+| Python, no library | 79.6 | 72.2 | 71.5 |
+| C, no library | 13.1 | 13.3 | 19.1 |
+| C + small C graph library | rerun pending | | |
+
+- Without a library Python loses 20–25 points; in C the model rarely gets it right.
+  Main C failures: answers with node ids that don't exist (array index instead of
+  the real id) and empty answers.
+- The first C-with-library numbers came from a broken C interface; it is fixed and
+  the rerun is queued.
+
+### 5.16 Writing programs across models (HDA, Bikash, C5)
+The model writes one C++ program per task from 5 examples; the frozen program
+then runs on graphs up to 10k–20k nodes with no LLM. Accuracy, mean of 10 tasks,
+3 seeds, 5 sizes:
+
+| Model | task statement given | task statement hidden |
+|---|---|---|
+| Qwen3-4B (Samin) | 96 | 57 |
+| Qwen3-14B | 95 | 41 |
+| gpt-oss-120b | **99** | **99** |
+
+- **Correct programs scale:** given the statement, accuracy hardly changes from
+  small graphs to 10k–20k nodes.
+- **Guessing the task from examples is the hard part** for the Qwen models.
+- **NP-hard tasks stay hard:** even gpt-oss-120b's max independent set programs
+  drop to 0.18 quality at 2000 nodes.
+- **The compiler tool matters (4B):** without it, failed submissions rise 4 → 17 of 60.
+
+![Figure 10. HDA: test accuracy of the frozen programs by model, task statement given vs hidden.](figures_all/figB_hda_models.png)
+
+### 5.17 Cost and graph characteristics
+- **Optimizer cost:** one 10-round run is 0.5–4 M tokens on 4B (4–24 min) and
+  0.5–12.9 M on 14B (9–54 min). A full large-graph check of one candidate is
+  ~0.5 M tokens.
+- **Size is the main driver of errors:** across all harnesses, 4B goes 93 → 72%
+  and 14B 97 → 65% from small to 2000-node graphs. Max clique is the hardest task
+  at scale. Details: `analysis/compare_4b_14b/SUMMARY.md` §6.
+
 ## 6. Things to be careful about
 
 - **Two bugs in the check helpers lowered every harness that used them**
@@ -377,17 +558,17 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
 
 - **The 4B "GEPA accepted 0 edits" result is a bug, not a finding.** GEPA's critic
   never changed the system prompt, so every proposal was thrown away. This is
-  fixed in `src/graphharness/gepa.py`. We reran it on Nov 29 with the same
-  settings (`results/qwen3-4b/gepa_rerun/`): GEPA now proposes real prompts and
-  accepted 1 of 10 (validation 48% → 62%; it added task-specific recipes).
-  On test (3 reps) the new harness scores 45% small, 47% medium, 51% large,
-  34% stress.
-  **But the rerun is not comparable to the other 4B rows:** in our environment the
-  4B's starting harness scores 48% on validation, versus ~100% in Samin's run on
-  the same problems. Part of the gap is Qwen3's thinking mode, which is on by
-  default and uses up the 768-token reply limit (62% with it off). The rest is
-  unexplained (likely vLLM/library versions). So: report the old 4B GEPA row as
-  invalid, and use the rerun only as evidence that the fixed GEPA does accept edits.
+  fixed in `src/graphharness/gepa.py`. Use Bikash's rerun (§5.12). Our earlier rerun in
+  `results/qwen3-4b/gepa_rerun/` used `Qwen3-4B` (the thinking model) instead of
+  Samin's `Qwen3-4B-Instruct-2507`, so it started at 48% and is **not comparable**.
+- **Some runs still use the buggy check helpers** and are being rerun by Bikash:
+  full scale-aware on 32B (§5.10), on dev splits (§5.11), in the router and in
+  decomposition (§5.14).
+- **The 4B "decomposition + repair 12/12" used the exact solution** to repair
+  components; do not report it. §5.14 has the version without it.
+- **disconnected120 node ids are contiguous per component**, so id ranges hint at
+  the components.
+- **The first C results came from a broken C interface** (§5.15).
 - **The data has 5 tasks, not the 6 in the proposal.** Reachability exists only
   in the newer `*30` splits.
 - **The original stress split has only 10 problems per task**, so per-task numbers
@@ -412,33 +593,48 @@ Details: `results/gemma-4-12b/gh3_crossmodel/` and `results/qwen3-14b/gh3/t5_hda
 2. **Which "best harness" to report.** With the helper bugs fixed, the full
    scale-aware harness is best (100% on stress30), and the check helpers no
    longer look harmful.
-3. **Combining branches.** This branch holds the Qwen3-14B and Gemma-4-12B work.
-   The Qwen3-4B results are on `master` and Samin's branch. The results are to
-   be combined later.
-4. **Report writing.** The AI-DRAFT sections in `report/` need to be rewritten,
-   and the new 14B/gh3 results need to be added.
+3. **Combining branches.** Done by Bikash: this branch now holds `master`,
+   Samin's branch and C1–C8. It is still to be merged into `master`.
+4. **Report writing.** The AI-DRAFT sections in `report/` need to be rewritten.
+   Bikash's `report/REPORT_SCAFFOLD.md` gives the structure (no prose).
+
+**Instructor feedback, where it is answered:**
+
+| Feedback | Where |
+|---|---|
+| Proxies for large-graph generalization (SkillLift) | §5.13 |
+| Python/NetworkX may make the tasks trivial | §5.5, §5.8, §5.15, §5.16 |
+| Performance by graph characteristics | §5.17 |
+| GEPA / SkillOpt / EvoSkill baselines | §5.1, §5.4, §5.12 |
+| Report optimization costs | §5.17 |
+| Specialized harnesses + router; per-subgraph harness | §5.14 |
+| RRSI for overfitting | §5.1 probe, §5.4, §5.12 |
+| Proposal partly detected as AI-written | team writes all report text |
 
 ## 8. Dec 1 talk and the plan to Dec 11
 
-**Suggested talk outline (about 8 slides):**
+**Suggested talk outline (about 10 slides):**
 1. The question and what a harness is (Figure 1).
-2. Data and models: random graphs up to 2000 nodes, exact answers, Qwen3 and Gemma.
-3. Bigger model ≠ fix (Figure 2).
+2. Data and models: random graphs up to 2000 nodes, exact answers; Qwen3 4B/14B/32B, Gemma, gpt-oss.
+3. Bigger model ≠ fix: 4B → 14B (Figure 2) → 32B (Figure 8).
 4. The failures are the harness's fault; the scale-aware fix (Figure 3).
-5. Optimizers need to see hard cases (Figure 4).
-6. New tasks without a graph library: recipes vs optimizer vs NetworkX (Figure 6).
-7. Harnesses are model-specific (Figure 7).
-8. Lessons, caveats and the plan below.
+5. Optimizers need to see hard cases: small validation overfits (4B GEPA), medium validation works (Figure 4).
+6. Cheap proxies: what predicts large-graph accuracy (Figure 9).
+7. Specialists, routers and decomposition (§5.14).
+8. Does the library make it trivial? tool ladder, unseen tasks, Python vs C (Figures 5–6, §5.15).
+9. Harnesses are model-specific (Figure 7); program writing scales when the program is right (Figure 10).
+10. Lessons, caveats and the plan below.
 
-**Done Nov 29:** the Gemma-optimized harness was tested (3 repeats, §5.9).
-Tuning on Gemma beats the Qwen-tuned harness up to medium size, ties at 2000
-nodes, and loses on unseen NP-hard tasks. The 4B GEPA run was redone with the fixed
-critic and tested (§6). **No experiments are still running.**
+**Status Nov 30:** all of Zarzees's runs are done and none are running.
+Bikash's reruns with the fixed check helpers (32B scale-aware, dev choice, router,
+decomposition, C with library) were queued for Nov 30.
 
 **To finish by Dec 11:**
+- Fold in Bikash's reruns and decide the final "best" harness.
 - Decide the paper's main story (§7). Suggested: "harnesses tuned on small graphs
-  vs large graphs" as the main line, with gh3 and HDA as extensions.
-- Merge the 4B results with this branch, and rewrite the AI-DRAFT report sections.
+  vs large graphs" as the main line (4B → 14B → 32B, scale-aware harness,
+  medium-graph validation, proxies), with gh3 and HDA as extensions.
+- Merge into `master`, and write the report text following `report/REPORT_SCAFFOLD.md`.
 
 ## 9. Glossary
 
@@ -452,25 +648,41 @@ critic and tested (§6). **No experiments are still running.**
 | scale-aware harness | our harness with answer file, size-aware rules, "never return nothing" and check helpers |
 | check helpers | sandbox functions that test whether an answer is valid (not whether it is optimal) |
 | HDA | "harness-developing agent": the model writes a program per task, which is then run without the LLM |
+| dev splits | val, val_medium and a 500–1000-node dev split: data allowed for choosing harnesses |
+| proxy | a cheap signal used to rank harnesses instead of a full large-graph test |
+| specialist / router | a harness optimized on one graph class / picks one harness per problem |
+| decomposition | solving each connected component separately and combining the answers |
 | NP-hard tasks | max clique, max independent set, min vertex cover, Hamiltonian path: no known fast exact method |
 
 ## 10. Where to find things
 
-This branch is organized by model: `results/qwen3-14b/`, `results/gemma-4-12b/`,
-and `analysis/` for everything that combines them (including this report).
+This branch is organized by model: `results/qwen3-14b/`, `results/qwen3-32b/`,
+`results/gemma-4-12b/`, `experiments/final/` (4B), and `analysis/` for everything
+that combines them (including this report).
 
 | What | Where |
 |---|---|
-| 4B results and paper draft (Samin) | `master` branch: `experiments/final/RESULTS_INDEX.md`, `report/` |
+| 4B results and paper draft (Samin) | `experiments/final/RESULTS_INDEX.md`, `report/` |
+| HDA (4B) and HDA paper | `experiments/hda/`, `hda_pipeline/`, `report/hda_paper.tex` |
+| Bikash's combined report | `analysis/progress_report_all.md`, `analysis/PROGRESS_REPORT_ALL.pdf` |
+| 32B | `results/qwen3-32b/RESULTS.md` |
+| HDA across models | `analysis/C5_HDA_MODELS.md` |
+| best harness on dev | `results/qwen3-14b/harness_study/E19_scale_dev/RESULTS.md` |
+| proxies | `results/qwen3-14b/harness_study/E20_proxy/results.md` |
+| specialists, router, decomposition | `results/qwen3-14b/harness_study/E21_router/RESULTS.md` |
+| Python vs C | `results/qwen3-14b/harness_study/E22_lang_lib/` |
+| 4B GEPA rerun (use this one) | `experiments/final/E3_optimizers_gepafix/RESULTS.md` |
+| known problems and fixes | `analysis/CONSISTENCY_FIXES.md` |
+| final-report outline | `report/REPORT_SCAFFOLD.md` |
 | 14B results, start page | `results/qwen3-14b/harness_study/README.md` |
 | 4B vs 14B tables and figures | `analysis/compare_4b_14b/SUMMARY.md` |
 | Newer 14B experiments | `analysis/compare_4b_14b/NEW_EXPERIMENTS.md` |
 | gh3 plan and per-track notes | `results/qwen3-14b/gh3/PLAN.md`, `results/qwen3-14b/gh3/*/STATUS.md` |
-| Qwen3-4B GEPA rerun (fixed critic) | `results/qwen3-4b/gepa_rerun/JOBS.md` |
+| Our earlier 4B GEPA rerun (wrong checkpoint, superseded) | `results/qwen3-4b/gepa_rerun/JOBS.md` |
 | Gemma-4-12B cross-model results | `results/gemma-4-12b/gh3_crossmodel/runs/` (summarize with `analysis/scripts/gh3_aggregate.py`) |
 | How to run jobs on VT ARC | `scripts/qwen14b/README.md` |
 | Benchmark contents | `data/bench/README.md` |
-| Report figures (regenerate) | `analysis/figures/`, `python analysis/scripts/make_report_figures.py` |
+| Report figures (regenerate) | `analysis/figures/` (`make_report_figures.py`), Figures 8–10 in `analysis/figures_all/` (`make_all_report_figures.py`) |
 
 Large files (step-by-step transcripts, caches, logs) are kept on VT ARC in
 `/home/zarzees5075/cs5624-zarzees/results/` and are not in git.
