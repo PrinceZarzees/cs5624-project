@@ -1,0 +1,24 @@
+harness: baseline_a-candidate    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 163.3s    tokens: 535718
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     96.7%     96.7%
+test_large30 diameter                  30     746   93.3%     93.3%     86.7%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.9%     98.3%     97.2%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     98.3%     97.2%
+
+First failures:
+- cycle_detection/test_large30/00014 (cycle_detection, n=649): unknown node(s): ['(0', '3508)', '(3508', '846)', '(846']
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00012 (diameter, n=706): distance 16, diameter is 30
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- diameter/test_large30/00029 (diameter, n=670): distance 78, diameter is 102

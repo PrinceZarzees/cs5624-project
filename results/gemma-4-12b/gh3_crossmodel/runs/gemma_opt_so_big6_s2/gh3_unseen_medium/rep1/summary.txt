@@ -1,0 +1,30 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 321.1s    tokens: 1579703
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%     80.0%     80.0%
+gh3_unseen_medium disconnected_nodes        20     200   75.0%     75.0%     15.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%     95.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%     75.0%
+gh3_unseen_medium reachability              20     198  100.0%    100.0%    100.0%
+gh3_unseen_medium triangle_counting         20     216  100.0%    100.0%     95.0%
+gh3_unseen_medium ALL                      140     205   96.4%     93.6%     80.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205    96.4%     93.6%     80.0%
+
+First failures:
+- common_neighbors/gh3_unseen_medium/00013 (common_neighbors, n=198): unknown node(s): ['1041']
+- common_neighbors/gh3_unseen_medium/00014 (common_neighbors, n=206): unknown node(s): ['1200', '1201', '1202', '1203', '1204']
+- common_neighbors/gh3_unseen_medium/00017 (common_neighbors, n=150): unknown node(s): ['100', '200']
+- common_neighbors/gh3_unseen_medium/00018 (common_neighbors, n=224): unknown node(s): ['1101', '1401']
+- triangle_counting/gh3_unseen_medium/00019 (triangle_counting, n=219): answered 101, graph has 5 triangles
+- node_degree/gh3_unseen_medium/00008 (node_degree, n=264): answered 0, degree is 3
+- node_degree/gh3_unseen_medium/00009 (node_degree, n=268): answered 4, degree is 0
+- node_degree/gh3_unseen_medium/00011 (node_degree, n=145): answered 5, degree is 4
+- node_degree/gh3_unseen_medium/00012 (node_degree, n=116): answered 11, degree is 6
+- node_degree/gh3_unseen_medium/00016 (node_degree, n=222): answered 3, degree is 5

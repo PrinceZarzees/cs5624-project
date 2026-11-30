@@ -1,30 +1,30 @@
 harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: gh3_unseen_medium
-problems: 140    errors: 0    duration: 434.9s    tokens: 1348345
+problems: 140    errors: 0    duration: 352.2s    tokens: 1580255
 
 split        task                       n   nodes  parsed  feasible  accuracy
 -----------------------------------------------------------------------------
-gh3_unseen_medium common_neighbors          20     215  100.0%     60.0%     60.0%
-gh3_unseen_medium disconnected_nodes        20     200   70.0%     70.0%     10.0%
+gh3_unseen_medium common_neighbors          20     215  100.0%     85.0%     80.0%
+gh3_unseen_medium disconnected_nodes        20     200   65.0%     60.0%     10.0%
 gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
 gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
-gh3_unseen_medium node_degree               20     206   90.0%     90.0%     80.0%
-gh3_unseen_medium reachability              20     198   95.0%     85.0%     85.0%
-gh3_unseen_medium triangle_counting         20     216   75.0%     75.0%     65.0%
-gh3_unseen_medium ALL                      140     205   90.0%     82.9%     71.4%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%    100.0%
+gh3_unseen_medium reachability              20     198  100.0%     85.0%     85.0%
+gh3_unseen_medium triangle_counting         20     216   80.0%     80.0%     70.0%
+gh3_unseen_medium ALL                      140     205   92.1%     87.1%     77.9%
 
 Accuracy by graph size:
 size bin       n    nodes   parsed  feasible  accuracy
 ------------------------------------------------------
-100-300      140      205    90.0%     82.9%     71.4%
+100-300      140      205    92.1%     87.1%     77.9%
 
 First failures:
-- reachability/gh3_unseen_medium/00011 (reachability, n=218): no prediction
-- reachability/gh3_unseen_medium/00015 (reachability, n=108): empty answer
-- reachability/gh3_unseen_medium/00016 (reachability, n=262): unknown node(s): ['110']
-- common_neighbors/gh3_unseen_medium/00000 (common_neighbors, n=239): unknown node(s): ['100', '111', '123', '134', '145']
-- common_neighbors/gh3_unseen_medium/00001 (common_neighbors, n=228): unknown node(s): ['101', '151']
+- reachability/gh3_unseen_medium/00013 (reachability, n=246): unknown node(s): ['100', '150']
+- reachability/gh3_unseen_medium/00016 (reachability, n=262): unknown node(s): ['100']
+- reachability/gh3_unseen_medium/00018 (reachability, n=264): unknown node(s): ['110', '100', '150', '190']
 - common_neighbors/gh3_unseen_medium/00004 (common_neighbors, n=174): unknown node(s): ['1101', '1511']
-- common_neighbors/gh3_unseen_medium/00006 (common_neighbors, n=215): unknown node(s): ['100']
-- common_neighbors/gh3_unseen_medium/00010 (common_neighbors, n=262): unknown node(s): ['100']
-- common_neighbors/gh3_unseen_medium/00013 (common_neighbors, n=198): unknown node(s): ['100', '1401', '1511', '1611', '1711']
-- common_neighbors/gh3_unseen_medium/00015 (common_neighbors, n=225): unknown node(s): ['100', '101', '102', '103', '104']
+- common_neighbors/gh3_unseen_medium/00005 (common_neighbors, n=152): unknown node(s): ['1101', '1211']
+- common_neighbors/gh3_unseen_medium/00006 (common_neighbors, n=215): unknown node(s): ['1000']
+- common_neighbors/gh3_unseen_medium/00016 (common_neighbors, n=280): gave 0 common neighbors, graph has 1
+- triangle_counting/gh3_unseen_medium/00001 (triangle_counting, n=274): could not parse number answer
+- triangle_counting/gh3_unseen_medium/00006 (triangle_counting, n=289): answered 14, graph has 0 triangles
+- triangle_counting/gh3_unseen_medium/00008 (triangle_counting, n=188): could not parse number answer

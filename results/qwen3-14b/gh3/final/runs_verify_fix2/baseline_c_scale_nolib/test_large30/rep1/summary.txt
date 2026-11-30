@@ -1,0 +1,29 @@
+harness: baseline_c_scale_nolib    model: qwen3-14b    split: test_large30
+problems: 180    errors: 0    duration: 207.1s    tokens: 1499333
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%     96.7%
+test_large30 cycle_detection           30     812  100.0%     53.3%     46.7%
+test_large30 diameter                  30     746   90.0%     73.3%     33.3%
+test_large30 max_clique                30     746  100.0%     76.7%     13.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%     73.3%     73.3%
+test_large30 ALL                      180     760   98.3%     79.4%     60.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.3%     79.4%     60.6%
+
+First failures:
+- shortest_path/test_large30/00002 (shortest_path, n=646): no edge between 1867 and 469
+- shortest_path/test_large30/00007 (shortest_path, n=710): empty answer
+- shortest_path/test_large30/00008 (shortest_path, n=744): no edge between 3128 and 1683
+- shortest_path/test_large30/00011 (shortest_path, n=900): no edge between 6864 and 8600
+- shortest_path/test_large30/00014 (shortest_path, n=559): empty answer
+- shortest_path/test_large30/00015 (shortest_path, n=533): no edge between 3341 and 3909
+- shortest_path/test_large30/00016 (shortest_path, n=982): no edge between 9191 and 1462
+- shortest_path/test_large30/00022 (shortest_path, n=853): path does not start/end at the given nodes
+- connected_components/test_large30/00016 (connected_components, n=716): gave 5 components, graph has 9
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): no edge from the last node back to the first

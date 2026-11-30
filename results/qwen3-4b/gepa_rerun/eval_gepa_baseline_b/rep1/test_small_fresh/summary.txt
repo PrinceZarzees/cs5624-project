@@ -1,0 +1,28 @@
+harness: baseline_b-gepa-8-0    model: qwen3-4b    split: test_small_fresh
+problems: 150    errors: 0    duration: 430.0s    tokens: 725894
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     23.3%     20.0%
+test_small_fresh cycle_detection           30      28  100.0%     80.0%     50.0%
+test_small_fresh diameter                  30      30   96.7%     20.0%     20.0%
+test_small_fresh max_clique                30      27  100.0%     56.7%     56.7%
+test_small_fresh shortest_path             30      24  100.0%     83.3%     83.3%
+test_small_fresh ALL                      150      27   99.3%     52.7%     46.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27    99.3%     52.7%     46.0%
+
+First failures:
+- shortest_path/test_small_fresh/00003 (shortest_path, n=28): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_small_fresh/00010 (shortest_path, n=25): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_small_fresh/00018 (shortest_path, n=23): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_small_fresh/00025 (shortest_path, n=6): empty answer
+- shortest_path/test_small_fresh/00029 (shortest_path, n=29): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_small_fresh/00000 (connected_components, n=22): unknown node(s): ['next(component) for component in components']
+- connected_components/test_small_fresh/00001 (connected_components, n=43): unknown node(s): ['next(c) for c in components']
+- connected_components/test_small_fresh/00002 (connected_components, n=49): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_small_fresh/00003 (connected_components, n=21): unknown node(s): ['next(c) for c in components']
+- connected_components/test_small_fresh/00004 (connected_components, n=17): unknown node(s): ['B', 'D']

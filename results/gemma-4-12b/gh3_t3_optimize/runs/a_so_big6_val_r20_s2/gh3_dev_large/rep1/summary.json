@@ -1,0 +1,254 @@
+{
+  "harness": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python in the sandbox (standard library only; NetworkX is not installed). Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "Always implement your own graph algorithms (BFS, DFS, Union-Find, Dijkstra, etc.) using the provided 'adj', 'edge_list', and 'nodes' variables.",
+      "For shortest paths, use BFS for unweighted graphs or Dijkstra's algorithm for weighted graphs. Store predecessors to reconstruct the path.",
+      "For connected components, use BFS/DFS or Union-Find to identify all disjoint sets and pick one representative from each.",
+      "For cycle detection, use DFS and keep track of the recursion stack (nodes currently in the path) to identify back-edges.",
+      "For maximum clique, use a backtracking algorithm (like Bron-Kerbosch). For large graphs, ensure the implementation is efficient by using adjacency sets for fast intersection.",
+      "For diameter, compute all-pairs shortest paths (or BFS from every node) and find the maximum distance and the corresponding path.",
+      "Ensure all node IDs in your final answer are valid IDs from the 'nodes' list.",
+      "Do not define helper functions outside the script unless you call them; ensure all logic is self-contained within the Python block.",
+      "Avoid using 'next(iter(...))' or complex set operations that might lead to SyntaxErrors in the sandbox.",
+      "Verify that all variables used in set operations (like 'r', 'p', 'x') are explicitly initialized as sets to avoid AttributeErrors.",
+      "Check the output of your code carefully before providing the final answer to ensure it matches the required format exactly.",
+      "When searching for a path or clique, always verify that the returned nodes are actually connected as required by the specific problem.",
+      "For large graphs, use efficient data structures like dictionaries for adjacency lookups and sets for membership tests to keep complexity linear or near-linear.",
+      "If the question asks for a specific count or specific set of representatives, ensure your code explicitly calculates those values before answering.",
+      "When asked for a cycle, ensure the list of nodes represents a simple cycle where the last node connects back to the first.",
+      "For large graphs (n > 500), avoid O(N^2) algorithms like all-pairs shortest paths; use targeted BFS/Dijkstra instead."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": true,
+    "c_library": false,
+    "notes": "The current harness is performing well, but I added a rule to prevent O(N^2) complexity for very large graphs to ensure the agent stays within time limits when n approaches 2000."
+  },
+  "model": "gemma-4-12b-it",
+  "split": "gh3_dev_large",
+  "started_at": "2026-11-29T08:35:43.011255+00:00",
+  "finished_at": "2026-11-29T08:39:03.404856+00:00",
+  "duration_s": 200.39359393715858,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 50,
+  "overall": {
+    "split": "gh3_dev_large",
+    "task": "ALL",
+    "n": 50,
+    "parsed": 0.94,
+    "feasible": 0.8,
+    "accuracy": 0.8,
+    "mean_nodes": 741.66
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 10,
+      "mean_nodes": 757.7,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 10,
+      "mean_nodes": 739.4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 10,
+      "mean_nodes": 809.2,
+      "parsed": 0.7,
+      "feasible": 0.6,
+      "accuracy": 0.6
+    },
+    {
+      "task": "max_clique",
+      "n": 10,
+      "mean_nodes": 692.8,
+      "parsed": 1.0,
+      "feasible": 0.4,
+      "accuracy": 0.4
+    },
+    {
+      "task": "shortest_path",
+      "n": 10,
+      "mean_nodes": 709.2,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 50,
+      "mean_nodes": 741.66,
+      "parsed": 0.94,
+      "feasible": 0.8,
+      "accuracy": 0.8
+    }
+  ],
+  "tokens": {
+    "prompt": 492373,
+    "completion": 96504,
+    "total": 588877,
+    "mean_total_per_problem": 11777.54
+  },
+  "tool_calls": 137,
+  "mean_agent_duration_s": 58.08365346953273,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "diameter/gh3_dev_large/00001",
+      "task": "diameter",
+      "n_nodes": 875,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00002",
+      "task": "diameter",
+      "n_nodes": 957,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['100', '110', '120', '130', '140']"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00006",
+      "task": "diameter",
+      "n_nodes": 601,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/gh3_dev_large/00009",
+      "task": "diameter",
+      "n_nodes": 726,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00000",
+      "task": "max_clique",
+      "n_nodes": 852,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00001",
+      "task": "max_clique",
+      "n_nodes": 576,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['v']"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00002",
+      "task": "max_clique",
+      "n_nodes": 934,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['c for c in candidates if c != v']"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00007",
+      "task": "max_clique",
+      "n_nodes": 619,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['pivot']"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00008",
+      "task": "max_clique",
+      "n_nodes": 571,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['v']"
+    },
+    {
+      "id": "max_clique/gh3_dev_large/00009",
+      "task": "max_clique",
+      "n_nodes": 704,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '11', '12', '13']"
+    }
+  ],
+  "rows": [
+    {
+      "split": "gh3_dev_large",
+      "task": "connected_components",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 757.7
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "cycle_detection",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 739.4
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "diameter",
+      "n": 10,
+      "parsed": 0.7,
+      "feasible": 0.6,
+      "accuracy": 0.6,
+      "mean_nodes": 809.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "max_clique",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 0.4,
+      "accuracy": 0.4,
+      "mean_nodes": 692.8
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "shortest_path",
+      "n": 10,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 709.2
+    },
+    {
+      "split": "gh3_dev_large",
+      "task": "ALL",
+      "n": 50,
+      "parsed": 0.94,
+      "feasible": 0.8,
+      "accuracy": 0.8,
+      "mean_nodes": 741.66
+    }
+  ]
+}

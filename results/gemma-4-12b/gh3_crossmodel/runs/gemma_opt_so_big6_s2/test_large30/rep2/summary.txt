@@ -1,0 +1,29 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: test_large30
+problems: 180    errors: 0    duration: 391.4s    tokens: 1856639
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   96.7%     90.0%     90.0%
+test_large30 max_clique                30     746  100.0%     26.7%     26.7%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   99.4%     86.1%     86.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    99.4%     86.1%     86.1%
+
+First failures:
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00010 (diameter, n=559): unknown node(s): ['curr_i']
+- diameter/test_large30/00016 (diameter, n=889): unknown node(s): ['110', '120', '130', '140', '150']
+- max_clique/test_large30/00000 (max_clique, n=630): empty answer
+- max_clique/test_large30/00001 (max_clique, n=614): unknown node(s): ['pivot']
+- max_clique/test_large30/00002 (max_clique, n=825): unknown node(s): ['10', '21', '35']
+- max_clique/test_large30/00004 (max_clique, n=774): unknown node(s): ['v']
+- max_clique/test_large30/00005 (max_clique, n=627): empty answer
+- max_clique/test_large30/00007 (max_clique, n=821): unknown node(s): ['v']
+- max_clique/test_large30/00008 (max_clique, n=652): empty answer

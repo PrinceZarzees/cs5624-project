@@ -1,0 +1,27 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: gh3_unseen_np_medium
+problems: 60    errors: 0    duration: 218.4s    tokens: 246675
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79  100.0%     65.0%     65.0%
+gh3_unseen_np_medium max_independent_set       20      82  100.0%     25.0%      5.0%
+gh3_unseen_np_medium min_vertex_cover          20      76  100.0%      0.0%      0.0%
+gh3_unseen_np_medium ALL                       60      79  100.0%     30.0%     23.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78   100.0%     29.3%     22.4%
+100-300        2      100   100.0%     50.0%     50.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): unknown node(s): ['node']
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): unknown node(s): ['c for c in candidates if c != v']
+- max_independent_set/gh3_unseen_np_medium/00002 (max_independent_set, n=80): unknown node(s): ['v']
+- max_independent_set/gh3_unseen_np_medium/00003 (max_independent_set, n=65): unknown node(s): ['node for node in remaining_nodes if node != v']
+- max_independent_set/gh3_unseen_np_medium/00004 (max_independent_set, n=64): unknown node(s): ['n for n in remaining_nodes if n != v and n not in neighbors_v']
+- max_independent_set/gh3_unseen_np_medium/00005 (max_independent_set, n=77): independent set of size 0, maximum is 41
+- max_independent_set/gh3_unseen_np_medium/00006 (max_independent_set, n=65): unknown node(s): ['node']
+- max_independent_set/gh3_unseen_np_medium/00007 (max_independent_set, n=71): unknown node(s): ['n for n in nodes_left if n != v']
+- max_independent_set/gh3_unseen_np_medium/00008 (max_independent_set, n=89): unknown node(s): ['x']
+- max_independent_set/gh3_unseen_np_medium/00009 (max_independent_set, n=75): independent set of size 0, maximum is 41

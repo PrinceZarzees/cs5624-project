@@ -1,0 +1,27 @@
+harness: ref_fullnx_c_scale    model: qwen3-14b    split: gh3_unseen_np_medium
+problems: 60    errors: 0    duration: 390.5s    tokens: 1250454
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_np_medium hamiltonian_path          20      79   40.0%     40.0%     30.0%
+gh3_unseen_np_medium max_independent_set       20      82   90.0%     70.0%     50.0%
+gh3_unseen_np_medium min_vertex_cover          20      76   95.0%     80.0%      0.0%
+gh3_unseen_np_medium ALL                       60      79   75.0%     63.3%     26.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+51-99         58       78    75.9%     63.8%     27.6%
+100-300        2      100    50.0%     50.0%      0.0%
+
+First failures:
+- max_independent_set/gh3_unseen_np_medium/00000 (max_independent_set, n=96): independent set of size 28, maximum is 31
+- max_independent_set/gh3_unseen_np_medium/00001 (max_independent_set, n=81): independent set of size 25, maximum is 28
+- max_independent_set/gh3_unseen_np_medium/00002 (max_independent_set, n=80): no prediction
+- max_independent_set/gh3_unseen_np_medium/00003 (max_independent_set, n=65): independent set of size 28, maximum is 36
+- max_independent_set/gh3_unseen_np_medium/00005 (max_independent_set, n=77): 402 and 111 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00011 (max_independent_set, n=86): no prediction
+- max_independent_set/gh3_unseen_np_medium/00012 (max_independent_set, n=86): 515 and 302 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00014 (max_independent_set, n=100): independent set of size 54, maximum is 61
+- max_independent_set/gh3_unseen_np_medium/00015 (max_independent_set, n=97): 251 and 780 are adjacent
+- max_independent_set/gh3_unseen_np_medium/00017 (max_independent_set, n=70): 239 and 614 are adjacent

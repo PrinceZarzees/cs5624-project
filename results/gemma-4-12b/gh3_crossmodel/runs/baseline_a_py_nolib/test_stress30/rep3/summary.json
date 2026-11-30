@@ -20,9 +20,9 @@
   },
   "model": "gemma-4-12b-it",
   "split": "test_stress30",
-  "started_at": "2026-11-29T15:46:52.997352+00:00",
-  "finished_at": "2026-11-29T15:59:51.906685+00:00",
-  "duration_s": 778.9093361962587,
+  "started_at": "2026-11-29T07:33:14.536276+00:00",
+  "finished_at": "2026-11-29T07:42:33.513210+00:00",
+  "duration_s": 558.9769387021661,
   "sandbox_network_mode": "require",
   "sandbox_network_isolated": true,
   "n": 180,
@@ -30,9 +30,9 @@
     "split": "test_stress30",
     "task": "ALL",
     "n": 180,
-    "parsed": 0.9722222222222222,
-    "feasible": 0.5888888888888889,
-    "accuracy": 0.5444444444444444,
+    "parsed": 0.9555555555555556,
+    "feasible": 0.5611111111111111,
+    "accuracy": 0.5166666666666667,
     "mean_nodes": 2000.0
   },
   "by_task": [
@@ -40,33 +40,33 @@
       "task": "connected_components",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 1.0,
-      "feasible": 0.7666666666666667,
-      "accuracy": 0.6666666666666666
+      "parsed": 0.9666666666666667,
+      "feasible": 0.7,
+      "accuracy": 0.5666666666666667
     },
     {
       "task": "cycle_detection",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.8333333333333334,
-      "accuracy": 0.7
+      "parsed": 0.9333333333333333,
+      "feasible": 0.6666666666666666,
+      "accuracy": 0.5333333333333333
     },
     {
       "task": "diameter",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.0,
-      "accuracy": 0.0
+      "parsed": 0.9333333333333333,
+      "feasible": 0.06666666666666667,
+      "accuracy": 0.06666666666666667
     },
     {
       "task": "max_clique",
       "n": 30,
       "mean_nodes": 2000.0,
       "parsed": 1.0,
-      "feasible": 0.3333333333333333,
-      "accuracy": 0.3
+      "feasible": 0.16666666666666666,
+      "accuracy": 0.16666666666666666
     },
     {
       "task": "reachability",
@@ -81,8 +81,8 @@
       "n": 30,
       "mean_nodes": 2000.0,
       "parsed": 0.9333333333333333,
-      "feasible": 0.7,
-      "accuracy": 0.7
+      "feasible": 0.8666666666666667,
+      "accuracy": 0.8666666666666667
     }
   ],
   "by_size": [
@@ -90,45 +90,21 @@
       "size_bin": "1000+",
       "n": 180,
       "mean_nodes": 2000.0,
-      "parsed": 0.9722222222222222,
-      "feasible": 0.5888888888888889,
-      "accuracy": 0.5444444444444444
+      "parsed": 0.9555555555555556,
+      "feasible": 0.5611111111111111,
+      "accuracy": 0.5166666666666667
     }
   ],
   "tokens": {
-    "prompt": 1971091,
-    "completion": 425293,
-    "total": 2396384,
-    "mean_total_per_problem": 13313.244444444445
+    "prompt": 2128200,
+    "completion": 447892,
+    "total": 2576092,
+    "mean_total_per_problem": 14311.622222222222
   },
-  "tool_calls": 638,
-  "mean_agent_duration_s": 123.32822821455905,
+  "tool_calls": 661,
+  "mean_agent_duration_s": 83.09367318062318,
   "errors": 0,
   "failures": [
-    {
-      "id": "shortest_path/test_stress30/00001",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['15330', '1401']"
-    },
-    {
-      "id": "shortest_path/test_stress30/00012",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['neighbor']"
-    },
-    {
-      "id": "shortest_path/test_stress30/00014",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['1100', '1401', '1901']"
-    },
     {
       "id": "shortest_path/test_stress30/00018",
       "task": "shortest_path",
@@ -154,55 +130,23 @@
       "note": "unknown node(s): ['1101', '1390', '4030']"
     },
     {
-      "id": "shortest_path/test_stress30/00024",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['13591']"
-    },
-    {
       "id": "shortest_path/test_stress30/00026",
       "task": "shortest_path",
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['1101', '1410', '1019']"
+      "note": "unknown node(s): ['1110', '1010']"
     },
     {
-      "id": "shortest_path/test_stress30/00029",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "empty answer"
-    },
-    {
-      "id": "connected_components/test_stress30/00003",
+      "id": "connected_components/test_stress30/00001",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
       "feasible": true,
-      "note": "gave 0 components, graph has 2"
+      "note": "gave 0 components, graph has 6"
     },
     {
-      "id": "connected_components/test_stress30/00004",
-      "task": "connected_components",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['1', '2', '3']"
-    },
-    {
-      "id": "connected_components/test_stress30/00006",
-      "task": "connected_components",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": true,
-      "note": "gave 0 components, graph has 7"
-    },
-    {
-      "id": "connected_components/test_stress30/00010",
+      "id": "connected_components/test_stress30/00002",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
@@ -210,7 +154,7 @@
       "note": "unknown node(s): ['1']"
     },
     {
-      "id": "connected_components/test_stress30/00011",
+      "id": "connected_components/test_stress30/00007",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
@@ -218,20 +162,44 @@
       "note": "unknown node(s): ['0']"
     },
     {
+      "id": "connected_components/test_stress30/00012",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
       "id": "connected_components/test_stress30/00016",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
-      "feasible": true,
-      "note": "gave 0 components, graph has 8"
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
     },
     {
       "id": "connected_components/test_stress30/00017",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['110', '120', '130', '140', '150']"
+      "feasible": true,
+      "note": "gave 1 components, graph has 10"
+    },
+    {
+      "id": "connected_components/test_stress30/00018",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 components, graph has 6"
+    },
+    {
+      "id": "connected_components/test_stress30/00019",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 3"
     },
     {
       "id": "connected_components/test_stress30/00020",
@@ -239,10 +207,10 @@
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['2', '3']"
+      "note": "unknown node(s): ['2', '3', '4', '5', '7']"
     },
     {
-      "id": "connected_components/test_stress30/00022",
+      "id": "connected_components/test_stress30/00024",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
@@ -250,31 +218,55 @@
       "note": "unknown node(s): ['0']"
     },
     {
-      "id": "connected_components/test_stress30/00029",
+      "id": "connected_components/test_stress30/00025",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['1', '2', '3']"
+      "note": "unknown node(s): ['2', '3', '4', '5', '6']"
+    },
+    {
+      "id": "connected_components/test_stress30/00027",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/test_stress30/00028",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00000",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '11']"
     },
     {
       "id": "cycle_detection/test_stress30/00001",
       "task": "cycle_detection",
       "n_nodes": 2000,
-      "parsed": true,
+      "parsed": false,
       "feasible": false,
-      "note": "unknown node(s): ['10', '11', '12']"
+      "note": "no prediction"
     },
     {
-      "id": "cycle_detection/test_stress30/00006",
+      "id": "cycle_detection/test_stress30/00005",
       "task": "cycle_detection",
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['10', '11', '12']"
+      "note": "unknown node(s): ['10', '15', '22']"
     },
     {
-      "id": "cycle_detection/test_stress30/00007",
+      "id": "cycle_detection/test_stress30/00006",
       "task": "cycle_detection",
       "n_nodes": 2000,
       "parsed": true,
@@ -283,6 +275,14 @@
     },
     {
       "id": "cycle_detection/test_stress30/00009",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['10', '11', '12']"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00011",
       "task": "cycle_detection",
       "n_nodes": 2000,
       "parsed": true,
@@ -311,27 +311,27 @@
       "split": "test_stress30",
       "task": "connected_components",
       "n": 30,
-      "parsed": 1.0,
-      "feasible": 0.7666666666666667,
-      "accuracy": 0.6666666666666666,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.7,
+      "accuracy": 0.5666666666666667,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "cycle_detection",
       "n": 30,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.8333333333333334,
-      "accuracy": 0.7,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.6666666666666666,
+      "accuracy": 0.5333333333333333,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "diameter",
       "n": 30,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.0,
-      "accuracy": 0.0,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.06666666666666667,
+      "accuracy": 0.06666666666666667,
       "mean_nodes": 2000.0
     },
     {
@@ -339,8 +339,8 @@
       "task": "max_clique",
       "n": 30,
       "parsed": 1.0,
-      "feasible": 0.3333333333333333,
-      "accuracy": 0.3,
+      "feasible": 0.16666666666666666,
+      "accuracy": 0.16666666666666666,
       "mean_nodes": 2000.0
     },
     {
@@ -357,17 +357,17 @@
       "task": "shortest_path",
       "n": 30,
       "parsed": 0.9333333333333333,
-      "feasible": 0.7,
-      "accuracy": 0.7,
+      "feasible": 0.8666666666666667,
+      "accuracy": 0.8666666666666667,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "ALL",
       "n": 180,
-      "parsed": 0.9722222222222222,
-      "feasible": 0.5888888888888889,
-      "accuracy": 0.5444444444444444,
+      "parsed": 0.9555555555555556,
+      "feasible": 0.5611111111111111,
+      "accuracy": 0.5166666666666667,
       "mean_nodes": 2000.0
     }
   ]

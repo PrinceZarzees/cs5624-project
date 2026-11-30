@@ -479,14 +479,14 @@ def test_verify_helpers_do_not_reveal_optimality_or_completeness():
                       "print(check_cycle([0, 1, 2]))\nprint(check_cycle([0, 4, 5]))\n"
                       "print(check_diameter_path([1, 0, 4, 5]))\nprint(check_diameter_path([1, 2, 0, 4]))")
     lines = out.strip().splitlines()
-    assert lines[0].startswith("ok: 2 pairwise adjacent")     # [0,1] is not maximum: still ok
+    assert lines[0].startswith("VALID: 2 pairwise adjacent")     # [0,1] is not maximum: still ok
     assert lines[1].startswith("INVALID clique")
-    assert lines[2].startswith("ok: the 1 nodes")             # incomplete: still ok
-    assert lines[3].startswith("ok: the 2 nodes")
+    assert lines[2].startswith("VALID: the 1 nodes")             # incomplete: still ok
+    assert lines[3].startswith("VALID: the 2 nodes")
     assert lines[4].startswith("INVALID") and "same component" in lines[4]
-    assert lines[5].startswith("ok") and lines[6].startswith("ok")
-    assert lines[7].startswith("ok: a cycle with 3") and lines[8].startswith("INVALID")
-    assert lines[9].startswith("ok: a shortest path")
+    assert lines[5].startswith("VALID") and lines[6].startswith("VALID")
+    assert lines[7].startswith("VALID: a cycle with 3") and lines[8].startswith("INVALID")
+    assert lines[9].startswith("VALID: a shortest path")
     assert lines[10].startswith("INVALID")
     text = out.lower()
     for leak in ("maximum is", "is optimal", "not optimal", "components in total",
@@ -538,3 +538,17 @@ def test_runner_cli_context_guard_flag(tmp_path, monkeypatch):
     monkeypatch.setattr(runner_mod, "build_model", lambda args: ScriptedModel([]))
     runner_mod.main(["--harness", "baseline_a", "--context-guard", "--out", str(tmp_path)])
     assert seen["guard"] is True
+
+
+def test_verify_helpers_reject_bad_input_without_crashing():
+    k4 = [(a, b) for a in range(4) for b in range(a + 1, 4)]
+    r = rec("max_clique", range(6), k4 + [(4, 5)])
+    out = _helpers(r, "import networkx as nx\n"
+                      "res = list(nx.max_weight_clique(G, weight=None))\n"
+                      "print(check_clique(res))\nprint(check_clique(res[0]))\n"
+                      "print(check_path([[0, 1], [2]]))\nprint(check_components([[0], [4]]))")
+    lines = out.strip().splitlines()
+    assert lines[0].startswith("INVALID clique") and "(nodes, weight)" in lines[0]
+    assert lines[1].startswith("VALID: 4 pairwise adjacent")
+    assert lines[2].startswith("INVALID path") and "node id" in lines[2]
+    assert lines[3].startswith("INVALID") and "node id" in lines[3]

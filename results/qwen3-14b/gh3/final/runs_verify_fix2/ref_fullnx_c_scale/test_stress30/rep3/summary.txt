@@ -1,0 +1,20 @@
+harness: ref_fullnx_c_scale    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 0    duration: 147.2s    tokens: 1061707
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%     96.7%
+test_stress30 cycle_detection           30    2000  100.0%    100.0%    100.0%
+test_stress30 diameter                  30    2000  100.0%    100.0%    100.0%
+test_stress30 max_clique                30    2000  100.0%    100.0%    100.0%
+test_stress30 reachability              30    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path             30    2000  100.0%    100.0%    100.0%
+test_stress30 ALL                      180    2000  100.0%    100.0%     99.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000   100.0%    100.0%     99.4%
+
+First failures:
+- connected_components/test_stress30/00001 (connected_components, n=2000): gave 5 components, graph has 6

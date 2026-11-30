@@ -36,20 +36,24 @@ for f in data/test_large30.jsonl data/test_stress30.jsonl; do
   [[ -s "$f" ]] || { echo "missing $f; run: ONLY=v2 bash scripts/qwen14b/build_data.sh" >&2; exit 2; }
 done
 OUT="$Q14/E18_big_splits"
-# Frozen copy of the optimized harness, so later E3 re-evals cannot change it mid-experiment.
-OPT_SRC="$Q14/E3_optimizers/eval_rrsi_baseline_a_valmed/harness.json"
-OPT_H="$OUT/harnesses/rrsi_baseline_a_valmed.json"
+# Frozen copies of the optimized harnesses (any label ending in _valmed, e.g.
+# skillopt_baseline_a_valmed, gepa_baseline_a_valmed), so later E3 re-evals cannot
+# change them mid-experiment. Example for the other optimizers:
+#   sbatch --export=ALL,REPS="1 2 3",LABELS=gepa_baseline_a_valmed <this file>
 mkdir -p "$OUT/harnesses"
-if [[ ! -f "$OPT_H" ]]; then
-  [[ -f "$OPT_SRC" ]] || { echo "missing $OPT_SRC" >&2; exit 2; }
-  cp "$OPT_SRC" "$OPT_H"
-fi
 harness_for() {
   case "$1" in
-    rrsi_baseline_a_valmed) echo "$OPT_H" ;;
+    *_valmed)
+      local src="$Q14/E3_optimizers/eval_$1/harness.json" dst="$OUT/harnesses/$1.json"
+      if [[ ! -f "$dst" ]]; then
+        [[ -f "$src" ]] || { echo "missing $src" >&2; exit 2; }
+        cp "$src" "$dst"
+      fi
+      echo "$dst" ;;
     *) echo "$1" ;;
   esac
 }
+for L in $LABELS; do harness_for "$L" >/dev/null || exit 2; done
 exp_init "e18_big_splits_rep${REPS// /}"
 start_vllm "$VLLM_LOG" 32768
 for R in $REPS; do

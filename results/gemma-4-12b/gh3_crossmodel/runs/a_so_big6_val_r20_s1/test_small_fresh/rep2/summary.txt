@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: test_small_fresh
+problems: 150    errors: 0    duration: 329.1s    tokens: 1589498
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     90.0%     90.0%
+test_small_fresh cycle_detection           30      28  100.0%     66.7%     66.7%
+test_small_fresh diameter                  30      30  100.0%     73.3%     73.3%
+test_small_fresh max_clique                30      27  100.0%     63.3%     56.7%
+test_small_fresh shortest_path             30      24  100.0%     86.7%     86.7%
+test_small_fresh ALL                      150      27  100.0%     76.0%     74.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     76.0%     74.7%
+
+First failures:
+- shortest_path/test_small_fresh/00017 (shortest_path, n=24): unknown node(s): ['10']
+- shortest_path/test_small_fresh/00018 (shortest_path, n=23): unknown node(s): ['11', '10', '12', '16', '17']
+- shortest_path/test_small_fresh/00024 (shortest_path, n=7): unknown node(s): ['10']
+- shortest_path/test_small_fresh/00026 (shortest_path, n=24): unknown node(s): ['141']
+- connected_components/test_small_fresh/00004 (connected_components, n=17): unknown node(s): ['0']
+- connected_components/test_small_fresh/00023 (connected_components, n=26): unknown node(s): ['0']
+- connected_components/test_small_fresh/00025 (connected_components, n=42): unknown node(s): ['0']
+- cycle_detection/test_small_fresh/00000 (cycle_detection, n=12): unknown node(s): ['0', '1', '2']
+- cycle_detection/test_small_fresh/00002 (cycle_detection, n=8): unknown node(s): ['1', '2']
+- cycle_detection/test_small_fresh/00003 (cycle_detection, n=7): unknown node(s): ['A', 'B', 'C']

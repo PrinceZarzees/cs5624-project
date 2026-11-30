@@ -1,0 +1,22 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: test_small_fresh
+problems: 150    errors: 0    duration: 279.8s    tokens: 1221535
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%    100.0%    100.0%
+test_small_fresh diameter                  30      30  100.0%     96.7%     96.7%
+test_small_fresh max_clique                30      27  100.0%     93.3%     90.0%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     98.0%     97.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     98.0%     97.3%
+
+First failures:
+- diameter/test_small_fresh/00018 (diameter, n=4): no edge between 16 and 21
+- max_clique/test_small_fresh/00007 (max_clique, n=49): unknown node(s): ['10', '21', '32']
+- max_clique/test_small_fresh/00019 (max_clique, n=41): clique of size 3, maximum is 5
+- max_clique/test_small_fresh/00023 (max_clique, n=4): unknown node(s): ['0', '1', '2']

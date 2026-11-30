@@ -1,0 +1,24 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: test_small_fresh
+problems: 150    errors: 0    duration: 237.3s    tokens: 1168960
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     96.7%     96.7%
+test_small_fresh diameter                  30      30  100.0%     96.7%     96.7%
+test_small_fresh max_clique                30      27  100.0%     93.3%     93.3%
+test_small_fresh shortest_path             30      24  100.0%     93.3%     93.3%
+test_small_fresh ALL                      150      27  100.0%     96.0%     96.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.0%     96.0%
+
+First failures:
+- shortest_path/test_small_fresh/00020 (shortest_path, n=49): unknown node(s): ['131', '151']
+- shortest_path/test_small_fresh/00027 (shortest_path, n=32): unknown node(s): ['154']
+- cycle_detection/test_small_fresh/00009 (cycle_detection, n=8): unknown node(s): ['v', 'u']
+- diameter/test_small_fresh/00018 (diameter, n=4): unknown node(s): ['A', 'B', 'D']
+- max_clique/test_small_fresh/00007 (max_clique, n=49): 0 and 1 are not connected, not a clique
+- max_clique/test_small_fresh/00018 (max_clique, n=5): unknown node(s): ['0', '1', '2', '3', '4']

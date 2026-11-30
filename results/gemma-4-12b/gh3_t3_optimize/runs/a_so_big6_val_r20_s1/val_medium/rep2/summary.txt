@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate-candidate-candidate-candidate-candidate    model: gemma-4-12b-it    split: val_medium
+problems: 100    errors: 0    duration: 319.5s    tokens: 1446472
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+val_medium   connected_components      20     188  100.0%    100.0%    100.0%
+val_medium   cycle_detection           20     196  100.0%     95.0%     95.0%
+val_medium   diameter                  20     210   95.0%     75.0%     75.0%
+val_medium   max_clique                20     176  100.0%     45.0%     45.0%
+val_medium   shortest_path             20     196  100.0%     65.0%     65.0%
+val_medium   ALL                      100     193   99.0%     76.0%     76.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      100      193    99.0%     76.0%     76.0%
+
+First failures:
+- shortest_path/val_medium/00005 (shortest_path, n=171): unknown node(s): ['1401', '1101']
+- shortest_path/val_medium/00008 (shortest_path, n=279): unknown node(s): ['2431']
+- shortest_path/val_medium/00009 (shortest_path, n=148): unknown node(s): ['10', '14', '211', '110', '150']
+- shortest_path/val_medium/00012 (shortest_path, n=276): unknown node(s): ['2101']
+- shortest_path/val_medium/00015 (shortest_path, n=116): unknown node(s): ['110', '103']
+- shortest_path/val_medium/00018 (shortest_path, n=189): unknown node(s): ['110', '150']
+- shortest_path/val_medium/00019 (shortest_path, n=193): unknown node(s): ['102', '145']
+- cycle_detection/val_medium/00001 (cycle_detection, n=197): unknown node(s): ['10', '11', '12']
+- diameter/val_medium/00000 (diameter, n=122): unknown node(s): ['10', '111', '110', '109', '108']
+- diameter/val_medium/00008 (diameter, n=166): unknown node(s): ['141', '121', '140', '159', '149']

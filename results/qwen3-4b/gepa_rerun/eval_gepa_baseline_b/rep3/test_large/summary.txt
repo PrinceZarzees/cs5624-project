@@ -1,0 +1,28 @@
+harness: baseline_b-gepa-8-0    model: qwen3-4b    split: test_large
+problems: 100    errors: 0    duration: 402.1s    tokens: 656296
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large   connected_components      20     663  100.0%     45.0%     45.0%
+test_large   cycle_detection           20     722   95.0%     70.0%     45.0%
+test_large   diameter                  20     712   95.0%     25.0%     20.0%
+test_large   max_clique                20     830   95.0%     70.0%     70.0%
+test_large   shortest_path             20     780  100.0%     65.0%     65.0%
+test_large   ALL                      100     741   97.0%     55.0%     49.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     100      741    97.0%     55.0%     49.0%
+
+First failures:
+- shortest_path/test_large/00002 (shortest_path, n=698): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_large/00003 (shortest_path, n=824): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_large/00004 (shortest_path, n=986): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_large/00011 (shortest_path, n=552): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_large/00014 (shortest_path, n=866): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_large/00018 (shortest_path, n=675): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_large/00019 (shortest_path, n=753): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_large/00001 (connected_components, n=576): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_large/00002 (connected_components, n=507): unknown node(s): ['A', 'C']
+- connected_components/test_large/00003 (connected_components, n=522): unknown node(s): ['next(component) for component in components']

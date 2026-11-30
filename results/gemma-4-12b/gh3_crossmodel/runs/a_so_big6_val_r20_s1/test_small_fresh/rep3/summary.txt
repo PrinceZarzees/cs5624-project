@@ -1,0 +1,28 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: test_small_fresh
+problems: 150    errors: 0    duration: 285.8s    tokens: 1389320
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     96.7%
+test_small_fresh cycle_detection           30      28  100.0%     66.7%     66.7%
+test_small_fresh diameter                  30      30  100.0%     76.7%     76.7%
+test_small_fresh max_clique                30      27  100.0%     73.3%     70.0%
+test_small_fresh shortest_path             30      24  100.0%     96.7%     96.7%
+test_small_fresh ALL                      150      27  100.0%     82.0%     81.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     82.0%     81.3%
+
+First failures:
+- shortest_path/test_small_fresh/00007 (shortest_path, n=22): unknown node(s): ['101']
+- connected_components/test_small_fresh/00026 (connected_components, n=12): unknown node(s): ['0']
+- cycle_detection/test_small_fresh/00003 (cycle_detection, n=7): unknown node(s): ['A', 'B', 'C']
+- cycle_detection/test_small_fresh/00005 (cycle_detection, n=31): a cycle needs at least 3 nodes
+- cycle_detection/test_small_fresh/00006 (cycle_detection, n=4): unknown node(s): ['v', 'u']
+- cycle_detection/test_small_fresh/00009 (cycle_detection, n=8): unknown node(s): ['A', 'B', 'C']
+- cycle_detection/test_small_fresh/00018 (cycle_detection, n=37): unknown node(s): ['11', '13']
+- cycle_detection/test_small_fresh/00019 (cycle_detection, n=41): unknown node(s): ['10', '11', '12']
+- cycle_detection/test_small_fresh/00021 (cycle_detection, n=44): unknown node(s): ['(start_node', 'None', '0)']
+- cycle_detection/test_small_fresh/00024 (cycle_detection, n=14): unknown node(s): ['0', '2']

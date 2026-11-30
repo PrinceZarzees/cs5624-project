@@ -20,9 +20,9 @@
   },
   "model": "gemma-4-12b-it",
   "split": "test_stress30",
-  "started_at": "2026-11-28T23:32:55.520369+00:00",
-  "finished_at": "2026-11-28T23:45:01.735985+00:00",
-  "duration_s": 726.2156204674393,
+  "started_at": "2026-11-29T06:36:53.765929+00:00",
+  "finished_at": "2026-11-29T06:46:02.029326+00:00",
+  "duration_s": 548.2633996754885,
   "sandbox_network_mode": "require",
   "sandbox_network_isolated": true,
   "n": 180,
@@ -30,9 +30,9 @@
     "split": "test_stress30",
     "task": "ALL",
     "n": 180,
-    "parsed": 0.9611111111111111,
-    "feasible": 0.5666666666666667,
-    "accuracy": 0.5444444444444444,
+    "parsed": 0.95,
+    "feasible": 0.6166666666666667,
+    "accuracy": 0.5555555555555556,
     "mean_nodes": 2000.0
   },
   "by_task": [
@@ -40,49 +40,49 @@
       "task": "connected_components",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 1.0,
+      "parsed": 0.9333333333333333,
       "feasible": 0.7666666666666667,
-      "accuracy": 0.7666666666666667
+      "accuracy": 0.6333333333333333
     },
     {
       "task": "cycle_detection",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.7333333333333333,
-      "accuracy": 0.6666666666666666
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9,
+      "accuracy": 0.7333333333333333
     },
     {
       "task": "diameter",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 0.9,
-      "feasible": 0.03333333333333333,
-      "accuracy": 0.0
+      "parsed": 0.9333333333333333,
+      "feasible": 0.1,
+      "accuracy": 0.06666666666666667
     },
     {
       "task": "max_clique",
       "n": 30,
       "mean_nodes": 2000.0,
       "parsed": 1.0,
-      "feasible": 0.23333333333333334,
-      "accuracy": 0.2
+      "feasible": 0.3333333333333333,
+      "accuracy": 0.3
     },
     {
       "task": "reachability",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.9,
-      "accuracy": 0.9
+      "parsed": 0.9333333333333333,
+      "feasible": 0.7666666666666667,
+      "accuracy": 0.7666666666666667
     },
     {
       "task": "shortest_path",
       "n": 30,
       "mean_nodes": 2000.0,
-      "parsed": 0.9333333333333333,
-      "feasible": 0.7333333333333333,
-      "accuracy": 0.7333333333333333
+      "parsed": 0.9666666666666667,
+      "feasible": 0.8333333333333334,
+      "accuracy": 0.8333333333333334
     }
   ],
   "by_size": [
@@ -90,19 +90,19 @@
       "size_bin": "1000+",
       "n": 180,
       "mean_nodes": 2000.0,
-      "parsed": 0.9611111111111111,
-      "feasible": 0.5666666666666667,
-      "accuracy": 0.5444444444444444
+      "parsed": 0.95,
+      "feasible": 0.6166666666666667,
+      "accuracy": 0.5555555555555556
     }
   ],
   "tokens": {
-    "prompt": 1963900,
-    "completion": 426572,
-    "total": 2390472,
-    "mean_total_per_problem": 13280.4
+    "prompt": 2057533,
+    "completion": 436070,
+    "total": 2493603,
+    "mean_total_per_problem": 13853.35
   },
-  "tool_calls": 617,
-  "mean_agent_duration_s": 112.88796037428288,
+  "tool_calls": 638,
+  "mean_agent_duration_s": 80.66305928260294,
   "errors": 0,
   "failures": [
     {
@@ -111,23 +111,7 @@
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['15331', '1401']"
-    },
-    {
-      "id": "shortest_path/test_stress30/00004",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['1400', '1101']"
-    },
-    {
-      "id": "shortest_path/test_stress30/00016",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['1100', '1510']"
+      "note": "unknown node(s): ['14031']"
     },
     {
       "id": "shortest_path/test_stress30/00018",
@@ -141,9 +125,9 @@
       "id": "shortest_path/test_stress30/00019",
       "task": "shortest_path",
       "n_nodes": 2000,
-      "parsed": false,
+      "parsed": true,
       "feasible": false,
-      "note": "no prediction"
+      "note": "unknown node(s): ['1102', '1543']"
     },
     {
       "id": "shortest_path/test_stress30/00020",
@@ -151,7 +135,7 @@
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['7611', '7631']"
+      "note": "unknown node(s): ['7631']"
     },
     {
       "id": "shortest_path/test_stress30/00022",
@@ -159,31 +143,39 @@
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['1001', '4502']"
-    },
-    {
-      "id": "shortest_path/test_stress30/00029",
-      "task": "shortest_path",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "empty answer"
+      "note": "unknown node(s): ['482', '1934', '6721']"
     },
     {
       "id": "connected_components/test_stress30/00000",
       "task": "connected_components",
       "n_nodes": 2000,
-      "parsed": true,
+      "parsed": false,
       "feasible": false,
-      "note": "unknown node(s): ['1', '2', '3', '4', '5']"
+      "note": "no prediction"
     },
     {
-      "id": "connected_components/test_stress30/00008",
+      "id": "connected_components/test_stress30/00001",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "connected_components/test_stress30/00002",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['1']"
+      "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/test_stress30/00010",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 0 components, graph has 5"
     },
     {
       "id": "connected_components/test_stress30/00012",
@@ -191,7 +183,7 @@
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['0', '1', '2', '3', '4']"
+      "note": "unknown node(s): ['0']"
     },
     {
       "id": "connected_components/test_stress30/00014",
@@ -202,12 +194,36 @@
       "note": "unknown node(s): ['0']"
     },
     {
-      "id": "connected_components/test_stress30/00025",
+      "id": "connected_components/test_stress30/00017",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 10"
+    },
+    {
+      "id": "connected_components/test_stress30/00018",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 6"
+    },
+    {
+      "id": "connected_components/test_stress30/00020",
       "task": "connected_components",
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
       "note": "unknown node(s): ['0']"
+    },
+    {
+      "id": "connected_components/test_stress30/00021",
+      "task": "connected_components",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 1 components, graph has 6"
     },
     {
       "id": "connected_components/test_stress30/00028",
@@ -215,31 +231,23 @@
       "n_nodes": 2000,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['0']"
-    },
-    {
-      "id": "connected_components/test_stress30/00029",
-      "task": "connected_components",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['100']"
+      "note": "unknown node(s): ['100', '111', '122', '133', '144']"
     },
     {
       "id": "cycle_detection/test_stress30/00001",
       "task": "cycle_detection",
       "n_nodes": 2000,
-      "parsed": true,
+      "parsed": false,
       "feasible": false,
-      "note": "unknown node(s): ['10', '11', '12', '10']"
+      "note": "no prediction"
     },
     {
-      "id": "cycle_detection/test_stress30/00004",
+      "id": "cycle_detection/test_stress30/00003",
       "task": "cycle_detection",
       "n_nodes": 2000,
       "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['10', '15', '22']"
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
     },
     {
       "id": "cycle_detection/test_stress30/00007",
@@ -258,22 +266,6 @@
       "note": "said no cycle, but the graph has one"
     },
     {
-      "id": "cycle_detection/test_stress30/00010",
-      "task": "cycle_detection",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['v', 'u']"
-    },
-    {
-      "id": "cycle_detection/test_stress30/00011",
-      "task": "cycle_detection",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['10', '11', '12']"
-    },
-    {
       "id": "cycle_detection/test_stress30/00014",
       "task": "cycle_detection",
       "n_nodes": 2000,
@@ -282,15 +274,7 @@
       "note": "no prediction"
     },
     {
-      "id": "cycle_detection/test_stress30/00016",
-      "task": "cycle_detection",
-      "n_nodes": 2000,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['10', '15', '22']"
-    },
-    {
-      "id": "cycle_detection/test_stress30/00026",
+      "id": "cycle_detection/test_stress30/00015",
       "task": "cycle_detection",
       "n_nodes": 2000,
       "parsed": true,
@@ -298,12 +282,28 @@
       "note": "unknown node(s): ['10', '11', '12']"
     },
     {
-      "id": "cycle_detection/test_stress30/00028",
+      "id": "cycle_detection/test_stress30/00021",
       "task": "cycle_detection",
       "n_nodes": 2000,
       "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_stress30/00027",
+      "task": "cycle_detection",
+      "n_nodes": 2000,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "diameter/test_stress30/00000",
+      "task": "diameter",
+      "n_nodes": 2000,
+      "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['10', '45', '122']"
+      "note": "unknown node(s): ['110', '140', '131', '121', '112']"
     }
   ],
   "rows": [
@@ -311,27 +311,27 @@
       "split": "test_stress30",
       "task": "connected_components",
       "n": 30,
-      "parsed": 1.0,
+      "parsed": 0.9333333333333333,
       "feasible": 0.7666666666666667,
-      "accuracy": 0.7666666666666667,
+      "accuracy": 0.6333333333333333,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "cycle_detection",
       "n": 30,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.7333333333333333,
-      "accuracy": 0.6666666666666666,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.9,
+      "accuracy": 0.7333333333333333,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "diameter",
       "n": 30,
-      "parsed": 0.9,
-      "feasible": 0.03333333333333333,
-      "accuracy": 0.0,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.1,
+      "accuracy": 0.06666666666666667,
       "mean_nodes": 2000.0
     },
     {
@@ -339,35 +339,35 @@
       "task": "max_clique",
       "n": 30,
       "parsed": 1.0,
-      "feasible": 0.23333333333333334,
-      "accuracy": 0.2,
+      "feasible": 0.3333333333333333,
+      "accuracy": 0.3,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "reachability",
       "n": 30,
-      "parsed": 0.9666666666666667,
-      "feasible": 0.9,
-      "accuracy": 0.9,
+      "parsed": 0.9333333333333333,
+      "feasible": 0.7666666666666667,
+      "accuracy": 0.7666666666666667,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "shortest_path",
       "n": 30,
-      "parsed": 0.9333333333333333,
-      "feasible": 0.7333333333333333,
-      "accuracy": 0.7333333333333333,
+      "parsed": 0.9666666666666667,
+      "feasible": 0.8333333333333334,
+      "accuracy": 0.8333333333333334,
       "mean_nodes": 2000.0
     },
     {
       "split": "test_stress30",
       "task": "ALL",
       "n": 180,
-      "parsed": 0.9611111111111111,
-      "feasible": 0.5666666666666667,
-      "accuracy": 0.5444444444444444,
+      "parsed": 0.95,
+      "feasible": 0.6166666666666667,
+      "accuracy": 0.5555555555555556,
       "mean_nodes": 2000.0
     }
   ]

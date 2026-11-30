@@ -1,30 +1,30 @@
 harness: baseline_a_py_nolib    model: gemma-4-12b-it    split: gh3_unseen_large
-problems: 70    errors: 0    duration: 396.7s    tokens: 1247504
+problems: 70    errors: 0    duration: 291.8s    tokens: 1397076
 
 split        task                       n   nodes  parsed  feasible  accuracy
 -----------------------------------------------------------------------------
-gh3_unseen_large common_neighbors          10     750  100.0%     90.0%     90.0%
-gh3_unseen_large disconnected_nodes        10     738   40.0%     30.0%      0.0%
+gh3_unseen_large common_neighbors          10     750  100.0%     70.0%     70.0%
+gh3_unseen_large disconnected_nodes        10     738   50.0%     50.0%      0.0%
 gh3_unseen_large edge_count                10     750  100.0%    100.0%    100.0%
 gh3_unseen_large edge_existence            10     741  100.0%    100.0%    100.0%
-gh3_unseen_large node_degree               10     670  100.0%    100.0%     90.0%
-gh3_unseen_large reachability              10     730  100.0%     90.0%     90.0%
-gh3_unseen_large triangle_counting         10     808   70.0%     70.0%     70.0%
-gh3_unseen_large ALL                       70     741   87.1%     82.9%     77.1%
+gh3_unseen_large node_degree               10     670  100.0%    100.0%     60.0%
+gh3_unseen_large reachability              10     730  100.0%     80.0%     80.0%
+gh3_unseen_large triangle_counting         10     808   50.0%     50.0%     40.0%
+gh3_unseen_large ALL                       70     741   85.7%     78.6%     64.3%
 
 Accuracy by graph size:
 size bin       n    nodes   parsed  feasible  accuracy
 ------------------------------------------------------
-500-1000      70      741    87.1%     82.9%     77.1%
+500-1000      70      741    85.7%     78.6%     64.3%
 
 First failures:
-- reachability/gh3_unseen_large/00006 (reachability, n=868): empty answer
+- reachability/gh3_unseen_large/00001 (reachability, n=551): unknown node(s): ['4101', '1501', '4810']
+- reachability/gh3_unseen_large/00004 (reachability, n=520): unknown node(s): ['110', '350', '1204', '2101', '4102']
+- common_neighbors/gh3_unseen_large/00003 (common_neighbors, n=780): unknown node(s): ['7101']
 - common_neighbors/gh3_unseen_large/00006 (common_neighbors, n=616): unknown node(s): ['100', '110', '120', '130', '160']
+- common_neighbors/gh3_unseen_large/00008 (common_neighbors, n=969): unknown node(s): ['100', '110']
+- triangle_counting/gh3_unseen_large/00000 (triangle_counting, n=926): could not parse number answer
 - triangle_counting/gh3_unseen_large/00001 (triangle_counting, n=857): could not parse number answer
+- triangle_counting/gh3_unseen_large/00002 (triangle_counting, n=754): could not parse number answer
 - triangle_counting/gh3_unseen_large/00005 (triangle_counting, n=983): could not parse number answer
-- triangle_counting/gh3_unseen_large/00009 (triangle_counting, n=979): could not parse number answer
-- node_degree/gh3_unseen_large/00006 (node_degree, n=688): answered 0, degree is 27
-- disconnected_nodes/gh3_unseen_large/00000 (disconnected_nodes, n=722): gave 23 nodes, expected 716
-- disconnected_nodes/gh3_unseen_large/00001 (disconnected_nodes, n=588): gave 0 nodes, expected 580
-- disconnected_nodes/gh3_unseen_large/00002 (disconnected_nodes, n=760): no prediction
-- disconnected_nodes/gh3_unseen_large/00003 (disconnected_nodes, n=656): gave 0 nodes, expected 654
+- triangle_counting/gh3_unseen_large/00007 (triangle_counting, n=502): answered 12, graph has 0 triangles

@@ -20,9 +20,9 @@
   },
   "model": "gemma-4-12b-it",
   "split": "gh3_unseen_np_medium",
-  "started_at": "2026-11-29T00:07:10.894330+00:00",
-  "finished_at": "2026-11-29T00:13:25.753133+00:00",
-  "duration_s": 374.85880894213915,
+  "started_at": "2026-11-29T06:33:39.827122+00:00",
+  "finished_at": "2026-11-29T06:39:59.815760+00:00",
+  "duration_s": 379.9886335430201,
   "sandbox_network_mode": "require",
   "sandbox_network_isolated": true,
   "n": 60,
@@ -32,7 +32,7 @@
     "n": 60,
     "parsed": 1.0,
     "feasible": 0.4,
-    "accuracy": 0.21666666666666667,
+    "accuracy": 0.15,
     "mean_nodes": 78.7
   },
   "by_task": [
@@ -42,23 +42,23 @@
       "mean_nodes": 78.7,
       "parsed": 1.0,
       "feasible": 0.6,
-      "accuracy": 0.45
+      "accuracy": 0.4
     },
     {
       "task": "max_independent_set",
       "n": 20,
       "mean_nodes": 81.7,
       "parsed": 1.0,
-      "feasible": 0.55,
-      "accuracy": 0.15
+      "feasible": 0.6,
+      "accuracy": 0.05
     },
     {
       "task": "min_vertex_cover",
       "n": 20,
       "mean_nodes": 75.7,
       "parsed": 1.0,
-      "feasible": 0.05,
-      "accuracy": 0.05
+      "feasible": 0.0,
+      "accuracy": 0.0
     }
   ],
   "by_size": [
@@ -67,26 +67,26 @@
       "n": 58,
       "mean_nodes": 77.96551724137932,
       "parsed": 1.0,
-      "feasible": 0.39655172413793105,
-      "accuracy": 0.20689655172413793
+      "feasible": 0.3793103448275862,
+      "accuracy": 0.13793103448275862
     },
     {
       "size_bin": "100-300",
       "n": 2,
       "mean_nodes": 100.0,
       "parsed": 1.0,
-      "feasible": 0.5,
+      "feasible": 1.0,
       "accuracy": 0.5
     }
   ],
   "tokens": {
-    "prompt": 249873,
-    "completion": 94301,
-    "total": 344174,
-    "mean_total_per_problem": 5736.233333333334
+    "prompt": 300958,
+    "completion": 98634,
+    "total": 399592,
+    "mean_total_per_problem": 6659.866666666667
   },
-  "tool_calls": 82,
-  "mean_agent_duration_s": 58.692227644783756,
+  "tool_calls": 84,
+  "mean_agent_duration_s": 57.599654632573944,
   "errors": 0,
   "failures": [
     {
@@ -95,15 +95,23 @@
       "n_nodes": 96,
       "parsed": true,
       "feasible": true,
-      "note": "independent set of size 30, maximum is 31"
+      "note": "independent set of size 27, maximum is 31"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00001",
       "task": "max_independent_set",
       "n_nodes": 81,
       "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['v']"
+      "feasible": true,
+      "note": "independent set of size 24, maximum is 28"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00002",
+      "task": "max_independent_set",
+      "n_nodes": 80,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 0, maximum is 44"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00003",
@@ -135,7 +143,7 @@
       "n_nodes": 65,
       "parsed": true,
       "feasible": false,
-      "note": "120 and 197 are adjacent"
+      "note": "530 and 205 are adjacent"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00007",
@@ -143,7 +151,7 @@
       "n_nodes": 71,
       "parsed": true,
       "feasible": true,
-      "note": "independent set of size 1, maximum is 38"
+      "note": "independent set of size 3, maximum is 38"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00008",
@@ -166,8 +174,16 @@
       "task": "max_independent_set",
       "n_nodes": 72,
       "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['n for n in candidates if n != v']"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00011",
+      "task": "max_independent_set",
+      "n_nodes": 86,
+      "parsed": true,
       "feasible": true,
-      "note": "independent set of size 2, maximum is 37"
+      "note": "independent set of size 2, maximum is 45"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00012",
@@ -175,7 +191,7 @@
       "n_nodes": 86,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['n for n in candidates if n != v']"
+      "note": "unknown node(s): ['min_node']"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00013",
@@ -183,15 +199,23 @@
       "n_nodes": 96,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['nn']"
+      "note": "unknown node(s): ['neighbor_of_removed']"
+    },
+    {
+      "id": "max_independent_set/gh3_unseen_np_medium/00014",
+      "task": "max_independent_set",
+      "n_nodes": 100,
+      "parsed": true,
+      "feasible": true,
+      "note": "independent set of size 0, maximum is 61"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00015",
       "task": "max_independent_set",
       "n_nodes": 97,
       "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['x']"
+      "feasible": true,
+      "note": "independent set of size 0, maximum is 51"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00016",
@@ -202,28 +226,20 @@
       "note": "unknown node(s): ['x']"
     },
     {
-      "id": "max_independent_set/gh3_unseen_np_medium/00017",
-      "task": "max_independent_set",
-      "n_nodes": 70,
-      "parsed": true,
-      "feasible": false,
-      "note": "114 and 130 are adjacent"
-    },
-    {
       "id": "max_independent_set/gh3_unseen_np_medium/00018",
       "task": "max_independent_set",
       "n_nodes": 92,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['node_to_rem']"
+      "note": "unknown node(s): ['node_to_remove']"
     },
     {
       "id": "max_independent_set/gh3_unseen_np_medium/00019",
       "task": "max_independent_set",
       "n_nodes": 87,
       "parsed": true,
-      "feasible": true,
-      "note": "independent set of size 4, maximum is 42"
+      "feasible": false,
+      "note": "unknown node(s): ['n for n in candidates if n != v']"
     },
     {
       "id": "min_vertex_cover/gh3_unseen_np_medium/00000",
@@ -231,7 +247,7 @@
       "n_nodes": 95,
       "parsed": true,
       "feasible": false,
-      "note": "edge 112-633 is not covered"
+      "note": "unknown node(s): ['v']"
     },
     {
       "id": "min_vertex_cover/gh3_unseen_np_medium/00001",
@@ -239,7 +255,7 @@
       "n_nodes": 85,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['n for n in current_nodes if n != v']"
+      "note": "unknown node(s): ['0', '1', '2', '3', '5']"
     },
     {
       "id": "min_vertex_cover/gh3_unseen_np_medium/00002",
@@ -247,7 +263,7 @@
       "n_nodes": 95,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['v']"
+      "note": "unknown node(s): ['best_node']"
     },
     {
       "id": "min_vertex_cover/gh3_unseen_np_medium/00003",
@@ -255,7 +271,7 @@
       "n_nodes": 71,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['n for n in nodes if n not in max_is']"
+      "note": "edge 10-679 is not covered"
     },
     {
       "id": "min_vertex_cover/gh3_unseen_np_medium/00004",
@@ -271,23 +287,7 @@
       "n_nodes": 61,
       "parsed": true,
       "feasible": false,
-      "note": "unknown node(s): ['nodes_tuple']"
-    },
-    {
-      "id": "min_vertex_cover/gh3_unseen_np_medium/00007",
-      "task": "min_vertex_cover",
-      "n_nodes": 99,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['nodes']"
-    },
-    {
-      "id": "min_vertex_cover/gh3_unseen_np_medium/00008",
-      "task": "min_vertex_cover",
-      "n_nodes": 68,
-      "parsed": true,
-      "feasible": false,
-      "note": "unknown node(s): ['1', '2', '3', '5', '6']"
+      "note": "unknown node(s): ['n for n in nodes_left if n != best_node and n not in neighbors']"
     }
   ],
   "rows": [
@@ -297,7 +297,7 @@
       "n": 20,
       "parsed": 1.0,
       "feasible": 0.6,
-      "accuracy": 0.45,
+      "accuracy": 0.4,
       "mean_nodes": 78.7
     },
     {
@@ -305,8 +305,8 @@
       "task": "max_independent_set",
       "n": 20,
       "parsed": 1.0,
-      "feasible": 0.55,
-      "accuracy": 0.15,
+      "feasible": 0.6,
+      "accuracy": 0.05,
       "mean_nodes": 81.7
     },
     {
@@ -314,8 +314,8 @@
       "task": "min_vertex_cover",
       "n": 20,
       "parsed": 1.0,
-      "feasible": 0.05,
-      "accuracy": 0.05,
+      "feasible": 0.0,
+      "accuracy": 0.0,
       "mean_nodes": 75.7
     },
     {
@@ -324,7 +324,7 @@
       "n": 60,
       "parsed": 1.0,
       "feasible": 0.4,
-      "accuracy": 0.21666666666666667,
+      "accuracy": 0.15,
       "mean_nodes": 78.7
     }
   ]

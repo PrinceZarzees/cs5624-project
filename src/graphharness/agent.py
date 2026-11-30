@@ -632,6 +632,10 @@ path between its own end points), `check_cycle(nodes)`, `check_clique(nodes)`
 (pairwise adjacency only, not maximality) and `check_components(reps)` (distinct
 components only, not completeness). They do not tell you whether an answer is
 optimal or complete.
+
+Each check returns a string that starts with `"VALID: "` or `"INVALID: "`
+followed by a short explanation, for example `"VALID: a cycle with 20 nodes"`.
+Test the result with `.startswith("VALID")`, never with `==`.
 """
 
 BASELINE_C_SCALE = Harness(

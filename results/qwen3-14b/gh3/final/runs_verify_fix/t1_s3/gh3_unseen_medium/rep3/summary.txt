@@ -1,0 +1,30 @@
+harness: t1_s3    model: qwen3-14b    split: gh3_unseen_medium
+problems: 140    errors: 0    duration: 81.2s    tokens: 831993
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_medium common_neighbors          20     215  100.0%    100.0%    100.0%
+gh3_unseen_medium disconnected_nodes        20     200  100.0%    100.0%     90.0%
+gh3_unseen_medium edge_count                20     194  100.0%    100.0%    100.0%
+gh3_unseen_medium edge_existence            20     207  100.0%    100.0%    100.0%
+gh3_unseen_medium node_degree               20     206  100.0%    100.0%    100.0%
+gh3_unseen_medium reachability              20     198  100.0%     90.0%     90.0%
+gh3_unseen_medium triangle_counting         20     216  100.0%    100.0%     65.0%
+gh3_unseen_medium ALL                      140     205  100.0%     98.6%     92.1%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      140      205   100.0%     98.6%     92.1%
+
+First failures:
+- reachability/gh3_unseen_medium/00007 (reachability, n=190): empty answer
+- reachability/gh3_unseen_medium/00013 (reachability, n=246): empty answer
+- triangle_counting/gh3_unseen_medium/00000 (triangle_counting, n=298): answered 405, graph has 135 triangles
+- triangle_counting/gh3_unseen_medium/00004 (triangle_counting, n=102): answered 6, graph has 2 triangles
+- triangle_counting/gh3_unseen_medium/00005 (triangle_counting, n=202): answered 3, graph has 1 triangles
+- triangle_counting/gh3_unseen_medium/00007 (triangle_counting, n=172): answered 1062, graph has 354 triangles
+- triangle_counting/gh3_unseen_medium/00008 (triangle_counting, n=188): answered 9, graph has 3 triangles
+- triangle_counting/gh3_unseen_medium/00012 (triangle_counting, n=100): answered 354, graph has 118 triangles
+- triangle_counting/gh3_unseen_medium/00018 (triangle_counting, n=160): answered 1221, graph has 407 triangles
+- disconnected_nodes/gh3_unseen_medium/00011 (disconnected_nodes, n=257): gave 5 nodes, expected 246

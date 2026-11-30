@@ -1,0 +1,33 @@
+harness: baseline_a_py_nolib-candidate    model: gemma-4-12b-it    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 375.2s    tokens: 1752080
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%     77.8%     77.8%
+gh3_unseen_small disconnected_nodes        20      25  100.0%    100.0%     30.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%     89.5%
+gh3_unseen_small hamiltonian_path          20      26  100.0%     75.0%     75.0%
+gh3_unseen_small max_independent_set       16      28  100.0%     43.8%     43.8%
+gh3_unseen_small min_vertex_cover          20      29  100.0%     30.0%     25.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%     83.3%
+gh3_unseen_small reachability              20      23  100.0%     80.0%     80.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%     94.7%
+gh3_unseen_small ALL                      189      28  100.0%     81.0%     69.8%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28   100.0%     81.0%     69.8%
+
+First failures:
+- reachability/gh3_unseen_small/00000 (reachability, n=28): gave a path where no path exists
+- reachability/gh3_unseen_small/00004 (reachability, n=16): unknown node(s): ['110']
+- reachability/gh3_unseen_small/00006 (reachability, n=13): unknown node(s): ['88', '56']
+- reachability/gh3_unseen_small/00016 (reachability, n=43): unknown node(s): ['10', '15']
+- common_neighbors/gh3_unseen_small/00000 (common_neighbors, n=30): unknown node(s): ['101', '121', '171', '181', '191']
+- common_neighbors/gh3_unseen_small/00001 (common_neighbors, n=28): unknown node(s): ['10', '210']
+- common_neighbors/gh3_unseen_small/00004 (common_neighbors, n=28): unknown node(s): ['130', '140', '150', '160', '170']
+- common_neighbors/gh3_unseen_small/00012 (common_neighbors, n=21): unknown node(s): ['10']
+- triangle_counting/gh3_unseen_small/00008 (triangle_counting, n=17): answered 5, graph has 2 triangles
+- node_degree/gh3_unseen_small/00001 (node_degree, n=35): answered 14, degree is 3

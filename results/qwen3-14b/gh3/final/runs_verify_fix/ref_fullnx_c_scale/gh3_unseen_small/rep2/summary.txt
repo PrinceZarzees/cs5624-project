@@ -1,0 +1,33 @@
+harness: ref_fullnx_c_scale    model: qwen3-14b    split: gh3_unseen_small
+problems: 189    errors: 0    duration: 356.6s    tokens: 1423108
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+gh3_unseen_small common_neighbors          18      32  100.0%    100.0%    100.0%
+gh3_unseen_small disconnected_nodes        20      25  100.0%    100.0%     45.0%
+gh3_unseen_small edge_count                19      31  100.0%    100.0%    100.0%
+gh3_unseen_small edge_existence            19      28  100.0%    100.0%    100.0%
+gh3_unseen_small hamiltonian_path          20      26   95.0%     85.0%     65.0%
+gh3_unseen_small max_independent_set       16      28   75.0%     50.0%     25.0%
+gh3_unseen_small min_vertex_cover          20      29   75.0%     50.0%     10.0%
+gh3_unseen_small node_degree               18      32  100.0%    100.0%    100.0%
+gh3_unseen_small reachability              20      23  100.0%    100.0%    100.0%
+gh3_unseen_small triangle_counting         19      29  100.0%    100.0%     89.5%
+gh3_unseen_small ALL                      189      28   94.7%     88.9%     73.5%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         189       28    94.7%     88.9%     73.5%
+
+First failures:
+- triangle_counting/gh3_unseen_small/00001 (triangle_counting, n=42): answered 48, graph has 16 triangles
+- triangle_counting/gh3_unseen_small/00002 (triangle_counting, n=15): answered 3, graph has 1 triangles
+- disconnected_nodes/gh3_unseen_small/00000 (disconnected_nodes, n=44): gave 0 nodes, expected 41
+- disconnected_nodes/gh3_unseen_small/00001 (disconnected_nodes, n=40): gave 0 nodes, expected 32
+- disconnected_nodes/gh3_unseen_small/00002 (disconnected_nodes, n=39): gave 0 nodes, expected 31
+- disconnected_nodes/gh3_unseen_small/00003 (disconnected_nodes, n=43): gave 0 nodes, expected 39
+- disconnected_nodes/gh3_unseen_small/00006 (disconnected_nodes, n=16): gave 0 nodes, expected 11
+- disconnected_nodes/gh3_unseen_small/00007 (disconnected_nodes, n=18): gave 0 nodes, expected 16
+- disconnected_nodes/gh3_unseen_small/00009 (disconnected_nodes, n=27): gave 1 nodes, expected 25
+- disconnected_nodes/gh3_unseen_small/00013 (disconnected_nodes, n=48): gave 0 nodes, expected 44

@@ -1,0 +1,28 @@
+harness: baseline_b-gepa-8-0    model: qwen3-4b    split: test_stress
+problems: 50    errors: 0    duration: 297.4s    tokens: 489808
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress  connected_components      10    2000  100.0%     20.0%     20.0%
+test_stress  cycle_detection           10    2000   90.0%     80.0%     50.0%
+test_stress  diameter                  10    2000   80.0%      0.0%      0.0%
+test_stress  max_clique                10    2000   90.0%     50.0%     50.0%
+test_stress  shortest_path             10    2000   80.0%     50.0%     50.0%
+test_stress  ALL                       50    2000   88.0%     40.0%     34.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+         50     2000    88.0%     40.0%     34.0%
+
+First failures:
+- shortest_path/test_stress/00000 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress/00001 (shortest_path, n=2000): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_stress/00002 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress/00003 (shortest_path, n=2000): unknown node(s): ['a', 'b', 'c']
+- shortest_path/test_stress/00009 (shortest_path, n=2000): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_stress/00000 (connected_components, n=2000): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_stress/00001 (connected_components, n=2000): unknown node(s): ['next(iter(c)) for c in components']
+- connected_components/test_stress/00002 (connected_components, n=2000): unknown node(s): ['a', 'b', 'c']
+- connected_components/test_stress/00003 (connected_components, n=2000): unknown node(s): ['next(c) for c in components']
+- connected_components/test_stress/00004 (connected_components, n=2000): unknown node(s): ['next(component) for component in components']
