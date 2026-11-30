@@ -15,7 +15,7 @@ tuned harness still work on large graphs (up to 2,000 nodes)?
    small graphs with a good hand-written harness and drop to 63–84% on 2,000-node
    graphs.
 2. **Most large-graph failures come from the harness.** A harness that is aware of
-   graph size (our *scale-aware* harness, C) takes Qwen3-14B to **100%** on
+   graph size (our *scale-aware* harness, S) takes Qwen3-14B to **100%** on
    2,000-node graphs, with the same step and time budget.
 3. **Optimizers only help at scale if they validate on bigger graphs.** Validated
    on small graphs, they change almost nothing, or they overfit: validation goes
@@ -120,11 +120,11 @@ time limit. They differ only in prompt, rules and tools:
 | **A, minimal** | one-sentence prompt, NetworkX available, no rules |
 | **B, expert rules** | A plus 7 hand-written rules: use exact library routines, check the answer, keep output short, etc. Includes "on large graphs, use a heuristic for max clique" |
 | **B v2** | B plus 7 more task-specific rules (components, diameter, printing, node ids) |
-| **C, scale-aware** | our fix for large graphs (§3.2): answers saved to a file, size-aware rules, a "never return nothing" fallback, and answer-check helpers |
+| **S, scale-aware** | our fix for large graphs (§3.2): answers saved to a file, size-aware rules, a "never return nothing" fallback, and answer-check helpers ("S" for scale-aware) |
 | **no-library variants** | the same harness with NetworkX blocked, so the model must write the algorithms in plain Python |
 | **optimized harnesses** | the output of an optimizer, named *optimizer (start harness, validation set)*, e.g. *SkillOpt (A, medium val)* |
 
-A, B and B v2 were written by hand before we looked at large graphs. C was
+A, B and B v2 were written by hand before we looked at large graphs. S was
 written after studying the large-graph failures.
 
 ### 2.4 Optimizers
@@ -177,9 +177,9 @@ sees a test graph.
 | A | 84.0 → 87.3 | 77.6 → 75.6 |
 | B | 78.9 → 76.2 | 74.7 → 71.3 |
 | B v2 | 92.9 → 90.9 | 76.7 → 83.6 |
-| C, scale-aware (without check helpers) | 99.6 → 93.6 | 98.1 → 93.3 |
+| S, scale-aware (without check helpers) | 99.6 → 93.6 | 98.1 → 93.3 |
 
-![Figure 3. Qwen3-14B vs Qwen3-32B with the same harnesses (5 tasks, 3 repeats). *C without check helpers.](figures_all/figA_14b_vs_32b.png)
+![Figure 3. Qwen3-14B vs Qwen3-32B with the same harnesses (5 tasks, 3 repeats). *S without check helpers.](figures_all/figA_14b_vs_32b.png)
 
 - 14B is better than 4B on small graphs, but not at 2,000 nodes.
 - 32B is within −3 to +7 points of 14B at 2,000 nodes with the hand-written
@@ -197,7 +197,7 @@ harness-related causes:
    model return small, non-maximum cliques.
 3. **Slow code.** Diameter code compared all pairs of nodes and timed out.
 
-**Harness C (scale-aware)** addresses these with the same 8 steps and time limit:
+**Harness S (scale-aware)** addresses these with the same 8 steps and time limit:
 - **answer file:** the answer is saved to a file and read from there, so nothing is re-typed;
 - **size-aware rules:** fast methods for big graphs, exact search for max clique;
 - **"never return nothing":** if time runs out, return the best answer found so far;
@@ -208,13 +208,13 @@ harness-related causes:
 | Harness (14B) | stress30 |
 |---|---|
 | B v2 (best hand-written) | 76.7 |
-| **C, scale-aware** | **100.0** |
-| C without size-aware rules | 68.2 |
-| C without answer file | 97.6 |
-| C without "never return nothing" | 99.8 |
-| C without check helpers | 98.1 (6 runs) |
+| **S, scale-aware** | **100.0** |
+| S without size-aware rules | 68.2 |
+| S without answer file | 97.6 |
+| S without "never return nothing" | 99.8 |
+| S without check helpers | 98.1 (6 runs) |
 
-![Figure 4. Scale-aware harness C and its ablation on 2,000-node graphs (14B, stress30). Removing the size-aware rules is the only change that hurts a lot.](figures/fig3_ablation.png)
+![Figure 4. Scale-aware harness S and its ablation on 2,000-node graphs (14B, stress30). Removing the size-aware rules is the only change that hurts a lot.](figures/fig3_ablation.png)
 
 - **The size-aware rules do almost all of the work** (100 → 68 without them).
   The other parts add 0–2 points each.
@@ -222,13 +222,13 @@ harness-related causes:
   development splits only (validation plus a separate 500–1,000-node dev split),
   the ranking of the parts is the same: without size-aware rules 72.4, without
   answer file 86.0, without "never return nothing" 92.8, without check helpers 99.7.
-- C also reaches 100% on all 6 tasks of stress30 and 99.8% on small graphs, so it
+- S also reaches 100% on all 6 tasks of stress30 and 99.8% on small graphs, so it
   does not trade small-graph accuracy for large-graph accuracy.
-- **C relies on NetworkX.** Its size-aware rules are short recipes for the 5 tasks
+- **S relies on NetworkX.** Its size-aware rules are short recipes for the 5 tasks
   that call fast NetworkX routines (for example `nx.k_core` before exact max-clique
   search). With NetworkX blocked, only the general rule "use scalable algorithms,
-  print summaries" can remain, and C scores just **56%** on stress30. On unseen
-  tasks, where its recipes do not apply, full NetworkX + C is no better than the
+  print summaries" can remain, and S scores just **56%** on stress30. On unseen
+  tasks, where its recipes do not apply, full NetworkX + S is no better than the
   no-library start (§3.6).
 
 ### 3.3 Do optimizers tuned on small graphs carry over? Only with medium validation.
@@ -266,7 +266,7 @@ harness-related causes:
 
 - All three gain 10–13 points, mostly on max clique (29 → 92–94%).
 - No optimizer clearly beats the others. Each is a single optimizer run.
-- Hand-written C (100%) is still better than any optimized harness.
+- Hand-written S (100%) is still better than any optimized harness.
 
 **Optimized harnesses are model-specific too.** RRSI (A, medium val), optimized on
 14B, drops from 89.6 to 72.7 on stress30 when run on 32B.
@@ -306,18 +306,18 @@ features (task and graph class). 14B, 3 repeats, stress30 (6 tasks):
 | rule router over small-val specialists | 25.4 |
 | rule router over medium-val specialists | 92.0 |
 | learned router (best harness per task × class on dev data) | 97.6 |
-| **C, scale-aware (single harness)** | **100.0** |
+| **S, scale-aware (single harness)** | **100.0** |
 
 - **Specialists tuned on small graphs break at scale:** the dense and max-clique
   specialists switched to a full edge list and score **0%** on 2,000-node graphs.
 - **Tuned on medium graphs**, the max-clique specialist gets **93%** on 2,000-node
   max clique (A: 37%).
-- **The router helped against an older version of C** (93.1 → 97.6), but the final
-  C alone reaches 100%, so for these tasks one good harness is enough.
+- **The router helped against an older version of S** (93.1 → 97.6), but the final
+  S alone reaches 100%, so for these tasks one good harness is enough.
 
 **Decomposition** (solve each connected component separately, then combine;
 graphs with 5–20 components, 400–2,000 nodes):
-- Max clique: B v2 goes 38 → 58%, and C (older version) goes 91 → **100%**.
+- Max clique: B v2 goes 38 → 58%, and S (older version) goes 91 → **100%**.
 - Max independent set and min vertex cover stay near 0%, because each component
   (80–100 nodes) is still NP-hard for the model.
 
@@ -335,7 +335,7 @@ graphs with 5–20 components, 400–2,000 nodes):
 ![Figure 7. Tool ladder on small graphs (14B). Writing code is the big step (38 → 77); the library adds the rest.](figures/fig5_tools.png)
 
 - Without tools, accuracy collapses as graphs grow (8% on medium graphs).
-- **Python vs C** (14B, harness B v2): Python with NetworkX 99/96/97% (small,
+- **Python vs the C language** (14B, harness B v2; the model writes its code in C): Python with NetworkX 99/96/97% (small,
   medium, large30); Python without a library 80/72/72%; C without a library
   13/13/19%. In C the model mostly returns array indices instead of real node ids,
   or empty answers.
@@ -344,7 +344,7 @@ graphs with 5–20 components, 400–2,000 nodes):
 - **no-library start:** harness A with NetworkX blocked;
 - **hand-written recipes:** step-by-step solutions for the 5 main tasks;
 - **SkillOpt output:** SkillOpt started from the no-library harness;
-- **full NetworkX + C:** for reference.
+- **full NetworkX + S:** for reference.
 
 | Harness | main tasks, small | main tasks, stress30 | unseen, small | unseen, large | unseen NP-hard |
 |---|---|---|---|---|---|
@@ -352,7 +352,7 @@ graphs with 5–20 components, 400–2,000 nodes):
 | hand-written recipes | 99 | **99** | 77 | **90** | 21 |
 | SkillOpt output | 98 | 89 | **86** | 86 | 35 |
 | thinking mode on (single run) | 95 | 89 | 85 | 89 | **40** |
-| *reference:* full NetworkX + C | 100 | 100 | 75 | 81 | 32 |
+| *reference:* full NetworkX + S | 100 | 100 | 75 | 81 | 32 |
 
 ![Figure 8. Main tasks on 2,000-node graphs, unseen tasks on small and large graphs, and unseen NP-hard tasks (14B, 3 repeats).](figures/fig6_gh3.png)
 
@@ -371,7 +371,7 @@ Harnesses built on Qwen3-14B, run unchanged on **Gemma-4-12B-it** (2–3 repeats
 | no-library start | 78 | 50 | 71 | 54 |
 | hand-written recipes | 99 | 63 | 99 | 61 |
 | SkillOpt output | 98 | 79 | 89 | **72** |
-| full NetworkX + C | 100 | 71 | 100 | 65 |
+| full NetworkX + S | 100 | 71 | 100 | 65 |
 
 ![Figure 9. The same harnesses on Qwen3-14B (where they were built) and on Gemma-4-12B, 2,000-node graphs.](figures/fig7_gemma.png)
 
@@ -421,25 +421,25 @@ LLM. Accuracy averaged over 10 tasks, 3 seeds and 5 graph sizes up to 20,000 nod
   evaluation of its result is repeated 3 times.
 - **Five tasks, not six.** The proposal listed six; reachability exists only in
   the `*30` splits.
-- **Some rows use an older C.** Two bugs in C's check helpers were fixed on Nov 29
+- **Some rows use an older S.** Two bugs in S's check helpers were fixed on Nov 29
   (they reported `"ok"` where the model expected `"VALID"`, and one crashed on
   NetworkX clique output). The 14B results in §3.2 use the fixed version. The 32B
-  row, the router comparison and the decomposition use the older version or C
+  row, the router comparison and the decomposition use the older version or S
   without check helpers; reruns with the fixed version are not finished and are
   not reported.
-- **C with a C graph library** is not reported: the first run used a broken C
+- **C-language code with a C graph library** is not reported: the first run used a broken C
   interface, and the corrected rerun is not finished.
 - **Some Gemma rows are 2 runs**, and the thinking-mode row in §3.6 is one run.
 - **GraphQA is scored more strictly than in its paper:** a "yes" must come with a
   valid path or cycle.
 - **Invalid earlier results, not used here:** 4B GEPA "0 accepted edits" (a bug),
   4B "decomposition + repair 12/12" (it used the exact solution), an earlier 4B
-  GEPA rerun with the wrong 4B checkpoint, and the first C results.
+  GEPA rerun with the wrong 4B checkpoint, and the first C-language results.
 
 ## 5. Next steps (to Dec 11)
 
-1. Add the finished reruns with the fixed C (32B, router, decomposition, C with
-   library) if they complete.
+1. Add the finished reruns with the fixed S (32B, router, decomposition) and the
+   C-language run with a C graph library, if they complete.
 2. Choose the paper's story. Proposed main line: *harnesses tuned on small graphs
    fail on large graphs; the fix is size-aware design and medium-graph validation*
    (§3.1–3.4). Extensions: unseen tasks, other models and program writing (§3.6–3.8).
@@ -453,8 +453,8 @@ LLM. Accuracy averaged over 10 tasks, 3 seeds and 5 graph sizes up to 20,000 nod
 |---|---|---|
 | Oct 15–26 | Zarzees | Data generator, exact solvers, scorer, benchmark converters, tests |
 | Nov 20–22 | Samin | Qwen3-4B study: harnesses A/B/B v2, scaling, tools, optimizers, overfitting probe, costs; program writing (HDA) with 4B |
-| Nov 22–29 | Zarzees | Qwen3-14B study: sandbox without internet, tool ladder, scale-aware harness C and ablation, medium validation, `*30` splits, public benchmarks; unseen-task study; Gemma transfer and optimization; check-helper and GEPA bug fixes |
-| Nov 28–29 | Bikash | Merged all branches; Qwen3-32B; dev-only harness choice; 4B GEPA rerun; cheap proxies; specialists, router, decomposition; Python vs C; HDA with 14B and gpt-oss-120b; Gemma repeats |
+| Nov 22–29 | Zarzees | Qwen3-14B study: sandbox without internet, tool ladder, scale-aware harness S and ablation, medium validation, `*30` splits, public benchmarks; unseen-task study; Gemma transfer and optimization; check-helper and GEPA bug fixes |
+| Nov 28–29 | Bikash | Merged all branches; Qwen3-32B; dev-only harness choice; 4B GEPA rerun; cheap proxies; specialists, router, decomposition; Python vs C language; HDA with 14B and gpt-oss-120b; Gemma repeats |
 
 ## Appendix A. Glossary
 
@@ -462,7 +462,7 @@ LLM. Accuracy averaged over 10 tasks, 3 seeds and 5 graph sizes up to 20,000 nod
 |---|---|
 | harness | everything around the frozen model: prompt, rules, tools, limits, answer reading |
 | actor / critic | the model that solves problems / the model that proposes harness edits |
-| A, B, B v2, C | our four hand-written harnesses (§2.3); C is the scale-aware harness |
+| A, B, B v2, S | our four hand-written harnesses (§2.3); S is the scale-aware harness |
 | small val / medium val | optimizer validation on 4–50-node / 100–300-node graphs |
 | large30, stress30 | test splits with 500–1,000 / 2,000-node graphs, 30 problems per task |
 | dev splits | validation data plus a separate 500–1,000-node split, used to choose harnesses |
@@ -481,13 +481,13 @@ LLM. Accuracy averaged over 10 tasks, 3 seeds and 5 graph sizes up to 20,000 nod
 | 14B results | `results/qwen3-14b/harness_study/README.md` |
 | 4B vs 14B tables | `analysis/compare_4b_14b/SUMMARY.md` |
 | 32B | `results/qwen3-32b/RESULTS.md` |
-| dev-only choice, proxies, router, Python vs C | `results/qwen3-14b/harness_study/E19_scale_dev/`, `E20_proxy/`, `E21_router/`, `E22_lang_lib/` |
+| dev-only choice, proxies, router, Python vs C language | `results/qwen3-14b/harness_study/E19_scale_dev/`, `E20_proxy/`, `E21_router/`, `E22_lang_lib/` |
 | 4B GEPA rerun | `experiments/final/E3_optimizers_gepafix/RESULTS.md` |
 | unseen-task study | `results/qwen3-14b/gh3/PLAN.md` |
 | Gemma | `results/gemma-4-12b/gh3_crossmodel/` |
 | HDA | `experiments/hda/`, `analysis/C5_HDA_MODELS.md`, `report/hda_paper.tex` |
 | harness files (A, B, B v2) | `experiments/final/E5_proxy/pool/baseline_*.json` |
-| harness C and its ablations | `results/qwen3-14b/harness_study/harnesses/scale/` |
+| harness S and its ablations | `results/qwen3-14b/harness_study/harnesses/scale/` |
 | known problems and fixes | `analysis/CONSISTENCY_FIXES.md` |
 | Bikash's longer combined report | `analysis/progress_report_all.md` |
 | figures | `analysis/figures/`, `analysis/figures_all/` |

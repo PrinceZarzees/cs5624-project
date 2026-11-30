@@ -105,7 +105,7 @@ def fig_size():
 def fig_ablation():
     # Report §4.3 table (stress30, 14B).
     rows = [("B v2 (best hand-written)", 76.7, GRAY),
-            ("C, scale-aware (all 4 parts)", 100.0, BLUE),
+            ("S, scale-aware (all 4 parts)", 100.0, BLUE),
             ("  − size-aware rules", 68.2, ORANGE),
             ("  − answer file", 97.6, BLUE),
             ("  − check helpers", 98.1, BLUE),
@@ -158,7 +158,7 @@ def fig_optimizers():
 def fig_gh3():
     # Report §5.8 table (14B, no graph library except the reference row).
     harn = ["no-library start", "hand-written\nrecipes",
-            "SkillOpt output", "reference: full\nNetworkX + C"]
+            "SkillOpt output", "reference: full\nNetworkX + S"]
     seen = [71, 99, 89, 100]
     unseen_small = [71, 77, 86, 75]
     unseen_large = [82, 90, 86, 81]
@@ -186,7 +186,7 @@ def fig_gemma():
     rows = [("no-library start", 71, 54),
             ("hand-written recipes", 99, 61),
             ("SkillOpt output", 89, 72),
-            ("reference: full NetworkX + C", 100, 65)]
+            ("reference: full NetworkX + S", 100, 65)]
     fig, ax = plt.subplots(figsize=(6.6, 2.4))
     y = list(range(len(rows)))[::-1]
     for yi, (lab, q, g) in zip(y, rows):
