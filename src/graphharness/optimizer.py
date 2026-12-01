@@ -175,7 +175,8 @@ def format_example(result: ProblemResult) -> str:
         expected = {k: v for k, v in expected.items() if k in {"path", "cycle", "clique",
                                                                 "representatives", "length",
                                                                 "size", "count", "diameter",
-                                                                "reachable"}}
+                                                                "reachable", "nodes", "degree",
+                                                                "exists"}}
     question = _short(record.get("question", ""), 700)
     return (
         f"TASK: {result.task}  (n={result.n_nodes})\n"
@@ -254,8 +255,51 @@ each rule under 500 characters.
 """
 
 
+CRITIC_SYSTEM_HYPERGRAPH = """\
+You are optimizing the harness of an LLM hypergraph-reasoning agent. The harness
+is a system prompt plus a short list of rules. The agent solves each problem by
+writing Python in a sandbox where `hyperedges`, `hyperedge_names`, `hyperedge_map`,
+`nodes`, `params`, and clique-expansion `G` (and for two-hypergraph tasks:
+`hyperedges1`, `hyperedges2`, `hyperedge_names1`, `hyperedge_names2`,
+`hyperedge_map1`, `hyperedge_map2`, `G1`, `G2`) are already defined.
+
+Important: `G` / `G1` / `G2` are ONLY pairwise clique expansions and lose
+high-order hyperedge structure. Answers may be numbers, yes/no, or sorted node
+lists inside <answer>...</answer>.
+
+The harness is optimized ONLY on small hypergraphs (6-25 vertices) but will
+later be frozen and evaluated on hypergraphs with 30-300 vertices. Your edits
+must therefore teach transferable strategy, not dataset-specific facts.
+
+Hard constraints:
+- Never mention specific vertex or hyperedge ids, specific answers, or example details.
+- Never add task-specific lookup tables, memorized answers, or code in rules.
+- Keep `graph_view` as "summary" (so large hypergraphs stay compact and exact
+  data is read from `hyperedges` / `hyperedge_map` in the sandbox).
+- Prefer a small number of general rules about hypergraph algorithms (bipartite
+  incidence isomorphism, hyperedge-hop BFS, set containment/intersection) and
+  verification.
+- Preserve what already works; change only what the evidence supports.
+
+Return ONLY a JSON object of this form:
+{
+  "system_prompt": "revised system prompt",
+  "rules": ["rule 1", "rule 2"],
+  "graph_view": "summary",
+  "reason": "one or two sentences explaining the edit"
+}
+
+Keep the system prompt under 4000 characters, use at most 16 rules, and keep
+each rule under 500 characters.
+"""
+
+
 def critic_system(config: OptimizerConfig) -> str:
-    return CRITIC_SYSTEM_NOLIB if config.critic_style == "nolib" else CRITIC_SYSTEM
+    if config.critic_style == "nolib":
+        return CRITIC_SYSTEM_NOLIB
+    if config.critic_style == "hypergraph":
+        return CRITIC_SYSTEM_HYPERGRAPH
+    return CRITIC_SYSTEM
 
 
 def _round_robin(items: list[ProblemResult], k: int) -> list[ProblemResult]:
@@ -322,6 +366,22 @@ def critic_prompt(harness: Harness, train_results: list[ProblemResult],
             "Propose the next harness. Focus on why the failures happened and on "
             "rules that will still hold, and run fast, at 100-2000 nodes without "
             "any graph library. Do not repeat the same failed approach. Return "
+            "only the JSON object."
+        )
+    if config.critic_style == "hypergraph":
+        n_fail = sum(not r.score.get("correct") for r in train_results)
+        return (
+            "## Current harness\n"
+            f"{json.dumps(harness.to_dict(), indent=2)}\n\n"
+            "## Training batch\n"
+            f"Per task correct/total: {_task_accuracy_line(train_results)}. "
+            f"{n_fail} of {len(train_results)} failed; {len(chosen)} cases shown "
+            "(failures first).\n\n"
+            f"{examples}\n\n"
+            "## Your task\n"
+            "Propose the next harness. Focus on why the failures happened and on "
+            "hypergraph strategy/verification rules that still hold on 30-300 "
+            "vertex hypergraphs. Do not repeat the same failed approach. Return "
             "only the JSON object."
         )
     return (
@@ -410,7 +470,12 @@ def validate_proposal(proposal: dict, current: Harness,
         text = system_prompt + "\n" + "\n".join(rules)
         if re.search(r"import\s+networkx|from\s+networkx|\bnx\.[a-z_]+\(", text):
             return None, "uses NetworkX, which is blocked in this setting"
-    if graph_view not in {"summary", "edge_list", "adjacency_list"}:
+    valid_views = (
+        {"summary", "N-Set", "HO-Neigh", "N-Pair"}
+        if config.critic_style == "hypergraph"
+        else {"summary", "edge_list", "adjacency_list"}
+    )
+    if graph_view not in valid_views:
         return None, f"invalid graph_view {graph_view!r}"
     candidate = current.copy(
         system_prompt=system_prompt,
@@ -775,9 +840,8 @@ def main(argv=None):
     ap.add_argument("--rrs", action="store_true",
                     help="use RRSI-style edit budget, shortcut filter and multi-view validation")
     ap.add_argument("--critic-max-tokens", type=int, default=1500)
-    ap.add_argument("--critic-style", choices=["default", "nolib"], default="default",
-                    help="nolib: critic text for the no-NetworkX setting (shows the full "
-                         "rendered prompt, rejects edits that use NetworkX)")
+    ap.add_argument("--critic-style", choices=["default", "nolib", "hypergraph"], default="default",
+                    help="nolib: no-NetworkX critic; hypergraph: LLM4Hypergraph sandbox critic")
     ap.add_argument("--example-select", choices=["first", "balanced"], default="first",
                     help="balanced: round-robin critic examples over (task, source split)")
     ap.add_argument("--max-examples", type=int, default=12,

@@ -12,6 +12,7 @@ import json
 import re
 import statistics
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -21,8 +22,10 @@ import networkx as nx
 from .context_guard import context_budget, get_token_counter
 from .encoding import STYLES
 from .evaluate_answer import _answer_text, _parse_scalar, extract_list, to_nodes
+from .hypergraph_encoding import HYPERGRAPH_ENCODERS, encode_hypergraph_record
 from .jsonutil import loads_relaxed
 from .models import ChatResult, Model
+from .paper_baselines import PAPER_PROMPT_MODES, apply_paper_prompt_mode
 from .csandbox import CSandbox
 from .reduction import render_reduced
 from .sandbox import PythonSandbox, SandboxLimits, harness_helper_code
@@ -244,15 +247,20 @@ class Harness:
     # nolib_hint: with block_networkx, the summary-view hint names the objects
     #   that really exist (`adj`, `edge_list`, `nodes`, `params`) instead of `G`.
     nolib_hint: bool = False
+    # paper_prompt_mode: LLM4Hypergraph paper prompting strategy
+    #   ("", "zero_hyper_cot", "few_shot", "cot", "cot_hyper_bag").
+    paper_prompt_mode: str = ""
 
     def __post_init__(self):
-        if self.graph_view not in {"summary", "reduced", *STYLES}:
+        if self.graph_view not in {"summary", "reduced", *STYLES, *HYPERGRAPH_ENCODERS}:
             raise ValueError(f"unknown graph_view {self.graph_view!r}")
         if self.max_steps < 1:
             raise ValueError("max_steps must be positive")
         if not self.allow_tools and self.graph_view == "summary":
             raise ValueError("allow_tools=False needs a text graph view "
-                             "(edge_list, adjacency_list or reduced)")
+                             "(edge_list, adjacency_list, reduced, or LLM4Hypergraph encoding)")
+        if self.paper_prompt_mode not in PAPER_PROMPT_MODES:
+            raise ValueError(f"unknown paper_prompt_mode {self.paper_prompt_mode!r}; expected {sorted(PAPER_PROMPT_MODES)}")
         if self.tool_backend not in {"python", "c"}:
             raise ValueError(f"unknown tool_backend {self.tool_backend!r}")
         if self.block_networkx and self.networkx_graph_only:
@@ -284,7 +292,7 @@ class Harness:
 
     def view_for(self, record: dict) -> str:
         """The graph view requested for ``record`` (text_view_max_nodes applied)."""
-        if (self.text_view_max_nodes and self.graph_view in STYLES
+        if (self.text_view_max_nodes and self.graph_view in {*STYLES, *HYPERGRAPH_ENCODERS}
                 and self.allow_tools and not record.get("graphs")
                 and len(record["graph"]["nodes"]) > self.text_view_max_nodes):
             return "summary"
@@ -361,12 +369,32 @@ class Harness:
         if graph_text is None:
             graph_text, _ = self.render_view(record, view)
         question = record["question"].strip()
-        if self.tool_backend == "c":
+        is_hg = (
+            "hyperedges" in record.get("graph", {})
+            or bool(record.get("graphs") and "hyperedges" in record["graphs"][0])
+        )
+        if not self.allow_tools and is_hg:
+            hint = ("Tools are disabled. Reason directly from the hypergraph description "
+                    "above and give the final answer.")
+        elif self.tool_backend == "c":
             hint = ("Use the C tool (`run_c`). The graph is in `graph.txt`; "
                     "include `graph_io.h` and compile with gcc.")
+        elif record.get("graphs") and is_hg:
+            hint = ("The two hypergraphs are available in the sandbox as `hyperedges1`, `hyperedges2` "
+                    "(lists of vertex lists), `hyperedge_map1`, `hyperedge_map2` (dicts `{name: vertices}`), "
+                    "and their pairwise clique-expansion NetworkX graphs `G1`, `G2` (with `G = G1`). "
+                    "Use `run_python` to inspect or compute the answer.")
         elif record.get("graphs"):
             hint = ("The two graphs are available as `G1` and `G2` (and also `G` = G1) "
                     "in the sandbox. Use `run_python` to inspect or compute the answer.")
+        elif is_hg and view == "summary":
+            hint = ("The full hyperedge list is not shown. Use the `run_python` tool to inspect "
+                    "`hyperedges` (list of vertex lists), `hyperedge_names`, `hyperedge_map` "
+                    "(dict `{name: vertices}`), `nodes`, `params`, and clique-expansion `G`, "
+                    "or compute the answer.")
+        elif is_hg:
+            hint = ("Use the `run_python` tool with `hyperedges`, `hyperedge_map`, `nodes`, "
+                    "`params`, and `G` to check or compute the answer.")
         elif view == "summary" and self.nolib_hint and self.block_networkx:
             hint = ("The full edge list is not shown. Use the `run_python` tool to inspect "
                     "`adj`, `edge_list`, `nodes` and `params`, or to compute the answer.")
@@ -377,12 +405,24 @@ class Harness:
             hint = "Use the `run_python` tool to check or compute the answer."
         if self.size_aware and self.allow_tools and not record.get("graphs"):
             g = record["graph"]
-            hint += (f"\n\nScale: {len(g['nodes'])} nodes, {len(g['edges'])} edges. Each code "
+            scale_desc = (f"{len(g['nodes'])} vertices, {len(g['hyperedges'])} hyperedges"
+                          if is_hg else f"{len(g['nodes'])} nodes, {len(g['edges'])} edges")
+            hint += (f"\n\nScale: {scale_desc}. Each code "
                      f"run is killed after {self.tool_timeout_s:g} s and output beyond "
                      f"{self.max_output_bytes // 1000} KB is cut off, so use scalable "
                      "algorithms and print summaries, not full lists.")
         if self.plan_first:
             hint += "\n\n" + PLAN_FIRST_HINT
+        if self.paper_prompt_mode:
+            return apply_paper_prompt_mode(
+                graph_text,
+                question,
+                hint,
+                answer_instruction(record),
+                record,
+                view,
+                self.paper_prompt_mode,
+            )
         return (f"## Graph\n{graph_text}\n\n## Task\n{question}\n\n{hint}\n\n"
                 f"{answer_instruction(record)}")
 
@@ -475,6 +515,7 @@ _OPTIONAL_FIELDS = {
     "vote": "verified",
     "sample_temperature": 0.7,
     "nolib_hint": False,
+    "paper_prompt_mode": "",
 }
 
 VOTE_MODES = frozenset({"majority", "verified", "retry"})
@@ -652,7 +693,129 @@ BASELINE_C_SCALE = Harness(
            "verify_helpers) + context guard; flip one flag to ablate a component."),
 )
 
-HARNESSES = {h.name: h for h in (BASELINE_A, BASELINE_B, BASELINE_B_V2, BASELINE_C_SCALE)}
+HG_BASELINE_A = Harness(
+    name="hg_baseline_a",
+    system_prompt=(
+        "You are a hypergraph reasoning assistant. Solve the problem accurately "
+        "from the hypergraph description and give the final answer in the required format."
+    ),
+    rules=[],
+    graph_view="N-Set",
+    allow_tools=False,
+    max_steps=2,
+    context_guard=True,
+    notes="Hypergraph text-only baseline (LLM4Hypergraph N-Set encoding, no tools).",
+)
+
+_HG_BASELINE_B_PROMPT = (
+    "You are an expert hypergraph algorithms engineer. You solve hypergraph problems "
+    "by writing and running Python code in the sandbox, never by guessing from vertex or hyperedge labels."
+)
+
+_HG_BASELINE_B_V2_RULES = [
+    "Use the sandbox hypergraph objects (`hyperedges`, `hyperedge_map`, `hyperedge_names`, `nodes`, `params`; "
+    "for two-hypergraph tasks `hyperedges1`, `hyperedges2`, `hyperedge_map1`, `hyperedge_map2`) directly; "
+    "never infer hyperedges or distances from vertex or hyperedge labels.",
+    "Note that `G` (or `G1`, `G2`) is only the pairwise clique-expansion graph, which loses high-order "
+    "hyperedge structure; always use `hyperedges` / `hyperedge_map` for hyperedge counts, vertex degrees, "
+    "hyperedge degrees, containment, shared vertices, shortest hyperedge-hop paths, and isomorphism.",
+    "For hypergraph shortest path or reachability, run BFS over hyperedge hops (one step traverses from "
+    "vertex u to all vertices sharing at least one hyperedge with u), returning -1 when unreachable.",
+    "For hyperedge containment, vertex-set membership, or shared vertices, convert hyperedges to Python `set`s "
+    "and check exact subset or intersection relations.",
+    "For hypergraph isomorphism between H and G, compare vertex/hyperedge counts, sorted hyperedge sizes, "
+    "and sorted vertex degrees first; if they match, check isomorphism on the bipartite vertex-hyperedge "
+    "incidence graph preserving node kind (vertex vs hyperedge).",
+    "Check feasibility and output format before answering: verify node ids exist in `nodes`, sort node-list "
+    "answers cleanly, and use [] for empty node-list answers.",
+    "Keep sandbox output short: print only the result, its length/size, and a small check.",
+    "Always call print(...) on the value you need. Once a successful run prints the result, stop and give "
+    "that result in <answer>...</answer> tags; do not rerun identical code.",
+    "If code times out or errors, change the algorithm instead of rerunning it unchanged.",
+    "Never filter, sort, or index vertices or hyperedges by assuming contiguous numeric ids; always iterate "
+    "over `nodes` and `hyperedges`.",
+]
+
+HG_BASELINE_B_V2 = Harness(
+    name="hg_baseline_b_v2",
+    system_prompt=_HG_BASELINE_B_PROMPT,
+    rules=_HG_BASELINE_B_V2_RULES,
+    graph_view="summary",
+    notes="Hypergraph adaptation of baseline_b_v2 with Python sandbox hyperedge variables and hypergraph rules.",
+)
+
+
+def _paper_harness(name: str, graph_view: str, paper_prompt_mode: str, notes: str) -> Harness:
+    return Harness(
+        name=name,
+        system_prompt=(
+            "You are a hypergraph reasoning assistant. Solve the problem accurately "
+            "from the hypergraph description and give the final answer in the required format."
+        ),
+        rules=[],
+        graph_view=graph_view,
+        allow_tools=False,
+        max_steps=2,
+        context_guard=True,
+        paper_prompt_mode=paper_prompt_mode,
+        notes=notes,
+    )
+
+
+HG_PAPER_ZERO_HYPER_COT_HO_INC = _paper_harness(
+    "hg_paper_zero_hyper_cot_ho_inc",
+    "HO-Inc",
+    "zero_hyper_cot",
+    "LLM4Hypergraph #1 best paper config (ZERO-HYPER-COT v3 + HO-Inc, 85.11% in Feng et al. 2025).",
+)
+HG_PAPER_ZERO_HYPER_COT_HO_NEIGH = _paper_harness(
+    "hg_paper_zero_hyper_cot_ho_neigh",
+    "HO-Neigh",
+    "zero_hyper_cot",
+    "LLM4Hypergraph #2 paper config (ZERO-HYPER-COT v3 + HO-Neigh, 80.64% in Feng et al. 2025).",
+)
+HG_PAPER_ZERO_HYPER_COT_N_SET = _paper_harness(
+    "hg_paper_zero_hyper_cot_n_set",
+    "N-Set",
+    "zero_hyper_cot",
+    "LLM4Hypergraph ZERO-HYPER-COT v3 + N-Set (75.34% in Feng et al. 2025).",
+)
+HG_PAPER_COT_HYPER_BAG_HO_INC = _paper_harness(
+    "hg_paper_cot_hyper_bag_ho_inc",
+    "HO-Inc",
+    "cot_hyper_bag",
+    "LLM4Hypergraph #3 14-task config (COT-HYPER-BAG + HO-Inc, 79.24% in Feng et al. 2025).",
+)
+HG_PAPER_COT_HYPER_BAG_N_SET = _paper_harness(
+    "hg_paper_cot_hyper_bag_n_set",
+    "N-Set",
+    "cot_hyper_bag",
+    "LLM4Hypergraph #1 15-task / #4 14-task config (COT-HYPER-BAG + N-Set, 79.36%/78.80% in Feng et al. 2025).",
+)
+HG_PAPER_ZERO_HYPER_COT_LO_INC = _paper_harness(
+    "hg_paper_zero_hyper_cot_lo_inc",
+    "LO-Inc",
+    "zero_hyper_cot",
+    "LLM4Hypergraph Low-Order language representative (ZERO-HYPER-COT v3 + LO-Inc, 66.27% in Feng et al. 2025).",
+)
+
+HARNESSES = {
+    h.name: h
+    for h in (
+        BASELINE_A,
+        BASELINE_B,
+        BASELINE_B_V2,
+        BASELINE_C_SCALE,
+        HG_BASELINE_A,
+        HG_BASELINE_B_V2,
+        HG_PAPER_ZERO_HYPER_COT_HO_INC,
+        HG_PAPER_ZERO_HYPER_COT_HO_NEIGH,
+        HG_PAPER_ZERO_HYPER_COT_N_SET,
+        HG_PAPER_COT_HYPER_BAG_HO_INC,
+        HG_PAPER_COT_HYPER_BAG_N_SET,
+        HG_PAPER_ZERO_HYPER_COT_LO_INC,
+    )
+}
 
 
 def get_harness(name_or_path: str) -> Harness:
@@ -670,6 +833,33 @@ def get_harness(name_or_path: str) -> Harness:
 
 
 def _summary_from_graph_json(g: dict) -> str:
+    if "hyperedges" in g:
+        nodes = g["nodes"]
+        hes = g["hyperedges"]
+        n = len(nodes)
+        m_he = len(hes)
+        if n == 0:
+            return "The hypergraph is empty."
+        arities = [len(e) for e in hes]
+        v_deg = Counter(v for e in hes for v in e)
+        degrees = [v_deg.get(v, 0) for v in nodes]
+        names = g.get("hyperedge_names") or [f"e{i}" for i in range(m_he)]
+        arity_str = (
+            f"min {min(arities)}, median {statistics.median(arities):g}, "
+            f"mean {statistics.fmean(arities):.2f}, max {max(arities)}"
+            if arities else "none"
+        )
+        he_range = f" ({names[0]}..{names[-1]})" if names else ""
+        return (
+            f"Undirected hypergraph with {n} vertices ({nodes[0]}..{nodes[-1]}) "
+            f"and {m_he} hyperedges{he_range}.\n"
+            f"Hyperedge arity (size): {arity_str}.\n"
+            f"Vertex hyperedge-degree: min {min(degrees)}, median {statistics.median(degrees):g}, "
+            f"mean {statistics.fmean(degrees):.2f}, max {max(degrees)}; "
+            f"isolated vertices: {sum(d == 0 for d in degrees)}.\n"
+            f"Pairwise clique expansion has {len(g['edges'])} edges. "
+            "Vertex and hyperedge ids are arbitrary labels."
+        )
     G = nx.DiGraph() if g.get("directed") else nx.Graph()
     G.add_nodes_from(g["nodes"])
     G.add_edges_from(tuple(e) for e in g["edges"])
@@ -723,6 +913,8 @@ def graph_summary(record: dict) -> str:
 def render_graph(record: dict, view: str = "summary") -> str:
     if view == "summary":
         return graph_summary(record)
+    if view in HYPERGRAPH_ENCODERS:
+        return encode_hypergraph_record(record, view)
     if record.get("graphs"):
         labels = record.get("graph_labels") or ["A", "B"]
         parts = []

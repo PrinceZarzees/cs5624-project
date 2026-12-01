@@ -171,9 +171,29 @@ if _gh_data.get("graphs"):
     graphs = [_gh_load_graph(_g) for _g in _gh_data["graphs"]]
     G1, G2 = graphs[0], graphs[1]
     G = G1
+    if "hyperedges" in _gh_data["graphs"][0]:
+        hyperedges1 = [list(_e) for _e in _gh_data["graphs"][0]["hyperedges"]]
+        hyperedges2 = [list(_e) for _e in _gh_data["graphs"][1]["hyperedges"]]
+        hyperedge_names1 = list(_gh_data["graphs"][0].get("hyperedge_names") or [f"e{i}" for i in range(len(hyperedges1))])
+        hyperedge_names2 = list(_gh_data["graphs"][1].get("hyperedge_names") or [f"e{i}" for i in range(len(hyperedges2))])
+        hyperedge_map1 = dict(zip(hyperedge_names1, hyperedges1))
+        hyperedge_map2 = dict(zip(hyperedge_names2, hyperedges2))
+        hyperedges = hyperedges1
+        hyperedge_names = hyperedge_names1
+        hyperedge_map = hyperedge_map1
+        G1.graph["hyperedges"] = hyperedges1
+        G1.graph["hyperedge_map"] = hyperedge_map1
+        G2.graph["hyperedges"] = hyperedges2
+        G2.graph["hyperedge_map"] = hyperedge_map2
 else:
     G = _gh_load_graph(_gh_data["graph"])
     graphs = [G]
+    if "hyperedges" in _gh_data["graph"]:
+        hyperedges = [list(_e) for _e in _gh_data["graph"]["hyperedges"]]
+        hyperedge_names = list(_gh_data["graph"].get("hyperedge_names") or [f"e{i}" for i in range(len(hyperedges))])
+        hyperedge_map = dict(zip(hyperedge_names, hyperedges))
+        G.graph["hyperedges"] = hyperedges
+        G.graph["hyperedge_map"] = hyperedge_map
 params = _gh_data["params"]
 nodes = list(G.nodes)
 del _gh_data, _gh_f, _gh_load_graph
@@ -282,9 +302,23 @@ if _gh_data.get("graphs"):
     edge_list1 = [tuple(e[:2]) for e in _gh_data["graphs"][0]["edges"]]
     edge_list2 = [tuple(e[:2]) for e in _gh_data["graphs"][1]["edges"]]
     adj, edge_list = adj1, edge_list1
+    if "hyperedges" in _gh_data["graphs"][0]:
+        hyperedges1 = [list(_e) for _e in _gh_data["graphs"][0]["hyperedges"]]
+        hyperedges2 = [list(_e) for _e in _gh_data["graphs"][1]["hyperedges"]]
+        hyperedge_names1 = list(_gh_data["graphs"][0].get("hyperedge_names") or [f"e{i}" for i in range(len(hyperedges1))])
+        hyperedge_names2 = list(_gh_data["graphs"][1].get("hyperedge_names") or [f"e{i}" for i in range(len(hyperedges2))])
+        hyperedge_map1 = dict(zip(hyperedge_names1, hyperedges1))
+        hyperedge_map2 = dict(zip(hyperedge_names2, hyperedges2))
+        hyperedges = hyperedges1
+        hyperedge_names = hyperedge_names1
+        hyperedge_map = hyperedge_map1
 else:
     adj = _gh_adj(_gh_data["graph"])
     edge_list = [tuple(e[:2]) for e in _gh_data["graph"]["edges"]]
+    if "hyperedges" in _gh_data["graph"]:
+        hyperedges = [list(_e) for _e in _gh_data["graph"]["hyperedges"]]
+        hyperedge_names = list(_gh_data["graph"].get("hyperedge_names") or [f"e{i}" for i in range(len(hyperedges))])
+        hyperedge_map = dict(zip(hyperedge_names, hyperedges))
 params = _gh_data["params"]
 nodes = list(adj)
 del _gh_data, _gh_f

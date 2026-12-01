@@ -37,10 +37,13 @@ def truth_text(record: dict) -> str:
             "connected_nodes": answer.get("nodes"),
             "disconnected_nodes": answer.get("nodes"),
             "traveling_salesman": answer.get("route"),
+            "hg_connected_vertices": answer.get("nodes"),
+            "hg_disconnected_vertices": answer.get("nodes"),
+            "hg_shared_vertices": answer.get("nodes"),
         }.get(record["task"])
     elif task.answer_kind == "number":
         nodes = None
-        for key in ("count", "degree", "flow", "cost"):
+        for key in ("count", "degree", "flow", "cost", "length"):
             if key in answer:
                 return f"<answer>{answer[key]}</answer>"
     elif task.answer_kind == "boolean":

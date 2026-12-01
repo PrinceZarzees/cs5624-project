@@ -14,8 +14,8 @@ while [ $ITER -lt $MAX_ITERS ]; do
     # Pass the prompt and bypass interactive permission prompts
     cat PROMPT.md | agy --dangerously-skip-permissions
 
-    # Circuit Breaker: Check if the final task is checked off
-    if grep -q "\[x\] \*\*Task 7: Generate Figures & Final Hypergraph Results Report" PROMPT.md; then
+    # Circuit Breaker: Check if Task 8 is checked off and no unchecked tasks remain
+    if grep -q "\[x\] \*\*Task 8: Compare Against Original Paper Results" PROMPT.md && ! grep -q "^- \[ \]" PROMPT.md; then
         echo "✅ All hypergraph experiment tasks complete. Halting Ralph Loop."
         if command -v osascript &> /dev/null; then
             osascript -e 'display notification "Hypergraph Ralph Loop experiments and report are complete." with title "agy Ralph Loop"'

@@ -27,13 +27,13 @@
 ## Master Checklist
 
 ### Phase 1: Environment & Hypergraph Dataset Construction
-- [ ] **Task 1: Isolated Environment & Repo Audit.**
+- [x] **Task 1: Isolated Environment & Repo Audit.**
   1. Check if `./.venv_hypergraph` exists. If not, create it via `python3 -m venv .venv_hypergraph`.
   2. Upgrade pip and install existing repo dependencies strictly inside `./.venv_hypergraph`.
   3. Audit `./configs/models.json`, `./configs/data_splits.json`, and the existing harness/evaluator entrypoints in the repo.
   4. Initialize `PROGRESS_LOG.md` with environment details, available model endpoints, and the exact schema used by existing `data/` and `experiments/final/` runs.
 
-- [ ] **Task 2: Clone LLM4Hypergraph & Build Matched Scale Splits (`data/hypergraph/`).**
+- [x] **Task 2: Clone LLM4Hypergraph & Build Matched Scale Splits (`data/hypergraph/`).**
   1. Clone `https://github.com/iMoonLab/LLM4Hypergraph.git` into `./external/LLM4Hypergraph` (if not already present) and install `dhg` (and any other required dependencies) inside `./.venv_hypergraph`.
   2. Inspect `./external/LLM4Hypergraph` to see its hypergraph generation scripts, task definitions (Low-Order, High-Order, and Isomorphism tasks), and text encodings (`N-Set`, `HO-Neigh`, `N-Pair`).
   3. Write an adapter script (`scripts/build_hypergraph_data.py`) that uses LLM4Hypergraph's generator/task logic to produce matched small-to-large splits in the exact JSON/JSONL schema expected by `cs5624-project`:
@@ -43,27 +43,27 @@
   4. Save the manifest to `./data/hypergraph/manifest.json` and run a `pytest` check verifying ground-truth answers and formatting.
 
 ### Phase 2: Baselines & Harness Optimization
-- [ ] **Task 3: Implement & Smoke-Test Hypergraph Baselines.**
+- [x] **Task 3: Implement & Smoke-Test Hypergraph Baselines.**
   1. Adapt the repo's `baseline_a` (unoptimized/text-only) and `baseline_b_v2` (hand-crafted Python sandbox harness) for LLM4Hypergraph encodings.
   2. Run a 10-example smoke test on `val_small` using `./.venv_hypergraph/bin/python` to confirm zero parsing errors, proper sandbox execution, and valid `summary.json` / `run_config.json` outputs under `./experiments/final/E_hypergraph/smoke/`.
 
-- [ ] **Task 4: Evaluate Baselines Across All Scales.**
+- [x] **Task 4: Evaluate Baselines Across All Scales.**
   1. Run `baseline_a` and `baseline_b_v2` on `test_small_fresh`, `test_medium`, and `test_large`.
   2. Save outputs to `./experiments/final/E_hypergraph/baselines/` with per-task accuracy, token usage, and runtime.
   3. Compute the baseline small-to-large **generalization gap** and log it in `PROGRESS_LOG.md`.
 
-- [ ] **Task 5: Run Harness Optimizer on Small Hypergraphs.**
+- [x] **Task 5: Run Harness Optimizer on Small Hypergraphs.**
   1. Run the repo's harness optimizer(s) (e.g., **Meta-Harness** and/or **SkillOpt** / **EvoSkill**, matching `E3_optimizers` / `E4_evoskill`) strictly on `train_small` / `val_small` for $N$ rounds (e.g., 6 rounds), starting from `baseline_b_v2`.
   2. Save all candidate harnesses, `history.jsonl`, and `best_harness.json` to `./experiments/final/E_hypergraph/optimized/`.
   3. Inspect the diff between `baseline_b_v2` and `best_harness.json` and log the key harness changes (e.g., bipartite/incidence-list parsing helpers, high-order set operations, verification checks).
 
 ### Phase 3: Large-Scale Transfer, Analysis & Reporting
-- [ ] **Task 6: Evaluate Optimized Harness on Unseen Large Hypergraphs.**
+- [x] **Task 6: Evaluate Optimized Harness on Unseen Large Hypergraphs.**
   1. Freeze `best_harness.json` from Task 5 and evaluate it on `test_small_fresh`, `test_medium`, and `test_large` (with repeats if feasible, matching `E2_repeats`).
   2. Run McNemar's test comparing `best_harness.json` vs. `baseline_b_v2` and `baseline_a` across each scale.
   3. Aggregate all metrics into `./experiments/final/E_hypergraph/summary.csv` and `gen_gap.csv`.
 
-- [ ] **Task 7: Generate Figures & Final Hypergraph Results Report.**
+- [x] **Task 7: Generate Figures & Final Hypergraph Results Report.**
   1. Generate publication-quality plots in `./experiments/final/E_hypergraph/figures/`:
      - `hypergraph_accuracy_vs_size.pdf/.png` (showing generalization gap across Small, Medium, Large)
      - `hypergraph_accuracy_by_task.pdf/.png` (per-task breakdown across Low-Order, High-Order, and Isomorphism tasks)
@@ -72,3 +72,11 @@
      - Failure-mode analysis (e.g., where small-hypergraph rules overfit or break on high-order/large hyperedges).
      - Comparison to the standard pairwise graph findings in `./experiments/RESULTS.md`.
   3. Verify all output files in `./experiments/final/E_hypergraph/` are non-empty and complete.
+
+### Phase 4: Head-to-Head Comparison with Original LLM4Hypergraph Paper
+- [x] **Task 8: Compare Against Original Paper Results (Feng et al., ICLR 2025) & Rank Best Configurations.**
+  1. Extend `src/graphharness/hypergraph_encoding.py` to support all 7 LLM4Hypergraph hypergraph languages (`N-Set`, `HO-Neigh`, `HO-Inc`, `Inc-Mat`, `N-Pair`, `LO-Inc`, `Adj-Mat`) and add paper prompting configurations (`ZERO-HYPER-COT` v3, `COT-HYPER-BAG`, and Low-Order/High-Order language baselines) in `src/graphharness/agent.py`.
+  2. Add unit tests (`tests/test_hypergraph_paper_comparison.py`) covering all 7 encodings, paper prompting modes, and the published paper benchmark table.
+  3. Run the top & representative paper configurations on `Qwen3-4B-Instruct-2507` across `test_small_fresh`, `test_medium`, and `test_large` under `./experiments/final/E_hypergraph/paper_configs/`.
+  4. Write `scripts/compare_paper_results.py` to parse/codify all 35 published configurations from Feng et al. (ICLR 2025, `Qwen-Long`, 5–20 nodes), compare every evaluated `Qwen3-4B` configuration (paper text-only prompts vs. `hg_baseline_b_v2`, `hg_skillopt`, `hg_optimized`) across scale and task family, compute McNemar tests, generate `./experiments/final/E_hypergraph/figures/paper_vs_ours_comparison.{pdf,png}`, write `./experiments/final/E_hypergraph/PAPER_COMPARISON.md`, and clearly show which configuration does best.
+  5. Update `PROGRESS_LOG.md`, `PROMPT.md`, and `experiments/final/E_hypergraph/RESULTS_HYPERGRAPH.md`.
