@@ -1,0 +1,23 @@
+harness: baseline_a    model: gpt-oss-20b    split: test_medium
+problems: 150    errors: 0    duration: 91.4s    tokens: 472926
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%     90.0%     90.0%
+test_medium  cycle_detection           30     203  100.0%    100.0%    100.0%
+test_medium  diameter                  30     182  100.0%     93.3%     93.3%
+test_medium  max_clique                30     194  100.0%    100.0%    100.0%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%     96.7%     96.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     96.7%     96.7%
+
+First failures:
+- connected_components/test_medium/00003 (connected_components, n=106): unknown node(s): ['0']
+- connected_components/test_medium/00014 (connected_components, n=240): unknown node(s): ['0']
+- connected_components/test_medium/00016 (connected_components, n=145): unknown node(s): ['0']
+- diameter/test_medium/00000 (diameter, n=204): unknown node(s): ['1475', '1995', '1225', '1745', '1525']
+- diameter/test_medium/00026 (diameter, n=223): unknown node(s): ['1234', '567', '890', '456']

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+    "Ensure that your answer is maximal or optimal for the given task, not just a valid solution."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding a rule to ensure maximality or optimality addresses the issue where the model provides valid but suboptimal answers, such as finding cliques or diameters that are not the largest possible. This rule supports correctness on larger graphs by encouraging the model to seek optimal solutions."
+}

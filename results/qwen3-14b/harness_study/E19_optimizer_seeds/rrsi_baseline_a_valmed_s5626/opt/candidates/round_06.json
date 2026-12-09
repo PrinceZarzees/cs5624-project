@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When finding a maximum clique, ensure the solution includes all nodes in the clique and verify that every pair of nodes is connected by an edge.",
+    "When finding a maximum clique, use a systematic method such as backtracking or branch-and-bound to ensure no larger cliques are missed.",
+    "When finding a maximum clique, verify that the size of the identified clique matches the expected maximum size by cross-checking with known properties or using a secondary algorithm."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding a rule to verify the size of the identified clique ensures correctness even when the algorithm may fail to find the maximum clique, which is critical for scalability and reliability on larger graphs."
+}

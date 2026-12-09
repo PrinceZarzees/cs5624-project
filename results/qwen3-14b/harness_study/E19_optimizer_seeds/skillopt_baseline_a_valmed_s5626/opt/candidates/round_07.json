@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always ensure the output satisfies the problem constraints, such as verifying cycles and cliques for completeness.",
+  "rules": [
+    "Use the most appropriate graph algorithm for the task, such as BFS for shortest paths or connected components.",
+    "Verify the correctness of your answer by checking if it satisfies the problem constraints, such as ensuring all nodes in a clique are pairwise connected.",
+    "For cycle detection, ensure that the returned cycle is closed (i.e., the last node connects back to the first).",
+    "For maximum cliques, ensure that the returned set is of maximum possible size and that every pair of nodes in the set is connected."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures indicate that the model sometimes produces incomplete or incorrect answers without verifying constraints, especially for cliques and cycles. Adding explicit rules for constraint verification ensures correctness on larger graphs."
+}

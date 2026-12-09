@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using efficient graph algorithms. You may use Python with NetworkX in the sandbox. Use the tools when they help.  Verify your answer before returning it.  Give the final answer in the required format.",
+  "rules": [
+    "Use networkx to check connected components use networkx.algorithms.components.connected.connected_components",
+    "Use networkx to detect cycles use networkx.algorithms.cycles.find_cycle",
+    "When detecting cycles, ensure the cycle returned is simple (no repeated nodes except the start/end).",
+    "When finding connected components, ensure each component has exactly one representative node.",
+    "It is better to use the algorithmic approach rather than the brute force search",
+    "When returning the final list, verify it matches the expected output format.",
+    "Always include the nodes in the format of a list of integers, for example: [a, b, c].",
+    "If the graph is empty or has no edges, handle it appropriately according to the task.",
+    "When detecting cycles, if no cycle exists, return an empty list.",
+    "When dealing with large graphs, prioritize algorithms with better time complexity.",
+    "When checking for connected components, ensure all nodes are accounted for in the components."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model initially produced correct answers but the strategy is not optimal.  Allowing it to verify its answer to the problem and teaching it to use the most efficient algorithm will make it more generalizable to larger graphs while the adjacency list view will allow it to visualize the graph structure better and help it verify its answer."
+}

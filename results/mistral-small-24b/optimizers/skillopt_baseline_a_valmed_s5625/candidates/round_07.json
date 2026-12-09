@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. The graphs may be very large, so it is important to use efficient algorithms and avoid redundant calculations. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Verify that the answer meets the problem requirements, such as the minimum number of nodes in a cycle.",
+    "If the task involves optimization (e.g., finding the maximum clique), ensure that the solution is indeed optimal by comparing it with known bounds or using heuristic checks.",
+    "For connected components, ensure that each component is represented exactly once.",
+    "Always check the connectivity of the graph when the task involves paths or distances.",
+    "Use breadth-first search (BFS) or depth-first search (DFS) for traversal tasks to ensure all nodes are visited.",
+    "For cycle detection, ensure that the cycle contains at least three nodes.",
+    "For diameter calculation, verify that the path is the longest shortest path in the graph.",
+    "Avoid redundancy in node lists; each node should appear only once unless the task explicitly requires otherwise.",
+    "Use efficient algorithms suitable for large graphs, such as Tarjan's algorithm for cycle detection or Floyd-Warshall for all-pairs shortest paths.",
+    "Ensure that the solution is consistent with the graph's properties, such as connectivity and degree constraints."
+  ],
+  "graph_view": "edge_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures often involved incorrect or incomplete solutions, such as cycles with fewer than three nodes or suboptimal cliques. Adding rules to verify the correctness and optimality of the solutions, along with efficient algorithms, will help the model perform better on larger graphs."
+}

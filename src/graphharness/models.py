@@ -119,12 +119,38 @@ class OpenAIModel:
         raise last_error or RuntimeError("model request failed")
 
 
+def _tool_calls_as_text(tool_calls: list) -> str:
+    """First tool call with code -> a ```python block (empty string if none)."""
+    for call in tool_calls or []:
+        fn = (call or {}).get("function") or {}
+        args = fn.get("arguments") or ""
+        code = args
+        try:
+            parsed = json.loads(args)
+            if isinstance(parsed, dict):
+                code = next((parsed[k] for k in ("code", "source", "script", "input")
+                             if isinstance(parsed.get(k), str)), "")
+            elif isinstance(parsed, str):
+                code = parsed
+        except (TypeError, ValueError):
+            pass
+        if isinstance(code, str) and code.strip():
+            return f"```python\n{code.strip()}\n```"
+    return ""
+
+
 def _parse_chat_response(raw: dict, requested_model: str) -> ChatResult:
     choices = raw.get("choices") or []
     if not choices:
         raise RuntimeError(f"model response has no choices: {json.dumps(raw)[:500]}")
     message = choices[0].get("message") or {}
     text = message.get("content")
+    if not text and message.get("tool_calls"):
+        # Models with native tool calling (gpt-oss with vLLM --tool-call-parser openai)
+        # may put their code in a tool call instead of the reply text. Render it as
+        # the ```python block our protocol expects. Never reached when the server
+        # returns no tool_calls (all Qwen/Gemma/Mistral runs).
+        text = _tool_calls_as_text(message["tool_calls"]) or text
     if text is None:
         # Some reasoning endpoints return only this field when content is empty.
         text = message.get("reasoning_content") or ""

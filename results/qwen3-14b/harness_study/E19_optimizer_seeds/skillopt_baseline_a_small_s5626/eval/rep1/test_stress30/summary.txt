@@ -1,0 +1,29 @@
+harness: baseline_a-candidate    model: qwen3-14b    split: test_stress30
+problems: 180    errors: 25    duration: 929.6s    tokens: 1106910
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000   96.7%     76.7%     76.7%
+test_stress30 diameter                  30    2000    6.7%      6.7%      6.7%
+test_stress30 max_clique                30    2000   96.7%     90.0%     76.7%
+test_stress30 reachability              30    2000   96.7%     93.3%     93.3%
+test_stress30 shortest_path             30    2000   93.3%     83.3%     83.3%
+test_stress30 ALL                      180    2000   81.7%     75.0%     72.8%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    81.7%     75.0%     72.8%
+
+First failures:
+- shortest_path/test_stress30/00014 (shortest_path, n=2000): no edge between 3773 and 2195
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00025 (shortest_path, n=2000): empty answer
+- shortest_path/test_stress30/00028 (shortest_path, n=2000): empty answer
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): unknown node(s): ['1']
+- cycle_detection/test_stress30/00011 (cycle_detection, n=2000): path repeats a node
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): no prediction
+- cycle_detection/test_stress30/00023 (cycle_detection, n=2000): no edge between 5289 and 1450
+- cycle_detection/test_stress30/00024 (cycle_detection, n=2000): no edge between 11642 and 19138

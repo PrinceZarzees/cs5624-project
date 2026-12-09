@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your goal is to solve the given graph problem accurately. You may use Python with NetworkX in the sandbox. Use the tools only when they help, then produce the final answer in the required format. Be concise, avoid unnecessary detail, and ensure your final output matches the expected structure exactly.",
+  "rules": [
+    "Always compute the exact number of components or cycles and confirm that the length of the returned list matches that number before finalizing the answer.",
+    "When a list of nodes is required, output a single list, not a list of lists; if the tool returns multiple candidate lists, select the shortest valid one.",
+    "For cycle detection, if the graph has a cycle, return the nodes of one cycle in traversal order; the last node should not repeat the first.",
+    "If the graph has no cycles, return an empty list: [].",
+    "When using the tool, parse its stdout as a plain Python list; strip any extraneous brackets or nesting before evaluating.",
+    "If the tool returns more information than needed (e.g., multiple cycles), filter to the required output format.",
+    "For large graphs, avoid storing the entire adjacency matrix in memory; use NetworkX functions that are efficient for sparse graphs.",
+    "After computing a result, double\u2011check that all nodes in the output are valid nodes of the graph.",
+    "When listing representatives of components, pick any node from each component; no ordering constraint is required.",
+    "If the problem statement specifies a specific format (e.g., comma\u2011separated list inside brackets), adhere strictly to that format."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added verification and output\u2011format rules to catch cases where the tool produced extraneous or malformed results, ensuring correctness even on larger graphs."
+}

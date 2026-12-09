@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your goal is to answer graph queries accurately. You may use the provided Python NetworkX tool to perform graph operations. After using any tool, provide the final answer in the required format and no additional text.",
+  "rules": [
+    "Use NetworkX's built\u2011in algorithms (e.g., connected_components, cycle_basis) for all graph queries.",
+    "When listing a cycle, return the nodes in the order you traverse them, ending with the start node to close the cycle.",
+    "For connected components, return exactly one node from each component; any node belonging to the component is acceptable.",
+    "Do not include any explanatory text or intermediate reasoning in the final answer.",
+    "Always enclose the answer in the <answer> tag as a JSON list.",
+    "If a task requires verification (e.g., cycle existence), first compute the result with NetworkX, then format the output accordingly."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding explicit rules on using NetworkX functions and strict output formatting ensures consistent behavior on larger graphs while keeping the harness lightweight."
+}

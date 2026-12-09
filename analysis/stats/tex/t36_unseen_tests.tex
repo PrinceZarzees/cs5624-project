@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & n & Diff. & 95\% CI & p (Holm) \\
+\midrule
+NetworkX+S $-$ no-library, unseen small & 189 & 3.7 & [-0.9, 8.5] & 0.282 \\
+NetworkX+S $-$ no-library, unseen large & 70 & -1.0 & [-3.8, 1.9] & 0.754 \\
+recipes $-$ no-library, unseen small & 189 & 5.6 & [-0.7, 12.0] & 0.282 \\
+SkillOpt $-$ no-library, unseen small & 189 & 14.6 & [9.3, 20.3] & <0.001 \\
+SkillOpt $-$ recipes, unseen small & 189 & 9.0 & [3.4, 14.8] & 0.010 \\
+recipes $-$ no-library, main stress30 & 180 & 28.0 & [21.5, 34.6] & <0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Unseen tasks (Qwen3-14B, NetworkX blocked unless noted; *30 splits have 6 tasks; 3 repeats, $^\dagger$ single run): paired tests (difference in points, 95\% CI, Holm-adjusted p).}
+\label{tab:t36_unseen_tests}
+\end{table}

@@ -1,0 +1,29 @@
+harness: baseline_a-candidate-candidate    model: gpt-oss-20b    split: test_large30
+problems: 180    errors: 0    duration: 1786.1s    tokens: 9992006
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812   93.3%     90.0%     86.7%
+test_large30 diameter                  30     746  100.0%     86.7%     80.0%
+test_large30 max_clique                30     746  100.0%     63.3%     63.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.9%     90.0%     88.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     90.0%     88.3%
+
+First failures:
+- cycle_detection/test_large30/00001 (cycle_detection, n=967): no edge from the last node back to the first
+- cycle_detection/test_large30/00007 (cycle_detection, n=959): no prediction
+- cycle_detection/test_large30/00015 (cycle_detection, n=966): said no cycle, but the graph has one
+- cycle_detection/test_large30/00027 (cycle_detection, n=992): no prediction
+- diameter/test_large30/00011 (diameter, n=811): distance 37, diameter is 98
+- diameter/test_large30/00012 (diameter, n=706): distance 14, diameter is 30
+- diameter/test_large30/00014 (diameter, n=885): empty answer
+- diameter/test_large30/00016 (diameter, n=889): unknown node(s): ['244']
+- diameter/test_large30/00023 (diameter, n=817): no edge between 1482 and 411
+- diameter/test_large30/00024 (diameter, n=637): no edge between 1278 and 904

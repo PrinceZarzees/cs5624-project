@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & n & Diff. & 95\% CI & p (Holm) \\
+\midrule
+A, stress30: mistral-small-24b $-$ qwen3-14b & 150 & 5.8 & [1.6, 10.2] & 0.059 \\
+B, stress30: mistral-small-24b $-$ qwen3-14b & 150 & -13.8 & [-19.1, -8.7] & 0.001 \\
+B v2, stress30: mistral-small-24b $-$ qwen3-14b & 150 & -15.6 & [-22.0, -9.3] & 0.001 \\
+S, stress30: mistral-small-24b $-$ qwen3-14b & 150 & -5.1 & [-8.0, -2.4] & 0.001 \\
+A, stress30: gpt-oss-20b $-$ qwen3-14b & 150 & 7.6 & [1.1, 14.0] & 0.108 \\
+B, stress30: gpt-oss-20b $-$ qwen3-14b & 150 & 3.1 & [-2.9, 9.3] & 0.830 \\
+B v2, stress30: gpt-oss-20b $-$ qwen3-14b & 150 & 8.7 & [2.9, 14.7] & 0.035 \\
+S, stress30: gpt-oss-20b $-$ qwen3-14b & 150 & -8.9 & [-12.0, -6.0] & 0.001 \\
+A, stress30: qwen3-32b $-$ qwen3-14b & 150 & -2.0 & [-8.7, 4.4] & 0.830 \\
+B, stress30: qwen3-32b $-$ qwen3-14b & 150 & -3.3 & [-9.1, 2.2] & 0.830 \\
+B v2, stress30: qwen3-32b $-$ qwen3-14b & 150 & 6.9 & [2.9, 10.9] & 0.012 \\
+S, stress30: qwen3-32b $-$ qwen3-14b & 150 & -23.8 & [-29.8, -18.0] & 0.001 \\
+\bottomrule
+\end{tabular}
+\caption{All models with the hand-written harnesses (5 tasks, 3 repeats; 14B S medium/large30 = before the check-helper fixes): paired tests (difference in points, 95\% CI, Holm-adjusted p).}
+\label{tab:t_models_by_size_tests}
+\end{table}

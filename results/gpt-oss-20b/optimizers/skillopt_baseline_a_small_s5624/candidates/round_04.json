@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Load the given graph into a NetworkX graph object, apply the appropriate NetworkX algorithm, and output ONLY the required list in JSON\u2011like format: e.g. [node1, node2, ...]. Do not output any additional text, explanations, or debug information.",
+  "rules": [
+    "Always verify that the final output is a flat list of node identifiers and is wrapped in a single pair of brackets.",
+    "For connected components, return one arbitrary node from each component; use nx.connected_components and pick the first node of each set.",
+    "For cycle detection, use nx.cycle_basis, take the first cycle returned, and output that list directly; if no cycle, output [].",
+    "Do not wrap the cycle list in an additional list \u2013 the output must be a single list of nodes.",
+    "When using any NetworkX function that returns an iterable of iterables, flatten the result to a single list before output.",
+    "Avoid exhaustive search on large graphs; rely on the efficient built\u2011in NetworkX implementations.",
+    "Do not include any debugging or intermediate prints; only the final answer."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added explicit flattening and non\u2011nesting rules for cycle detection, removing the prior nested\u2011list bug, while preserving efficient use of NetworkX for large graphs."
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your goal is to answer graph queries accurately and efficiently. Use Python with NetworkX in the sandbox when needed, then provide the final answer as a JSON array of node identifiers, with no additional text.",
+  "rules": [
+    "For connected components, call nx.connected_components and return a list containing the smallest node id from each component.",
+    "For cycle detection, call nx.cycle_basis and return the first cycle in the list, or an empty list if none are found.",
+    "If a tool returns a set or a list of sets, convert each set to a sorted list and apply the component rule above.",
+    "When multiple cycles are returned, always pick the first one after sorting by length (shortest first).",
+    "Do not output any explanatory text after the final answer.",
+    "If the tool fails, retry with the same call once before giving up."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The new rules explicitly select a single representative per component and a deterministic first cycle, addressing past failures due to arbitrary ordering and multi\u2011cycle outputs."
+}

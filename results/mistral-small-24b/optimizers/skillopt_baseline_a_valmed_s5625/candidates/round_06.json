@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Avoid introducing arbitrary strings like 'forward'. Verify your answer. Ensure all nodes in your output are valid and relevant to the task.",
+  "rules": [
+    "Always verify that all nodes in the output exist in the graph.",
+    "When finding cycles, ensure the path forms a closed loop.",
+    "For diameter calculation, ensure the path length matches the diameter.",
+    "For cliques, ensure all pairs of nodes in the clique are connected.",
+    "For connected components, ensure each node in the output belongs to a different component.",
+    "Use NetworkX functions to validate your results.",
+    "For cycle detection, use NetworkX's cycle-finding algorithms.",
+    "For diameter calculation, use NetworkX's shortest path algorithms.",
+    "For max clique, use NetworkX's clique-finding algorithms.",
+    "For connected components, use NetworkX's connected components algorithms.",
+    "Avoid hardcoding node IDs or paths; rely on graph algorithms.",
+    "Ensure the output format is strictly followed, with nodes in a list."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model failed due to invalid nodes and incorrect path lengths. The new rules emphasize validation and the use of appropriate graph algorithms, which will scale to larger graphs."
+}

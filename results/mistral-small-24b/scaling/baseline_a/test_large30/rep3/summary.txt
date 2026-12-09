@@ -1,0 +1,28 @@
+harness: baseline_a    model: mistral-small-3.1-24b    split: test_large30
+problems: 180    errors: 0    duration: 306.3s    tokens: 559298
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   93.3%     93.3%     90.0%
+test_large30 max_clique                30     746   96.7%     90.0%     80.0%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.3%     97.2%     95.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.3%     97.2%     95.0%
+
+First failures:
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- diameter/test_large30/00018 (diameter, n=613): distance 4, diameter is 33
+- max_clique/test_large30/00000 (max_clique, n=630): clique of size 3, maximum is 9
+- max_clique/test_large30/00006 (max_clique, n=555): clique of size 1, maximum is 10
+- max_clique/test_large30/00015 (max_clique, n=727): clique of size 2, maximum is 3
+- max_clique/test_large30/00026 (max_clique, n=757): 1108 and 6114 are not connected, not a clique
+- max_clique/test_large30/00027 (max_clique, n=703): no prediction
+- max_clique/test_large30/00029 (max_clique, n=760): unknown node(s): ['j']

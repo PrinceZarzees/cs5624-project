@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Always verify the correctness of the output by checking if it satisfies the problem requirements, such as ensuring all nodes in a clique are connected to each other or that the path corresponds to the shortest distance between two nodes."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model's failures were due to incorrect outputs that did not meet the problem requirements. Adding a rule to verify correctness ensures outputs are valid, which is critical for scalability and accuracy on larger graphs."
+}

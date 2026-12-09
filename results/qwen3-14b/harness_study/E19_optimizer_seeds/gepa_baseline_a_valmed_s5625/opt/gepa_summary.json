@@ -1,0 +1,287 @@
+{
+  "start_harness": {
+    "version": 1,
+    "name": "baseline_a",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "best_harness": {
+    "version": 1,
+    "name": "baseline_a-gepa-7-0",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by using general graph algorithms and verification strategies. For maximum clique problems, consider using heuristic methods like Bron\u2013Kerbosch or greedy algorithms, and verify the result by checking if all pairs of nodes in the proposed clique are connected. For connected components, ensure that your answer includes exactly one representative from each component. For cycle detection, confirm whether the graph is acyclic or contains at least one cycle. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "config": {
+    "rounds": 10,
+    "candidates_per_round": 2,
+    "train_per_task": 6,
+    "val_per_task": 20,
+    "max_steps": 8,
+    "workers": 32,
+    "seed": 5625,
+    "critic_temperature": 0.8,
+    "critic_style": "default",
+    "example_select": "first",
+    "balance_sources": false,
+    "max_examples": 12
+  },
+  "initial_val_accuracy": 0.92,
+  "best_val_accuracy": 0.95,
+  "total_tokens": 13664320,
+  "duration_s": 6839.15268479404,
+  "started_at": "2026-12-08T21:48:57.690340+00:00",
+  "history": [
+    {
+      "round": 0,
+      "role": "initial",
+      "val_accuracy": 0.92,
+      "best_val_accuracy": 0.92,
+      "tokens": 234311
+    },
+    {
+      "round": 1,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.79,
+          "reason": "The failures occurred due to incomplete cliques and missing verification steps. The revised system prompt emphasizes general strategies for accuracy, completeness, and verification that scale to larger graphs."
+        },
+        {
+          "accuracy": 0.81,
+          "reason": "The system prompt was updated to include explicit guidance on verifying completeness for cliques, ensuring correct representative selection for connected components, and confirming cycle existence. These changes aim to improve accuracy on larger graphs by emphasizing general strategies over specific details."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt was updated to include explicit guidance on verifying completeness for cliques, ensuring correct representative selection for connected components, and confirming cycle existence. These changes aim to improve accuracy on larger graphs by emphasizing general strategies over specific details.",
+      "val_accuracy": 0.81,
+      "best_val_accuracy": 0.92,
+      "tokens": 2028308,
+      "n_train": 30,
+      "train_problems_seen": 30
+    },
+    {
+      "round": 2,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.88,
+          "reason": "The failures occurred due to incorrect assumptions about path validity and clique completeness. The revised system prompt emphasizes verification strategies to ensure correctness on larger graphs."
+        },
+        {
+          "accuracy": 0.92,
+          "reason": "The failures were due to incomplete verification of results, such as providing paths that were not valid or cliques that were not maximal. The revised prompt emphasizes careful validation of results before outputting them, ensuring correctness even as graphs scale."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The failures were due to incomplete verification of results, such as providing paths that were not valid or cliques that were not maximal. The revised prompt emphasizes careful validation of results before outputting them, ensuring correctness even as graphs scale.",
+      "val_accuracy": 0.92,
+      "best_val_accuracy": 0.92,
+      "tokens": 2713684,
+      "n_train": 30,
+      "train_problems_seen": 60
+    },
+    {
+      "round": 3,
+      "train_accuracy": 0.9333333333333333,
+      "candidates": [
+        {
+          "accuracy": 0.81,
+          "reason": "The failures in max_clique tasks indicate that the model sometimes returns suboptimal solutions. Adding explicit verification steps for completeness and correctness will help ensure the model's answers are optimal and valid for both small and large graphs."
+        },
+        {
+          "accuracy": 0.91,
+          "reason": "The failures were due to incomplete solutions for max_clique tasks. The revised system prompt emphasizes verifying completeness and correctness through general strategies, which will scale to larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The failures were due to incomplete solutions for max_clique tasks. The revised system prompt emphasizes verifying completeness and correctness through general strategies, which will scale to larger graphs.",
+      "val_accuracy": 0.91,
+      "best_val_accuracy": 0.92,
+      "tokens": 4238805,
+      "n_train": 30,
+      "train_problems_seen": 90
+    },
+    {
+      "round": 4,
+      "train_accuracy": 0.9666666666666667,
+      "candidates": [
+        {
+          "accuracy": 0.76,
+          "reason": "The system prompt now includes general guidance on verifying solutions for cliques, connected components, and cycles, which will improve performance on larger graphs by ensuring correctness and completeness."
+        },
+        {
+          "accuracy": 0.86,
+          "reason": "The system prompt now includes general strategy and verification advice to address failures in max_clique and ensure correctness on larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt now includes general strategy and verification advice to address failures in max_clique and ensure correctness on larger graphs.",
+      "val_accuracy": 0.86,
+      "best_val_accuracy": 0.92,
+      "tokens": 6614656,
+      "n_train": 30,
+      "train_problems_seen": 120
+    },
+    {
+      "round": 5,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.7,
+          "reason": "The model frequently returned suboptimal cliques, suggesting a need for stronger guidance on exploring all possibilities and verifying results. The system prompt now emphasizes general strategies and verification to improve accuracy on larger graphs."
+        },
+        {
+          "accuracy": 0.79,
+          "reason": "The failures occurred due to incomplete solutions for maximum cliques and a lack of explicit guidance on verification steps. The revised prompt emphasizes general strategies for completeness and correctness across all tasks."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The failures occurred due to incomplete solutions for maximum cliques and a lack of explicit guidance on verification steps. The revised prompt emphasizes general strategies for completeness and correctness across all tasks.",
+      "val_accuracy": 0.79,
+      "best_val_accuracy": 0.92,
+      "tokens": 9187164,
+      "n_train": 30,
+      "train_problems_seen": 150
+    },
+    {
+      "round": 6,
+      "train_accuracy": 0.9333333333333333,
+      "candidates": [
+        {
+          "accuracy": 0.85,
+          "reason": "The failures were due to incomplete solutions for maximum cliques and potential lack of verification strategies. The revised prompt emphasizes general algorithms and verification steps to improve accuracy on larger graphs."
+        },
+        {
+          "accuracy": 0.86,
+          "reason": "The failures occurred due to incomplete maximum cliques and a lack of explicit verification strategies. The revised prompt emphasizes completeness and correctness for all tasks, ensuring transferability to larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The failures occurred due to incomplete maximum cliques and a lack of explicit verification strategies. The revised prompt emphasizes completeness and correctness for all tasks, ensuring transferability to larger graphs.",
+      "val_accuracy": 0.86,
+      "best_val_accuracy": 0.92,
+      "tokens": 10467982,
+      "n_train": 30,
+      "train_problems_seen": 180
+    },
+    {
+      "round": 7,
+      "train_accuracy": 0.8333333333333334,
+      "candidates": [
+        {
+          "accuracy": 0.95,
+          "reason": "The failures in max_clique tasks suggest that the model's current approach may not fully find the maximum clique, possibly due to suboptimal algorithms or lack of verification. The system prompt now emphasizes using heuristic methods and verification to improve accuracy on larger graphs."
+        },
+        {
+          "accuracy": 0.91,
+          "reason": "The model frequently returned suboptimal cliques, suggesting a lack of verification that the solution is maximal. The prompt now explicitly instructs the model to ensure solutions are as large as possible and to verify correctness, which will improve performance on larger graphs."
+        }
+      ],
+      "accepted": true,
+      "rejected": [],
+      "reason": "The failures in max_clique tasks suggest that the model's current approach may not fully find the maximum clique, possibly due to suboptimal algorithms or lack of verification. The system prompt now emphasizes using heuristic methods and verification to improve accuracy on larger graphs.",
+      "val_accuracy": 0.95,
+      "best_val_accuracy": 0.95,
+      "tokens": 11139857,
+      "n_train": 30,
+      "train_problems_seen": 210
+    },
+    {
+      "round": 8,
+      "train_accuracy": 0.9333333333333333,
+      "candidates": [
+        {
+          "accuracy": 0.9,
+          "reason": "The system prompt was updated to include explicit instructions for refining maximum clique solutions and verifying cycle validity, addressing the observed cases where the model returned suboptimal cliques or valid cycles but not the maximum ones."
+        },
+        {
+          "accuracy": 0.94,
+          "reason": "The system prompt was updated to explicitly emphasize continuing the search for larger cliques until no improvement is found, which addresses the observed failures in the max_clique task where suboptimal solutions were returned."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt was updated to explicitly emphasize continuing the search for larger cliques until no improvement is found, which addresses the observed failures in the max_clique task where suboptimal solutions were returned.",
+      "val_accuracy": 0.94,
+      "best_val_accuracy": 0.95,
+      "tokens": 12014738,
+      "n_train": 30,
+      "train_problems_seen": 240
+    },
+    {
+      "round": 9,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.91,
+          "reason": "The failures were due to incorrect function names in NetworkX and suboptimal clique sizes. The revised prompt emphasizes correct tool usage and verification strategies, which are transferable to larger graphs."
+        },
+        {
+          "accuracy": 0.93,
+          "reason": "The failures were due to incorrect function calls, incomplete cliques, and missing verification steps. The revised system prompt includes explicit guidance on handling function calls correctly and verifying results thoroughly, which are transferable to larger graphs."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The failures were due to incorrect function calls, incomplete cliques, and missing verification steps. The revised system prompt includes explicit guidance on handling function calls correctly and verifying results thoroughly, which are transferable to larger graphs.",
+      "val_accuracy": 0.93,
+      "best_val_accuracy": 0.95,
+      "tokens": 12889227,
+      "n_train": 30,
+      "train_problems_seen": 270
+    },
+    {
+      "round": 10,
+      "train_accuracy": 0.9,
+      "candidates": [
+        {
+          "accuracy": 0.91,
+          "reason": "The system prompt was updated to clarify that cycle detection must involve at least three nodes to be valid, addressing the case where the model returned a cycle with only two nodes, which is not a proper cycle."
+        },
+        {
+          "accuracy": 0.95,
+          "reason": "The system prompt was updated to emphasize the need for double-checking outputs against requirements, especially for cycle detection and maximum clique tasks where previous answers were incomplete or incorrect."
+        }
+      ],
+      "accepted": false,
+      "rejected": [],
+      "reason": "The system prompt was updated to emphasize the need for double-checking outputs against requirements, especially for cycle detection and maximum clique tasks where previous answers were incomplete or incorrect.",
+      "val_accuracy": 0.95,
+      "best_val_accuracy": 0.95,
+      "tokens": 13664320,
+      "n_train": 30,
+      "train_problems_seen": 300
+    }
+  ],
+  "optimizer": "gepa"
+}

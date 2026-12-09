@@ -1,0 +1,29 @@
+harness: baseline_b_v2    model: gpt-oss-20b    split: test_large30
+problems: 180    errors: 0    duration: 145.1s    tokens: 808209
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%     90.0%     90.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   93.3%     56.7%     46.7%
+test_large30 max_clique                30     746  100.0%     86.7%     83.3%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.9%     88.9%     86.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     88.9%     86.7%
+
+First failures:
+- connected_components/test_large30/00006 (connected_components, n=927): unknown node(s): ['0']
+- connected_components/test_large30/00019 (connected_components, n=717): unknown node(s): ['0']
+- connected_components/test_large30/00024 (connected_components, n=635): unknown node(s): ['0']
+- diameter/test_large30/00000 (diameter, n=513): distance 5, diameter is 6
+- diameter/test_large30/00001 (diameter, n=931): empty answer
+- diameter/test_large30/00003 (diameter, n=976): no edge between 957 and 2929
+- diameter/test_large30/00005 (diameter, n=618): distance 10, diameter is 11
+- diameter/test_large30/00009 (diameter, n=597): distance 6, diameter is 7
+- diameter/test_large30/00011 (diameter, n=811): unknown node(s): ['1']
+- diameter/test_large30/00012 (diameter, n=706): unknown node(s): ['5935', '4114', '2264', '4113', '5934']

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Plan your solution step by step, considering the graph's properties and the task requirements.",
+  "rules": [
+    "Check if the graph is connected before running algorithms that assume connectivity.",
+    "Verify the solution by testing its properties against the problem requirements.",
+    "For cycle detection, use a depth-first search (DFS) or Breadth-first search (BFS) based approach to find cycles.",
+    "For diameter calculation, use shortest path algorithms like Dijkstra's or Floyd-Warshall.",
+    "For maximum clique, use brute-force or heuristic methods suitable for the graph size.",
+    "Ensure all nodes in the final answer exist in the graph.",
+    "For connected components, use algorithms like DFS or BFS to identify all components.",
+    "When identifying connected components, ensure each component has at least one representative node.",
+    "For tasks requiring path finding, ensure the path is valid and adheres to the graph's edges.",
+    "Validate the size of cliques or paths against the problem's requirements.",
+    "Consider the graph's structure and constraints when choosing algorithms.",
+    "Double-check the final answer for consistency with the problem statement."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred due to incorrect assumptions about graph connectivity and improper algorithm selection. The new rules emphasize verification, appropriate algorithm choice, and consistency checks, which will be useful for larger graphs."
+}

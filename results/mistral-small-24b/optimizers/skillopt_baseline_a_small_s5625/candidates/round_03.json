@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Verify your answer with the rules provided.",
+  "rules": [
+    "A cycle must contain at least three distinct nodes.",
+    "The last node of a cycle must complete the loop back to the first node.",
+    "A clique must be the largest set of nodes where every pair of nodes is connected.",
+    "Ensure all nodes in the clique are connected to each other.",
+    "For connected components, ensure each node is from a different component.",
+    "Verify that the number of nodes in the answer matches the expected count.",
+    "Do not include any non-node values in the final answer.",
+    "Check that the final answer is a list of nodes in the required format.",
+    "Confirm that the final answer adheres to the problem constraints.",
+    "Ensure the graph tools are used correctly to derive the final answer.",
+    "When detecting cycles, use a depth-first search or similar algorithm.",
+    "Avoid including nodes that do not contribute to the solution."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred due to incorrect node selection and format issues. Adding rules to verify the correctness of node selection and format will help in solving the problems accurately, even for larger graphs."
+}

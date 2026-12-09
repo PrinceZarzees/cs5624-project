@@ -1,0 +1,28 @@
+harness: baseline_b_v2    model: mistral-small-3.1-24b    split: test_small_fresh
+problems: 150    errors: 0    duration: 336.3s    tokens: 1206434
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     96.7%
+test_small_fresh cycle_detection           30      28  100.0%     96.7%     93.3%
+test_small_fresh diameter                  30      30  100.0%    100.0%     96.7%
+test_small_fresh max_clique                30      27  100.0%     66.7%     56.7%
+test_small_fresh shortest_path             30      24  100.0%     60.0%     60.0%
+test_small_fresh ALL                      150      27  100.0%     84.0%     80.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     84.0%     80.7%
+
+First failures:
+- shortest_path/test_small_fresh/00002 (shortest_path, n=26): no edge between 55 and 230
+- shortest_path/test_small_fresh/00004 (shortest_path, n=34): no edge between 198 and 158
+- shortest_path/test_small_fresh/00006 (shortest_path, n=12): no edge between 13 and 5
+- shortest_path/test_small_fresh/00009 (shortest_path, n=15): no edge between 104 and 5
+- shortest_path/test_small_fresh/00010 (shortest_path, n=25): empty answer
+- shortest_path/test_small_fresh/00011 (shortest_path, n=15): no edge between 12 and 96
+- shortest_path/test_small_fresh/00017 (shortest_path, n=24): no edge between 41 and 33
+- shortest_path/test_small_fresh/00018 (shortest_path, n=23): no edge between 31 and 110
+- shortest_path/test_small_fresh/00022 (shortest_path, n=15): no edge between 63 and 97
+- shortest_path/test_small_fresh/00023 (shortest_path, n=15): no edge between 83 and 24

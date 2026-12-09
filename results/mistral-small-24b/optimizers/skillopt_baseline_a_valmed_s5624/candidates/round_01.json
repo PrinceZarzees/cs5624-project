@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. When using tools, verify correctness by checking alternative methods or cross-referencing. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "For cycle detection, ensure the cycle is minimal and check the graph theory criteria.",
+    "For detecting connected components, verify each component is indeed connected.",
+    "If the task involves finding a maximum set, verify that no larger set exists.",
+    "When finding a subset, ensure all elements in the subset meet the criteria.",
+    "Verify the number of elements in the result matches the expected count.",
+    "For tasks involving lists of nodes, ensure the list is in a consistent order.",
+    "Double-check the result by applying graph algorithms from different perspectives.",
+    "Ensure the solution is general and not dependent on specific node IDs or small graph sizes.",
+    "For tasks like maximum clique, consider using approximation algorithms for larger graphs.",
+    "Always verify the result by checking if it satisfies all given conditions and constraints.",
+    "When finding representatives of connected components, ensure each node is unique and correctly represents its component.",
+    "For tasks involving cycles, ensure the cycle is correctly closed and minimal."
+  ],
+  "graph_view": "edge_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The current harness lacks strategies for verification and handling larger graphs. The new rules emphasize general verification techniques and ensure that the strategies are transferable to larger graphs."
+}

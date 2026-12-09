@@ -1,0 +1,28 @@
+harness: baseline_c_scale    model: mistral-small-3.1-24b    split: test_medium
+problems: 150    errors: 0    duration: 242.1s    tokens: 1281844
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%    100.0%     96.7%
+test_medium  diameter                  30     182  100.0%     93.3%     83.3%
+test_medium  max_clique                30     194   96.7%     76.7%     76.7%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191   99.3%     94.0%     91.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    99.3%     94.0%     91.3%
+
+First failures:
+- cycle_detection/test_medium/00012 (cycle_detection, n=203): said no cycle, but the graph has one
+- diameter/test_medium/00014 (diameter, n=155): path repeats a node
+- diameter/test_medium/00015 (diameter, n=103): distance 6, diameter is 12
+- diameter/test_medium/00017 (diameter, n=295): path repeats a node
+- diameter/test_medium/00025 (diameter, n=126): distance 17, diameter is 23
+- diameter/test_medium/00026 (diameter, n=223): distance 7, diameter is 13
+- max_clique/test_medium/00008 (max_clique, n=127): empty answer
+- max_clique/test_medium/00013 (max_clique, n=211): empty answer
+- max_clique/test_medium/00014 (max_clique, n=296): empty answer
+- max_clique/test_medium/00018 (max_clique, n=147): no prediction

@@ -1,0 +1,41 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Model & Harness / contrast & OR or diff. & 95\% CI & p \\
+\midrule
+qwen3-14b & A & 0.7 & [0.619, 0.792] & <0.001 \\
+qwen3-14b & B & 0.582 & [0.487, 0.696] & <0.001 \\
+qwen3-14b & B v2 & 0.528 & [0.445, 0.627] & <0.001 \\
+qwen3-14b & S & 0.931 & [0.783, 1.107] & 0.420 \\
+qwen3-14b & S w/o check helpers & 0.813 & [0.637, 1.038] & 0.097 \\
+qwen3-14b & slope ratio S / B v2 & 1.75 & [1.364, 2.245] & <0.001 \\
+qwen3-14b & drop small$\rightarrow$largest: S -0.2 vs B v2 22.7 pts & -22.9 & [-28.9, -17.1] & <0.001 (pts) \\
+qwen3-14b & slope ratio S w/o check helpers / B v2 & 1.506 & [1.124, 2.017] & 0.006 \\
+qwen3-14b & drop small$\rightarrow$largest: S w/o check helpers 1.3 vs B v2 22.7 pts & -21.3 & [-27.4, -15.3] & <0.001 (pts) \\
+gpt-oss-20b & S & 0.779 & [0.71, 0.854] & <0.001 \\
+gpt-oss-20b & B & 0.628 & [0.567, 0.695] & <0.001 \\
+gpt-oss-20b & A & 0.684 & [0.595, 0.787] & <0.001 \\
+gpt-oss-20b & B v2 & 0.695 & [0.633, 0.764] & <0.001 \\
+gpt-oss-20b & slope ratio S / B v2 & 1.116 & [0.987, 1.261] & 0.079 \\
+gpt-oss-20b & drop small$\rightarrow$largest: S 6.0 vs B v2 14.7 pts & -8.7 & [-14.4, -2.9] & 0.003 (pts) \\
+mistral-small-24b & S & 0.938 & [0.847, 1.04] & 0.224 \\
+mistral-small-24b & B & 0.748 & [0.686, 0.815] & <0.001 \\
+mistral-small-24b & A & 1.033 & [0.933, 1.144] & 0.535 \\
+mistral-small-24b & B v2 & 0.789 & [0.723, 0.862] & <0.001 \\
+mistral-small-24b & slope ratio S / B v2 & 1.175 & [1.019, 1.356] & 0.026 \\
+mistral-small-24b & drop small$\rightarrow$largest: S 1.8 vs B v2 25.6 pts & -23.8 & [-32.7, -15.1] & <0.001 (pts) \\
+qwen3-32b & B & 0.81 & [0.736, 0.891] & <0.001 \\
+qwen3-32b & S & 1.104 & [0.782, 1.558] & 0.574 \\
+qwen3-32b & A & 0.938 & [0.854, 1.029] & 0.177 \\
+qwen3-32b & B v2 & 0.748 & [0.667, 0.84] & <0.001 \\
+qwen3-32b & slope ratio S / B v2 & 1.492 & [1.033, 2.155] & 0.033 \\
+qwen3-32b & drop small$\rightarrow$largest: S -3.6 vs B v2 12.7 pts & -16.2 & [-26.4, -5.8] & 0.004 (pts) \\
+\bottomrule
+\end{tabular}}
+\caption{How fast accuracy falls with graph size: odds ratio per doubling of the node count (logistic GEE clustered by problem, task as covariate; 1 = no drop). Gap rows: difference between harnesses in the small-to-largest accuracy drop, in points (bootstrap).}
+\label{tab:t_regression_size_slope}
+\end{table*}

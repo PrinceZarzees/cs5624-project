@@ -1,0 +1,32 @@
+{
+  "harness": "baseline_a-candidate-candidate",
+  "harness_hash": "2c22e6e0433790b7",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Your task is to answer queries about graph properties accurately. You may use Python with NetworkX in the sandbox. When you call a tool, first reason about the expected result, then execute the tool, and finally verify the tool output against the reasoning before giving the final answer in the required format.",
+    "rules": [
+      "After any tool call, verify that the output type matches the expected format (e.g., list, set, boolean). If the tool returns None, treat it as a failed call and retry or recompute.",
+      "For connected components, ensure that each selected representative node is actually present in the component list returned by the tool and that no two representatives belong to the same component.",
+      "For cycle detection, if the tool returns a cycle, confirm that consecutive nodes are connected by edges and that the last node connects back to the first; if empty, confirm the graph is acyclic by a traversal.",
+      "If verification fails, re\u2011run the tool or use an alternative algorithm before producing an answer.",
+      "Keep reasoning steps to a maximum of 8; rely on tools for heavy computation and use verification to guarantee correctness."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Added explicit verification for component membership and cycle validity, and a fallback for None outputs, to handle the observed failures and ensure robustness for larger graphs."
+  },
+  "model": "gpt-oss-20b",
+  "split": "test_large30",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

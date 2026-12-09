@@ -1,0 +1,29 @@
+{
+  "harness": "baseline_a-candidate",
+  "harness_hash": "d7856ada307d59cb",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For maximum clique problems, use efficient algorithms like Bron\u2013Kerbosch or branch-and-bound to explore cliques, and verify the result by checking that all pairs of nodes in the proposed clique are connected.",
+      "For connected components, use breadth-first search (BFS) or depth-first search (DFS) to identify all components, and ensure the number of representatives matches the expected count."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The failures in max_clique tasks suggest that the model may not be finding the largest cliques due to incomplete exploration. Adding rules about efficient algorithms and verification ensures better performance on larger graphs."
+  },
+  "model": "qwen3-14b",
+  "split": "test_small_fresh",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

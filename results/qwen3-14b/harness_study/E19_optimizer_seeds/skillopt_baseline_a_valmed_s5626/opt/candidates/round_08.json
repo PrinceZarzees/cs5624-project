@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always verify the completeness and correctness of your solution.",
+  "rules": [
+    "Use the most appropriate graph algorithm for the task, such as BFS for shortest paths or connected components.",
+    "Verify the correctness of your answer by checking if it satisfies the problem constraints, such as ensuring all nodes in a clique are pairwise connected.",
+    "For maximum clique problems, ensure your answer is the largest possible clique by checking for completeness and verifying no larger cliques exist.",
+    "For connected components, ensure you have identified all components and provided exactly one representative from each."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred because the model did not fully verify the completeness of its answers, particularly for maximum clique problems. Adding rules to ensure verification of the largest possible solution and completeness of connected component identification will improve robustness on larger graphs."
+}

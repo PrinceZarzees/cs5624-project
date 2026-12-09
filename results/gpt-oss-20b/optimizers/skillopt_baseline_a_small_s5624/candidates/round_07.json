@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Load the graph into a NetworkX graph object, apply the appropriate NetworkX algorithm, and output only the required list in JSON\u2011like format: e.g. [node1, node2, ...]. Do not output any additional text or explanations.",
+  "rules": [
+    "For diameter, compute the pair of nodes with the maximum shortest\u2010path distance, then use nx.shortest_path to return the full path between them. The list must contain every node on that path.",
+    "For connected components, return exactly one node from each component; any node per component is acceptable.",
+    "For cycle detection, return any simple cycle of length \u22653 if one exists, otherwise return an empty list.",
+    "Always wrap the final answer in a single JSON array without extra keys or brackets.",
+    "Do not include debugging or intermediate prints; only the final answer."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added explicit rule for diameter to ensure the full longest shortest path is returned, resolving the earlier truncation failure. Simplified cycle rule to accept any valid cycle, matching the tolerance seen in training."
+}

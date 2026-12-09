@@ -1,0 +1,29 @@
+harness: baseline_a-candidate-candidate    model: gpt-oss-20b    split: test_stress30
+problems: 180    errors: 100    duration: 2036.4s    tokens: 7979076
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000   23.3%     23.3%     23.3%
+test_stress30 cycle_detection           30    2000  100.0%     80.0%     80.0%
+test_stress30 diameter                  30    2000   23.3%     10.0%      6.7%
+test_stress30 max_clique                30    2000   33.3%     33.3%     30.0%
+test_stress30 reachability              30    2000   30.0%     26.7%     26.7%
+test_stress30 shortest_path             30    2000   46.7%     46.7%     46.7%
+test_stress30 ALL                      180    2000   42.8%     36.7%     35.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    42.8%     36.7%     35.6%
+
+First failures:
+- shortest_path/test_stress30/00003 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00004 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00006 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00009 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00010 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00011 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00012 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00013 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00014 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00015 (shortest_path, n=2000): no prediction

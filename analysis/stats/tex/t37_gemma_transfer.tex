@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & Qwen small & Gemma small & Qwen stress30 & Gemma stress30 \\
+\midrule
+no-library start & 78.4 {\scriptsize [72, 84]} & 49.8 {\scriptsize [44, 56]} & 71.1 {\scriptsize [65, 77]} & 54.4 {\scriptsize [48, 61]} \\
+hand-written recipes & 98.9 {\scriptsize [97, 100]} & 64.7$^\dagger$ {\scriptsize [57, 72]} & 99.1 {\scriptsize [98, 100]} & 60.6$^\dagger$ {\scriptsize [53, 67]} \\
+SkillOpt output & 98.2 {\scriptsize [96, 100]} & 78.7 {\scriptsize [74, 84]} & 89.4 {\scriptsize [85, 93]} & 72.0 {\scriptsize [66, 78]} \\
+full NetworkX + S & 99.8 {\scriptsize [99, 100]} & 70.9 {\scriptsize [65, 76]} & 99.8 {\scriptsize [99, 100]} & 65.0 {\scriptsize [60, 70]} \\
+\bottomrule
+\end{tabular}}
+\caption{Harnesses built on Qwen3-14B run unchanged on Gemma-4-12B. Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t37_gemma_transfer}
+\end{table*}

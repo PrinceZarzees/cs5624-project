@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately using graph algorithms with NetworkX in the sandbox. Always verify the results match the problem requirements. After solving, give the final answer in the required format.",
+  "rules": [
+    "Always verify that the answer meets the problem constraints (e.g., cycle length, clique size, path length).",
+    "Use appropriate graph algorithms (e.g., DFS for cycle detection, BFS for shortest paths, clique finding algorithms for maximum cliques).",
+    "Ensure that the final answer is in the correct format as specified in the question.",
+    "When detecting cycles, ensure the cycle contains at least three nodes.",
+    "For pathfinding tasks, verify the path length matches the required distance.",
+    "For clique finding tasks, verify the clique size matches the maximum possible.",
+    "For connected components, ensure all components are considered and exactly one node from each is included.",
+    "Avoid using nodes multiple times in the same path unless explicitly required.",
+    "Use the sandbox tools to implement and verify graph algorithms.",
+    "When detecting cycles, ensure the cycle is valid by checking the connectivity of the nodes.",
+    "For tasks involving paths or cycles, ensure the sequence of nodes is correct and follows the graph edges.",
+    "Always double-check the final answer to ensure it is correct and complete."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Rules are added to ensure the model uses appropriate graph algorithms and verifies the results, which will be effective on larger graphs. The adjacency list view provides a more detailed structure for algorithm implementation."
+}

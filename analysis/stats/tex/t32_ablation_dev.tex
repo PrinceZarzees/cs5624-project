@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & val & val\_medium & gh3\_dev\_large & all dev \\
+\midrule
+S & 98.2 {\scriptsize [96, 100]} & 99.3 {\scriptsize [98, 100]} & 100.0 {\scriptsize [100, 100]} & 99.2 {\scriptsize [94, 105]} \\
+S w/o size-aware rules & 82.0 {\scriptsize [76, 87]} & 68.0 {\scriptsize [59, 76]} & 67.3 {\scriptsize [56, 78]} & 72.4 {\scriptsize [67, 78]} \\
+S w/o answer file & 93.3 {\scriptsize [89, 97]} & 86.7 {\scriptsize [80, 93]} & 78.0 {\scriptsize [67, 88]} & 86.0 {\scriptsize [80, 92]} \\
+S w/o never-empty & 93.1 {\scriptsize [90, 96]} & 94.0 {\scriptsize [89, 98]} & 91.3 {\scriptsize [83, 98]} & 92.8 {\scriptsize [87, 99]} \\
+S w/o check helpers & 99.8 {\scriptsize [99, 100]} & 99.3 {\scriptsize [98, 100]} & 100.0 {\scriptsize [100, 100]} & 99.7 {\scriptsize [94, 105]} \\
+\bottomrule
+\end{tabular}}
+\caption{Ablation on development splits only (Qwen3-14B, 3 repeats; S here = before the check-helper fixes). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t32_ablation_dev}
+\end{table*}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure all returned nodes are valid and accurately reflect the answer.",
+  "rules": [
+    "Verify that all nodes in the final answer exist in the graph.",
+    "When finding a cycle, ensure the first and last nodes are connected.",
+    "If finding a diameter, ensure the path length matches the diameter.",
+    "When finding a maximum clique, ensure all nodes are pairwise connected.",
+    "Never include non-node values such as strings or special characters in the node list.",
+    "When finding connected components, ensure each node in the answer is from a different component.",
+    "Use appropriate NetworkX functions for each task (e.g., `find_cycle`, `diameter`, `cliques`, `connected_components`).",
+    "For tasks involving paths, ensure the path is continuous and each node is connected to the next.",
+    "For tasks involving sets, ensure all elements in the set are unique.",
+    "When verifying answers, double-check the problem constraints and expected output format.",
+    "Ensure the final answer is a list of nodes in the correct order if applicable.",
+    "Avoid assuming specific node properties or values."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures primarily occurred due to invalid nodes and incorrect path lengths. The new rules focus on validating node existence, ensuring correct path lengths, and using appropriate NetworkX functions. The adjacency list view provides the necessary information for these validations."
+}

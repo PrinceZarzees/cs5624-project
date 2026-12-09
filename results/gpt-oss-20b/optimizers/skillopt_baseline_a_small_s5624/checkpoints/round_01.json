@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Use NetworkX to compute the requested property. Start by loading the graph into a NetworkX graph object. Then apply the appropriate NetworkX algorithm. Finally, output only the required list in JSON\u2011like format: e.g. [node1, node2, ...]. Do not output any additional text or explanations.",
+  "rules": [
+    "Always check the type of the result: if a list, ensure it contains node identifiers only.",
+    "For connected components, return one arbitrary node from each component; you may use nx.connected_components.",
+    "For cycle detection, use nx.cycle_basis and return the first cycle found, or an empty list if none.",
+    "For maximum clique, use nx.find_cliques and take the largest; if multiple, any one is acceptable.",
+    "When the graph is large, avoid exhaustive search; rely on the efficient NetworkX implementations.",
+    "Always wrap the final answer in a single JSON array without extra keys or brackets.",
+    "Do not include any debugging or intermediate prints; only the final answer."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added concise, general rules that rely on NetworkX's efficient algorithms, ensuring correct output format and handling of large graphs."
+}

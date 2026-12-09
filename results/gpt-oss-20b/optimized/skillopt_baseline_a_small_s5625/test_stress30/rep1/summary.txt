@@ -1,0 +1,29 @@
+harness: baseline_a-candidate-candidate    model: gpt-oss-20b    split: test_stress30
+problems: 180    errors: 0    duration: 185.9s    tokens: 727873
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%     96.7%     96.7%
+test_stress30 cycle_detection           30    2000  100.0%    100.0%    100.0%
+test_stress30 diameter                  30    2000   86.7%     76.7%     66.7%
+test_stress30 max_clique                30    2000  100.0%     86.7%     86.7%
+test_stress30 reachability              30    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path             30    2000  100.0%    100.0%    100.0%
+test_stress30 ALL                      180    2000   97.8%     93.3%     91.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    97.8%     93.3%     91.7%
+
+First failures:
+- connected_components/test_stress30/00023 (connected_components, n=2000): unknown node(s): ['0']
+- diameter/test_stress30/00000 (diameter, n=2000): no prediction
+- diameter/test_stress30/00003 (diameter, n=2000): distance 172, diameter is 184
+- diameter/test_stress30/00005 (diameter, n=2000): distance 189, diameter is 423
+- diameter/test_stress30/00008 (diameter, n=2000): no edge between 1603 and 12630
+- diameter/test_stress30/00015 (diameter, n=2000): no prediction
+- diameter/test_stress30/00017 (diameter, n=2000): no prediction
+- diameter/test_stress30/00021 (diameter, n=2000): no edge between 17453 and 2074
+- diameter/test_stress30/00023 (diameter, n=2000): no edge between 19682 and 869
+- diameter/test_stress30/00025 (diameter, n=2000): no prediction

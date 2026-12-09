@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When finding a maximum clique, ensure that the solution includes all nodes in the clique, not just a subset. Verify that every pair of nodes in the solution is connected by an edge.",
+    "Always verify the size of the solution against the expected maximum size to ensure completeness."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding a rule to explicitly verify the size of the solution ensures completeness and prevents the model from returning partial results, which is critical for larger graphs where the maximum clique may be significantly larger."
+}

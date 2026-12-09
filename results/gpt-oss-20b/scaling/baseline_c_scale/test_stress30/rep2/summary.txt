@@ -1,0 +1,29 @@
+harness: baseline_c_scale    model: gpt-oss-20b    split: test_stress30
+problems: 180    errors: 0    duration: 213.5s    tokens: 1508293
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%     93.3%
+test_stress30 cycle_detection           30    2000  100.0%     83.3%     83.3%
+test_stress30 diameter                  30    2000  100.0%     96.7%     80.0%
+test_stress30 max_clique                30    2000  100.0%    100.0%    100.0%
+test_stress30 reachability              30    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path             30    2000  100.0%     93.3%     93.3%
+test_stress30 ALL                      180    2000  100.0%     95.6%     91.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000   100.0%     95.6%     91.7%
+
+First failures:
+- shortest_path/test_stress30/00001 (shortest_path, n=2000): no edge between 14333 and 8892
+- shortest_path/test_stress30/00003 (shortest_path, n=2000): path does not start/end at the given nodes
+- connected_components/test_stress30/00015 (connected_components, n=2000): gave 10 components, graph has 12
+- connected_components/test_stress30/00020 (connected_components, n=2000): gave 5 components, graph has 11
+- cycle_detection/test_stress30/00006 (cycle_detection, n=2000): no edge from the last node back to the first
+- cycle_detection/test_stress30/00007 (cycle_detection, n=2000): path repeats a node
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): no edge from the last node back to the first
+- cycle_detection/test_stress30/00015 (cycle_detection, n=2000): no edge between 8360 and 7831
+- cycle_detection/test_stress30/00029 (cycle_detection, n=2000): path repeats a node
+- diameter/test_stress30/00004 (diameter, n=2000): distance 7, diameter is 8

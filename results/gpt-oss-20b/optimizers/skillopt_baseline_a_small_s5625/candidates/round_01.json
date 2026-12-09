@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Use the provided NetworkX tool to compute graph properties. After running a tool, take its output as the answer unless you can prove it is incorrect. Provide the final answer in the required format, exactly as specified in the task. Do not add extra text or explanation after the answer.",
+  "rules": [
+    "If a tool returns a list of nodes, output that list as the final answer without modification.",
+    "If a tool returns a list of lists (e.g., connected components), output the first node from each sublist.",
+    "When the task asks for a cycle, output the list returned by the tool, preserving the order.",
+    "Never assume the tool output is wrong; rely on it unless the task explicitly requires verification.",
+    "Use the edge_list view for large graphs to keep the prompt size manageable."
+  ],
+  "graph_view": "edge_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures stemmed from the model ignoring or misinterpreting the tool\u2019s output. The new rules enforce direct use of tool results, ensuring correctness even on larger graphs."
+}

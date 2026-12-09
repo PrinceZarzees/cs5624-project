@@ -1,0 +1,29 @@
+harness: baseline_b_v2    model: mistral-small-3.1-24b    split: test_stress30
+problems: 180    errors: 2    duration: 1068.0s    tokens: 3773059
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000   93.3%     86.7%     20.0%
+test_stress30 cycle_detection           30    2000   93.3%     93.3%     93.3%
+test_stress30 diameter                  30    2000   83.3%     73.3%     66.7%
+test_stress30 max_clique                30    2000   96.7%     63.3%     43.3%
+test_stress30 reachability              30    2000   90.0%     83.3%     83.3%
+test_stress30 shortest_path             30    2000   93.3%     93.3%     93.3%
+test_stress30 ALL                      180    2000   91.7%     82.2%     66.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    91.7%     82.2%     66.7%
+
+First failures:
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- connected_components/test_stress30/00002 (connected_components, n=2000): gave 6 components, graph has 8
+- connected_components/test_stress30/00003 (connected_components, n=2000): gave 1 components, graph has 2
+- connected_components/test_stress30/00004 (connected_components, n=2000): gave 5 components, graph has 7
+- connected_components/test_stress30/00005 (connected_components, n=2000): no prediction
+- connected_components/test_stress30/00006 (connected_components, n=2000): gave 5 components, graph has 7
+- connected_components/test_stress30/00007 (connected_components, n=2000): gave 3 components, graph has 5
+- connected_components/test_stress30/00008 (connected_components, n=2000): gave 7 components, graph has 10
+- connected_components/test_stress30/00009 (connected_components, n=2000): unknown node(s): ['8195']

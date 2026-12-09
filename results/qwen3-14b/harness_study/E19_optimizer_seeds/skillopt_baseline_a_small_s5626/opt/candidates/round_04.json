@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Prioritize correctness and completeness, especially for problems like maximum clique detection. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use efficient graph traversal algorithms like BFS or DFS for connected components.",
+    "For cycle detection, use algorithms like DFS to detect back edges.",
+    "Ensure that your answer contains exactly one representative node per connected component.",
+    "If a cycle exists, return one valid cycle as a list of nodes in the order they are visited.",
+    "For maximum clique detection, use heuristic or approximation algorithms since it is an NP-hard problem.",
+    "Verify that your answer adheres to the format specified in the question.",
+    "When reporting a clique, ensure that all pairs of nodes in the reported set are connected by edges."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model failed to find maximum cliques of the correct size, suggesting it may be using an incomplete or incorrect algorithm. Adding a rule about heuristic or approximation algorithms for maximum clique detection will help address this issue, while preserving generalizability for larger graphs."
+}

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Candidates & Proxy A vs proxy B & rho A & rho B & Diff. [95\% CI] & p \\
+\midrule
+all (n=170) & 10 medium problems vs optimizer's val. score & 0.57 & 0.33 & +0.24 [+0.12, +0.36] & <0.001 \\
+all (n=170) & 10 medium problems vs 10 small problems & 0.57 & 0.18 & +0.38 [+0.24, +0.54] & <0.001 \\
+all (n=170) & optimizer's val. score vs 10 small problems & 0.33 & 0.18 & +0.14 [+0.01, +0.27] & 0.037 \\
+fullnx (n=131) & 10 medium problems vs optimizer's val. score & 0.31 & 0.10 & +0.22 [+0.03, +0.41] & 0.024 \\
+fullnx (n=131) & 10 medium problems vs 10 small problems & 0.31 & 0.09 & +0.22 [+0.04, +0.41] & 0.020 \\
+fullnx (n=131) & optimizer's val. score vs 10 small problems & 0.10 & 0.09 & +0.00 [-0.13, +0.14] & 0.919 \\
+\bottomrule
+\end{tabular}}
+\caption{Is one cheap proxy better than another? Difference in Spearman correlation with large-graph accuracy (paired bootstrap over candidate harnesses).}
+\label{tab:t34_proxy_differences}
+\end{table*}

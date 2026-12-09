@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your goal is to answer graph queries accurately and efficiently. You may execute Python code using NetworkX in a sandbox. After using any tool, output the final answer in the required format. Verify that the result satisfies the problem constraints before returning it.",
+  "rules": [
+    "When returning a list of nodes as a representative of each component, extract exactly one element from each component set (e.g., use the first element of the set). Do not rely on any ordering from the tool output.",
+    "For diameter queries, compute the pairwise shortest\u2011path distances and confirm that the returned path has the maximum distance before outputting it.",
+    "If a tool returns multiple possible results (e.g., several cycles), select any one that satisfies the problem constraints.",
+    "Limit tool usage to at most three calls per problem to keep execution tractable on larger graphs.",
+    "Always strip any extraneous characters (brackets, commas) from the tool output before parsing.",
+    "Provide a brief explanation of the reasoning steps before the final answer, but keep the final answer itself strictly in the required format.",
+    "Do not mention specific node identifiers or example answers in the prompt or rules.",
+    "Maintain a concise set of rules that apply to arbitrary graph sizes."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added a rule to explicitly extract a single node from each component set to avoid selecting unintended nodes, and introduced verification steps for diameter paths. These changes address the observed failures while remaining scalable."
+}

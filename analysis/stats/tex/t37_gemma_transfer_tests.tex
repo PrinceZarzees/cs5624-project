@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & n & Diff. & 95\% CI & p (Holm) \\
+\midrule
+no-library start, small: Gemma $-$ Qwen & 150 & -28.7 & [-36.9, -20.4] & <0.001 \\
+no-library start, stress30: Gemma $-$ Qwen & 180 & -16.7 & [-23.1, -10.4] & <0.001 \\
+hand-written recipes, small: Gemma $-$ Qwen & 150 & -34.2 & [-41.8, -26.7] & <0.001 \\
+hand-written recipes, stress30: Gemma $-$ Qwen & 180 & -38.5 & [-45.9, -31.5] & <0.001 \\
+SkillOpt output, small: Gemma $-$ Qwen & 150 & -19.6 & [-24.4, -14.7] & <0.001 \\
+SkillOpt output, stress30: Gemma $-$ Qwen & 180 & -17.4 & [-22.6, -12.6] & <0.001 \\
+full NetworkX + S, small: Gemma $-$ Qwen & 150 & -28.9 & [-34.4, -23.6] & <0.001 \\
+full NetworkX + S, stress30: Gemma $-$ Qwen & 180 & -34.8 & [-39.6, -30.0] & <0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Harnesses built on Qwen3-14B run unchanged on Gemma-4-12B: paired tests (difference in points, 95\% CI, Holm-adjusted p).}
+\label{tab:t37_gemma_transfer_tests}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & n & Diff. & 95\% CI & p (Holm) \\
+\midrule
+S $-$ B v2 & 150 & 23.3 & [17.8, 29.3] & <0.001 \\
+S $-$ S w/o size-aware rules & 150 & 31.8 & [25.3, 38.4] & <0.001 \\
+S $-$ S w/o answer file & 150 & 2.4 & [0.7, 4.9] & 0.027 \\
+S $-$ S w/o never-empty & 150 & 0.2 & [0.0, 0.7] & 1.000 \\
+S $-$ S w/o check helpers & 150 & 1.9 & [0.7, 3.6] & 0.004 \\
+\bottomrule
+\end{tabular}
+\caption{Scale-aware harness S and its ablation (Qwen3-14B, stress30, 5 tasks): paired tests (difference in points, 95\% CI, Holm-adjusted p).}
+\label{tab:t32_ablation_tests}
+\end{table}

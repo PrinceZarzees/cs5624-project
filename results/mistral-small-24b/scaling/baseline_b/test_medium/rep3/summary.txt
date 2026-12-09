@@ -1,0 +1,28 @@
+harness: baseline_b    model: mistral-small-3.1-24b    split: test_medium
+problems: 150    errors: 0    duration: 302.4s    tokens: 1061053
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%    100.0%     90.0%
+test_medium  diameter                  30     182  100.0%     93.3%     66.7%
+test_medium  max_clique                30     194  100.0%     93.3%     40.0%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%     97.3%     79.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     97.3%     79.3%
+
+First failures:
+- cycle_detection/test_medium/00013 (cycle_detection, n=140): said no cycle, but the graph has one
+- cycle_detection/test_medium/00014 (cycle_detection, n=270): said no cycle, but the graph has one
+- cycle_detection/test_medium/00026 (cycle_detection, n=212): said no cycle, but the graph has one
+- diameter/test_medium/00000 (diameter, n=204): distance 45, diameter is 51
+- diameter/test_medium/00006 (diameter, n=123): distance 3, diameter is 40
+- diameter/test_medium/00007 (diameter, n=142): distance 9, diameter is 45
+- diameter/test_medium/00011 (diameter, n=166): distance 21, diameter is 51
+- diameter/test_medium/00012 (diameter, n=191): distance 3, diameter is 6
+- diameter/test_medium/00016 (diameter, n=185): distance 4, diameter is 32
+- diameter/test_medium/00017 (diameter, n=295): distance 4, diameter is 8

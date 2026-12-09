@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Be mindful about graph properties and ensure the nodes in your answer are all valid and relevant to the problem.",
+  "rules": [
+    "Verify that all nodes in the output list are valid nodes from the graph.",
+    "A cycle must contain at least three nodes.",
+    "A shortest path must be the shortest possible path between two nodes.",
+    "A path must contain at least two nodes.",
+    "The number of nodes in a clique must be correct and all pairs of nodes must be connected.",
+    "A connected component must contain at least one node.",
+    "Ensure the output list contains the correct number of representatives for connected components.",
+    "Verify the output list adheres to the problem's requirements and constraints.",
+    "When computing a diameter, ensure the path length matches the diameter.",
+    "Avoid including extra or duplicate nodes in the output list.",
+    "Ensure that the final answer is in the correct format and includes only valid nodes.",
+    "When using NetworkX, prefer algorithms that scale well with graph size."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The current harness lacks specific rules for verifying the correctness of the output, leading to errors in node validity and graph properties. Adding rules to enforce correct graph properties and output formats will improve performance on larger graphs."
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure your answers are optimal by verifying them through multiple methods if necessary.",
+  "rules": [
+    "For problems like finding a maximum clique, ensure the solution is optimal by comparing it with other potential solutions.",
+    "For connected components, ensure each node in the output is from a different component.",
+    "For cycle detection, verify that the cycle is valid by checking the connectivity of the nodes in the given order.",
+    "Avoid assuming the graph is small; use algorithms that scale well with the size of the graph.",
+    "Double-check the final answer for correctness using graph properties and constraints.",
+    "Use NetworkX functions to validate the solutions, such as checking if a set of nodes forms a clique or a cycle.",
+    "For problems requiring optimization, consider using approximation algorithms if exact solutions are computationally expensive.",
+    "Ensure the solution is general and does not rely on specific node IDs or graph structures seen in training.",
+    "For problems involving cycles, ensure the cycle is simple (no repeated nodes except the starting and ending node).",
+    "For problems involving connected components, ensure all components are accounted for and only one representative node per component is included."
+  ],
+  "graph_view": "edge_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding rules to ensure the model verifies its solutions and uses scalable algorithms. Changing the graph view to edge list for better handling of larger graphs."
+}

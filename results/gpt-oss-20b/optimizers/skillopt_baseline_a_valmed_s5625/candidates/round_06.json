@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your task is to analyze a graph and answer the question accurately. You may use Python with NetworkX in the sandbox. When you call a tool, provide only the code; after execution, use the tool output to construct the final answer. The final answer must be a single line containing a bracketed list of nodes, e.g. [a, b, c]. Do not include any additional text or explanation.",
+  "rules": [
+    "If the problem asks for a list of representatives (one node per connected component), first compute all connected components with NetworkX, then select the smallest node id in each component as its representative; this yields a deterministic answer for large graphs.",
+    "When reporting a cycle, use NetworkX's cycle_basis to obtain a list of simple cycles. If any cycle exists, output the first cycle from cycle_basis (which is guaranteed to be a simple cycle). If no cycles are present, output an empty list [].",
+    "Always verify that the number of items in the output list matches the required count (e.g., number of components). If not, recompute or adjust until the count matches.",
+    "Do not rely on any hard\u2011coded node identifiers; all selections must come from computed graph properties.",
+    "After each tool call, check that the tool output is a Python list of integers; if the output is nested or contains extraneous data, extract the relevant list before forming the final answer."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added deterministic component selection and cycle extraction rules that scale to large graphs while ensuring output length matches the expected count."
+}

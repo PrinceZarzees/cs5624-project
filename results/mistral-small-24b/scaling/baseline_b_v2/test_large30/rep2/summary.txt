@@ -1,0 +1,29 @@
+harness: baseline_b_v2    model: mistral-small-3.1-24b    split: test_large30
+problems: 180    errors: 0    duration: 535.9s    tokens: 1799757
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%     96.7%
+test_large30 cycle_detection           30     812  100.0%    100.0%     96.7%
+test_large30 diameter                  30     746   93.3%     93.3%     83.3%
+test_large30 max_clique                30     746  100.0%     66.7%     43.3%
+test_large30 reachability              30     728  100.0%     90.0%     90.0%
+test_large30 shortest_path             30     741   96.7%     96.7%     96.7%
+test_large30 ALL                      180     760   98.3%     91.1%     84.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.3%     91.1%     84.4%
+
+First failures:
+- shortest_path/test_large30/00009 (shortest_path, n=592): no prediction
+- connected_components/test_large30/00016 (connected_components, n=716): gave 3 components, graph has 9
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): said no cycle, but the graph has one
+- diameter/test_large30/00001 (diameter, n=931): distance 79, diameter is 87
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00011 (diameter, n=811): distance 60, diameter is 98
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- diameter/test_large30/00017 (diameter, n=755): distance 52, diameter is 53
+- max_clique/test_large30/00000 (max_clique, n=630): empty answer
+- max_clique/test_large30/00001 (max_clique, n=614): clique of size 2, maximum is 3

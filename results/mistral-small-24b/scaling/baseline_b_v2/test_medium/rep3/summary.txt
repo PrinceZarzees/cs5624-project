@@ -1,0 +1,28 @@
+harness: baseline_b_v2    model: mistral-small-3.1-24b    split: test_medium
+problems: 150    errors: 0    duration: 364.9s    tokens: 1183791
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     93.3%     93.3%
+test_medium  diameter                  30     182  100.0%    100.0%     96.7%
+test_medium  max_clique                30     194  100.0%     76.7%     46.7%
+test_medium  shortest_path             30     189  100.0%     93.3%     93.3%
+test_medium  ALL                      150     191  100.0%     92.7%     86.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     92.7%     86.0%
+
+First failures:
+- shortest_path/test_medium/00021 (shortest_path, n=209): no edge between 581 and 707
+- shortest_path/test_medium/00028 (shortest_path, n=217): empty answer
+- cycle_detection/test_medium/00009 (cycle_detection, n=148): unknown node(s): ['10', '11', '12', '13', '14']
+- cycle_detection/test_medium/00017 (cycle_detection, n=157): a cycle needs at least 3 nodes
+- diameter/test_medium/00011 (diameter, n=166): distance 50, diameter is 51
+- max_clique/test_medium/00003 (max_clique, n=290): empty answer
+- max_clique/test_medium/00007 (max_clique, n=184): clique of size 2, maximum is 3
+- max_clique/test_medium/00008 (max_clique, n=127): clique of size 7, maximum is 9
+- max_clique/test_medium/00011 (max_clique, n=111): unknown node(s): ['10', '11', '12', '13', '14']
+- max_clique/test_medium/00012 (max_clique, n=203): clique of size 7, maximum is 8

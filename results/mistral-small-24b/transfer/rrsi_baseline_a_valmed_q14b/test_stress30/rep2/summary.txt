@@ -1,0 +1,29 @@
+harness: baseline_a-candidate-candidate-candidate-candidate    model: mistral-small-3.1-24b    split: test_stress30
+problems: 180    errors: 3    duration: 672.0s    tokens: 1770878
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000  100.0%     66.7%     60.0%
+test_stress30 diameter                  30    2000   76.7%     63.3%     40.0%
+test_stress30 max_clique                30    2000  100.0%     96.7%     90.0%
+test_stress30 reachability              30    2000   96.7%     96.7%     96.7%
+test_stress30 shortest_path             30    2000   93.3%     93.3%     93.3%
+test_stress30 ALL                      180    2000   94.4%     86.1%     80.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    94.4%     86.1%     80.0%
+
+First failures:
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no prediction
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress30/00000 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00003 (cycle_detection, n=2000): unknown node(s): ['1', '2', '3']
+- cycle_detection/test_stress30/00007 (cycle_detection, n=2000): unknown node(s): ['1', '2', '3', '4', '1']
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): unknown node(s): ['1', '2', '3']
+- cycle_detection/test_stress30/00015 (cycle_detection, n=2000): unknown node(s): ['2', '3']
+- cycle_detection/test_stress30/00021 (cycle_detection, n=2000): no edge between 10 and 1000
+- cycle_detection/test_stress30/00023 (cycle_detection, n=2000): unknown node(s): ['1', '2', '3', '4', '1']

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+    "For clique problems, ensure your answer is the largest possible clique by checking if any additional nodes can be added while maintaining the clique property."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model often returns suboptimal cliques, suggesting it may not fully explore the graph for larger cliques. Adding a rule to check for the largest possible clique ensures better performance on larger graphs."
+}

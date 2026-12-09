@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & n & Diff. & 95\% CI & p (Holm) \\
+\midrule
+Python no-lib $-$ C no-lib, small & 150 & 66.4 & [59.6, 73.1] & <0.001 \\
+Python no-lib $-$ C no-lib, medium & 150 & 58.9 & [51.3, 66.4] & <0.001 \\
+Python no-lib $-$ C no-lib, large30 & 180 & 52.4 & [45.4, 59.4] & <0.001 \\
+C + library $-$ C no-lib, small & 150 & 23.8 & [16.0, 31.6] & <0.001 \\
+C + library $-$ C no-lib, medium & 150 & 24.2 & [17.6, 31.3] & <0.001 \\
+C + library $-$ C no-lib, large30 & 180 & 18.9 & [12.6, 25.6] & <0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Python vs C (Qwen3-14B, harness B v2, 3 repeats): paired tests (difference in points, 95\% CI, Holm-adjusted p).}
+\label{tab:t36_python_vs_c_tests}
+\end{table}

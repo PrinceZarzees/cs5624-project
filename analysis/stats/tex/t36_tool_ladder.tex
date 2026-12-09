@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & small & medium & large & stress \\
+\midrule
+no tools (text only) & 37.8 {\scriptsize [30, 45]} & 8.0 {\scriptsize [4, 12]} & 8.0 {\scriptsize [0, 20]} & pending \\
+NetworkX, solvers blocked & 72.2 {\scriptsize [66, 79]} & 64.0 {\scriptsize [57, 71]} & 58.7 {\scriptsize [40, 77]} & 48.0 {\scriptsize [28, 68]} \\
+Python, NetworkX blocked & 76.9 {\scriptsize [70, 83]} & 74.9 {\scriptsize [68, 81]} & 70.7 {\scriptsize [53, 87]} & 61.3 {\scriptsize [41, 80]} \\
+full NetworkX & 92.7 {\scriptsize [88, 96]} & 88.2 {\scriptsize [83, 93]} & 80.0 {\scriptsize [65, 93]} & pending \\
+\bottomrule
+\end{tabular}}
+\caption{Tool ladder (Qwen3-14B, harness A, 3 repeats). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t36_tool_ladder}
+\end{table*}

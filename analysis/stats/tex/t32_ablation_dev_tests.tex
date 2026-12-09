@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & n & Diff. & 95\% CI & p (Holm) \\
+\midrule
+S $-$ S w/o size-aware rules, all dev & 300 & 26.7 & [21.3, 32.4] & <0.001 \\
+S $-$ S w/o answer file, all dev & 300 & 13.2 & [8.9, 17.9] & <0.001 \\
+S $-$ S w/o never-empty, all dev & 300 & 6.4 & [3.5, 9.7] & <0.001 \\
+S $-$ S w/o check helpers, all dev & 300 & -0.5 & [-1.4, 0.2] & 0.268 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation on development splits only (Qwen3-14B, 3 repeats; S here = before the check-helper fixes): paired tests (difference in points, 95\% CI, Holm-adjusted p).}
+\label{tab:t32_ablation_dev_tests}
+\end{table}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Double-check your results. Use the tools when they help, then give the final answer in the required format. This graph may be very large, so be mindful of efficiency.",
+  "rules": [
+    "Always verify that the output matches the required format.",
+    "For cycle detection, ensure the cycle is a closed loop of nodes.",
+    "For finding a maximum clique, use an appropriate algorithm and verify the size of the clique.",
+    "For connected components, ensure each component is represented by exactly one node.",
+    "Avoid using hardcoded values or assumptions about node IDs.",
+    "Use efficient algorithms suitable for large graphs.",
+    "Check for and handle edge cases, such as empty graphs or graphs with a single node.",
+    "Ensure that the output list contains only valid node IDs present in the graph.",
+    "For cycle detection, confirm that the starting and ending nodes are the same.",
+    "For clique detection, confirm that every pair of nodes in the clique is connected.",
+    "For connected components, confirm that all nodes in the graph are accounted for.",
+    "Double-check the final answer for correctness before submitting."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures in cycle detection and max clique tasks were due to incorrect node handling and format issues. The rules now emphasize verification and efficient algorithms suitable for larger graphs. The graph view is changed to adjacency list for better handling of large graphs."
+}

@@ -1,0 +1,39 @@
+{
+  "harness": "baseline_a-candidate",
+  "harness_hash": "63542c9ee5a5b12b",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure your final output only contains valid node identifiers and is in the correct format.",
+    "rules": [
+      "Always verify that the final output contains only valid node identifiers.",
+      "When detecting cycles, ensure that the cycle is closed by checking the last and first nodes.",
+      "If a problem involves a path, ensure the path connects the specified nodes correctly.",
+      "For cliques, verify that all pairs of nodes in the clique are connected.",
+      "When finding connected components, ensure each component is represented by a valid node.",
+      "Use appropriate NetworkX functions for the task at hand, such as `find_cycle`, `diameter`, `clique`, and `connected_components`.",
+      "Double-check the format of the final output to match the required structure exactly.",
+      "Ensure that the final answer is a list of nodes, not any other data type.",
+      "For diameter calculation, ensure the path length matches the diameter.",
+      "When dealing with cycles, ensure the cycle is minimal and does not include unnecessary nodes.",
+      "For connected components, ensure all components are accounted for and each has a unique representative.",
+      "Verify the graph's structure and properties before applying algorithms to ensure correctness."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The failures in the observed cases were due to incorrect node identifiers and improper formatting of the final output. These rules emphasize verifying node identifiers, ensuring correct graph algorithms are used, and double-checking the format of the final answer to prevent such errors. These strategies will be effective regardless of the graph size."
+  },
+  "model": "mistral-small-3.1-24b",
+  "split": "test_small_fresh",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

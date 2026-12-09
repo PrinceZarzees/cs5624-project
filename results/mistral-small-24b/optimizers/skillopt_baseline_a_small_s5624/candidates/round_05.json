@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, and verify the results methodically, then give the final answer in the required format.",
+  "rules": [
+    "Verify the correctness of results by checking against graph properties.",
+    "For path-related tasks, ensure that the path length matches the expected value.",
+    "For clique-related tasks, verify that all nodes in the clique are connected.",
+    "When finding connected components, ensure that each node in the answer is from a different component.",
+    "Check for cycles by ensuring that there is a path that returns to the starting node.",
+    "For diameter-related tasks, calculate the shortest paths between multiple pairs of nodes to ensure the maximum distance is found.",
+    "When providing a maximum clique, ensure that no additional nodes can be added to the clique while maintaining connectivity.",
+    "Always verify that the nodes in the answer exist in the graph.",
+    "For connected components, ensure that each component is fully explored.",
+    "When detecting cycles, ensure that the path forms a closed loop.",
+    "Use breadth-first or depth-first search algorithms to explore the graph systematically.",
+    "For any task, perform multiple checks to ensure the solution is optimal and correct."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures in the current harness were due to incomplete verification and incorrect assumptions about the graph structure. The new rules emphasize systematic exploration and verification of graph properties, which will be transferable to larger graphs."
+}

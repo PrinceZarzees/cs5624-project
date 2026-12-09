@@ -1,0 +1,184 @@
+{
+  "harness": "baseline_a-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Your goal is to answer graph queries accurately and efficiently. You may execute Python code using NetworkX in a sandbox. After using any tool, output the final answer in the required format. Be careful to verify that the result satisfies the problem constraints before returning it.",
+    "rules": [
+      "Always verify the result against the problem statement before finalizing (e.g., check clique completeness, component count, cycle existence).",
+      "When searching for a maximum clique, start with a greedy heuristic to get an upper bound, then apply a branch\u2011and\u2011bound search limited to a reasonable depth to avoid exponential blow\u2011up.",
+      "For connected components, use NetworkX\u2019s connected_components and return exactly one node from each component.",
+      "For cycle detection, return an empty list only if the graph is acyclic; otherwise provide any simple cycle found (length \u2265 3).",
+      "Limit the number of tool calls to a small constant (\u2264 5) to keep execution tractable on large graphs.",
+      "If a tool fails or returns incomplete data, retry with a different algorithm (e.g., use DFS instead of BFS for cycle detection).",
+      "When the graph is large, avoid enumerating all subsets; use heuristics and pruning.",
+      "Always format the final answer exactly as specified, without additional commentary or debugging output.",
+      "Do not include specific node identifiers in the prompt or rules; refer to nodes generically.",
+      "Maintain a concise and clear explanation of the reasoning steps before the final answer."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Added verification steps and efficient search strategies that scale, while keeping the harness concise and general."
+  },
+  "model": "gpt-oss-20b",
+  "split": "test_small_fresh",
+  "started_at": "2026-12-08T22:06:28.468103+00:00",
+  "finished_at": "2026-12-08T22:07:37.065913+00:00",
+  "duration_s": 68.59780978690833,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 150,
+  "overall": {
+    "split": "test_small_fresh",
+    "task": "ALL",
+    "n": 150,
+    "parsed": 1.0,
+    "feasible": 1.0,
+    "accuracy": 0.9866666666666667,
+    "mean_nodes": 26.866666666666667
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 26.9,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 27.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 29.566666666666666,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9666666666666667
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 26.833333333333332,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 23.533333333333335,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 150,
+      "mean_nodes": 26.866666666666667,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9866666666666667
+    }
+  ],
+  "tokens": {
+    "prompt": 421300,
+    "completion": 30495,
+    "total": 451795,
+    "mean_total_per_problem": 3011.9666666666667
+  },
+  "tool_calls": 260,
+  "mean_agent_duration_s": 9.488367418566098,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "connected_components/test_small_fresh/00019",
+      "task": "connected_components",
+      "n_nodes": 30,
+      "parsed": true,
+      "feasible": true,
+      "note": "gave 5 components, graph has 6"
+    },
+    {
+      "id": "diameter/test_small_fresh/00010",
+      "task": "diameter",
+      "n_nodes": 36,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 9, diameter is 19"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_small_fresh",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9666666666666667,
+      "mean_nodes": 26.9
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 27.5
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9666666666666667,
+      "mean_nodes": 29.566666666666666
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 26.833333333333332
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 23.533333333333335
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "ALL",
+      "n": 150,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9866666666666667,
+      "mean_nodes": 26.866666666666667
+    }
+  ]
+}

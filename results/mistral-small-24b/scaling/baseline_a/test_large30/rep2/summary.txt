@@ -1,0 +1,24 @@
+harness: baseline_a    model: mistral-small-3.1-24b    split: test_large30
+problems: 180    errors: 0    duration: 278.7s    tokens: 537392
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%    100.0%
+test_large30 diameter                  30     746   96.7%     96.7%     93.3%
+test_large30 max_clique                30     746   96.7%     93.3%     90.0%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760   98.9%     98.3%     97.2%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    98.9%     98.3%     97.2%
+
+First failures:
+- diameter/test_large30/00007 (diameter, n=586): distance 124, diameter is 130
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- max_clique/test_large30/00019 (max_clique, n=830): clique of size 2, maximum is 3
+- max_clique/test_large30/00026 (max_clique, n=757): empty answer
+- max_clique/test_large30/00027 (max_clique, n=703): no prediction

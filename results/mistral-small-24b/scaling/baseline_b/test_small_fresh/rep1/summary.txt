@@ -1,0 +1,28 @@
+harness: baseline_b    model: mistral-small-3.1-24b    split: test_small_fresh
+problems: 150    errors: 0    duration: 222.6s    tokens: 925806
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     90.0%     80.0%
+test_small_fresh diameter                  30      30  100.0%    100.0%     86.7%
+test_small_fresh max_clique                30      27  100.0%    100.0%     70.0%
+test_small_fresh shortest_path             30      24  100.0%     93.3%     93.3%
+test_small_fresh ALL                      150      27  100.0%     96.7%     86.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.7%     86.0%
+
+First failures:
+- shortest_path/test_small_fresh/00005 (shortest_path, n=9): empty answer
+- shortest_path/test_small_fresh/00022 (shortest_path, n=15): unknown node(s): ['10']
+- cycle_detection/test_small_fresh/00015 (cycle_detection, n=41): a cycle needs at least 3 nodes
+- cycle_detection/test_small_fresh/00020 (cycle_detection, n=15): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00024 (cycle_detection, n=14): a cycle needs at least 3 nodes
+- cycle_detection/test_small_fresh/00026 (cycle_detection, n=39): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00027 (cycle_detection, n=39): unknown node(s): ['v']
+- cycle_detection/test_small_fresh/00029 (cycle_detection, n=14): said no cycle, but the graph has one
+- diameter/test_small_fresh/00000 (diameter, n=44): distance 2, diameter is 5
+- diameter/test_small_fresh/00002 (diameter, n=40): distance 2, diameter is 4

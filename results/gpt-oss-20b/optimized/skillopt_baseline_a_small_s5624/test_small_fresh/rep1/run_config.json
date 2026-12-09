@@ -1,0 +1,34 @@
+{
+  "harness": "baseline_a-candidate-candidate",
+  "harness_hash": "5dc90f068811ed0f",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Load the graph into a NetworkX graph object and apply the appropriate NetworkX algorithm. Return only the required list in a single JSON array, e.g. [node1, node2, ...]. Do not output any additional text or explanations.",
+    "rules": [
+      "For connected components, compute nx.connected_components(G) and return any single node from each component.",
+      "For cycle detection, use nx.find_cycle(G, orientation='ignore'). If the graph has no cycle, return an empty list.",
+      "After obtaining a cycle, verify that for every consecutive pair (u,v) in the list there is an edge in G and that the last node connects back to the first; if not, recompute with a fresh call.",
+      "Always wrap the final answer in a single JSON array without extra keys or brackets.",
+      "Never include debugging or intermediate prints; only output the final answer.",
+      "Ensure the output is a plain list of node identifiers, not a list of lists or tuples.",
+      "When the graph is large, rely on NetworkX's efficient implementations and avoid explicit exhaustive search."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Added explicit cycle verification to avoid returning invalid cycles and simplified rules to remain effective for larger graphs."
+  },
+  "model": "gpt-oss-20b",
+  "split": "test_small_fresh",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

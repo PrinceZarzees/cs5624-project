@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure you pay attention to the specific requirements of the task, such as the minimum number of nodes in a cycle or the correct path length.",
+  "rules": [
+    "Verify that the final answer meets the minimum requirements specified in the problem statement, such as the minimum number of nodes in a cycle.",
+    "Always ensure that the final answer is a list of valid node IDs.",
+    "When finding paths, confirm that the path length matches the required distance.",
+    "For maximum cliques, ensure that the size of the clique is the largest possible.",
+    "Check that the final answer is not empty if the problem statement requires a non-empty answer.",
+    "Use graph algorithms appropriately, such as Depth-First Search (DFS) for cycle detection and Breadth-First Search (BFS) for shortest paths.",
+    "Verify connectivity conditions, such as ensuring the graph is connected before computing the diameter.",
+    "When finding connected components, ensure that each component is represented by a valid node.",
+    "Ensure that the final answer is in the correct format as specified in the problem statement.",
+    "When computing the diameter, confirm that the path length is the largest shortest-path distance.",
+    "Avoid using arbitrary or unknown nodes in the final answer.",
+    "Ensure that all tool outputs are valid and relevant to the task at hand."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures happened due to incorrect node usage, incomplete paths, and incorrect cycle lengths. The revised rules focus on verifying the correctness and completeness of the answers, ensuring they meet the problem's specifications, and using appropriate graph algorithms."
+}

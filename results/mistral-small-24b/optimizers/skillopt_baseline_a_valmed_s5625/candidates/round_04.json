@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Make sure every node in your answer is valid and exists in the graph. Verify your answer against the problem statement. If you cannot solve the problem, output an empty list.",
+  "rules": [
+    "Check that every node in your answer is valid by verifying it exists in the graph.",
+    "For cycle detection, identify and return a simple cycle.",
+    "For diameter, ensure the returned path is the longest shortest path.",
+    "For maximum clique, ensure all nodes in the clique are connected.",
+    "For connected components, return exactly one node from each component.",
+    "Avoid assuming node IDs or specific graph structures.",
+    "Use NetworkX functions to verify your answers.",
+    "For large graphs, prioritize efficiency in your algorithms.",
+    "Ensure your answer format matches the required output exactly.",
+    "Avoid using nodes or edges not present in the graph.",
+    "If unsure, output an empty list rather than an incorrect answer.",
+    "Use graph algorithms to solve the problem rather than brute-force methods."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added rules to ensure node validity and correct use of graph algorithms. Changed the graph view to adjacency list to provide more detailed graph structure information for better reasoning."
+}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & n & Diff. & 95\% CI & p (Holm) \\
+\midrule
+Gemma-tuned $-$ Qwen-tuned, small & 150 & 17.8 & [12.4, 23.3] & <0.001 \\
+Gemma-tuned $-$ Qwen-tuned, medium & 150 & 11.3 & [6.7, 16.2] & <0.001 \\
+Gemma-tuned $-$ Qwen-tuned, large30 & 180 & 4.4 & [0.2, 8.7] & 0.220 \\
+Gemma-tuned $-$ Qwen-tuned, stress30 & 180 & -0.4 & [-5.0, 4.1] & 1.000 \\
+Gemma-tuned $-$ Qwen-tuned, unseen small & 189 & 7.1 & [2.6, 11.8] & 0.015 \\
+Gemma-tuned $-$ Qwen-tuned, unseen medium & 140 & 2.6 & [-1.9, 7.4] & 0.949 \\
+Gemma-tuned $-$ Qwen-tuned, unseen large & 70 & 1.0 & [-4.3, 6.2] & 1.000 \\
+Gemma-tuned $-$ Qwen-tuned, unseen NP-hard & 60 & -17.2 & [-26.1, -8.9] & 0.002 \\
+\bottomrule
+\end{tabular}
+\caption{Optimizing on Gemma itself (Gemma-4-12B, 3 repeats): paired tests (difference in points, 95\% CI, Holm-adjusted p).}
+\label{tab:t37_gemma_optimized_tests}
+\end{table}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Prioritize efficient and scalable algorithms for larger graphs.",
+  "rules": [
+    "Use efficient graph traversal algorithms like BFS or DFS for connected components.",
+    "For cycle detection, use algorithms like DFS to detect back edges.",
+    "Ensure that your answer contains exactly one representative node per connected component.",
+    "If a cycle exists, return one valid cycle as a list of nodes in the order they are visited.",
+    "Verify that your answer adheres to the format specified in the question.",
+    "When computing the diameter, use BFS from each node and track the longest shortest path.",
+    "Avoid using brute-force methods for problems like maximum clique on large graphs; instead, use optimized algorithms or approximations.",
+    "Use the shortest path length function carefully, and ensure it is applied correctly for the task."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures indicate issues with diameter calculation and maximum clique detection, which often require more sophisticated algorithms. Adding rules for diameter computation and avoiding brute-force approaches will help with scalability and accuracy on larger graphs."
+}

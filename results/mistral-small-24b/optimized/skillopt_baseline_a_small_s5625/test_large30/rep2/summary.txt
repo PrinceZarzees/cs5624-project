@@ -1,0 +1,29 @@
+harness: baseline_a-candidate    model: mistral-small-3.1-24b    split: test_large30
+problems: 180    errors: 0    duration: 306.2s    tokens: 1241044
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%    100.0%     90.0%
+test_large30 diameter                  30     746   86.7%     56.7%     33.3%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%     96.7%     96.7%
+test_large30 ALL                      180     760   97.8%     92.2%     86.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    97.8%     92.2%     86.7%
+
+First failures:
+- shortest_path/test_large30/00010 (shortest_path, n=618): empty answer
+- cycle_detection/test_large30/00005 (cycle_detection, n=652): said no cycle, but the graph has one
+- cycle_detection/test_large30/00007 (cycle_detection, n=959): said no cycle, but the graph has one
+- cycle_detection/test_large30/00026 (cycle_detection, n=696): said no cycle, but the graph has one
+- diameter/test_large30/00000 (diameter, n=513): no [ ... ] answer found
+- diameter/test_large30/00001 (diameter, n=931): distance 9, diameter is 87
+- diameter/test_large30/00002 (diameter, n=811): empty answer
+- diameter/test_large30/00004 (diameter, n=690): empty answer
+- diameter/test_large30/00006 (diameter, n=880): distance 11, diameter is 13
+- diameter/test_large30/00007 (diameter, n=586): no prediction

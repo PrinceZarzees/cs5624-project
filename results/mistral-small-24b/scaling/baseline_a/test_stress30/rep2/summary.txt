@@ -1,0 +1,29 @@
+harness: baseline_a    model: mistral-small-3.1-24b    split: test_stress30
+problems: 180    errors: 0    duration: 408.5s    tokens: 1103224
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection           30    2000  100.0%     93.3%     90.0%
+test_stress30 diameter                  30    2000   86.7%     80.0%     70.0%
+test_stress30 max_clique                30    2000   93.3%     90.0%     56.7%
+test_stress30 reachability              30    2000   96.7%     96.7%     96.7%
+test_stress30 shortest_path             30    2000   96.7%     93.3%     93.3%
+test_stress30 ALL                      180    2000   95.6%     92.2%     84.4%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    95.6%     92.2%     84.4%
+
+First failures:
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): empty answer
+- shortest_path/test_stress30/00019 (shortest_path, n=2000): no prediction
+- cycle_detection/test_stress30/00001 (cycle_detection, n=2000): said no cycle, but the graph has one
+- cycle_detection/test_stress30/00014 (cycle_detection, n=2000): unknown node(s): ['0']
+- cycle_detection/test_stress30/00023 (cycle_detection, n=2000): unknown node(s): ['1000', '1001', '1002', '1000']
+- diameter/test_stress30/00000 (diameter, n=2000): empty answer
+- diameter/test_stress30/00003 (diameter, n=2000): no prediction
+- diameter/test_stress30/00005 (diameter, n=2000): no prediction
+- diameter/test_stress30/00008 (diameter, n=2000): no prediction
+- diameter/test_stress30/00015 (diameter, n=2000): distance 112, diameter is 402

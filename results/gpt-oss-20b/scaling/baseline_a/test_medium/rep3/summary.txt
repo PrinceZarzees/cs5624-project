@@ -1,0 +1,28 @@
+harness: baseline_a    model: gpt-oss-20b    split: test_medium
+problems: 150    errors: 0    duration: 110.3s    tokens: 476205
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%     96.7%     96.7%
+test_medium  cycle_detection           30     203  100.0%    100.0%    100.0%
+test_medium  diameter                  30     182   96.7%     83.3%     73.3%
+test_medium  max_clique                30     194  100.0%     96.7%     93.3%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191   99.3%     95.3%     92.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    99.3%     95.3%     92.7%
+
+First failures:
+- connected_components/test_medium/00000 (connected_components, n=247): two answer nodes are in the same component (e.g. 2159)
+- diameter/test_medium/00002 (diameter, n=174): no edge between 1581 and 946
+- diameter/test_medium/00009 (diameter, n=101): no edge between 106 and 988
+- diameter/test_medium/00013 (diameter, n=117): distance 9, diameter is 10
+- diameter/test_medium/00018 (diameter, n=224): distance 9, diameter is 65
+- diameter/test_medium/00019 (diameter, n=178): distance 9, diameter is 10
+- diameter/test_medium/00020 (diameter, n=138): no edge between 8 and 631
+- diameter/test_medium/00022 (diameter, n=177): no edge between 640 and 779
+- diameter/test_medium/00024 (diameter, n=216): no prediction
+- max_clique/test_medium/00020 (max_clique, n=135): unknown node(s): ['1', '2', '3']

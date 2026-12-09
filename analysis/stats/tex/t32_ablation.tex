@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+ & stress30 \\
+\midrule
+B v2 & 76.7 {\scriptsize [71, 82]} \\
+S (scale-aware) & 100.0 {\scriptsize [100, 100]} \\
+S w/o size-aware rules & 68.2 {\scriptsize [62, 75]} \\
+S w/o answer file & 97.6 {\scriptsize [95, 99]} \\
+S w/o never-empty & 99.8 {\scriptsize [99, 100]} \\
+S w/o check helpers & 98.1 {\scriptsize [96, 99]} \\
+\bottomrule
+\end{tabular}
+\caption{Scale-aware harness S and its ablation (Qwen3-14B, stress30, 5 tasks). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t32_ablation}
+\end{table}

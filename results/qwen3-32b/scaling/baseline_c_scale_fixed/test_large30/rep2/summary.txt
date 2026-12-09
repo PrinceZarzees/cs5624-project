@@ -1,0 +1,29 @@
+harness: baseline_c_scale    model: qwen3-32b    split: test_large30
+problems: 180    errors: 0    duration: 150.8s    tokens: 782522
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%     80.0%
+test_large30 cycle_detection           30     812  100.0%     53.3%     53.3%
+test_large30 diameter                  30     746  100.0%     36.7%     36.7%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%     96.7%     96.7%
+test_large30 shortest_path             30     741  100.0%     86.7%     86.7%
+test_large30 ALL                      180     760  100.0%     78.9%     75.6%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     78.9%     75.6%
+
+First failures:
+- shortest_path/test_large30/00011 (shortest_path, n=900): no edge between 6864 and 8600
+- shortest_path/test_large30/00016 (shortest_path, n=982): path does not start/end at the given nodes
+- shortest_path/test_large30/00017 (shortest_path, n=581): path does not start/end at the given nodes
+- shortest_path/test_large30/00026 (shortest_path, n=617): path does not start/end at the given nodes
+- connected_components/test_large30/00003 (connected_components, n=894): gave 5 components, graph has 6
+- connected_components/test_large30/00009 (connected_components, n=844): gave 5 components, graph has 10
+- connected_components/test_large30/00015 (connected_components, n=848): gave 5 components, graph has 9
+- connected_components/test_large30/00021 (connected_components, n=988): gave 5 components, graph has 6
+- connected_components/test_large30/00022 (connected_components, n=595): gave 5 components, graph has 8
+- connected_components/test_large30/00023 (connected_components, n=916): gave 5 components, graph has 12

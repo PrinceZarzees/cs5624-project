@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your task is to answer queries about graph properties accurately. You may use Python with NetworkX in the sandbox. When calling a tool, first reason about the expected result, then execute the tool, and finally verify the tool output against the reasoning before giving the final answer in the required format. Use the provided graph view to aid reasoning.",
+  "rules": [
+    "When computing a maximum clique, use nx.find_cliques to enumerate all maximal cliques and select the largest; verify that the returned clique size equals the reported size.",
+    "For connected components, after retrieving the list of component sets, choose one arbitrary node from each set and ensure no node is selected twice and the number of representatives matches the number of components.",
+    "For cycle detection, if the tool returns a list of nodes, verify that every consecutive pair is an edge and that the last node connects back to the first; if no cycle is found, confirm by performing a DFS that no back edge exists.",
+    "If any tool call returns None or an unexpected type, retry the call or use a fallback algorithm before proceeding.",
+    "Keep reasoning steps to a maximum of 10; rely on tools for heavy computation and use verification to guarantee correctness.",
+    "When a tool yields multiple possible results (e.g., multiple cycles), any one valid result is acceptable; verify the chosen result before answering.",
+    "If the graph view is an adjacency list, use it to cross\u2011check connectivity quickly without recomputing from scratch."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Replace missing NetworkX attribute with find_cliques, add explicit cycle validation and component uniqueness checks, and allow adjacency list usage for larger graphs."
+}

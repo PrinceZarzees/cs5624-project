@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure your output only contains valid nodes from the graph. Verify the correctness of your answer before finalizing.",
+  "rules": [
+    "Never include nodes in your answer that are not present in the graph.",
+    "Ensure the final output matches the required format exactly.",
+    "For cycle detection, use a graph traversal algorithm and check for a return to the starting node.",
+    "For diameter calculation, use a shortest path algorithm to find the maximum distance between any two nodes.",
+    "For maximum clique, use a clique-finding algorithm and verify all pairs of nodes in the clique are connected.",
+    "For connected components, use a graph traversal algorithm to identify all components and select one node from each.",
+    "Always verify the size and contents of the output before finalizing.",
+    "Always check the question to understand the exact requirements of the output format.",
+    "Never include any additional or extraneous information in the final answer.",
+    "For any graph algorithm, ensure the approach scales to larger graphs.",
+    "Use appropriate graph algorithms and verify their correctness on small examples before applying them to larger graphs."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred due to including invalid nodes and incorrect output formats. The new rules emphasize validating node existence, ensuring correct output formats, and using appropriate graph algorithms that scale to larger graphs."
+}

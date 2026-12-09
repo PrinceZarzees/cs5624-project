@@ -1,0 +1,29 @@
+harness: baseline_c_scale    model: qwen3-32b    split: test_stress30
+problems: 180    errors: 0    duration: 230.2s    tokens: 951079
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components      30    2000  100.0%    100.0%     86.7%
+test_stress30 cycle_detection           30    2000   96.7%     66.7%     66.7%
+test_stress30 diameter                  30    2000  100.0%     43.3%     43.3%
+test_stress30 max_clique                30    2000  100.0%    100.0%    100.0%
+test_stress30 reachability              30    2000  100.0%     90.0%     90.0%
+test_stress30 shortest_path             30    2000  100.0%     73.3%     73.3%
+test_stress30 ALL                      180    2000   99.4%     78.9%     76.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+        180     2000    99.4%     78.9%     76.7%
+
+First failures:
+- shortest_path/test_stress30/00001 (shortest_path, n=2000): no edge between 14333 and 8892
+- shortest_path/test_stress30/00005 (shortest_path, n=2000): no edge between 17397 and 17464
+- shortest_path/test_stress30/00007 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00011 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00013 (shortest_path, n=2000): no edge between 10112 and 16331
+- shortest_path/test_stress30/00016 (shortest_path, n=2000): path does not start/end at the given nodes
+- shortest_path/test_stress30/00018 (shortest_path, n=2000): no edge between 9324 and 19725
+- shortest_path/test_stress30/00026 (shortest_path, n=2000): path does not start/end at the given nodes
+- connected_components/test_stress30/00001 (connected_components, n=2000): gave 5 components, graph has 6
+- connected_components/test_stress30/00002 (connected_components, n=2000): gave 5 components, graph has 8

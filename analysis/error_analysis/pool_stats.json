@@ -1,0 +1,185 @@
+{
+ "bv2": {
+  "model": "qwen3-14b",
+  "target": 12,
+  "failures": 29,
+  "picked": 12,
+  "by_size": {
+   "large": 5,
+   "stress": 7
+  },
+  "by_task": {
+   "cycle_detection": 3,
+   "diameter": 2,
+   "max_clique": 4,
+   "shortest_path": 2,
+   "connected_components": 1
+  }
+ },
+ "s_fixed": {
+  "model": "qwen3-14b",
+  "target": 0,
+  "failures": 0,
+  "picked": 0,
+  "by_size": {},
+  "by_task": {}
+ },
+ "s_prefix": {
+  "model": "qwen3-14b",
+  "target": 12,
+  "failures": 38,
+  "picked": 12,
+  "by_size": {
+   "small": 1,
+   "medium": 1,
+   "large": 4,
+   "stress": 6
+  },
+  "by_task": {
+   "cycle_detection": 3,
+   "shortest_path": 4,
+   "connected_components": 4,
+   "max_clique": 1
+  }
+ },
+ "s_nosize": {
+  "model": "qwen3-14b",
+  "target": 8,
+  "failures": 66,
+  "picked": 8,
+  "by_size": {
+   "small": 2,
+   "stress": 6
+  },
+  "by_task": {
+   "cycle_detection": 3,
+   "diameter": 3,
+   "max_clique": 2
+  }
+ },
+ "opt_med": {
+  "model": "qwen3-14b",
+  "target": 18,
+  "failures": 286,
+  "picked": 18,
+  "by_size": {
+   "small": 3,
+   "medium": 3,
+   "large": 5,
+   "stress": 7
+  },
+  "by_task": {
+   "shortest_path": 4,
+   "diameter": 6,
+   "cycle_detection": 4,
+   "max_clique": 4
+  }
+ },
+ "opt_small": {
+  "model": "qwen3-14b",
+  "target": 20,
+  "failures": 1242,
+  "picked": 20,
+  "by_size": {
+   "small": 3,
+   "medium": 3,
+   "large": 6,
+   "stress": 8
+  },
+  "by_task": {
+   "shortest_path": 4,
+   "cycle_detection": 9,
+   "max_clique": 2,
+   "connected_components": 1,
+   "diameter": 4
+  }
+ },
+ "ab_pred": {
+  "model": "qwen3-14b",
+  "target": 10,
+  "failures": 417,
+  "picked": 10,
+  "by_size": {
+   "small": 2,
+   "medium": 1,
+   "large": 3,
+   "stress": 4
+  },
+  "by_task": {
+   "cycle_detection": 4,
+   "diameter": 3,
+   "max_clique": 3
+  }
+ },
+ "q32": {
+  "model": "qwen3-32b",
+  "target": 10,
+  "failures": 1288,
+  "picked": 10,
+  "by_size": {
+   "small": 2,
+   "medium": 1,
+   "large": 3,
+   "stress": 4
+  },
+  "by_task": {
+   "shortest_path": 4,
+   "cycle_detection": 2,
+   "connected_components": 1,
+   "diameter": 2,
+   "max_clique": 1
+  }
+ },
+ "gemma": {
+  "model": "gemma-4-12b",
+  "target": 10,
+  "failures": 1764,
+  "picked": 10,
+  "by_size": {
+   "small": 2,
+   "medium": 1,
+   "large": 3,
+   "stress": 4
+  },
+  "by_task": {
+   "shortest_path": 4,
+   "cycle_detection": 1,
+   "diameter": 3,
+   "connected_components": 2
+  }
+ },
+ "_sample": {
+  "n": 100,
+  "seed": 5624,
+  "auto": {
+   "b": 22,
+   "d": 10,
+   "e": 7,
+   "a": 20,
+   "g": 13,
+   "j": 4,
+   "i": 9,
+   "f": 3,
+   "c": 10,
+   "h": 2
+  },
+  "by_size": {
+   "medium": 10,
+   "stress": 46,
+   "large": 29,
+   "small": 15
+  },
+  "by_task": {
+   "shortest_path": 22,
+   "cycle_detection": 29,
+   "diameter": 23,
+   "max_clique": 17,
+   "connected_components": 9
+  },
+  "by_model": {
+   "qwen3-14b": 80,
+   "gemma-4-12b": 10,
+   "qwen3-32b": 10
+  }
+ }
+}

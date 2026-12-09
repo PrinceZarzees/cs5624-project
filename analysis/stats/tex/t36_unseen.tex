@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ & main, small & main, stress30 & unseen, small & unseen, large & unseen NP-hard \\
+\midrule
+no-library start & 78.4 {\scriptsize [72, 84]} & 71.1 {\scriptsize [65, 77]} & 71.3 {\scriptsize [65, 77]} & 81.9 {\scriptsize [73, 90]} & 23.9 {\scriptsize [14, 34]} \\
+hand-written recipes & 98.9 {\scriptsize [97, 100]} & 99.1 {\scriptsize [98, 100]} & 76.9 {\scriptsize [71, 83]} & 90.0 {\scriptsize [83, 97]} & 20.6 {\scriptsize [12, 31]} \\
+SkillOpt output & 98.2 {\scriptsize [96, 100]} & 89.4 {\scriptsize [85, 93]} & 85.9 {\scriptsize [81, 90]} & 85.7 {\scriptsize [77, 93]} & 35.0 {\scriptsize [24, 47]} \\
+thinking mode on & 95.3$^\dagger$ {\scriptsize [91, 98]} & 88.9$^\dagger$ {\scriptsize [83, 93]} & 84.7$^\dagger$ {\scriptsize [79, 89]} & 88.6$^\dagger$ {\scriptsize [79, 94]} & 40.0$^\dagger$ {\scriptsize [29, 53]} \\
+full NetworkX + S & 99.8 {\scriptsize [99, 100]} & 99.8 {\scriptsize [99, 100]} & 75.0 {\scriptsize [69, 81]} & 81.0 {\scriptsize [72, 90]} & 31.7 {\scriptsize [22, 42]} \\
+\bottomrule
+\end{tabular}}
+\caption{Unseen tasks (Qwen3-14B, NetworkX blocked unless noted; *30 splits have 6 tasks; 3 repeats, $^\dagger$ single run). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t36_unseen}
+\end{table*}

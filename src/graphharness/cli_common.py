@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 
@@ -66,7 +67,17 @@ def build_model(args: argparse.Namespace, model_name: str | None = None,
                 file=sys.stderr,
             )
             raise SystemExit(2)
+    # Optional per-model request fields, e.g. GRAPH_HARNESS_EXTRA_BODY='{"reasoning_effort": "low"}'
+    # for gpt-oss. Unset (the default) sends exactly the same request as before.
+    # A caller may name its own variable (the optimizer critic uses
+    # GRAPH_HARNESS_CRITIC_EXTRA_BODY); if that one is unset, the shared one applies.
+    env_name = getattr(args, "extra_body_env", None)
+    if not (env_name and env_name in os.environ):
+        env_name = "GRAPH_HARNESS_EXTRA_BODY"
+    extra_raw = os.environ.get(env_name, "").strip()
+    extra_body = json.loads(extra_raw) if extra_raw else None
     model: Model = OpenAIModel(
+        extra_body=extra_body,
         model=name,
         base_url=getattr(args, "base_url", None),
         api_key=api_key,

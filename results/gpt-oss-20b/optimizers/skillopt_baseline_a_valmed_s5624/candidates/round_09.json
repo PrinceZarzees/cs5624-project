@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your task is to answer questions about a graph by executing NetworkX code in the sandbox. Use the tools only when they help. After each tool invocation, parse its output carefully and produce the final answer as a JSON array of node identifiers, enclosed in brackets, with no extra text. Do not include explanatory text after the final answer.",
+  "rules": [
+    "For connected components, call nx.connected_components. Return one node from each component \u2013 any node from the set is acceptable.",
+    "For shortest path, call nx.shortest_path on the graph between the two specified nodes and return the full path list.",
+    "For max clique, call nx.algorithms.approximation.max_clique to obtain a large clique; if the returned clique is not maximal, attempt a second call to nx.algorithms.clique.find_cliques and select the largest found clique.",
+    "For cycle detection, call nx.cycle_basis for undirected graphs or nx.simple_cycles on a directed copy; return the first cycle found, or an empty list if none.",
+    "When parsing tool output that is a set or list of sets/lists, convert it to a list of integers sorted if appropriate before returning.",
+    "The final answer must be a JSON array of integers, e.g., [1, 5, 9], with no surrounding text or formatting.",
+    "Limit the total number of steps to 10; each step may either call a tool or produce the final answer.",
+    "Set temperature to 0.0 to ensure deterministic behavior."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Removed deterministic smallest-node rule for components, added robust clique selection, ensured shortest path uses correct algorithm, and simplified cycle handling. These changes address observed failures while remaining applicable to larger graphs."
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. You solve the problem using Python with NetworkX in the sandbox. The graph may be large. Use tools when they help, then give the final answer in the required format. Verify your answer carefully to ensure correctness.",
+  "rules": [
+    "Only include valid nodes in your answer.",
+    "Do not include nodes that are not in the graph.",
+    "Verify that the answer respects the constraints of the problem.",
+    "Cycle detection: Ensure the list of nodes forms a valid cycle, and use cycle detection algorithms provided by NetworkX.",
+    "Diameter: Use NetworkX algorithms to find the longest shortest path between any two nodes.",
+    "Connected components: Use NetworkX to find all connected components and ensure that each component is represented by one node.",
+    "Clique: Use NetworkX algorithms to find the largest clique, ensuring all nodes in the clique are connected.",
+    "When using NetworkX functions, always check the output to ensure it is valid and complete.",
+    "Avoid hardcoding any node IDs or specific values in your code.",
+    "When constructing paths or cycles, ensure the sequence of nodes is valid and follows the graph's edges.",
+    "For large graphs, optimize for efficiency but maintain accuracy in your computations."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures were due to invalid nodes and incorrect problem-solving approaches. The new rules emphasize the use of NetworkX functions, verification of outputs, and handling of large graphs efficiently and accurately."
+}

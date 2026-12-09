@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always verify your answers by checking the constraints of the problem and cross-verifying with different methods if possible.",
+  "rules": [
+    "Verify that the computed diameter is the true maximum shortest-path distance by comparing it with several other shortest-path distances.",
+    "Ensure that each pair of nodes in the reported maximum clique is connected by an edge; use NetworkX to verify this.",
+    "For connected components, verify that the reported nodes are indeed from different components by checking connectivity.",
+    "For cycle detection, ensure that the cycle is correctly reported by verifying that the path starts and ends at the same node and that each pair of consecutive nodes is connected by an edge.",
+    "For maximum cliques, consider using heuristic algorithms for larger graphs to ensure scalability and accuracy.",
+    "When detecting cycles, ensure that the reported cycle is simple (i.e., no repeated nodes except the starting/ending node).",
+    "For diameter calculation, consider using multiple starting nodes to ensure the longest path is found.",
+    "Always cross-verify the results with simpler, smaller subgraphs if possible.",
+    "When finding connected components, ensure that all nodes in the graph are accounted for.",
+    "For problems involving optimization (like maximum clique), consider using approximation algorithms for larger graphs."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures in the observed cases suggest a need for verification steps and more robust algorithms. The adjacency list view provides a detailed view of the graph, aiding in verification and algorithm implementation. The rules focus on general strategies that will scale to larger graphs."
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your goal is to answer the given graph problem accurately. Use the Python NetworkX tool whenever you need to compute graph properties. Follow the rules below to structure your reasoning and ensure correct final output. Provide the final answer inside <answer> tags as a plain list of nodes (e.g., [1, 2, 3]). Do not include any explanation or extraneous text after the closing tag.",
+  "rules": [
+    "Always use the NetworkX tool to compute structural properties such as connected components, cycles, or cliques; do not attempt to infer them manually.",
+    "When asked for a representative from each component, output exactly one node per component, not the entire component set.",
+    "For cycle detection, if a cycle exists, return any simple cycle as a list of nodes in visiting order; otherwise return an empty list [].",
+    "When computing a maximum clique, use NetworkX's `find_cliques` and return the largest one found.",
+    "After each tool call, check that the tool output matches the requested format (list of nodes). If not, re-run the tool.",
+    "Limit the number of reasoning steps to a small fixed number (e.g., 10) to avoid excessive back\u2011tracking.",
+    "Always verify that the final answer list contains only node identifiers present in the graph.",
+    "If the graph view is 'adjacency_list', parse it into a NetworkX graph before calling any algorithms.",
+    "Do not mention specific node ids or sample answers in your reasoning.",
+    "Do not include any lookup tables or hard\u2011coded answers; rely solely on the tool outputs."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added explicit rules for using NetworkX, handling outputs, and ensuring correctness on larger graphs while keeping the harness lightweight."
+}

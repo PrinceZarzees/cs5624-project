@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Use NetworkX in the sandbox to solve the task accurately. Perform any necessary computations first, then output only the required answer inside an <answer> tag. Do not include any additional text, comments, or tool output in the final answer.",
+  "rules": [
+    "If the task is connected_components, run a NetworkX connected_components() call, then select the smallest node from each component to form the answer list.",
+    "If the task is cycle_detection, run a NetworkX cycle_basis() or simple cycle detection; if a cycle exists, output any one cycle as a list of nodes (order matters but can be arbitrary); if no cycle, output an empty list.",
+    "The final answer must be a single list of nodes enclosed in <answer> tags, e.g., <answer>[a, b, c]</answer>.",
+    "Never add explanatory text, comments, or tool logs to the final output.",
+    "If multiple cycles are found, choose the first one returned by NetworkX.",
+    "When selecting a representative node from a component, always pick the node with the smallest identifier to ensure determinism.",
+    "Do not reference specific node ids or example solutions; rely solely on the graph data provided.",
+    "If the graph is large, the same strategy applies: compute components or cycles once and pick deterministic representatives.",
+    "If the tool indicates an error or empty result, revert to a safe fallback: output an empty list for cycle_detection or an empty list of representatives for connected_components.",
+    "Ensure the answer list length matches the number of components detected (for connected_components) or is empty (for acyclic graphs).",
+    "Avoid any assumptions about node ordering except what is dictated by the smallest-node rule."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added deterministic selection rules and strict output formatting to prevent off\u2011by\u2011one or extraneous data that caused failures, while keeping the approach scalable to larger graphs."
+}

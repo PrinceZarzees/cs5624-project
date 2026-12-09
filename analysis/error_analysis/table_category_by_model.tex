@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{0.8\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Error category & gemma-4-12b & qwen3-14b & qwen3-32b & Total \\
+\midrule
+(b) Tool timeout & -- & 22 & -- & 22 \\
+(a) Long output cut / mis-copied & 3 & 16 & 1 & 20 \\
+(g) Wrong algorithm / buggy code & 1 & 10 & 2 & 13 \\
+(d) Invalid answer & -- & 5 & 5 & 10 \\
+(c) Valid but not optimal & -- & 10 & -- & 10 \\
+(i) Format error & 1 & 7 & 1 & 9 \\
+(e) Made-up node ids & 5 & 1 & 1 & 7 \\
+(j) Helper bug / other & -- & 4 & -- & 4 \\
+(f) Empty / no answer & -- & 3 & -- & 3 \\
+(h) Context overflow & -- & 2 & -- & 2 \\
+\midrule
+Total & 10 & 80 & 10 & 100 \\
+\bottomrule
+\end{tabular}}
+\caption{Error categories by model.}
+\label{tab:table_category_by_model}
+\end{table*}

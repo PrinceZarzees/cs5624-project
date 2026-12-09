@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools to help solve the problem, then give the final answer in the required format. Always check the output to ensure it conforms to the required format.",
+  "rules": [
+    "Ensure the final answer is a list of nodes only, formatted as required by the question.",
+    "Verify that the final answer does not contain any extraneous information such as directions or intermediate steps.",
+    "If the task involves finding a cycle, ensure the cycle contains at least three nodes.",
+    "For path-related tasks, ensure the path is a list of nodes with no extraneous information.",
+    "For clique-related tasks, ensure the clique size matches the maximum size specified in the question.",
+    "When finding connected components, ensure you list exactly one node from each component.",
+    "Handle all graph nodes as integers, not strings.",
+    "Avoid hardcoding any node IDs or specific graph structures.",
+    "Use appropriate NetworkX functions to solve the problem efficiently.",
+    "Double-check the final answer to ensure it meets all criteria specified in the question.",
+    "Graphs can be much larger in the real world, so prioritize efficient algorithms."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model is making mistakes because it includes extraneous information in the output and does not always verify the format of the final answer. The rules emphasize the importance of checking the output format and avoiding hardcoded values, which will be crucial for larger graphs."
+}

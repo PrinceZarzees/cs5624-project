@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately and completely. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure that you check your answers for completeness and correctness before submitting.",
+  "rules": [
+    "Mention only the required output in the answer, and format it correctly.",
+    "Verify the size of the output to ensure it meets the problem requirements.",
+    "When finding paths, ensure the path length matches the problem requirements.",
+    "When finding sets of nodes, ensure the set size matches the problem requirements.",
+    "For tasks involving cycles, ensure the cycle is closed correctly.",
+    "For connected components, ensure each component is represented exactly once.",
+    "When finding maximum values, verify that no larger value exists.",
+    "Use networkx to find shortest paths, maximum cliques, and connected components.",
+    "For tasks involving distances, ensure the distance calculation is accurate.",
+    "Always check the output to ensure it is feasible given the graph structure.",
+    "Avoid hardcoding any values or assumptions about the graph.",
+    "Ensure the final answer is enclosed in the required format."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred due to incomplete or incorrect verification of the output. Adding rules to ensure the output meets the problem requirements and is verified for correctness and completeness will improve performance. The adjacency list view provides more detailed information about the graph structure, which can help in verifying the output."
+}

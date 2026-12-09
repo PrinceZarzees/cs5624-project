@@ -1,0 +1,28 @@
+harness: baseline_a-candidate    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 106.2s    tokens: 338866
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%    100.0%    100.0%
+test_small_fresh diameter                  30      30  100.0%     96.7%     80.0%
+test_small_fresh max_clique                30      27  100.0%    100.0%     70.0%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     99.3%     90.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     99.3%     90.0%
+
+First failures:
+- diameter/test_small_fresh/00001 (diameter, n=10): no edge between 14 and 63
+- diameter/test_small_fresh/00008 (diameter, n=15): distance 3, diameter is 4
+- diameter/test_small_fresh/00015 (diameter, n=26): distance 6, diameter is 7
+- diameter/test_small_fresh/00016 (diameter, n=23): distance 8, diameter is 9
+- diameter/test_small_fresh/00026 (diameter, n=11): distance 2, diameter is 3
+- diameter/test_small_fresh/00027 (diameter, n=13): distance 3, diameter is 4
+- max_clique/test_small_fresh/00000 (max_clique, n=32): clique of size 5, maximum is 6
+- max_clique/test_small_fresh/00004 (max_clique, n=39): clique of size 3, maximum is 5
+- max_clique/test_small_fresh/00008 (max_clique, n=42): clique of size 9, maximum is 10
+- max_clique/test_small_fresh/00009 (max_clique, n=29): clique of size 3, maximum is 4

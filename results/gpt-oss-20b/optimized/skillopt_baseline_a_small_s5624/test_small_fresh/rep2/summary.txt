@@ -1,0 +1,22 @@
+harness: baseline_a-candidate-candidate    model: gpt-oss-20b    split: test_small_fresh
+problems: 150    errors: 0    duration: 155.9s    tokens: 570210
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     96.7%     93.3%
+test_small_fresh diameter                  30      30  100.0%    100.0%     96.7%
+test_small_fresh max_clique                30      27  100.0%    100.0%     96.7%
+test_small_fresh shortest_path             30      24  100.0%    100.0%    100.0%
+test_small_fresh ALL                      150      27  100.0%     99.3%     97.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     99.3%     97.3%
+
+First failures:
+- cycle_detection/test_small_fresh/00002 (cycle_detection, n=8): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00013 (cycle_detection, n=10): no edge between 1 and 11
+- diameter/test_small_fresh/00005 (diameter, n=37): distance 9, diameter is 22
+- max_clique/test_small_fresh/00000 (max_clique, n=32): clique of size 5, maximum is 6

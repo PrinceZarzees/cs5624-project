@@ -1,0 +1,28 @@
+harness: baseline_a    model: gpt-oss-20b    split: test_small_fresh
+problems: 20    errors: 0    duration: 21.2s    tokens: 149367
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components       4      34   50.0%     50.0%      0.0%
+test_small_fresh cycle_detection            4      16    0.0%      0.0%      0.0%
+test_small_fresh diameter                   4      26   50.0%      0.0%      0.0%
+test_small_fresh max_clique                 4      17    0.0%      0.0%      0.0%
+test_small_fresh shortest_path              4      30   50.0%      0.0%      0.0%
+test_small_fresh ALL                       20      25   30.0%     10.0%      0.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50          20       25    30.0%     10.0%      0.0%
+
+First failures:
+- shortest_path/test_small_fresh/00000 (shortest_path, n=35): empty answer
+- shortest_path/test_small_fresh/00001 (shortest_path, n=30): no prediction
+- shortest_path/test_small_fresh/00002 (shortest_path, n=26): no prediction
+- shortest_path/test_small_fresh/00003 (shortest_path, n=28): empty answer
+- connected_components/test_small_fresh/00000 (connected_components, n=22): no prediction
+- connected_components/test_small_fresh/00001 (connected_components, n=43): gave 0 components, graph has 4
+- connected_components/test_small_fresh/00002 (connected_components, n=49): gave 0 components, graph has 8
+- connected_components/test_small_fresh/00003 (connected_components, n=21): no prediction
+- cycle_detection/test_small_fresh/00000 (cycle_detection, n=12): no prediction
+- cycle_detection/test_small_fresh/00001 (cycle_detection, n=36): no prediction

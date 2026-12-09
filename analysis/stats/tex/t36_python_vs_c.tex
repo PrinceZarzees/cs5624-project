@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+ & small & medium & large30 \\
+\midrule
+Python + NetworkX & 99.3 {\scriptsize [98, 100]} & 96.2 {\scriptsize [94, 98]} & 96.5 {\scriptsize [94, 98]} \\
+Python, no library & 79.6 {\scriptsize [74, 85]} & 72.2 {\scriptsize [65, 79]} & 71.5 {\scriptsize [65, 78]} \\
+C, no library & 13.1 {\scriptsize [8, 18]} & 13.3 {\scriptsize [8, 18]} & 19.1 {\scriptsize [14, 25]} \\
+C + small C graph library & 36.9 {\scriptsize [29, 45]} & 37.6 {\scriptsize [30, 45]} & 38.0 {\scriptsize [31, 45]} \\
+\bottomrule
+\end{tabular}
+\caption{Python vs C (Qwen3-14B, harness B v2, 3 repeats). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t36_python_vs_c}
+\end{table}

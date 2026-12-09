@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure your approach is scalable to large graphs.",
+  "rules": [
+    "For connected components, use breadth-first search (BFS) or depth-first search (DFS) to identify all components, and ensure the number of representatives matches the expected count.",
+    "For cycle detection, use DFS to detect cycles and verify that the returned cycle forms a closed loop with edges connecting the first and last nodes."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The current harness performs well on connected components and cycle detection tasks, but the rules could be refined to emphasize scalability and verification for larger graphs. The rules are already general and applicable to larger graphs, so no major changes are needed."
+}

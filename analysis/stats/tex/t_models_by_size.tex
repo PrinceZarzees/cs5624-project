@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & small & medium & large30 & stress30 \\
+\midrule
+qwen3-14b / A & 93.6 {\scriptsize [90, 97]} & 88.2 {\scriptsize [83, 93]} & 84.0 {\scriptsize [78, 89]} & 77.6 {\scriptsize [71, 84]} \\
+qwen3-14b / B & 96.4 {\scriptsize [94, 99]} & 94.2 {\scriptsize [91, 97]} & 78.9 {\scriptsize [72, 85]} & 74.7 {\scriptsize [68, 81]} \\
+qwen3-14b / B v2 & 99.3 {\scriptsize [98, 100]} & 94.7 {\scriptsize [92, 97]} & 92.9 {\scriptsize [90, 96]} & 76.7 {\scriptsize [71, 82]} \\
+qwen3-14b / S & 99.8 {\scriptsize [99, 100]} & 99.3 {\scriptsize [98, 100]} & 98.7 {\scriptsize [98, 100]} & 100.0 {\scriptsize [100, 100]} \\
+mistral-small-24b / A & 85.8 {\scriptsize [81, 90]} & 88.2 {\scriptsize [83, 93]} & 95.3 {\scriptsize [92, 98]} & 83.3 {\scriptsize [78, 88]} \\
+mistral-small-24b / B & 85.3 {\scriptsize [80, 90]} & 79.3 {\scriptsize [74, 85]} & 69.6 {\scriptsize [63, 76]} & 60.9 {\scriptsize [54, 68]} \\
+mistral-small-24b / B v2 & 86.7 {\scriptsize [82, 90]} & 84.4 {\scriptsize [80, 89]} & 84.7 {\scriptsize [80, 89]} & 61.1 {\scriptsize [54, 68]} \\
+mistral-small-24b / S & 96.7 {\scriptsize [94, 98]} & 92.0 {\scriptsize [88, 96]} & 93.1 {\scriptsize [90, 96]} & 94.9 {\scriptsize [92, 98]} \\
+gpt-oss-20b / A & 98.2 {\scriptsize [96, 100]} & 95.6 {\scriptsize [94, 97]} & 89.8 {\scriptsize [86, 93]} & 85.1 {\scriptsize [80, 90]} \\
+gpt-oss-20b / B & 99.3 {\scriptsize [98, 100]} & 90.7 {\scriptsize [87, 94]} & 78.7 {\scriptsize [73, 84]} & 77.8 {\scriptsize [72, 83]} \\
+gpt-oss-20b / B v2 & 100.0 {\scriptsize [100, 100]} & 89.3 {\scriptsize [85, 93]} & 84.2 {\scriptsize [80, 88]} & 85.3 {\scriptsize [80, 90]} \\
+gpt-oss-20b / S & 97.1 {\scriptsize [95, 99]} & 94.9 {\scriptsize [92, 97]} & 86.0 {\scriptsize [82, 90]} & 91.1 {\scriptsize [88, 94]} \\
+qwen3-32b / A & 82.2 {\scriptsize [76, 88]} & 85.1 {\scriptsize [80, 90]} & 87.3 {\scriptsize [82, 92]} & 75.6 {\scriptsize [69, 82]} \\
+qwen3-32b / B & 84.7 {\scriptsize [79, 90]} & 84.2 {\scriptsize [79, 90]} & 76.2 {\scriptsize [70, 83]} & 71.3 {\scriptsize [64, 78]} \\
+qwen3-32b / B v2 & 96.2 {\scriptsize [94, 98]} & 92.9 {\scriptsize [90, 96]} & 90.9 {\scriptsize [87, 94]} & 83.6 {\scriptsize [78, 88]} \\
+qwen3-32b / S &  &  & 72.7 {\scriptsize [66, 79]} & 76.2 {\scriptsize [70, 82]} \\
+\bottomrule
+\end{tabular}}
+\caption{All models with the hand-written harnesses (5 tasks, 3 repeats; 14B S medium/large30 = before the check-helper fixes). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t_models_by_size}
+\end{table*}

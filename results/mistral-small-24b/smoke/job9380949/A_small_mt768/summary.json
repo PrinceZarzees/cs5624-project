@@ -1,0 +1,165 @@
+{
+  "harness": "baseline_a",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "model": "mistral-small-3.1-24b",
+  "split": "test_small_fresh",
+  "started_at": "2026-12-08T19:54:38.932770+00:00",
+  "finished_at": "2026-12-08T19:55:04.838553+00:00",
+  "duration_s": 25.90578250901308,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 20,
+  "overall": {
+    "split": "test_small_fresh",
+    "task": "ALL",
+    "n": 20,
+    "parsed": 1.0,
+    "feasible": 1.0,
+    "accuracy": 0.95,
+    "mean_nodes": 24.55
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 4,
+      "mean_nodes": 33.75,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 4,
+      "mean_nodes": 15.75,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "diameter",
+      "n": 4,
+      "mean_nodes": 26.25,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "max_clique",
+      "n": 4,
+      "mean_nodes": 17.25,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.75
+    },
+    {
+      "task": "shortest_path",
+      "n": 4,
+      "mean_nodes": 29.75,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "4-50",
+      "n": 20,
+      "mean_nodes": 24.55,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.95
+    }
+  ],
+  "tokens": {
+    "prompt": 38263,
+    "completion": 4994,
+    "total": 43257,
+    "mean_total_per_problem": 2162.85
+  },
+  "tool_calls": 31,
+  "mean_agent_duration_s": 11.546873867500107,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "max_clique/test_small_fresh/00000",
+      "task": "max_clique",
+      "n_nodes": 32,
+      "parsed": true,
+      "feasible": true,
+      "note": "clique of size 5, maximum is 6"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_small_fresh",
+      "task": "connected_components",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 33.75
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "cycle_detection",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 15.75
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "diameter",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 26.25
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "max_clique",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.75,
+      "mean_nodes": 17.25
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "shortest_path",
+      "n": 4,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 29.75
+    },
+    {
+      "split": "test_small_fresh",
+      "task": "ALL",
+      "n": 20,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.95,
+      "mean_nodes": 24.55
+    }
+  ]
+}

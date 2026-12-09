@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & small & medium & large30 & stress30 & unseen small & unseen medium & unseen large & unseen NP-hard \\
+\midrule
+no-library start & 49.8 {\scriptsize [44, 56]} & 59.3 {\scriptsize [53, 66]} & 56.1 {\scriptsize [50, 62]} & 54.4 {\scriptsize [48, 61]} & 61.4 {\scriptsize [56, 67]} & 76.4 {\scriptsize [70, 82]} & 70.5 {\scriptsize [61, 80]} & 15.6 {\scriptsize [9, 23]} \\
+SkillOpt, tuned on Qwen & 78.7 {\scriptsize [74, 84]} & 82.2 {\scriptsize [77, 87]} & 79.1 {\scriptsize [74, 84]} & 72.0 {\scriptsize [66, 78]} & 70.9 {\scriptsize [65, 76]} & 78.8 {\scriptsize [73, 85]} & 79.0 {\scriptsize [70, 87]} & 41.7 {\scriptsize [31, 52]} \\
+SkillOpt, tuned on Gemma & 96.4 {\scriptsize [94, 98]} & 93.6 {\scriptsize [90, 97]} & 83.5 {\scriptsize [79, 88]} & 71.7 {\scriptsize [66, 78]} & 78.0 {\scriptsize [72, 83]} & 81.4 {\scriptsize [75, 87]} & 80.0 {\scriptsize [71, 89]} & 24.4 {\scriptsize [15, 35]} \\
+\bottomrule
+\end{tabular}}
+\caption{Optimizing on Gemma itself (Gemma-4-12B, 3 repeats). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t37_gemma_optimized}
+\end{table*}

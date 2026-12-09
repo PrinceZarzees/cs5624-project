@@ -1,0 +1,379 @@
+{
+  "harness": "baseline_a-candidate",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure your final output only contains valid node identifiers and is in the correct format.",
+    "rules": [
+      "Always verify that the final output contains only valid node identifiers.",
+      "When detecting cycles, ensure that the cycle is closed by checking the last and first nodes.",
+      "If a problem involves a path, ensure the path connects the specified nodes correctly.",
+      "For cliques, verify that all pairs of nodes in the clique are connected.",
+      "When finding connected components, ensure each component is represented by a valid node.",
+      "Use appropriate NetworkX functions for the task at hand, such as `find_cycle`, `diameter`, `clique`, and `connected_components`.",
+      "Double-check the format of the final output to match the required structure exactly.",
+      "Ensure that the final answer is a list of nodes, not any other data type.",
+      "For diameter calculation, ensure the path length matches the diameter.",
+      "When dealing with cycles, ensure the cycle is minimal and does not include unnecessary nodes.",
+      "For connected components, ensure all components are accounted for and each has a unique representative.",
+      "Verify the graph's structure and properties before applying algorithms to ensure correctness."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The failures in the observed cases were due to incorrect node identifiers and improper formatting of the final output. These rules emphasize verifying node identifiers, ensuring correct graph algorithms are used, and double-checking the format of the final answer to prevent such errors. These strategies will be effective regardless of the graph size."
+  },
+  "model": "mistral-small-3.1-24b",
+  "split": "test_large30",
+  "started_at": "2026-12-08T23:18:34.954496+00:00",
+  "finished_at": "2026-12-08T23:23:41.158549+00:00",
+  "duration_s": 306.2040525600314,
+  "sandbox_network_mode": "require",
+  "sandbox_network_isolated": true,
+  "n": 180,
+  "overall": {
+    "split": "test_large30",
+    "task": "ALL",
+    "n": 180,
+    "parsed": 0.9777777777777777,
+    "feasible": 0.9222222222222223,
+    "accuracy": 0.8666666666666667,
+    "mean_nodes": 759.6277777777777
+  },
+  "by_task": [
+    {
+      "task": "connected_components",
+      "n": 30,
+      "mean_nodes": 784.8333333333334,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "cycle_detection",
+      "n": 30,
+      "mean_nodes": 811.5,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9
+    },
+    {
+      "task": "diameter",
+      "n": 30,
+      "mean_nodes": 746.5,
+      "parsed": 0.8666666666666667,
+      "feasible": 0.5666666666666667,
+      "accuracy": 0.3333333333333333
+    },
+    {
+      "task": "max_clique",
+      "n": 30,
+      "mean_nodes": 745.9666666666667,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "reachability",
+      "n": 30,
+      "mean_nodes": 728.2666666666667,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "task": "shortest_path",
+      "n": 30,
+      "mean_nodes": 740.7,
+      "parsed": 1.0,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667
+    }
+  ],
+  "by_size": [
+    {
+      "size_bin": "500-1000",
+      "n": 180,
+      "mean_nodes": 759.6277777777777,
+      "parsed": 0.9777777777777777,
+      "feasible": 0.9222222222222223,
+      "accuracy": 0.8666666666666667
+    }
+  ],
+  "tokens": {
+    "prompt": 1112061,
+    "completion": 128983,
+    "total": 1241044,
+    "mean_total_per_problem": 6894.688888888889
+  },
+  "tool_calls": 439,
+  "mean_agent_duration_s": 37.11803931751185,
+  "errors": 0,
+  "failures": [
+    {
+      "id": "shortest_path/test_large30/00010",
+      "task": "shortest_path",
+      "n_nodes": 618,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "cycle_detection/test_large30/00005",
+      "task": "cycle_detection",
+      "n_nodes": 652,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_large30/00007",
+      "task": "cycle_detection",
+      "n_nodes": 959,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "cycle_detection/test_large30/00026",
+      "task": "cycle_detection",
+      "n_nodes": 696,
+      "parsed": true,
+      "feasible": true,
+      "note": "said no cycle, but the graph has one"
+    },
+    {
+      "id": "diameter/test_large30/00000",
+      "task": "diameter",
+      "n_nodes": 513,
+      "parsed": false,
+      "feasible": false,
+      "note": "no [ ... ] answer found"
+    },
+    {
+      "id": "diameter/test_large30/00001",
+      "task": "diameter",
+      "n_nodes": 931,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 9, diameter is 87"
+    },
+    {
+      "id": "diameter/test_large30/00002",
+      "task": "diameter",
+      "n_nodes": 811,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "diameter/test_large30/00004",
+      "task": "diameter",
+      "n_nodes": 690,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "diameter/test_large30/00006",
+      "task": "diameter",
+      "n_nodes": 880,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 11, diameter is 13"
+    },
+    {
+      "id": "diameter/test_large30/00007",
+      "task": "diameter",
+      "n_nodes": 586,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_large30/00008",
+      "task": "diameter",
+      "n_nodes": 749,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3', '4', '5']"
+    },
+    {
+      "id": "diameter/test_large30/00009",
+      "task": "diameter",
+      "n_nodes": 597,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_large30/00010",
+      "task": "diameter",
+      "n_nodes": 559,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3', '5']"
+    },
+    {
+      "id": "diameter/test_large30/00011",
+      "task": "diameter",
+      "n_nodes": 811,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 97, diameter is 98"
+    },
+    {
+      "id": "diameter/test_large30/00013",
+      "task": "diameter",
+      "n_nodes": 989,
+      "parsed": false,
+      "feasible": false,
+      "note": "no prediction"
+    },
+    {
+      "id": "diameter/test_large30/00015",
+      "task": "diameter",
+      "n_nodes": 795,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3', '4', '6']"
+    },
+    {
+      "id": "diameter/test_large30/00016",
+      "task": "diameter",
+      "n_nodes": 889,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 2, diameter is 202"
+    },
+    {
+      "id": "diameter/test_large30/00018",
+      "task": "diameter",
+      "n_nodes": 613,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 4, diameter is 33"
+    },
+    {
+      "id": "diameter/test_large30/00021",
+      "task": "diameter",
+      "n_nodes": 659,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 6, diameter is 39"
+    },
+    {
+      "id": "diameter/test_large30/00022",
+      "task": "diameter",
+      "n_nodes": 794,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "diameter/test_large30/00023",
+      "task": "diameter",
+      "n_nodes": 817,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "diameter/test_large30/00024",
+      "task": "diameter",
+      "n_nodes": 637,
+      "parsed": true,
+      "feasible": false,
+      "note": "empty answer"
+    },
+    {
+      "id": "diameter/test_large30/00026",
+      "task": "diameter",
+      "n_nodes": 881,
+      "parsed": true,
+      "feasible": false,
+      "note": "unknown node(s): ['1', '2', '3', '4', '5']"
+    },
+    {
+      "id": "diameter/test_large30/00028",
+      "task": "diameter",
+      "n_nodes": 767,
+      "parsed": true,
+      "feasible": true,
+      "note": "distance 5, diameter is 7"
+    }
+  ],
+  "rows": [
+    {
+      "split": "test_large30",
+      "task": "connected_components",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 784.8333333333334
+    },
+    {
+      "split": "test_large30",
+      "task": "cycle_detection",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 0.9,
+      "mean_nodes": 811.5
+    },
+    {
+      "split": "test_large30",
+      "task": "diameter",
+      "n": 30,
+      "parsed": 0.8666666666666667,
+      "feasible": 0.5666666666666667,
+      "accuracy": 0.3333333333333333,
+      "mean_nodes": 746.5
+    },
+    {
+      "split": "test_large30",
+      "task": "max_clique",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 745.9666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "reachability",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 1.0,
+      "accuracy": 1.0,
+      "mean_nodes": 728.2666666666667
+    },
+    {
+      "split": "test_large30",
+      "task": "shortest_path",
+      "n": 30,
+      "parsed": 1.0,
+      "feasible": 0.9666666666666667,
+      "accuracy": 0.9666666666666667,
+      "mean_nodes": 740.7
+    },
+    {
+      "split": "test_large30",
+      "task": "ALL",
+      "n": 180,
+      "parsed": 0.9777777777777777,
+      "feasible": 0.9222222222222223,
+      "accuracy": 0.8666666666666667,
+      "mean_nodes": 759.6277777777777
+    }
+  ]
+}

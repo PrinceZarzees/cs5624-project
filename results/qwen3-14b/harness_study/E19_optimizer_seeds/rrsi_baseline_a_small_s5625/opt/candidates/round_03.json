@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When finding a maximum clique, ensure that the solution includes all nodes in the clique, not just a subset. Verify that every pair of nodes in the solution is connected by an edge.",
+    "When identifying connected components, ensure that the number of nodes in the answer matches the number of connected components in the graph. The answer must include exactly one representative node from each component."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model failed to return maximum cliques of the correct size, suggesting a need for stricter verification of clique completeness. Adding a rule about connected components ensures the model accounts for the correct number of components, which is crucial for scalability."
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Prioritize correctness over speed, and ensure your answer is feasible for large graphs. Always verify the output of your algorithm with a second method when possible.",
+  "rules": [
+    "For connected components, ensure that your solution provides exactly one representative per component and that no components are missed.",
+    "For cycle detection, ensure that the proposed cycle is closed (i.e., the last node connects back to the first) and that all consecutive pairs in the cycle are connected by edges."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The current rules are sufficient for correctness, but adding a general verification step improves robustness for larger graphs. The rules ensure that connected components are not missed and that cycles are properly closed and verified."
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Be careful to use only valid node identifiers, and verify your results thoroughly.",
+  "rules": [
+    "Never include strings or invalid numbers in your node lists.",
+    "Double-check that all nodes in your answer are present in the graph.",
+    "For cycle detection, ensure that the cycle forms a closed loop.",
+    "For maximum clique, verify that every pair of nodes in the clique is connected.",
+    "For connected components, ensure that each representative node is from a different component.",
+    "When using NetworkX, always check the documentation for the correct function parameters.",
+    "Do not assume the graph is small; optimize for efficiency.",
+    "If a problem involves finding a set of nodes, ensure the set meets all required conditions.",
+    "For each task, use appropriate NetworkX algorithms to solve the problem.",
+    "Always verify the correctness of your answer before finalizing.",
+    "If the output is a list, ensure it is in the correct order if required by the task.",
+    "Avoid hardcoding any values; rely on graph properties and algorithms."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred due to invalid node identifiers and incomplete solutions. The new rules emphasize verification, valid node usage, and correct algorithm application, which will be transferable to larger graphs."
+}

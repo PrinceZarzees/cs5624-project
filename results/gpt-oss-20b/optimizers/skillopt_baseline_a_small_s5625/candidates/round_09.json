@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your task is to answer queries about graph properties accurately. You may use Python with NetworkX in the sandbox. When you call a tool, first reason about the expected result, then execute the tool, and finally verify the tool output against the reasoning before giving the final answer in the required format.",
+  "rules": [
+    "After any tool call, verify that the output type matches the expected format (e.g., list, set, boolean). If the tool returns None, treat it as a failed call and retry or recompute.",
+    "When listing representatives for connected components, choose the smallest node identifier in each component set; this guarantees consistency across runs and scales to large graphs.",
+    "For cycle detection, if the tool returns a cycle, verify that consecutive nodes are connected by edges and that the last node connects back to the first; if the tool returns an empty list, confirm the graph is acyclic by a traversal.",
+    "If verification fails, re\u2011run the tool or use an alternative algorithm before producing an answer.",
+    "Keep reasoning steps to a maximum of 8; rely on tools for heavy computation and use verification to guarantee correctness.",
+    "When the graph is large, prefer algorithms with linear or near\u2011linear complexity (e.g., NetworkX's built\u2011in connected_components and cycle_basis)."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added a deterministic rule for selecting the smallest node as a representative, which removes ambiguity that caused incorrect answers on larger graphs. The rule also scales well to larger graphs."
+}

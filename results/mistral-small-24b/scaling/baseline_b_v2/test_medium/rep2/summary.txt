@@ -1,0 +1,28 @@
+harness: baseline_b_v2    model: mistral-small-3.1-24b    split: test_medium
+problems: 150    errors: 0    duration: 356.8s    tokens: 1264132
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%     96.7%     96.7%
+test_medium  cycle_detection           30     203  100.0%     90.0%     86.7%
+test_medium  diameter                  30     182   96.7%     90.0%     86.7%
+test_medium  max_clique                30     194  100.0%     76.7%     56.7%
+test_medium  shortest_path             30     189  100.0%     93.3%     93.3%
+test_medium  ALL                      150     191   99.3%     89.3%     84.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191    99.3%     89.3%     84.0%
+
+First failures:
+- shortest_path/test_medium/00016 (shortest_path, n=268): empty answer
+- shortest_path/test_medium/00019 (shortest_path, n=259): empty answer
+- connected_components/test_medium/00010 (connected_components, n=147): two answer nodes are in the same component (e.g. 1275)
+- cycle_detection/test_medium/00002 (cycle_detection, n=270): a cycle needs at least 3 nodes
+- cycle_detection/test_medium/00012 (cycle_detection, n=203): no edge from the last node back to the first
+- cycle_detection/test_medium/00014 (cycle_detection, n=270): unknown node(s): ['10']
+- cycle_detection/test_medium/00026 (cycle_detection, n=212): said no cycle, but the graph has one
+- diameter/test_medium/00001 (diameter, n=143): distance 4, diameter is 5
+- diameter/test_medium/00007 (diameter, n=142): no prediction
+- diameter/test_medium/00010 (diameter, n=133): no edge between 237 and 1164

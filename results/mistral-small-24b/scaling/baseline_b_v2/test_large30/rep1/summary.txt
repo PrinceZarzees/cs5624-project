@@ -1,0 +1,29 @@
+harness: baseline_b_v2    model: mistral-small-3.1-24b    split: test_large30
+problems: 180    errors: 0    duration: 572.3s    tokens: 1921355
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%    100.0%
+test_large30 cycle_detection           30     812  100.0%     90.0%     86.7%
+test_large30 diameter                  30     746   93.3%     93.3%     93.3%
+test_large30 max_clique                30     746   96.7%     70.0%     53.3%
+test_large30 reachability              30     728  100.0%     93.3%     93.3%
+test_large30 shortest_path             30     741   96.7%     96.7%     96.7%
+test_large30 ALL                      180     760   97.8%     90.6%     87.2%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760    97.8%     90.6%     87.2%
+
+First failures:
+- shortest_path/test_large30/00009 (shortest_path, n=592): no prediction
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): a cycle needs at least 3 nodes
+- cycle_detection/test_large30/00006 (cycle_detection, n=716): a cycle needs at least 3 nodes
+- cycle_detection/test_large30/00010 (cycle_detection, n=592): a cycle needs at least 3 nodes
+- cycle_detection/test_large30/00011 (cycle_detection, n=529): said no cycle, but the graph has one
+- diameter/test_large30/00007 (diameter, n=586): no prediction
+- diameter/test_large30/00016 (diameter, n=889): no prediction
+- max_clique/test_large30/00000 (max_clique, n=630): clique of size 2, maximum is 9
+- max_clique/test_large30/00001 (max_clique, n=614): unknown node(s): ['10', '11', '12', '13', '14']
+- max_clique/test_large30/00003 (max_clique, n=770): clique of size 2, maximum is 10

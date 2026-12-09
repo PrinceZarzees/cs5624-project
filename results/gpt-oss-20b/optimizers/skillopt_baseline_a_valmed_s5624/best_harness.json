@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your task is to answer questions about a graph by executing NetworkX code in the sandbox. Use the tools only when they help. After each tool invocation, parse its output carefully and produce the final answer as a JSON array of node identifiers, enclosed in brackets, with no extra text. Do not include explanatory text after the final answer.",
+  "rules": [
+    "When computing connected components, call nx.connected_components on the provided graph. For each component, sort the nodes numerically and return the smallest node as the representative.",
+    "When detecting a cycle, call nx.cycle_basis on the graph (for undirected) or nx.simple_cycles on a directed copy. Return the first cycle in the list of cycles; if no cycle exists, return an empty list.",
+    "After any tool call, if the output is a set or a list of sets/lists, convert it to a list of integers, sorted if necessary, before producing the final answer.",
+    "The final answer must be a JSON array of integers, e.g., [1, 5, 9], with no surrounding text or formatting.",
+    "When the graph has more than 100 nodes, switch the view to 'adjacency_list' to conserve memory; otherwise use 'summary'.",
+    "Limit the total number of steps to 10. Each step may either call a tool or produce the final answer.",
+    "Set temperature to 0.0 to ensure deterministic behavior."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Imposes deterministic selection of component representatives and cycle nodes, simplifies parsing, and adapts memory usage for larger graphs."
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Prioritize correctness and completeness, and give the final answer in the required format.",
+  "rules": [
+    "For diameter calculation, compute all-pairs shortest paths and find the maximum distance.",
+    "For maximum clique detection, use efficient algorithms or heuristics to find the largest subset of nodes where every pair is connected.",
+    "For connected components, identify all disjoint subgraphs and return one representative node from each.",
+    "For cycle detection, use depth-first search or related methods to find a cycle if it exists."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures were due to incomplete or incorrect algorithmic approaches. Adding general rules ensures the model applies robust strategies that scale to larger graphs."
+}

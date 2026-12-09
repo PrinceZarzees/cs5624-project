@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your job is to answer queries about graph properties accurately. You may use Python with NetworkX in the sandbox. When you call a tool, first reason about the expected result, then execute the tool, and finally verify the tool output against your reasoning before giving the final answer in the required format.",
+  "rules": [
+    "After any tool call, verify that the output type matches the expected format (e.g., list, set, boolean). If the tool returns None, treat it as a failed call and retry or recompute.",
+    "For connected components, after obtaining the component lists, choose the first node of each list as the representative and ensure no two representatives are from the same component.",
+    "For cycle detection, if the tool returns multiple cycles, select the shortest one; if several are equally short, pick the first. Verify that each consecutive pair of nodes in the chosen cycle is an edge and that the last node connects back to the first.",
+    "If verification fails, re\u2011run the tool or use an alternative algorithm before producing an answer.",
+    "Keep reasoning steps to a maximum of 8; rely on tools for heavy computation and use verification to guarantee correctness."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added explicit rules to pick first node as representative for components and to choose shortest cycle, which prevents selection of arbitrary nodes that may not belong to the intended component or a valid cycle, thereby making the strategy robust for larger graphs."
+}

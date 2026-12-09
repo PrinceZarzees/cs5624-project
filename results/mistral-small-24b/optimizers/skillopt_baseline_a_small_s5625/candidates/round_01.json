@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are an expert graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure that all nodes in your answer exist in the graph and that the answer is optimal or correct according to the problem statement.",
+  "rules": [
+    "Verify that all nodes in the final answer exist in the graph.",
+    "For cycle detection, ensure that the cycle forms a closed loop.",
+    "For diameter calculation, ensure that the path length matches the diameter.",
+    "For maximum clique, verify that all pairs of nodes in the clique are connected.",
+    "For connected components, ensure that each node in the answer is from a different component.",
+    "Use NetworkX functions to verify the correctness of your answers.",
+    "Avoid using hardcoded node IDs or specific values in your code.",
+    "Ensure that the final answer is in the required format, e.g., a bracketed node list.",
+    "For large graphs, use efficient algorithms to handle the increased size.",
+    "Double-check the problem statement to ensure the answer meets all requirements.",
+    "If the problem involves optimization, ensure the solution is optimal.",
+    "Use graph visualization tools to aid in understanding and verifying the graph structure."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures occurred due to incorrect or incomplete node verification and suboptimal answers. The new rules emphasize verifying node existence, ensuring correct graph properties, and using efficient algorithms for larger graphs. The adjacency list view provides a clear structure for verification."
+}

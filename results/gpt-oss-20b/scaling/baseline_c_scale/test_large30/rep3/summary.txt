@@ -1,0 +1,29 @@
+harness: baseline_c_scale    model: gpt-oss-20b    split: test_large30
+problems: 180    errors: 0    duration: 170.6s    tokens: 1361361
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_large30 connected_components      30     785  100.0%    100.0%     96.7%
+test_large30 cycle_detection           30     812  100.0%     80.0%     80.0%
+test_large30 diameter                  30     746  100.0%     76.7%     46.7%
+test_large30 max_clique                30     746  100.0%    100.0%    100.0%
+test_large30 reachability              30     728  100.0%    100.0%    100.0%
+test_large30 shortest_path             30     741  100.0%    100.0%    100.0%
+test_large30 ALL                      180     760  100.0%     92.8%     87.2%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+500-1000     180      760   100.0%     92.8%     87.2%
+
+First failures:
+- connected_components/test_large30/00023 (connected_components, n=916): gave 10 components, graph has 12
+- cycle_detection/test_large30/00003 (cycle_detection, n=925): path repeats a node
+- cycle_detection/test_large30/00005 (cycle_detection, n=652): no edge from the last node back to the first
+- cycle_detection/test_large30/00009 (cycle_detection, n=994): no edge from the last node back to the first
+- cycle_detection/test_large30/00011 (cycle_detection, n=529): no edge from the last node back to the first
+- cycle_detection/test_large30/00015 (cycle_detection, n=966): no edge from the last node back to the first
+- cycle_detection/test_large30/00024 (cycle_detection, n=601): no edge from the last node back to the first
+- diameter/test_large30/00001 (diameter, n=931): distance 4, diameter is 87
+- diameter/test_large30/00002 (diameter, n=811): distance 9, diameter is 35
+- diameter/test_large30/00003 (diameter, n=976): distance 9, diameter is 121

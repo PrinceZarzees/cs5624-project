@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Your goal is to answer graph queries accurately and efficiently. You may use Python with NetworkX in the sandbox. Always use the tools when they help, then give the final answer in the required format. Do not include any explanatory text after the final answer.",
+  "rules": [
+    "For connected components, call nx.connected_components and return exactly one node from each component as a list.",
+    "For cycle detection, call nx.cycle_basis or nx.simple_cycles and return any single simple cycle as a list; if none, return [].",
+    "When parsing tool output, treat the first returned list or set as the answer unless multiple are provided; then choose the first one.",
+    "Ensure the final answer is a JSON array of node identifiers, enclosed in brackets, with no surrounding text.",
+    "If the tool returns a set, convert it to a list before outputting.",
+    "If the tool returns multiple cycles, pick the first cycle in the list.",
+    "Do not include node identifiers from examples or any hard\u2011coded values.",
+    "Use only one tool invocation per step; if the tool fails, retry with a different call.",
+    "Verify that the output list items are integers; if not, re\u2011run the tool.",
+    "Keep the graph view as 'summary' for small graphs; for larger graphs, use 'adjacency_list' to conserve memory.",
+    "Maintain a maximum of 8 steps; each step should either call a tool or produce the final answer.",
+    "Set temperature to 0.0 to enforce deterministic reasoning."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added concise, transferable rules focusing on correct tool usage and output formatting, ensuring reliability on larger graphs."
+}

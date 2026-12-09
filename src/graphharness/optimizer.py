@@ -797,6 +797,7 @@ def main(argv=None):
     critic_args.base_url = args.critic_base_url or args.base_url
     critic_args.temperature = args.critic_temperature
     critic_args.max_tokens = args.critic_max_tokens
+    critic_args.extra_body_env = "GRAPH_HARNESS_CRITIC_EXTRA_BODY"
     critic = build_model(critic_args)
     # A plain split name loads exactly as before; a comma-separated list or a
     # path (with "/") loads a union of splits (see load_pool).

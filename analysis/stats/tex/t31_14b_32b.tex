@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+ & large30 14B & large30 32B & stress30 14B & stress30 32B \\
+\midrule
+A & 84.0 {\scriptsize [78, 89]} & 87.3 {\scriptsize [82, 92]} & 77.6 {\scriptsize [71, 84]} & 75.6 {\scriptsize [69, 82]} \\
+B & 78.9 {\scriptsize [72, 85]} & 76.2 {\scriptsize [70, 83]} & 74.7 {\scriptsize [68, 81]} & 71.3 {\scriptsize [64, 78]} \\
+B v2 & 92.9 {\scriptsize [90, 96]} & 90.9 {\scriptsize [87, 94]} & 76.7 {\scriptsize [71, 82]} & 83.6 {\scriptsize [78, 88]} \\
+RRSI (A, med. val) & 95.8 {\scriptsize [93, 98]} & 85.3 {\scriptsize [80, 90]} & 89.6 {\scriptsize [85, 94]} & 72.7 {\scriptsize [66, 79]} \\
+S w/o check helpers & 99.6 {\scriptsize [99, 100]} & 93.6 {\scriptsize [90, 96]} & 98.1 {\scriptsize [96, 99]} & 93.3 {\scriptsize [90, 96]} \\
+S (fixed) &  & 72.7 {\scriptsize [66, 79]} & 100.0 {\scriptsize [100, 100]} & 76.2 {\scriptsize [70, 82]} \\
+\bottomrule
+\end{tabular}}
+\caption{Qwen3-14B vs Qwen3-32B, same harnesses (5 tasks). Accuracy (\%) with 95\% CI (cluster bootstrap over problems; $^\dagger$ single run, Wilson).}
+\label{tab:t31_14b_32b}
+\end{table*}

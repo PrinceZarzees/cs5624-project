@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Ensure your answer is concise and adheres strictly to the task instructions.",
+  "rules": [
+    "For connected components, use breadth-first search (BFS) or depth-first search (DFS) to identify all components, and ensure the number of representatives matches the expected count.",
+    "For cycle detection, use DFS to detect cycles and ensure that the returned cycle is valid by confirming that each consecutive pair of nodes in the list is connected by an edge and that the last node connects back to the first."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The current harness successfully handles connected components and cycle detection tasks. The rules are general and applicable to larger graphs. The system prompt was slightly refined to emphasize accuracy and adherence to task instructions, which helps avoid misunderstandings in more complex scenarios."
+}

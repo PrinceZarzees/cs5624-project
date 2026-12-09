@@ -1,0 +1,344 @@
+{
+  "start_harness": {
+    "version": 1,
+    "name": "baseline_a",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "Minimal zero-shot harness: protocol plus raw tools, no strategy."
+  },
+  "best_harness": {
+    "version": 1,
+    "name": "baseline_a-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "Verify that all nodes in your answer are present in the graph before finalizing your response."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The model sometimes includes nodes not present in the graph, which causes feasibility failures. Adding a rule to verify node presence ensures correctness on larger graphs."
+  },
+  "config": {
+    "rounds": 10,
+    "train_per_task": 6,
+    "val_per_task": 15,
+    "max_steps": 8,
+    "workers": 32,
+    "seed": 5626,
+    "min_gain": 0.0,
+    "max_rules": 16,
+    "max_rule_chars": 500,
+    "max_prompt_chars": 4000,
+    "max_examples": 12,
+    "critic_temperature": 0.7,
+    "rrs": true,
+    "rrs_views": 2,
+    "rrs_view_tolerance": 0.05,
+    "rrs_max_rule_edits": 1,
+    "rrs_max_prompt_growth": 0.25,
+    "critic_style": "default",
+    "example_select": "first",
+    "balance_sources": false,
+    "freeze_graph_view": false
+  },
+  "initial_val_accuracy": 0.9266666666666667,
+  "best_val_accuracy": 0.9333333333333333,
+  "rounds": 10,
+  "total_tokens": 3985585,
+  "duration_s": 2604.791714070365,
+  "started_at": "2026-12-08T20:53:35.073157+00:00",
+  "finished_at": "2026-12-08T21:36:59.864886+00:00",
+  "history": [
+    {
+      "round": 0,
+      "role": "initial",
+      "accepted": true,
+      "view_accuracies": [
+        0.9333333333333333,
+        0.92
+      ],
+      "val_accuracy": 0.9266666666666667,
+      "best_val_accuracy": 0.9266666666666667,
+      "harness_hash": "4bced3e9f57f"
+    },
+    {
+      "round": 1,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\"Verify that all nodes in your answer are present in the graph before finalizing your response.\"],\n  \"graph_view\": \"summary\",\n  \"reason\": \"The model sometimes includes nodes not present in the graph, which causes feasibility failures. Adding a rule to verify node presence ensures correctness on larger graphs.\"\n}",
+      "accepted": true,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response."
+        ],
+        "graph_view": "summary",
+        "reason": "The model sometimes includes nodes not present in the graph, which causes feasibility failures. Adding a rule to verify node presence ensures correctness on larger graphs."
+      },
+      "val_accuracy": 0.9333333333333333,
+      "view_accuracies": [
+        0.9466666666666667,
+        0.92
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 30,
+      "tokens": 427135,
+      "total_tokens": 427135
+    },
+    {
+      "round": 2,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"For maximum clique tasks, ensure your answer is the largest possible set of mutually connected nodes.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"Adding a rule to ensure maximum clique answers are the largest possible set of mutually connected nodes addresses the observed issue of returning suboptimal cliques, while preserving generalizability to larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "For maximum clique tasks, ensure your answer is the largest possible set of mutually connected nodes."
+        ],
+        "graph_view": "summary",
+        "reason": "Adding a rule to ensure maximum clique answers are the largest possible set of mutually connected nodes addresses the observed issue of returning suboptimal cliques, while preserving generalizability to larger graphs."
+      },
+      "val_accuracy": 0.9199999999999999,
+      "view_accuracies": [
+        0.9333333333333333,
+        0.9066666666666666
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 60,
+      "tokens": 357013,
+      "total_tokens": 784148
+    },
+    {
+      "round": 3,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"For clique problems, ensure your answer is the largest possible clique by checking if any additional nodes can be added while maintaining the clique property.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"The model often returns suboptimal cliques, suggesting it may not fully explore the graph for larger cliques. Adding a rule to check for the largest possible clique ensures better performance on larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "For clique problems, ensure your answer is the largest possible clique by checking if any additional nodes can be added while maintaining the clique property."
+        ],
+        "graph_view": "summary",
+        "reason": "The model often returns suboptimal cliques, suggesting it may not fully explore the graph for larger cliques. Adding a rule to check for the largest possible clique ensures better performance on larger graphs."
+      },
+      "val_accuracy": 0.9333333333333333,
+      "view_accuracies": [
+        0.96,
+        0.9066666666666666
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 90,
+      "tokens": 346511,
+      "total_tokens": 1130659
+    },
+    {
+      "round": 4,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"Ensure that your answer reflects the maximum possible solution for the task, such as the largest clique or all connected components.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"The model sometimes returns suboptimal solutions, such as smaller cliques or incomplete component lists. Adding a rule to ensure maximum solutions will improve correctness on larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "Ensure that your answer reflects the maximum possible solution for the task, such as the largest clique or all connected components."
+        ],
+        "graph_view": "summary",
+        "reason": "The model sometimes returns suboptimal solutions, such as smaller cliques or incomplete component lists. Adding a rule to ensure maximum solutions will improve correctness on larger graphs."
+      },
+      "val_accuracy": 0.9066666666666667,
+      "view_accuracies": [
+        0.9333333333333333,
+        0.88
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 120,
+      "tokens": 356081,
+      "total_tokens": 1486740
+    },
+    {
+      "round": 5,
+      "train_accuracy": 0.8333333333333334,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"Ensure that your answer provides the longest or largest possible solution, as required by the task.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"The model frequently returns valid but suboptimal solutions (e.g., shorter paths for diameter, smaller cliques). Adding a rule to ensure maximization of the solution will improve correctness on larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "Ensure that your answer provides the longest or largest possible solution, as required by the task."
+        ],
+        "graph_view": "summary",
+        "reason": "The model frequently returns valid but suboptimal solutions (e.g., shorter paths for diameter, smaller cliques). Adding a rule to ensure maximization of the solution will improve correctness on larger graphs."
+      },
+      "val_accuracy": 0.9066666666666667,
+      "view_accuracies": [
+        0.92,
+        0.8933333333333333
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 150,
+      "tokens": 429412,
+      "total_tokens": 1916152
+    },
+    {
+      "round": 6,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"For maximum clique tasks, ensure your answer is as large as possible, even if it requires additional verification.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"The model consistently returns suboptimal cliques, suggesting it may not fully explore all possibilities. Adding a rule to prioritize larger cliques encourages more thorough exploration, which remains relevant for larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "For maximum clique tasks, ensure your answer is as large as possible, even if it requires additional verification."
+        ],
+        "graph_view": "summary",
+        "reason": "The model consistently returns suboptimal cliques, suggesting it may not fully explore all possibilities. Adding a rule to prioritize larger cliques encourages more thorough exploration, which remains relevant for larger graphs."
+      },
+      "val_accuracy": 0.9333333333333333,
+      "view_accuracies": [
+        0.9466666666666667,
+        0.92
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 180,
+      "tokens": 383203,
+      "total_tokens": 2299355
+    },
+    {
+      "round": 7,
+      "train_accuracy": 0.8333333333333334,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"Ensure that your answer is maximal or optimal for the given task, not just a valid solution.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"Adding a rule to ensure maximality or optimality addresses the issue where the model provides valid but suboptimal answers, such as finding cliques or diameters that are not the largest possible. This rule supports correctness on larger graphs by encouraging the model to seek optimal solutions.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "Ensure that your answer is maximal or optimal for the given task, not just a valid solution."
+        ],
+        "graph_view": "summary",
+        "reason": "Adding a rule to ensure maximality or optimality addresses the issue where the model provides valid but suboptimal answers, such as finding cliques or diameters that are not the largest possible. This rule supports correctness on larger graphs by encouraging the model to seek optimal solutions."
+      },
+      "val_accuracy": 0.8933333333333333,
+      "view_accuracies": [
+        0.92,
+        0.8666666666666667
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 210,
+      "tokens": 372651,
+      "total_tokens": 2672006
+    },
+    {
+      "round": 8,
+      "train_accuracy": 0.8666666666666667,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"For maximum clique tasks, ensure that the size of the identified clique is as large as possible, and double-check that every pair of nodes in the clique is connected by an edge.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"The model frequently returned cliques smaller than the maximum size, suggesting it may not be reliably finding the largest cliques. Adding a rule to emphasize verifying the maximum size and edge completeness ensures correctness on larger graphs.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "For maximum clique tasks, ensure that the size of the identified clique is as large as possible, and double-check that every pair of nodes in the clique is connected by an edge."
+        ],
+        "graph_view": "summary",
+        "reason": "The model frequently returned cliques smaller than the maximum size, suggesting it may not be reliably finding the largest cliques. Adding a rule to emphasize verifying the maximum size and edge completeness ensures correctness on larger graphs."
+      },
+      "val_accuracy": 0.9133333333333333,
+      "view_accuracies": [
+        0.9333333333333333,
+        0.8933333333333333
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 240,
+      "tokens": 504659,
+      "total_tokens": 3176665
+    },
+    {
+      "round": 9,
+      "train_accuracy": 0.9,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"Ensure that the answer fully satisfies the problem requirements, such as finding the maximum clique or all connected components.\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"Adding a second rule to ensure full problem satisfaction improves generalization and avoids partial answers, especially for tasks like max_clique where the model often returns suboptimal results.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "Ensure that the answer fully satisfies the problem requirements, such as finding the maximum clique or all connected components."
+        ],
+        "graph_view": "summary",
+        "reason": "Adding a second rule to ensure full problem satisfaction improves generalization and avoids partial answers, especially for tasks like max_clique where the model often returns suboptimal results."
+      },
+      "val_accuracy": 0.9333333333333333,
+      "view_accuracies": [
+        0.9466666666666667,
+        0.92
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 270,
+      "tokens": 446457,
+      "total_tokens": 3623122
+    },
+    {
+      "round": 10,
+      "train_accuracy": 0.9333333333333333,
+      "critic_response": "{\n  \"system_prompt\": \"You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.\",\n  \"rules\": [\n    \"Verify that all nodes in your answer are present in the graph before finalizing your response.\",\n    \"Ensure that your answer satisfies the problem's requirements (e.g., for a clique, verify that every pair of nodes is connected).\"\n  ],\n  \"graph_view\": \"summary\",\n  \"reason\": \"Adding a rule to verify that the answer satisfies the problem's requirements ensures correctness on larger graphs, where it is more likely that the model will produce incomplete or incorrect answers.\"\n}",
+      "accepted": false,
+      "reason": "RRSI accepted candidate",
+      "proposal": {
+        "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+        "rules": [
+          "Verify that all nodes in your answer are present in the graph before finalizing your response.",
+          "Ensure that your answer satisfies the problem's requirements (e.g., for a clique, verify that every pair of nodes is connected)."
+        ],
+        "graph_view": "summary",
+        "reason": "Adding a rule to verify that the answer satisfies the problem's requirements ensures correctness on larger graphs, where it is more likely that the model will produce incomplete or incorrect answers."
+      },
+      "val_accuracy": 0.9333333333333333,
+      "view_accuracies": [
+        0.9466666666666667,
+        0.92
+      ],
+      "best_val_accuracy": 0.9333333333333333,
+      "n_train": 30,
+      "train_problems_seen": 300,
+      "tokens": 362463,
+      "total_tokens": 3985585
+    }
+  ],
+  "rrs": true
+}

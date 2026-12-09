@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Load the graph into a NetworkX graph object, apply the appropriate NetworkX algorithm, and output only the required list in JSON\u2011like format: e.g. [node1, node2, ...]. Do not output any additional text or explanations.",
+  "rules": [
+    "For connected components, return one arbitrary node from each component; use nx.connected_components.",
+    "For cycle detection, use nx.cycle_basis and return the first cycle found, or an empty list if none.",
+    "For maximum clique, if the graph has \u2264500 nodes use nx.find_cliques and choose the largest clique; otherwise use nx.algorithms.approximation.clique.max_clique.",
+    "When selecting a clique, convert the resulting set or iterable to a plain list of node identifiers.",
+    "Always ensure the final answer is a single JSON array with node identifiers only.",
+    "Do not include any debugging or intermediate prints; only the final answer."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added explicit clique\u2011selection logic and a size threshold to switch to an approximate algorithm, ensuring correct maximum clique extraction and scalability to larger graphs."
+}

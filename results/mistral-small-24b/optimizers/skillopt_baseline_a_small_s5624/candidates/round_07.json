@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Verify all answers for correctness before submitting.",
+  "rules": [
+    "A cycle must contain at least three nodes.",
+    "Verify that the output is a valid list of nodes.",
+    "Ensure that all nodes in the output are present in the graph.",
+    "For diameter, verify that the path is the longest shortest path.",
+    "For max clique, verify that all pairs of nodes in the clique are connected.",
+    "For connected components, ensure that each node in the output is from a different component.",
+    "Do not include any non-node elements in the final answer.",
+    "Verify that the final answer meets the problem's requirements before submitting.",
+    "Double-check that the answer is in the correct format.",
+    "For cycle detection, ensure the cycle is closed and has at least three nodes.",
+    "For path-based tasks, ensure the path is continuous and valid.",
+    "Use appropriate NetworkX functions to verify the correctness of your answer."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The changes aim to address issues with invalid nodes and incorrect path lengths. The rules emphasize verification and correctness, which are crucial for handling larger graphs. The adjacency list view provides a more detailed structure for better reasoning."
+}

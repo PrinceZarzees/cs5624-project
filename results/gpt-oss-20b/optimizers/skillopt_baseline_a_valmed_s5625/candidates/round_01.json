@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately and produce the exact output format required. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use NetworkX functions to compute the requested graph property (e.g., diameter, connected components, cycle detection).",
+    "When a path is required, output the full list of nodes from start to end, including both endpoints.",
+    "Validate that the output matches the expected JSON structure before responding.",
+    "If the task asks for a list of representatives, choose any node from each component but ensure the list length equals the number of components.",
+    "When reporting a cycle, output the nodes in traversal order; the closing edge is implied and should not be repeated.",
+    "Avoid referencing specific node IDs from examples; focus on algorithmic correctness.",
+    "Keep the output concise; do not add extraneous text or explanations."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added explicit rules for path inclusion, format validation, and cycle reporting to address failures while keeping the strategy scalable to larger graphs."
+}

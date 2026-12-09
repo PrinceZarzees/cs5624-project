@@ -1,0 +1,27 @@
+harness: baseline_c_scale    model: gpt-oss-20b    split: test_medium
+problems: 150    errors: 0    duration: 151.4s    tokens: 1050078
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%    100.0%    100.0%
+test_medium  cycle_detection           30     203  100.0%     83.3%     83.3%
+test_medium  diameter                  30     182  100.0%     93.3%     86.7%
+test_medium  max_clique                30     194  100.0%    100.0%    100.0%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%     95.3%     94.0%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     95.3%     94.0%
+
+First failures:
+- cycle_detection/test_medium/00014 (cycle_detection, n=270): path repeats a node
+- cycle_detection/test_medium/00016 (cycle_detection, n=285): no edge from the last node back to the first
+- cycle_detection/test_medium/00019 (cycle_detection, n=135): no edge from the last node back to the first
+- cycle_detection/test_medium/00025 (cycle_detection, n=280): no edge from the last node back to the first
+- cycle_detection/test_medium/00026 (cycle_detection, n=212): no edge from the last node back to the first
+- diameter/test_medium/00008 (diameter, n=210): distance 4, diameter is 65
+- diameter/test_medium/00010 (diameter, n=133): no edge between 947 and 1201
+- diameter/test_medium/00011 (diameter, n=166): distance 4, diameter is 51
+- diameter/test_medium/00022 (diameter, n=177): no edge between 640 and 1228

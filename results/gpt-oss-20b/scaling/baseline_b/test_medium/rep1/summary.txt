@@ -1,0 +1,28 @@
+harness: baseline_b    model: gpt-oss-20b    split: test_medium
+problems: 150    errors: 0    duration: 90.5s    tokens: 486014
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_medium  connected_components      30     188  100.0%     86.7%     86.7%
+test_medium  cycle_detection           30     203  100.0%    100.0%    100.0%
+test_medium  diameter                  30     182  100.0%     90.0%     83.3%
+test_medium  max_clique                30     194  100.0%     83.3%     83.3%
+test_medium  shortest_path             30     189  100.0%    100.0%    100.0%
+test_medium  ALL                      150     191  100.0%     92.0%     90.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+100-300      150      191   100.0%     92.0%     90.7%
+
+First failures:
+- connected_components/test_medium/00001 (connected_components, n=226): unknown node(s): ['1050', '1060', '1070', '1080', '1090']
+- connected_components/test_medium/00014 (connected_components, n=240): unknown node(s): ['0']
+- connected_components/test_medium/00016 (connected_components, n=145): unknown node(s): ['0']
+- connected_components/test_medium/00025 (connected_components, n=108): unknown node(s): ['0']
+- diameter/test_medium/00002 (diameter, n=174): unknown node(s): ['1234', '567', '345', '678', '901']
+- diameter/test_medium/00004 (diameter, n=245): distance 7, diameter is 8
+- diameter/test_medium/00015 (diameter, n=103): distance 9, diameter is 12
+- diameter/test_medium/00016 (diameter, n=185): unknown node(s): ['1475', '1123', '1815', '1524', '1699']
+- diameter/test_medium/00021 (diameter, n=223): unknown node(s): ['1125', '1401', '1695', '1523', '1459']
+- max_clique/test_medium/00006 (max_clique, n=282): unknown node(s): ['0', '1']

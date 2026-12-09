@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always ensure your answer meets the problem's constraints and verify it thoroughly.",
+  "rules": [
+    "Use the most appropriate graph algorithm for the task, such as BFS for shortest paths or connected components.",
+    "Verify the correctness of your answer by checking if it satisfies the problem constraints, such as ensuring all nodes in a clique are pairwise connected.",
+    "For tasks requiring maximum cliques, ensure the solution is the largest possible set by checking for all pairwise connections and comparing sizes.",
+    "For diameter calculations, ensure the path provided is indeed the longest shortest path between any two nodes.",
+    "For cycle detection, ensure the provided cycle is closed and contains no repeated nodes (except for the first/last node)."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures suggest that the model sometimes produces incomplete or incorrect answers without sufficient verification. Adding explicit rules for verification and ensuring the largest possible solutions for tasks like max_clique and diameter will improve robustness on larger graphs."
+}

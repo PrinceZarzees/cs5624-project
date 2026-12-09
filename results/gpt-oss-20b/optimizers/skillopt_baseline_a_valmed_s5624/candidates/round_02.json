@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Use the Python NetworkX tool when it helps, then output the final answer in the required format. Do not include any reasoning steps or explanations in the final answer.",
+  "rules": [
+    "If the task is connected_components, first compute the number of connected components, then output a list containing exactly one node from each component.",
+    "For cycle_detection, if no cycle exists, return an empty list [].",
+    "Use the NetworkX function connected_components() for component tasks and cycle_basis() or a DFS to find a cycle.",
+    "When outputting a list, preserve the order of nodes as returned by the chosen NetworkX function.",
+    "If the task requires a single representative per component, any node from that component is acceptable; do not rely on specific node IDs.",
+    "Avoid hard\u2011coding node values or patterns learned from small graphs.",
+    "Always ensure the output list length matches the expected count for connected_components.",
+    "For large graphs, use an adjacency_list view to keep memory usage low."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added explicit verification of component count, clarified cycle handling, and emphasized use of NetworkX functions so the strategy scales to larger graphs."
+}

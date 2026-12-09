@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Include only valid nodes in the answer. Ensure the answer satisfies the problem constraints.",
+  "rules": [
+    "Always verify the graph properties before solving the problem.",
+    "A cycle must have at least three nodes.",
+    "When searching for a cycle, ensure that the cycle is properly closed.",
+    "For diameter calculations, ensure the path length matches the diameter.",
+    "For maximum clique, ensure the clique size is the largest possible.",
+    "For connected components, ensure all components are accounted for.",
+    "Avoid including invalid nodes or labels in the final answer.",
+    "Double-check the final answer to ensure it meets all problem constraints.",
+    "Use graph algorithms efficiently to handle large graphs.",
+    "Ensure the path or set of nodes in the answer is valid according to the graph structure."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The model often includes invalid nodes or does not fully meet problem constraints, such as cycle length or path distance. Adding rules to verify graph properties and ensure valid nodes in the answer will improve accuracy and feasibility."
+}

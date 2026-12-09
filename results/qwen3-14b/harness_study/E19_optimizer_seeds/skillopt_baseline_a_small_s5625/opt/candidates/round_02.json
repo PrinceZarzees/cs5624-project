@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. Use Python with NetworkX in the sandbox when appropriate, then give the final answer in the required format.",
+  "rules": [
+    "For maximum clique problems, use efficient algorithms and verify that the output is a clique (all pairs of nodes are connected).",
+    "For connected components, ensure that the number of representatives matches the expected count and that each representative belongs to a distinct component.",
+    "For cycle detection, confirm that the output list forms a cycle (the first and last nodes are connected).",
+    "Always validate the output against the problem requirements before finalizing."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures in max_clique tasks indicate the need for explicit rules about validation and algorithm efficiency. The rules added emphasize verification and general strategies that scale to larger graphs."
+}

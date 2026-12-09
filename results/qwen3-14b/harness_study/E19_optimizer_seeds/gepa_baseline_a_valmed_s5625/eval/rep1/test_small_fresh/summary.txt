@@ -1,0 +1,28 @@
+harness: baseline_a-gepa-7-0    model: qwen3-14b    split: test_small_fresh
+problems: 150    errors: 0    duration: 156.0s    tokens: 440593
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%    100.0%    100.0%
+test_small_fresh cycle_detection           30      28  100.0%     90.0%     83.3%
+test_small_fresh diameter                  30      30  100.0%    100.0%    100.0%
+test_small_fresh max_clique                30      27  100.0%    100.0%     83.3%
+test_small_fresh shortest_path             30      24  100.0%     90.0%     90.0%
+test_small_fresh ALL                      150      27  100.0%     96.0%     91.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     96.0%     91.3%
+
+First failures:
+- shortest_path/test_small_fresh/00014 (shortest_path, n=14): no edge between 113 and 31
+- shortest_path/test_small_fresh/00020 (shortest_path, n=49): empty answer
+- shortest_path/test_small_fresh/00024 (shortest_path, n=7): no edge between 64 and 29
+- cycle_detection/test_small_fresh/00001 (cycle_detection, n=36): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00002 (cycle_detection, n=8): said no cycle, but the graph has one
+- cycle_detection/test_small_fresh/00015 (cycle_detection, n=41): unknown node(s): ['(152', '379)', '(379', '208)', '(208']
+- cycle_detection/test_small_fresh/00026 (cycle_detection, n=39): no edge between 125 and 151
+- cycle_detection/test_small_fresh/00029 (cycle_detection, n=14): unknown node(s): ['(10', '84)', '(84', '77)', '(77']
+- max_clique/test_small_fresh/00000 (max_clique, n=32): clique of size 5, maximum is 6
+- max_clique/test_small_fresh/00009 (max_clique, n=29): clique of size 3, maximum is 4

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Double-check the results before finalizing. Use the shortest-path algorithm for diameter tasks.  For connected_components tasks, ensure all nodes are accounted for before concluding. For cycle_detection tasks, use depth-first search (DFS) to ensure all nodes are visited.",
+  "rules": [
+    "Verify the results before finalizing the answer.",
+    "Use the shortest-path algorithm to determine the diameter.",
+    "For connected_components, ensure all nodes are accounted for before concluding.",
+    "For cycle_detection, use depth-first search (DFS) to ensure all nodes are visited.",
+    "For max_clique, ensure the solution is the largest possible clique by comparing with other potential cliques.",
+    "For diameter, check multiple pairs of nodes to ensure the maximum distance is found.",
+    "For connected_components, verify that each component is disjoint and covers all nodes.",
+    "For cycle_detection, confirm that the cycle is valid by checking the edges.",
+    "Use breadth-first search (BFS) for tasks that require exploring all nodes.",
+    "For max_clique, consider using an approximation algorithm for large graphs.",
+    "For diameter, consider using all-pairs shortest path algorithms for efficiency."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The previous harness lacked specific strategies for verifying results and choosing appropriate algorithms. The new rules emphasize verification, algorithm selection, and ensuring completeness, which will be crucial for larger graphs."
+}

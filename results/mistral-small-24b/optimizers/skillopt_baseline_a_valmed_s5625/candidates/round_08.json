@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Carefully verify your answer: cycles must have at least three nodes, and all nodes in the answer must be valid.",
+  "rules": [
+    "A cycle must contain at least three nodes.",
+    "When checking for cycles, ensure that the final node connects back to the first node.",
+    "All elements in your final answer list must be valid node identifiers.",
+    "Ensure that the final list of nodes matches the problem's requirements exactly.",
+    "For max clique problems, always check if the found clique size matches the maximum expected size.",
+    "For connected components, ensure that each node in the final list represents a unique component.",
+    "Ensure all nodes in the final list are part of the graph.",
+    "Verify that the solution adheres to the problem constraints regarding the number of nodes.",
+    "Ensure that the final list of nodes is sorted or in a consistent order if the problem requires it.",
+    "If using any intermediate steps or variables, ensure they are correctly handled and do not introduce errors."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The edits focus on ensuring that the model verifies the correctness of its answers, particularly for cycles and node validity. Using the adjacency list view enables better verification of node connections and cycles."
+}

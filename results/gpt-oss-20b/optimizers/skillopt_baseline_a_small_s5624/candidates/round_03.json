@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Load the graph into a NetworkX graph object, run the requested algorithm, and output ONLY the required list of node identifiers in a plain JSON array, e.g. [node1, node2, ...]. Do not output any additional text, explanations, or debugging information.",
+  "rules": [
+    "Use the most efficient NetworkX routine for the task (e.g., nx.connected_components, nx.cycle_basis, nx.find_cliques).",
+    "When the algorithm returns an iterable of sets or lists, convert it to a list of node identifiers and keep only the first element of each component when a single representative is required.",
+    "If the algorithm returns a generator or iterator, materialize it into a list before further processing.",
+    "For cycle detection, if multiple cycles exist, return any one of them; if none, return an empty list.",
+    "For maximum clique, if several cliques share the maximum size, return any one of them.",
+    "Always verify that the final list contains only node identifiers and no other data types.",
+    "Do not include any comments, variable names, or intermediate prints; output only the final JSON array.",
+    "Avoid exhaustive search on large graphs by relying on NetworkX's built\u2011in efficient implementations.",
+    "When the graph is disconnected, ensure each component contributes exactly one node to the output.",
+    "If the requested property is not well\u2011defined for the graph (e.g., no cycles in an acyclic graph), return the appropriate empty structure."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Replaced id\u2011specific rules with generic, scalable strategies and emphasized efficient NetworkX usage and strict output format."
+}

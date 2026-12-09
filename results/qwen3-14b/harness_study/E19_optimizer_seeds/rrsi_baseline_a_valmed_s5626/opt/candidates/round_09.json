@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate-candidate-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "When finding a maximum clique, ensure the solution includes all nodes in the clique and verify that every pair of nodes is connected by an edge.",
+    "When finding a maximum clique, use a systematic method such as backtracking or branch-and-bound to ensure no larger cliques are missed.",
+    "When calculating the diameter of a graph, use the shortest path lengths between all pairs of nodes and identify the longest one. Ensure the path provided corresponds to this longest distance."
+  ],
+  "graph_view": "summary",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding a rule about calculating the diameter ensures the model systematically identifies the longest shortest path, which is critical for correctness on larger graphs where manual inspection is infeasible."
+}

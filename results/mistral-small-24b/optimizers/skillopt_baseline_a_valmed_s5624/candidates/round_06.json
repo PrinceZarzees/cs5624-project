@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Graphs may be large and complex, so use algorithms that scale well. Carefully verify your results before finalizing.",
+  "rules": [
+    "Use Depth-First Search (DFS) for cycle detection to ensure all nodes and edges are checked.",
+    "A cycle must have at least three nodes.",
+    "Use Breadth-First Search (BFS) for finding shortest paths, such as the diameter of a graph.",
+    "Verify that all nodes in the path exist and are connected by edges.",
+    "For diameter, ensure the path length matches the diameter.",
+    "Use a greedy algorithm or heuristic for finding maximum cliques to handle large graphs.",
+    "Verify that all nodes in the clique are connected to each other.",
+    "Use connected components algorithms to handle disconnected graphs.",
+    "Ensure that each component is represented by exactly one node.",
+    "Avoid assuming node IDs or specific graph structures.",
+    "Double-check the output format to match the required brackets and list structure.",
+    "If the graph is too large, consider using sampling or approximation algorithms."
+  ],
+  "graph_view": "edge_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Switch to edge list view for easier traversal and verification of connections. Adding rules to handle common failures such as incorrect cycle detection, path verification, and clique validation ensures robustness for larger graphs."
+}

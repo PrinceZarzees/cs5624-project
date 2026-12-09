@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+  "rules": [
+    "Use a NetworkX algorithm appropriate to the task (e.g., connected_components, cycle_basis, simple_cycles) and verify the result matches the problem specification before outputting.",
+    "For connected components, output exactly one node per component and ensure the number of nodes equals the reported component count.",
+    "For cycle detection, if a cycle exists output a simple cycle with no repeated nodes except the implied return to the first. If no cycle, output an empty list.",
+    "When presenting a list, use square brackets and separate items with commas, no extra text.",
+    "If the tool output is not a list of nodes, re\u2011run the algorithm or transform the output into the required list format.",
+    "Always check that the final answer is syntactically a list of node identifiers; otherwise, indicate an error in the tool output and retry."
+  ],
+  "graph_view": "edge_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Added verification rules to catch mismatches (e.g., wrong count or repeated nodes) that caused prior failures, and simplified the output format to avoid errors on larger graphs."
+}

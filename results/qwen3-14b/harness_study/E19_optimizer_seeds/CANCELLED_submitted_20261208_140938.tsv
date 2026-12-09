@@ -1,0 +1,30 @@
+job	cluster	kind	method	val	seed	depends
+1059335	falcon	optimize	skillopt	small	5625	afterok:1059330:1059331
+1059336	falcon	eval	skillopt	small	5625	afterok:1059335
+1059337	falcon	optimize	skillopt	valmed	5625	afterok:1059330:1059331
+1059338	falcon	eval	skillopt	valmed	5625	afterok:1059337
+1059339	falcon	optimize	gepa	small	5625	afterok:1059330:1059331
+1059340	falcon	eval	gepa	small	5625	afterok:1059339
+1059341	falcon	optimize	gepa	valmed	5625	afterok:1059330:1059331
+1059342	falcon	eval	gepa	valmed	5625	afterok:1059341
+1059343	falcon	optimize	rrsi	small	5625	afterok:1059330:1059331
+1059344	falcon	eval	rrsi	small	5625	afterok:1059343
+1059345	falcon	optimize	rrsi	valmed	5625	afterok:1059330:1059331
+1059346	falcon	eval	rrsi	valmed	5625	afterok:1059345
+1059347	falcon	optimize	skillopt	small	5626	afterok:1059330:1059331
+1059348	falcon	eval	skillopt	small	5626	afterok:1059347
+1059349	falcon	optimize	skillopt	valmed	5626	afterok:1059330:1059331
+1059350	falcon	eval	skillopt	valmed	5626	afterok:1059349
+1059351	falcon	optimize	gepa	small	5626	afterok:1059330:1059331
+1059352	falcon	eval	gepa	small	5626	afterok:1059351
+1059353	falcon	optimize	gepa	valmed	5626	afterok:1059330:1059331
+1059354	falcon	eval	gepa	valmed	5626	afterok:1059353
+1059355	falcon	optimize	rrsi	small	5626	afterok:1059330:1059331
+1059356	falcon	eval	rrsi	small	5626	afterok:1059355
+1059357	falcon	optimize	rrsi	valmed	5626	afterok:1059330:1059331
+1059358	falcon	eval	rrsi	valmed	5626	afterok:1059357
+1059359	falcon	eval(stress30 only)	skillopt	small	5624	afterok:1059330:1059331
+1059332	falcon	32B fixed S large30+stress30	-	-	-	-
+1059330	falcon	smoke optimize	skillopt	valmed	1	-
+1059331	falcon	smoke eval	skillopt	valmed	1	afterok:1059330
+1059360	falcon	start A small_fresh x3	baseline_a	-	-	afterok:1059330:1059331

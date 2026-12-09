@@ -1,0 +1,23 @@
+harness: baseline_a-candidate    model: gpt-oss-20b    split: test_small_fresh
+problems: 150    errors: 0    duration: 109.0s    tokens: 488970
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_small_fresh connected_components      30      27  100.0%     96.7%     96.7%
+test_small_fresh cycle_detection           30      28  100.0%    100.0%    100.0%
+test_small_fresh diameter                  30      30  100.0%     96.7%     93.3%
+test_small_fresh max_clique                30      27  100.0%    100.0%     96.7%
+test_small_fresh shortest_path             30      24  100.0%     96.7%     96.7%
+test_small_fresh ALL                      150      27  100.0%     98.0%     96.7%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+4-50         150       27   100.0%     98.0%     96.7%
+
+First failures:
+- shortest_path/test_small_fresh/00018 (shortest_path, n=23): no edge between 137 and 4
+- connected_components/test_small_fresh/00019 (connected_components, n=30): two answer nodes are in the same component (e.g. 3)
+- diameter/test_small_fresh/00007 (diameter, n=40): unknown node(s): ['260']
+- diameter/test_small_fresh/00024 (diameter, n=34): distance 9, diameter is 10
+- max_clique/test_small_fresh/00025 (max_clique, n=14): clique of size 7, maximum is 8

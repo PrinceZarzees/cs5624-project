@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox to compute the desired graph property, but you must not rely on specific node IDs or details of the examples. Use the tools when they help, then give the final answer in the required format as a list of nodes in brackets.",
+  "rules": [
+    "Verify that all nodes in your answer exist in the graph.",
+    "Ensure that your answer is the correct size if a size is specified.",
+    "For path-related problems, ensure that the path is continuous and that all nodes are connected in the given order.",
+    "For clique-related problems, ensure that every pair of nodes in the clique is connected by an edge.",
+    "For connected components, ensure that each representative node is from a different component.",
+    "For cycle detection, ensure that the cycle is valid and that it forms a closed loop.",
+    "If using NetworkX, always check the output of the tool to ensure it is correct before using it in your final answer.",
+    "When checking for cycles, ensure that the cycle is simple (i.e., it does not repeat nodes except for the starting and ending node).",
+    "For diameter problems, ensure that the path is the longest shortest path between any two nodes.",
+    "When dealing with large graphs, prioritize efficiency in your algorithms to handle the increased size.",
+    "Always double-check that your final answer is in the required format.",
+    "If unsure about the correctness of your answer, use additional NetworkX functions to verify your results."
+  ],
+  "graph_view": "edge_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The revised harness provides clearer instructions and additional rules to help the model handle graph reasoning tasks more accurately. The edge list view is chosen to give more detailed information about the graph structure, which is crucial for tasks like cycle detection and path finding."
+}

@@ -56,3 +56,39 @@ def aggregate_repeats(rows: list[dict]) -> list[dict]:
         out.append({"harness": harness, "split": split, "repeats": len(vals),
                     "mean": mean, "std": math.sqrt(var), "min": min(vals), "max": max(vals)})
     return out
+
+
+def holm(pvalues: list[float]) -> list[float]:
+    """Holm-Bonferroni adjusted p-values (same order as the input)."""
+    m = len(pvalues)
+    order = sorted(range(m), key=lambda i: pvalues[i])
+    adj = [0.0] * m
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (m - rank) * pvalues[i]))
+        adj[i] = running
+    return adj
+
+
+def paired_permutation(diffs, n_perm: int = 10000, seed: int = 0) -> float:
+    """Two-sided sign-flip permutation test that the mean paired difference is 0.
+
+    diffs: per-problem differences (e.g. mean over repeats of condition A minus condition B).
+    Returns (count(|mean*| >= |mean|) + 1) / (n_perm + 1).
+    """
+    import numpy as np
+
+    d = np.asarray(list(diffs), dtype=float)
+    d = d[d != 0]  # zero differences do not change under a sign flip
+    if d.size == 0:
+        return 1.0
+    obs = abs(d.mean())
+    rng = np.random.default_rng(seed)
+    hits = 0
+    done = 0
+    while done < n_perm:  # chunks keep memory small
+        k = min(2000, n_perm - done)
+        signs = rng.choice((-1.0, 1.0), size=(k, d.size))
+        hits += int((np.abs((signs * d).mean(axis=1)) >= obs - 1e-12).sum())
+        done += k
+    return (hits + 1) / (n_perm + 1)

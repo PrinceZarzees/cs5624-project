@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{0.8\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Error category & Hand & S & S$-$size & Opt-med & Opt-small & Gemma & Total \\
+\midrule
+(b) Tool timeout & 3 & 4 & 1 & 8 & 6 & -- & 22 \\
+(a) Long output cut / mis-copied & 4 & 5 & -- & 5 & 3 & 3 & 20 \\
+(g) Wrong algorithm / buggy code & 5 & -- & 3 & -- & 4 & 1 & 13 \\
+(d) Invalid answer & 4 & 2 & 1 & 1 & 2 & -- & 10 \\
+(c) Valid but not optimal & 5 & -- & 2 & 2 & 1 & -- & 10 \\
+(i) Format error & 2 & -- & 1 & 3 & 2 & 1 & 9 \\
+(e) Made-up node ids & -- & -- & -- & 2 & -- & 5 & 7 \\
+(j) Helper bug / other & -- & 4 & -- & -- & -- & -- & 4 \\
+(f) Empty / no answer & 3 & -- & -- & -- & -- & -- & 3 \\
+(h) Context overflow & -- & -- & -- & -- & 2 & -- & 2 \\
+\midrule
+Total & 26 & 15 & 8 & 21 & 20 & 10 & 100 \\
+\bottomrule
+\end{tabular}}
+\caption{Error categories by harness group. Hand = A, B, B v2; S$-$size = S without size-aware rules; Opt-med / Opt-small = optimized with medium / small validation.}
+\label{tab:table_category_by_harness}
+\end{table*}

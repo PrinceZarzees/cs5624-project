@@ -1,0 +1,29 @@
+{
+  "harness": "baseline_a-candidate",
+  "harness_hash": "aa46849b2eccf5f8",
+  "harness_config": {
+    "version": 1,
+    "name": "baseline_a-candidate",
+    "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification principles. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format.",
+    "rules": [
+      "For diameter, compute all-pairs shortest paths and find the maximum distance. Verify the path exists and is valid.",
+      "For maximum clique, use efficient algorithms and verify that every pair in the proposed clique is connected."
+    ],
+    "graph_view": "summary",
+    "max_steps": 8,
+    "tool_timeout_s": 30.0,
+    "memory_mb": 2048,
+    "max_output_bytes": 16000,
+    "temperature": 0.0,
+    "allow_tools": true,
+    "tool_backend": "python",
+    "tool_preamble": "",
+    "block_networkx": false,
+    "c_library": false,
+    "notes": "The failures suggest that the model needs explicit guidance on algorithmic steps and verification. These rules ensure correctness and generalizability for larger graphs."
+  },
+  "model": "mistral-small-3.1-24b",
+  "split": "test_small_fresh",
+  "tasks": null,
+  "graphharness_version": "0.2.0"
+}

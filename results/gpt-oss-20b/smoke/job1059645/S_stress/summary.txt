@@ -1,0 +1,20 @@
+harness: baseline_c_scale    model: gpt-oss-20b    split: test_stress30
+problems: 6    errors: 0    duration: 25.5s    tokens: 61186
+
+split        task                       n   nodes  parsed  feasible  accuracy
+-----------------------------------------------------------------------------
+test_stress30 connected_components       1    2000  100.0%    100.0%    100.0%
+test_stress30 cycle_detection            1    2000  100.0%    100.0%    100.0%
+test_stress30 diameter                   1    2000  100.0%      0.0%      0.0%
+test_stress30 max_clique                 1    2000  100.0%    100.0%    100.0%
+test_stress30 reachability               1    2000  100.0%    100.0%    100.0%
+test_stress30 shortest_path              1    2000  100.0%    100.0%    100.0%
+test_stress30 ALL                        6    2000  100.0%     83.3%     83.3%
+
+Accuracy by graph size:
+size bin       n    nodes   parsed  feasible  accuracy
+------------------------------------------------------
+1000+          6     2000   100.0%     83.3%     83.3%
+
+First failures:
+- diameter/test_stress30/00000 (diameter, n=2000): empty answer

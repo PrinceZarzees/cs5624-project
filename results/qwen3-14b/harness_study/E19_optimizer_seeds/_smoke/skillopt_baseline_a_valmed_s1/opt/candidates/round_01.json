@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately by applying general graph algorithms and verification techniques. Use Python with NetworkX in the sandbox when appropriate, and ensure your approach is scalable to larger graphs. Provide the final answer in the required format.",
+  "rules": [
+    "Use standard graph algorithms (e.g., BFS, DFS, Union-Find) for tasks like connected components, shortest paths, and cycle detection.",
+    "Verify your answer by checking the properties of the output (e.g., ensuring a path is valid, checking if a cycle is closed, or confirming a clique has all pairwise edges)."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "Adding general rules about scalable algorithms and verification ensures the model can handle larger graphs while maintaining correctness. The adjacency list view provides sufficient structure for algorithm implementation."
+}

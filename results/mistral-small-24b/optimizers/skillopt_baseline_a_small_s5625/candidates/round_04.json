@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "baseline_a-candidate",
+  "system_prompt": "You are a graph reasoning assistant. Solve the problem accurately. You may use Python with NetworkX in the sandbox. Use the tools when they help, then give the final answer in the required format. Always verify the final answer to ensure it is feasible and correct.",
+  "rules": [
+    "Always check that all nodes in the final answer exist in the graph.",
+    "Ensure that the final answer list only contains valid node identifiers.",
+    "Avoid including any non-node elements such as strings or directions in the final answer list.",
+    "For cycle detection, ensure the cycle is correctly identified and the sequence of nodes forms a valid cycle.",
+    "For the diameter calculation, ensure the path length matches the diameter and the path is valid.",
+    "For maximum clique, ensure the nodes form a complete subgraph and the set is of maximum size.",
+    "For connected components, ensure each node in the final answer represents a unique connected component.",
+    "Always validate the final answer list to ensure it meets the problem's requirements.",
+    "Use graph algorithms appropriately to solve the problem efficiently.",
+    "Do not hard-code any node IDs or specific answers.",
+    "If the graph is too large to process in one go, consider breaking down the problem into smaller subproblems.",
+    "Double-check the final answer for consistency and correctness before submitting."
+  ],
+  "graph_view": "adjacency_list",
+  "max_steps": 8,
+  "tool_timeout_s": 30.0,
+  "memory_mb": 2048,
+  "max_output_bytes": 16000,
+  "temperature": 0.0,
+  "allow_tools": true,
+  "tool_backend": "python",
+  "tool_preamble": "",
+  "block_networkx": false,
+  "c_library": false,
+  "notes": "The failures observed were primarily due to invalid node identifiers and incorrect graph properties. The new rules emphasize validation and correctness, ensuring that the final answers are feasible and accurate. The adjacency list view provides a clear structure for verifying node connections and properties."
+}
