@@ -257,7 +257,7 @@ No human labels are needed: every answer comes from an exact solver, and the sco
 (\texttt{evaluate\_answer.py}) checks validity and optimality. The solvers and scorer
 are covered by more than 50 unit tests. GraphQA is scored more strictly than in its
 paper: a ``yes'' must come with a valid path or cycle. The only manual labeling in the
-project is the error analysis in \S\ref{sec:errors}. Each member labeled a different 25 failures, so there is no overlap from which to compute inter-annotator agreement.
+project is the error analysis in \S\ref{sec:errors}. Each member checked the labels of a different 25 failures, so there is no overlap from which to compute inter-annotator agreement.
 
 % ===========================================================================
 \section{Baselines}
@@ -912,8 +912,9 @@ are close to the noise level.
 harness (\hA/\hB, \hBv, \hS, \hS{} without size-aware rules, small- and medium-validation
 optimizers), graph size and task, oversampling large graphs: 80 from Qwen3-14B, 10 from
 Qwen3-32B and 10 from Gemma-4-12B (15 small, 10 medium, 29 large, 46 with 2,000 nodes).
-Each team member labeled 25 failures by reading the full transcript (code, sandbox output,
-replies) and comparing it with the gold answer. We number the failures E001--E100 and cite
+Each team member checked 25 failures by reading the full transcript (code, sandbox output,
+replies), comparing it with the gold answer, and keeping or correcting a label suggested by a
+script and by Claude. All 100 suggested labels were kept. We number the failures E001--E100 and cite
 examples by this id.
 Twenty rows (14B \hA/\hB{} and all 32B runs) have no saved transcript, only the final
 answer, so they can be labeled only from the answer.
@@ -1028,6 +1029,8 @@ with the agent loop for NP-hard tasks; and tuning one harness across several mod
         \item Yes. We used Claude (Anthropic), through Claude Code, to help write and debug
         experiment code and Slurm scripts, to aggregate results and make figures, and to
         produce a first draft of this report, which the team then rewrote in our own words.
+        Claude also suggested the error categories for the 100 failures in the error analysis,
+        which we then checked by hand.
         % \pending{team: confirm and add any other tools}
     \end{itemize}
 \end{itemize}

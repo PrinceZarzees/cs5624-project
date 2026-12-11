@@ -79,6 +79,10 @@ PYTHONPATH=src python analysis/scripts/stats_final.py
 python latex_final_report/scripts/make_paper_figures.py
 ```
 
+Not in git: the generated data splits (rebuilt by step 1) and the raw program-writing
+traces (per-iteration `log.jsonl` and model-written `solution`/`.cpp` files under
+`results/*/hda` and `experiments/hda`); the summaries and per-problem scores are kept.
+
 The hypergraph data needs a local clone of LLM4Hypergraph
 (`external/LLM4Hypergraph`, not included) and the `dhg` package.
 
