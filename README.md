@@ -1,71 +1,91 @@
-# CS 5624: Harness Optimization for Graph Reasoning (branch `zarzees/experiments`)
+# CS 5624 Final Project: Harnesses for LLM Graph Reasoning on Large Graphs
 
-Does a harness (prompt, rules, tools and limits around an LLM) tuned on small
-graphs keep working on large graphs (up to 2000 nodes)?
+**Team:** Md Zarzees Uddin Shah Chowdhury, Samin Rahman Khan, Abdullah Al Noman, Bikash Kumar Paul (Virginia Tech, CS 5624, Fall 2026).
+**Report:** [`latex_final_report/main.tex`](latex_final_report/main.tex) (ACL format; the submitted PDF is on Gradescope).
 
-This branch is Zarzees's adaptation of the team workflow, run with
-**Qwen3-14B** and **Gemma-4-12B-it**. The Qwen3-4B results and the HDA paper
-draft (Samin) live on `master` and on Samin's branch. The plan is to combine the
-branches' results later.
+An LLM agent answers graph questions (shortest path, connected components, cycle
+check, diameter, maximum clique, reachability) by writing and running Python code
+in a sandbox. The *harness* is everything around the model: the system prompt,
+rules, tools, step and time limits. We ask:
 
-**Start here: [`analysis/PROGRESS_REPORT.pdf`](analysis/PROGRESS_REPORT.pdf)**,
-a plain-language summary of what has been done and found.
+1. Why do standard harnesses fail on large graphs (500–2,000 nodes), and can a
+   hand-written harness fix this? Our scale-aware harness **S** reaches 100% on
+   2,000-node graphs with Qwen3-14B, versus 74.7–77.6% for the baselines.
+2. Can automatic harness optimizers (SkillOpt, GEPA, RRSI, Meta-Harness, EvoSkill)
+   find such fixes, and what data should they validate on? They only help when
+   validated on larger (100–300 node) graphs: GEPA and RRSI reach 87–90%.
+3. Do the results carry over to other models (Qwen3-4B/32B, Gemma-4-12B,
+   Mistral-Small-24B, gpt-oss-20b/120b), routers, program writing and hypergraphs?
 
-## Layout
+No model is trained. All models are served with vLLM and run at temperature 0.
 
-```text
-results/                    one folder per model; only results and their harness definitions
-  qwen3-14b/
-    harness_study/          14B rerun of the project + large-graph fixes (E1–E18)
-                            README.md = start page, PLAN.md = every experiment, LAYOUT.md = folders
-    gh3/                    general harness without a graph library (tracks t1–t5, final runs)
-                            PLAN.md, per-track STATUS.md / JOBS.md, notes/
-  gemma-4-12b/
-    gh3_crossmodel/         gh3 harnesses run unchanged on Gemma (runs/ + JOBS.md)
-    gh3_hda/                Gemma-written solver programs (programs/, runs/, scores/)
+## Where things are (report section → code)
 
-analysis/                   everything that combines results across experiments/models
-  PROGRESS_REPORT.pdf       the report (source: progress_report.md)
-  compare_4b_14b/           4B-vs-14B SUMMARY.md, NEW_EXPERIMENTS.md, tables/, figures/, csv/
-  scripts/                  compare_4b_14b/, summarize_new.py, gh3_aggregate.py, make_report_pdf.py
+| Report part | Code | Results |
+|---|---|---|
+| Data generation, splits, exact solvers, scoring (§ Dataset) | `src/graphharness/generators.py`, `build_data.py`, `tasks.py`, `evaluate_answer.py`; configs in `configs/`; manifests in `data/` | splits are rebuilt, not stored (see below) |
+| Benchmark adapters (GraphArena, GraphQA) | `src/graphharness/grapharena_adapter.py`, `graphqa_adapter.py`, `bench_full.py` | `results/qwen3-14b/harness_study/E6_bench_full` |
+| Agent loop and harnesses A, B, B v2, S (§ Baselines, § Our approach) | `src/graphharness/agent.py` (`BASELINE_A`, `BASELINE_B`, `BASELINE_B_V2`, `BASELINE_C_SCALE` = S) | `results/qwen3-14b/harness_study/E16_scale`, `E18_big_splits`, `E12_ablation` |
+| Sandbox (network off, optional NetworkX block, check helpers); C sandbox | `src/graphharness/sandbox.py`, `csandbox.py` | `E15_tool_ladder`, `E22_lang_lib` |
+| Running a harness over a split | `src/graphharness/runner.py` | — |
+| Optimizers | `src/graphharness/optimizer.py` (SkillOpt, RRSI), `gepa.py`, `evoskill.py`, `meta_harness.py` | `E3_optimizers`, `E19_optimizer_seeds`, `E4_evoskill` |
+| Proxies for ranking harnesses | `src/graphharness/rubric_proxy.py`, `scripts/final/e5_*.py`, `scripts/bk/e20_*.py` | `E20_proxy`, `experiments/final/E5_proxy` |
+| Specialists, routers, decomposition | `src/graphharness/router.py`, `learned_router.py`, `scripts/bk/` | `E21_router`, `E17_decomp` |
+| Other models | `scripts/xmodel/` | `results/<model>/` |
+| Program writing (HDA) | `hda_pipeline/` | `results/*/hda` |
+| Hypergraphs (Noman) | `src/graphharness/hypergraph_encoding.py`, `hypergraph_tasks.py`, `paper_baselines.py`, `scripts/build_hypergraph_data.py`, `aggregate_hypergraph.py`, `make_hypergraph_figures.py`, `compare_paper_results.py`, `configs/hypergraph_splits.json` | — |
+| Statistics (CIs, paired tests, size regression) | `analysis/scripts/stats_final.py`, `src/graphharness/stats.py` | `analysis/stats/` (`STATS_SUMMARY.md`) |
+| Error analysis (100 failures, E001–E100) | `analysis/scripts/error_sample.py`, `error_summary.py` | `analysis/error_analysis/` |
+| Paper figures | `latex_final_report/scripts/make_paper_figures.py` | `latex_final_report/figs/paper/` |
+| Tests | `tests/` | — |
 
-src/graphharness/           the library: tasks, generators, scorer, harness/agent loop, sandbox, optimizers
-tests/                      pytest suite
-scripts/                    job scripts: qwen14b/ (harness study), gh3/ (gh3 tracks), final/ (shared helpers)
-data/, configs/             split configs and manifests (split .jsonl files are rebuilt, not stored)
-hda_pipeline/, report/, project_proposal/   team code, paper drafts and proposal (shared with master)
-```
+Each experiment folder under `results/qwen3-14b/harness_study/` has a README;
+`results/qwen3-14b/harness_study/PLAN.md` lists every experiment (E1–E22).
+`experiments/` holds the earlier Qwen3-4B runs (`experiments/final/`, see its README).
 
-## Quick start (VT ARC)
+## Setup
 
 ```bash
-# environment + vLLM serving: see scripts/qwen14b/README.md
-bash scripts/qwen14b/build_data.sh                     # rebuild every split (CPU, seconds)
-PYTHONPATH=src python -m pytest -q tests               # 2 known failures need scipy
-
-# run an experiment (example: scale-aware harness, repeat 1)
-sbatch -M tinkercliffs -p a100_normal_q --qos=tc_a100_normal_short \
-  --export=ALL,REPS=1 scripts/qwen14b/run_e16_scale.sbatch
-
-# summarize
-python analysis/scripts/summarize_new.py               # -> analysis/compare_4b_14b/NEW_EXPERIMENTS.md
-python analysis/scripts/gh3_aggregate.py results/qwen3-14b/gh3/final/runs
-python analysis/scripts/gh3_aggregate.py results/gemma-4-12b/gh3_crossmodel/runs
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .                      # or: export PYTHONPATH=$PWD/src
 ```
 
-Notes:
-- **No network for model code.** Model-written code runs with no network access
-  (`GRAPH_HARNESS_SANDBOX_NETWORK`, see `src/graphharness/sandbox.py`).
-- **Old paths inside run outputs.** Run outputs (`summary.json`, `run_config.json`,
-  `scores.jsonl`) still contain the paths they were run from
-  (`experiments/qwen3_14b/...`, `experiments/gh3/...`). Those folders are now
-  `results/qwen3-14b/harness_study/` and `results/qwen3-14b/gh3/`.
-- **Rebuilding the 4B-vs-14B comparison** (`analysis/scripts/compare_4b_14b/run_all.py`)
-  needs the 4B result folders from `master` (`experiments/final`, `experiments/qwen3_4b_*`,
-  `experiments/review_tool_access`). The generated tables are already in
-  `analysis/compare_4b_14b/`.
-- **Large artifacts stay on ARC.** Step-by-step trajectories, response caches and
-  logs are not in git; they are on ARC under
-  `/home/zarzees5075/cs5624-zarzees/results/`.
-- **Full code documentation** (data generation, scoring, harness CLI) is in the
-  `README.md` on `master`.
+Model serving needs vLLM 0.34 and a GPU. On VT ARC, `scripts/qwen14b/README.md`
+explains the environment, how each Slurm job starts its own vLLM server, and a
+smoke test. Some scripts contain absolute ARC paths (`/home/...`, `/projects/...`);
+change `REPO`, `MODEL_PATH` and the venv path in `scripts/qwen14b/env.sh` for another machine.
+
+## Reproducing
+
+```bash
+# 1. Rebuild all splits (CPU, ~15 s) and check them against the committed manifests
+bash scripts/qwen14b/build_data.sh
+
+# 2. Tests
+PYTHONPATH=src python -m pytest -q tests
+
+# 3. Run one harness on one split against a running vLLM server
+python -m graphharness.runner --harness baseline_c_scale --split test_stress30 \
+    --model qwen3-14b --base-url http://localhost:8000/v1 --out results/demo --workers 8
+
+# 4. The report's experiments as Slurm jobs (14B), e.g.
+sbatch scripts/qwen14b/run_e18_big_splits.sbatch    # harnesses on large30/stress30
+sbatch scripts/qwen14b/run_e19_optimize.sbatch      # optimizers, 3 seeds
+sbatch scripts/qwen14b/run_e19_eval.sbatch
+
+# 5. Statistics, tables and figures used in the report
+PYTHONPATH=src python analysis/scripts/stats_final.py
+python latex_final_report/scripts/make_paper_figures.py
+```
+
+The hypergraph data needs a local clone of LLM4Hypergraph
+(`external/LLM4Hypergraph`, not included) and the `dhg` package.
+
+## Credits
+
+We reimplemented the optimizers from their papers (SkillOpt, GEPA, RRSI,
+Meta-Harness, EvoSkill); no code was copied. Benchmarks: GraphArena, GraphQA,
+LLM4Hypergraph (Feng et al., ICLR 2025). Libraries: NetworkX, SciPy,
+statsmodels, matplotlib, vLLM. Code was written with help from Claude Code and
+checked by the team (see the AI disclosure in the report).

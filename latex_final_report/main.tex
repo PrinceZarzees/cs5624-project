@@ -58,7 +58,7 @@ gpt-oss-20b. Third, optimizers transfer to large graphs only if
 they validate on larger graphs: validated on small graphs they change little or overfit,
 while validated on 100--300-node graphs, GEPA and RRSI raise 2,000-node accuracy from
 77.6\% to 87--90\% over three seeds (SkillOpt is noisy). Ten medium-sized problems are also the best cheap
-predictor of large-graph accuracy among the signals we tested.
+predictor of large-graph accuracy among the signals we tested.\footnote{Code: \url{https://github.com/PrinceZarzees/cs5624-project}}
 \end{abstract}
 
 % ===========================================================================
@@ -290,7 +290,8 @@ answer is checked against an exact solver.}
   the diameter with all-pairs shortest paths; never sort nodes by id).
 \item \textbf{No tools:} the full edge list in the prompt, no sandbox.
 \end{itemize}
-\hA{} and \hB{} are the ``unoptimized'' and ``hand-crafted'' baselines from the proposal.
+\hA{} and \hB{} are the ``unoptimized'' and ``hand-crafted'' baselines from the proposal. \hBv{} shows how far careful hand-written hints can go, and no tools is the
+text-only setting of NLGraph and GraphQA.
 
 \paragraph{Models.} Qwen3-4B-Instruct-2507~\citep{yang2025qwen3} (actor) with
 Qwen2.5-7B-Instruct as critic (the LLM that proposes harness edits) in the first study; Qwen3-14B as actor and critic in the
@@ -344,10 +345,14 @@ $\pm$3--5 points on small and medium and $\pm$10 on the 50-problem stress split.
 Our approach has two parts. First, we find out \emph{why} agents fail on large graphs and
 write a harness that fixes those causes (\S\ref{sec:res-s}). Second, we test whether
 automatic optimizers find such fixes on their own, and what they must be validated on to
-do so (\S\ref{sec:res-opt}). We then test how far the results generalize. The proposal expected the optimized harness to beat both baselines on large graphs, with the risk that rules that help on small graphs fail on large ones.
+do so (\S\ref{sec:res-opt}). We then test how far the results generalize. The proposal expected the optimized harness to beat both baselines on large graphs, with the risk that rules that help on small graphs fail on large ones. \hS{} only targets failures caused by
+size, so we expect it to keep the other failures of the baselines, such as time-outs while the sandbox starts
+and the NP-hard tasks (\S\ref{sec:limits}).
 
-\paragraph{Implementation.} All code is ours and lives in \texttt{src/graphharness/}:
-the agent loop and harness definitions (\texttt{agent.py}); the sandbox, with network
+\paragraph{Implementation.} The code was written with Claude Code (see AI disclosure) and checked by us.
+It is in our public repository,\footnote{\url{https://github.com/PrinceZarzees/cs5624-project}} mostly in \texttt{src/graphharness/}. We did not train any model:
+the agent loop and harness definitions (\texttt{agent.py}, where \hA, \hB, \hBv{} and \hS{} are \texttt{BASELINE\_A},
+\texttt{BASELINE\_B}, \texttt{BASELINE\_B\_V2} and \texttt{BASELINE\_C\_SCALE}); the sandbox, with network
 isolation, optional NetworkX blocking and the check helpers (\texttt{sandbox.py}); the
 C-language sandbox (\texttt{csandbox.py}); data and solvers (\texttt{generators.py},
 \texttt{build\_data.py}, \texttt{tasks.py}, \texttt{evaluate\_answer.py}); the evaluation
@@ -355,8 +360,13 @@ runner (\texttt{runner.py}); the optimizers (\texttt{optimizer.py} for SkillOpt 
 \texttt{gepa.py}, \texttt{evoskill.py}, \texttt{meta\_harness.py}); proxies
 (\texttt{rubric\_proxy.py}); routing and decomposition (\texttt{router.py},
 \texttt{learned\_router.py}); and statistics (\texttt{stats.py}). The program-writing
-track is in \texttt{hda\_pipeline/}. We used the published papers for the optimizer ideas
-but no existing implementation. Other libraries: NetworkX~\citep{hagberg2008networkx} for graphs and solvers, SciPy and statsmodels for statistics, matplotlib for figures. Models are served with vLLM 0.34 on Virginia Tech's ARC
+track is in \texttt{hda\_pipeline/}.
+Other scripts: statistics and tables (\texttt{analysis/scripts/stats\_final.py}), error
+analysis (\texttt{analysis/error\_analysis/}), figures
+(\texttt{latex\_final\_report/scripts/make\_paper\_figures.py}), router and decomposition
+experiments (\texttt{scripts/bk/}), and hypergraphs (\texttt{src/graphharness/hypergraph\_*.py},
+\texttt{scripts/build\_hypergraph\_data.py}). The README explains how to reproduce the results. We used the published papers for the optimizer ideas~\citep{yang2026skillopt,xia2026rrsi,agrawal2025gepa,alzubi2026evoskill,lee2026metaharness}
+but no existing implementation. Other libraries: NetworkX~\citep{hagberg2008networkx}\footnote{\url{https://networkx.org}} for graphs and solvers, SciPy and statsmodels for statistics, matplotlib for figures. Models are served with vLLM\footnote{\url{https://github.com/vllm-project/vllm}} 0.34 on Virginia Tech's ARC
 cluster (Tinkercliffs A100 and H200 GPUs, Falcon L40S and A30 GPUs); each Slurm job
 starts its own vLLM server. 14B jobs use one GPU; 32B and gpt-oss-120b use two to four
 with tensor parallelism.
@@ -957,19 +967,20 @@ but it likely lowers small-graph scores by a few points (\S\ref{sec:limits}).
 % ===========================================================================
 \section{Contributions of group members}
 \begin{itemize}\setlength\itemsep{0pt}
-\item \textbf{Md Zarzees Uddin Shah Chowdhury}: data generator, exact solvers, scorer,
+\item \textbf{Md Zarzees Uddin Shah Chowdhury}: proposed the main idea and led the final
+  report. In his branch: data generator, exact solvers, scorer,
   benchmark converters and tests; the Qwen3-14B study (sandbox isolation, tool ladder,
   scale-aware harness and ablation, medium-graph validation, the 30-per-task splits,
   public benchmarks); the unseen-task study; Gemma transfer and optimization; check-helper
-  and GEPA bug fixes; final-round model and seed runs; \pending{writing}.
+  and GEPA bug fixes; final-round model and seed runs.
 \item \textbf{Samin Rahman Khan}: the Qwen3-4B study (harnesses \hA/\hB/\hBv, scaling,
   tool access, optimizers, overfitting probe, cost); the program-writing (HDA) track with
-  4B, including the compiler ablation and HDA optimizers; \pending{writing}.
-\item \textbf{Abdullah Al Noman}: Read about ideas on how to build a harness. Did literature survey on current types of harness, different ways of looping and various optimizers. Also surveyed literature on the use of LLMs with a harness. Wrote and presented the project proposal. Applied various types of graph harness to hypargraph. Wrote most of the Methodology in project proposal. 
+  4B, including the compiler ablation and HDA optimizers. Helped write the report.
+\item \textbf{Abdullah Al Noman}: Read about ideas on how to build a harness. Did literature survey on current types of harness, different ways of looping and various optimizers. Also surveyed literature on the use of LLMs with a harness. Wrote and presented the project proposal. Applied various types of graph harness to hypergraphs. Wrote most of the Methodology in project proposal. Helped write the report. 
 \item \textbf{Bikash Kumar Paul}: merged all branches; Qwen3-32B scaling; dev-only harness
   choice; 4B GEPA rerun; cheap proxies and learned rubric; specialists, routers and
-  decomposition; Python vs.\ C; HDA with 14B and gpt-oss-120b; Gemma repeats;
-  \pending{writing}.
+  decomposition; Python vs.\ C; HDA with 14B and gpt-oss-120b; Gemma repeats. Helped
+  write the report.
 \end{itemize}
 
 % ===========================================================================
@@ -978,7 +989,7 @@ but it likely lowers small-graph scores by a few points (\S\ref{sec:limits}).
 \paragraph{Takeaways.} (1) Scale breaks LLM graph agents, and a bigger model does not fix
 it. (2) The fix is in the harness: a few size-aware rules take Qwen3-14B from 77\% to 100\%
 on 2,000-node graphs. (3) Harness optimizers can find such fixes only if their validation
-set is large enough to show the failure; on small graphs they do nothing or overfit, and a
+graphs are large enough to show the failure; on small graphs they do nothing or overfit, and a
 handful of medium-graph problems is the best cheap check. (4) Harnesses are
 model-specific: one tuned on Qwen loses many points on Gemma and some on a larger Qwen.
 
@@ -994,8 +1005,8 @@ near 100\%, there is no signal to optimize.
 \label{sec:limits}
 The 14B optimizer searches have 3 seeds; other optimizer runs (4B, Gemma, the new models)
 have 1--2. Only five
-main tasks were used for development. Some rows use an older \hS{} (32B, router,
-decomposition). Some Gemma rows have 2 runs, and the thinking-mode row has one. Sandbox
+main tasks were used for development. Some rows use an older \hS{} (full \hS{} on Gemma, router,
+decomposition). One Gemma row (hand-written recipes) has 1 run, and so does the thinking-mode row. Sandbox
 start-up time counts toward the 30\,s tool limit, which causes spurious timeouts on small
 graphs for every harness (\S\ref{sec:errors}); we did not change the sandbox mid-study, so
 that all runs stay comparable. \hS{} was written by us after studying failures, so it is an upper reference
@@ -1017,7 +1028,7 @@ with the agent loop for NP-hard tasks; and tuning one harness across several mod
         \item Yes. We used Claude (Anthropic), through Claude Code, to help write and debug
         experiment code and Slurm scripts, to aggregate results and make figures, and to
         produce a first draft of this report, which the team then rewrote in our own words.
-        \pending{team: confirm and add any other tools}
+        % \pending{team: confirm and add any other tools}
     \end{itemize}
 \end{itemize}
 
@@ -1026,11 +1037,12 @@ with the agent loop for NP-hard tasks; and tuning one harness across several mod
 \begin{itemize}
     \item  If you used an AI to assist you, please paste *all* of the prompts that you used below. Add a separate bullet for each prompt, and specify which part of the proposal is associated with which prompt.
     \begin{itemize}
-        \item \pending{team: paste prompts and the sections they relate to}
+        \item Combine all the results from different branches and give us a draft key points report so that from that we can write the report in our own words.
+        \item All the code was written by Claude, though we verified its correctness.
     \end{itemize}
     \item \textbf{Free response:} For each section or paragraph for which you used assistance, describe your overall experience with the AI. How helpful was it? Did it just directly give you a good output, or did you have to edit it? Was its output ever obviously wrong or irrelevant? Did you use it to generate new text, check your own ideas, or rewrite text?
     \begin{itemize}
-        \item \pending{team: free response}
+        \item It was very helpful. Sometimes it made mistakes, but good detailed prompts and letting it run through iterations improved the results a lot.
     \end{itemize}
 \end{itemize}
 
