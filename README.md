@@ -46,7 +46,7 @@ Each experiment folder under `results/qwen3-14b/harness_study/` has a README;
 ## Setup
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv            # Python >= 3.10 && source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .                      # or: export PYTHONPATH=$PWD/src
 ```
@@ -59,12 +59,14 @@ change `REPO`, `MODEL_PATH` and the venv path in `scripts/qwen14b/env.sh` for an
 ## Reproducing
 
 ```bash
-# 1. Rebuild all splits (CPU, ~15 s) and check them against the committed manifests
+# 1. Rebuild all splits (CPU, ~1 min) and check them against the committed manifests.
+#    The gh3 splits (data/gh3/) are committed because their generator is not in the repo.
 bash scripts/qwen14b/build_data.sh
 
-# 2. Tests
+# 2. Tests (the 13 hypergraph tests also need LLM4Hypergraph and dhg, see below)
 PYTHONPATH=src python -m pytest -q tests
 
+# Steps 3-4 need a GPU and a vLLM server; steps 1, 2 and 5 run on a CPU.
 # 3. Run one harness on one split against a running vLLM server
 python -m graphharness.runner --harness baseline_c_scale --split test_stress30 \
     --model qwen3-14b --base-url http://localhost:8000/v1 --out results/demo --workers 8
@@ -74,12 +76,13 @@ sbatch scripts/qwen14b/run_e18_big_splits.sbatch    # harnesses on large30/stres
 sbatch scripts/qwen14b/run_e19_optimize.sbatch      # optimizers, 3 seeds
 sbatch scripts/qwen14b/run_e19_eval.sbatch
 
-# 5. Statistics, tables and figures used in the report
-PYTHONPATH=src python analysis/scripts/stats_final.py
+# 5. Statistics, tables and figures used in the report, from the committed per-problem scores
+PYTHONPATH=src python analysis/scripts/stats_final.py   # add --B 2000 for a faster run
 python latex_final_report/scripts/make_paper_figures.py
 ```
 
-Not in git: the generated data splits (rebuilt by step 1) and the raw program-writing
+Not in git: the generated data splits (rebuilt by step 1), the original GraphArena/GraphQA
+files (needed only to rebuild `data/bench/` for the real-benchmark runs) and the raw program-writing
 traces (per-iteration `log.jsonl` and model-written `solution`/`.cpp` files under
 `results/*/hda` and `experiments/hda`); the summaries and per-problem scores are kept.
 
