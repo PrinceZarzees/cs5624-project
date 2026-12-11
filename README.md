@@ -60,7 +60,9 @@ change `REPO`, `MODEL_PATH` and the venv path in `scripts/qwen14b/env.sh` for an
 
 ```bash
 # 1. Rebuild all splits (CPU, ~1 min) and check them against the committed manifests.
-#    The gh3 splits (data/gh3/) are committed because their generator is not in the repo.
+#    The gh3 splits (data/gh3/) are committed because their generator is not in the repo. Their
+#    manifest_*.json hashes predate the overlap filter (scripts/qwen14b/filter_overlap.py), so check
+#    them with: (cd data/gh3 && sha256sum -c SHA256SUMS)
 bash scripts/qwen14b/build_data.sh
 
 # 2. Tests (the 13 hypergraph tests also need LLM4Hypergraph and dhg, see below)
