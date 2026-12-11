@@ -375,11 +375,8 @@ failures of the baselines, such as time-outs while the sandbox starts and the NP
 \paragraph{Implementation.} The code was written with Claude Code (see AI disclosure) and checked by us. It is in our public
 repository,\footnote{\url{https://github.com/PrinceZarzees/cs5624-project}} mostly under \texttt{src/graphharness}. We did not train any model. This includes basic agents and various harnesses (\texttt{agent.py}, where \hA, \hB, \hBv{} and \hS{} are \texttt{BASELINE\_A}, \texttt{BASELINE\_B},
 \texttt{BASELINE\_B\_V2} and \texttt{BASELINE\_C\_SCALE}; readable copies of all harnesses, including the optimized ones, are in \texttt{harnesses/}); a Python sandbox, which can block all network access and access to NetworkX, along with functions useful for writing checks (\texttt{sandbox.py}); an analogous C sandbox (\texttt{csandbox.py}); data generation, solvers, task definitions and answer checking (\texttt{generators.py}, \texttt{build\_data.py}, \texttt{tasks.py} and \texttt{evaluate\_answer.py}); running tasks and collecting results (\texttt{runner.py}); various optimizers, SkillOpt and RRSI in \texttt{optimizer.py}, and GEPA, EvoSkill and Meta-Harness in \texttt{gepa.py}, \texttt{evoskill.py} and \texttt{meta\_harness.py} respectively; proxies for ranking candidate harnesses (\texttt{rubric\_proxy.py}); routers (\texttt{router.py} and \texttt{learned\_router.py}); and various statistics calculations (\texttt{stats.py}). Code for generating programs is under \texttt{hda\_pipeline}.
-Other scripts: statistics and tables (\texttt{analysis/scripts/stats\_final.py}), error
-analysis (\texttt{analysis/error\_analysis/}), figures
-(\texttt{latex\_final\_report/scripts/make\_paper\_figures.py}), router and decomposition
-experiments (\texttt{scripts/bk/}), and hypergraphs (\texttt{src/graphharness/hypergraph\_*.py},
-\texttt{scripts/build\_hypergraph\_data.py}). The README explains how to reproduce the results.  We implemented the various optimizers from descriptions in the relevant publications~\citep{yang2026skillopt,xia2026rrsi,agrawal2025gepa,alzubi2026evoskill,lee2026metaharness}, without using their code. We used NetworkX\footnote{\url{https://networkx.org}} for graphs and exact answers, SciPy and statsmodels for the statistics,
+The README lists the other scripts (statistics, error analysis, figures, router and hypergraph
+experiments) and explains how to reproduce the results.  We implemented the various optimizers from descriptions in the relevant publications~\citep{yang2026skillopt,xia2026rrsi,agrawal2025gepa,alzubi2026evoskill,lee2026metaharness}, without using their code. We used NetworkX\footnote{\url{https://networkx.org}} for graphs and exact answers, SciPy and statsmodels for the statistics,
 and matplotlib for figures. All models run using vLLM\footnote{\url{https://github.com/vllm-project/vllm}} v0.34 on machines available to us at Virginia Tech. Typically this is 1 A100 or H200 (Tinkercliffs) for 14B models, 2-4 for 32B models and gpt-oss-120b (tensor-parallel), although there are also L40S and A30s (Falcon). Each Slurm task invokes vLLM.  
 
 % ---------------------------------------------------------------------------
@@ -411,7 +408,7 @@ check, we therefore determined the relative merits of various ablations of \hS{}
 and another dev set of 50 problems with 500-1,000 nodes. The size-aware rules and the answer file again matter most.
 
 \begin{table*}[t]
-\centering\small
+\centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccccccc}
 \toprule
 Harness (Qwen3-14B, stress30) & shortest path & components & cycle & diameter & max clique & \textbf{5-task mean} & tokens/problem \\
