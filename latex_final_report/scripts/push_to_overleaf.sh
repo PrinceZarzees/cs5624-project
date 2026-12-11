@@ -11,14 +11,14 @@ W="$HOME/.overleaf_sync/$ID"
 bash "$SRC/scripts/sync_tables.sh"
 if [ -d "$W/.git" ]; then git -C "$W" pull -q; else mkdir -p "$(dirname "$W")"; git clone -q "https://git.overleaf.com/$ID" "$W"; fi
 
-cp "$SRC"/{main.tex,acl.sty,acl_natbib.bst,yourbib.bib} "$W"/
+cp "$SRC"/{report.tex,acl.sty,acl_natbib.bst,yourbib.bib} "$W"/
 mkdir -p "$W/figs" "$W/tables"
 cp "$SRC"/figs/* "$W/figs/"; cp "$SRC"/tables/* "$W/tables/"
 
 cd "$W"; git add -A
 echo; echo "Changes that will be sent to Overleaf:"; git status --short
 if git diff --cached --quiet; then echo "Nothing to update."; exit 0; fi
-echo; echo "WARNING: this overwrites main.tex etc. on Overleaf. Edits made on Overleaf since the"
+echo; echo "WARNING: this overwrites report.tex etc. on Overleaf. Edits made on Overleaf since the"
 echo "last sync are replaced (they stay in Overleaf's history)."
 read -r -p "Push to Overleaf? [y/N] " ok
 [ "$ok" = "y" ] || { echo "Cancelled; nothing pushed."; git reset -q; exit 1; }

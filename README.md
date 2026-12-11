@@ -1,7 +1,7 @@
 # CS 5624 Final Project: Harnesses for LLM Graph Reasoning on Large Graphs
 
 **Team:** Md Zarzees Uddin Shah Chowdhury, Samin Rahman Khan, Abdullah Al Noman, Bikash Kumar Paul (Virginia Tech, CS 5624, Fall 2026).
-**Report:** [`latex_final_report/main.tex`](latex_final_report/main.tex) (ACL format; the submitted PDF is on Gradescope).
+**Report:** [`latex_final_report/report.tex`](latex_final_report/report.tex) (ACL format; the submitted PDF is on Gradescope).
 
 An LLM agent answers graph questions (shortest path, connected components, cycle
 check, diameter, maximum clique, reachability) by writing and running Python code
