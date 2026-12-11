@@ -178,21 +178,21 @@ See `t_seeds_per_seed.csv` (one row per method x validation x split) and `t_seed
 | test_medium | gepa | 1/2 | +2.7 | [+0.7, +5.1] | 0.120 |
 | test_medium | rrsi | 1/1 | +7.6 | [+3.6, +12.0] | 0.010 |
 | test_medium | pooled | 3/4 | +5.7 | [+3.7, +8.0] | 0.002 |
-| test_large30 | gepa | 1/2 | +12.4 | [+7.8, +17.6] | 0.002 |
-| test_large30 | rrsi | 1/1 | +11.8 | [+6.9, +17.1] | 0.002 |
-| test_large30 | pooled | 3/3 | +12.5 | [+7.9, +17.6] | 0.002 |
 | test_large | skillopt | 1/1 | +19.7 | [+12.7, +27.0] | 0.002 |
 | test_large | gepa | 1/2 | +10.0 | [+4.7, +16.0] | 0.014 |
 | test_large | rrsi | 1/1 | +11.3 | [+6.0, +17.3] | 0.004 |
 | test_large | pooled | 3/4 | +12.9 | [+8.9, +17.4] | 0.002 |
-| test_stress | skillopt | 1/1 | +10.0 | [+2.7, +18.7] | 0.120 |
-| test_stress | gepa | 1/2 | +11.3 | [+3.3, +20.7] | 0.108 |
-| test_stress | rrsi | 1/1 | +13.3 | [+4.7, +23.3] | 0.082 |
-| test_stress | pooled | 3/4 | +11.9 | [+5.8, +18.8] | 0.003 |
+| test_large30 | gepa | 1/2 | +12.4 | [+7.8, +17.6] | 0.002 |
+| test_large30 | rrsi | 1/1 | +11.8 | [+6.9, +17.1] | 0.002 |
+| test_large30 | pooled | 3/3 | +12.5 | [+7.9, +17.6] | 0.002 |
 | test_stress30 | skillopt | 3/3 | +4.6 | [+1.9, +7.3] | 0.014 |
 | test_stress30 | gepa | 3/3 | +7.2 | [+3.3, +11.5] | 0.009 |
 | test_stress30 | rrsi | 3/3 | +10.8 | [+6.8, +15.2] | 0.002 |
 | test_stress30 | pooled | 9/9 | +7.5 | [+5.0, +10.2] | 0.002 |
+| test_stress | skillopt | 1/1 | +10.0 | [+2.7, +18.7] | 0.120 |
+| test_stress | gepa | 1/2 | +11.3 | [+3.3, +20.7] | 0.108 |
+| test_stress | rrsi | 1/1 | +13.3 | [+4.7, +23.3] | 0.082 |
+| test_stress | pooled | 3/4 | +11.9 | [+5.8, +18.8] | 0.003 |
 
 ## 5. Cheap proxies: is medium really better than the optimizer's own score?
 

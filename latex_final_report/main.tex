@@ -50,11 +50,11 @@ is usually done on small, cheap examples. We ask whether a harness tuned on grap
 4--50 nodes still works on graphs with up to 2,000 nodes. We study seven open-weight
 models, four hand-written harnesses, and five harness optimizers on freshly generated
 problems with exact answers. Three results stand out. First, a larger model does not fix
-large graphs: Qwen3-4B, 14B and 32B all score 95--100\% on small graphs and 63--84\% on
+large graphs: Qwen3-4B, 14B and 32B all score 95--100\% on small graphs with the best hand-written harness and 63--84\% on
 2,000-node graphs. Second, most large-graph failures come from the harness, not the
 model: a scale-aware harness takes Qwen3-14B from 76.7\% to 100\% on 2,000-node graphs
-with the same step and time budget, and is the best harness on every model we tested
-(also Mistral-Small-24B and gpt-oss-20b). Third, optimizers transfer to large graphs only if
+with the same step and time budget, and is also the best harness on Mistral-Small-24B and
+gpt-oss-20b. Third, optimizers transfer to large graphs only if
 they validate on larger graphs: validated on small graphs they change little or overfit,
 while validated on 100--300-node graphs, GEPA and RRSI raise 2,000-node accuracy from
 77.6\% to 87--90\% over three seeds (SkillOpt is noisy). Ten medium-sized problems are also the best cheap
@@ -113,14 +113,14 @@ and used on expensive ones, the same question applies.
   \textbf{Changed:} these benchmarks have at most 50 nodes and our harnesses already
   score 96--99\% on them, so they cannot answer a small-to-large question. Our main data
   is our own generator (4--2,000 nodes); the benchmarks are a sanity check.
-\item \sout{Unoptimized and hand-crafted baseline harnesses.} Harnesses \hA, \hB{} and \hBv{}.
+\item \sout{Unoptimized and hand-crafted baseline harnesses.} Harnesses \hA, \hB{} and \hBv{} (\S\ref{sec:baselines}).
 \item \sout{Optimize the harness on small graphs; test on larger unseen graphs.} We test up
   to 2,000 nodes (the proposal planned 50--200).
 \item \sout{Compare with prompt and skill evolution (GEPA, SkillOpt, EvoSkill) and
   Meta-Harness; use RRSI against overfitting} (instructor feedback). All five re-implemented.
 \item \sout{Report optimization cost} (feedback). \S\ref{sec:res-cost}.
 \item \sout{Study whether Python/NetworkX makes the tasks trivial} (feedback). Tool
-  ladder, no-library harnesses, C instead of Python, unseen tasks (\S\ref{sec:res-tools}).
+  ladder (from no tools to full NetworkX), no-library harnesses, C instead of Python, unseen tasks (\S\ref{sec:res-tools}).
 \item \sout{Break results down by graph characteristics} (feedback). \S\ref{sec:res-char}.
 \item \sout{Cheap proxies for large-graph accuracy, SkillLift-style} (feedback).
   \S\ref{sec:res-proxy}; the learned rubric did not beat simple signals.
@@ -166,7 +166,7 @@ evolve reusable ``skills''. Meta-Harness~\citep{lee2026metaharness} and
 HarnessX~\citep{chen2026harnessx} go further and change harness code. Long-running loops
 such as the Ralph loop~\citep{ralphloop} show that the harness is an engineering object
 in its own right. All of these are usually tuned and evaluated on the same input
-distribution. We re-implement light versions of five of them on one evaluation loop and
+distribution. We re-implement light versions of four of them, plus RRSI (below), on one evaluation loop and
 measure transfer across graph size.
 
 \paragraph{Overfitting and cheap evaluation.} An edit that helps on the tuning set may not
@@ -215,7 +215,7 @@ Watts--Strogatz graphs.}
 \end{table}
 
 \paragraph{Other data.} (i) \emph{Unseen tasks}: ten tasks never used during development,
-only for testing: reachability, common neighbors, triangle count, node degree, edge
+only for testing: reachability (also the 6th main task), common neighbors, triangle count, node degree, edge
 existence, edge count, disconnected nodes, and three NP-hard ones (maximum independent
 set, minimum vertex cover, Hamiltonian path), on 4--1,000-node graphs. (ii)
 \emph{Program-writing data}: 10 polynomial and 3 NP-hard tasks with 5 input/output
@@ -236,6 +236,8 @@ to node 5565. Give the path as a list of nodes that starts with 14351 and ends w
 \textbf{Gold.} \texttt{[14351, 8651, 6677, 8479, 329, 1824, 5565]} (length 6).
 \end{minipage}}
 
+A second, small example (test small, maximum clique): a 32-node graph with 78 edges and the question ``Find a maximum clique: the largest set of nodes in which every pair of nodes is connected by an edge.'' Correct answer: \texttt{[128, 296, 3, 35, 65, 73]}.
+
 \paragraph{What makes it hard.} The algorithms are standard, and exact answers take under
 a second even on 2,000-node graphs. The difficulty is in the agent: a 2,000-node edge list
 does not fit usefully in a 32k-token context, so everything must go through code; some
@@ -246,7 +248,7 @@ but non-maximum answer.
 \subsection{Data preprocessing}
 Node ids are relabeled with random integers (up to $10\times$ the node count) and the edge
 order is shuffled, so ids carry no hint. All seeds are fixed, and each split is checked
-against a sha256 manifest. Newer splits share no graph with older ones, even up to
+against a sha256 manifest. large30 and stress30 share no graph with older splits, even up to
 isomorphism. The public benchmarks are converted to the same JSONL format
 (\texttt{grapharena\_adapter.py}, \texttt{graphqa\_adapter.py}).
 
@@ -255,7 +257,7 @@ No human labels are needed: every answer comes from an exact solver, and the sco
 (\texttt{evaluate\_answer.py}) checks validity and optimality. The solvers and scorer
 are covered by more than 50 unit tests. GraphQA is scored more strictly than in its
 paper: a ``yes'' must come with a valid path or cycle. The only manual labeling in the
-project is the error analysis in \S\ref{sec:errors}.
+project is the error analysis in \S\ref{sec:errors}. Each member labeled a different 25 failures, so there is no overlap from which to compute inter-annotator agreement.
 
 % ===========================================================================
 \section{Baselines}
@@ -270,7 +272,7 @@ We did not tune these settings; they were fixed before the experiments.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/fig1_agent_loop.png}
+\includegraphics[width=\columnwidth]{figs/paper/fig_agent_loop.pdf}
 \caption{How one problem is solved. The model writes Python that runs on the graph in a
 sandbox with no internet access, reads the output, and repeats for up to 8 steps. The
 answer is checked against an exact solver.}
@@ -281,7 +283,7 @@ answer is checked against an exact solver.}
 \begin{itemize}\setlength\itemsep{0pt}
 \item \textbf{\hA{} (minimal):} a one-sentence prompt, NetworkX available, no rules. This
   is the ``unoptimized'' baseline and the start point for the optimizers.
-\item \textbf{\hB{} (expert rules):} \hA{} plus 7 rules of good practice: use exact library
+\item \textbf{\hB{} (expert rules):} \hA{} plus 7 rules of good practice, e.g.: use exact library
   routines, check the answer before replying, keep output short, change the algorithm
   after a timeout, and ``on large graphs, use a heuristic for maximum clique''.
 \item \textbf{\hBv{}:} \hB{} plus 7 task-specific tips (e.g.\ print all components; find
@@ -291,7 +293,7 @@ answer is checked against an exact solver.}
 \hA{} and \hB{} are the ``unoptimized'' and ``hand-crafted'' baselines from the proposal.
 
 \paragraph{Models.} Qwen3-4B-Instruct-2507~\citep{yang2025qwen3} (actor) with
-Qwen2.5-7B-Instruct as critic in the first study; Qwen3-14B as actor and critic in the
+Qwen2.5-7B-Instruct as critic (the LLM that proposes harness edits) in the first study; Qwen3-14B as actor and critic in the
 main study; Qwen3-32B; Gemma-4-12B-it; gpt-oss-120b for program writing; and, in the final
 round, Mistral-Small-3.1-24B-Instruct and gpt-oss-20b. All are open-weight and
 served locally with vLLM~\citep{kwon2023vllm}. gpt-oss-20b needed two model-specific
@@ -330,7 +332,7 @@ no tools (14B) & 38 & 8 & 8 & -- \\
 \bottomrule
 \end{tabular}}
 \caption{Baselines, Qwen3-4B $\to$ Qwen3-14B, accuracy \% (mean of 3 repeats; first test
-splits, stress has 10 problems per task). 95\% CIs (bootstrap over problems) are about
+splits, not large30/stress30; large and stress have 20 and 10 problems per task). 95\% CIs (bootstrap over problems) are about
 $\pm$3--5 points on small and medium and $\pm$10 on the 50-problem stress split.}
 \label{tab:scale}
 \end{table}
@@ -342,7 +344,7 @@ $\pm$3--5 points on small and medium and $\pm$10 on the 50-problem stress split.
 Our approach has two parts. First, we find out \emph{why} agents fail on large graphs and
 write a harness that fixes those causes (\S\ref{sec:res-s}). Second, we test whether
 automatic optimizers find such fixes on their own, and what they must be validated on to
-do so (\S\ref{sec:res-opt}). We then test how far the results generalize.
+do so (\S\ref{sec:res-opt}). We then test how far the results generalize. The proposal expected the optimized harness to beat both baselines on large graphs, with the risk that rules that help on small graphs fail on large ones.
 
 \paragraph{Implementation.} All code is ours and lives in \texttt{src/graphharness/}:
 the agent loop and harness definitions (\texttt{agent.py}); the sandbox, with network
@@ -354,7 +356,7 @@ runner (\texttt{runner.py}); the optimizers (\texttt{optimizer.py} for SkillOpt 
 (\texttt{rubric\_proxy.py}); routing and decomposition (\texttt{router.py},
 \texttt{learned\_router.py}); and statistics (\texttt{stats.py}). The program-writing
 track is in \texttt{hda\_pipeline/}. We used the published papers for the optimizer ideas
-but no existing implementation. Models are served with vLLM 0.34 on Virginia Tech's ARC
+but no existing implementation. Other libraries: NetworkX~\citep{hagberg2008networkx} for graphs and solvers, SciPy and statsmodels for statistics, matplotlib for figures. Models are served with vLLM 0.34 on Virginia Tech's ARC
 cluster (Tinkercliffs A100 and H200 GPUs, Falcon L40S and A30 GPUs); each Slurm job
 starts its own vLLM server. 14B jobs use one GPU; 32B and gpt-oss-120b use two to four
 with tensor parallelism.
@@ -363,7 +365,7 @@ with tensor parallelism.
 \subsection{Why large graphs fail, and a scale-aware harness}
 \label{sec:res-s}
 
-We read the failed transcripts of the hand-written harnesses on 2,000-node graphs. The
+We read the failed transcripts of the hand-written harnesses on 2,000-node graphs (Figure~\ref{fig:scale}a). The
 problems were not computationally hard; three harness-related causes explained most
 failures: (1) the model \emph{re-typed long answers} (paths of 200--500 nodes) and ran out
 of output tokens; (2) \hB's rule ``use a heuristic on large graphs'' \emph{backfired} and
@@ -386,7 +388,7 @@ graphs and adds four parts, with the same 8 steps and time limit:
 \hS{} was designed from transcripts of the \emph{original} stress split; stress30 consists
 of new graphs. To check that we did not pick \hS{} using test data, we also ranked its
 ablations on development splits only (validation plus a separate 500--1,000-node dev
-split). The ranking is the same.
+split). Again the size-aware rules matter most, then the answer file.
 
 \begin{table*}[t]
 \centering\small
@@ -413,11 +415,21 @@ without answer file 86.0, without ``never return nothing'' 92.8, without check h
 \label{tab:ablation}
 \end{table*}
 
-\paragraph{Results.} \hS{} reaches \textbf{100\%} on stress30 (Table~\ref{tab:ablation}),
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/paper/fig_scale.pdf}
+\caption{(a) Harness \hBv{} by graph size, Qwen3-4B vs.\ Qwen3-14B, on the original splits
+(``stress'' is the original 50-problem 2,000-node split). (b) Ablation of \hS{} on stress30
+(Qwen3-14B), the same numbers as Table~\ref{tab:ablation}. Error bars are 95\% bootstrap
+CIs over problems; 3 repeats.}
+\label{fig:scale}
+\end{figure*}
+
+\paragraph{Results.} \hS{} reaches \textbf{100\%} on stress30 (Table~\ref{tab:ablation}, Figure~\ref{fig:scale}b),
 also on all six tasks including reachability, and 99.8\% on small graphs, so it does not
 trade small-graph accuracy for large-graph accuracy. It is also cheaper (5.7k vs.\ 8.4k
 tokens per problem). The \textbf{size-aware rules do almost all of the work}: without
-them \hS{} drops to 68.2\%; every other part adds 0--2 points. Without the answer file,
+them \hS{} drops to 68.2\%; every other part adds 0--2.4 points. Without the answer file,
 token use almost doubles because long answers are typed out. Maximum clique and diameter
 are where the hand-written harnesses fail, and they are exactly the two tasks the
 size-aware recipes fix.
@@ -431,7 +443,7 @@ remains, and \hS{} scores 56\% on stress30.
 \label{sec:res-opt}
 
 \paragraph{Optimizers.} An optimizer runs 10 rounds. In each round a \emph{critic} model
-reads failures on train problems and proposes a harness edit, which is \textbf{kept only if
+reads failures on 6 sampled train problems per task (4 for 4B), at temperature 0.7 (0.8 for GEPA), and proposes a harness edit, which is \textbf{kept only if
 validation accuracy goes up}. The five optimizers differ in what the critic may change:
 \begin{itemize}\setlength\itemsep{0pt}
 \item \textbf{SkillOpt}: the system prompt and the rule list;
@@ -453,7 +465,7 @@ edits \emph{raise validation and lower test accuracy}, most on the largest graph
 noise: pooled over sizes, GEPA from \hB{} loses 3.5 points (95\% CI $[-6.3,-0.9]$), which
 is not significant after Holm correction. The clearer evidence is the direct comparison:
 on the same test problems, the medium-validation optimizers beat their small-validation
-counterparts by 11.8 points on stress30 and 12.5 on large30 (pooled, $p<0.01$ after Holm). A probe with a 10-problem acceptance set shows the same:
+counterparts by 11.9 points on the original stress split and 12.5 on large30 (first seed, pooled over optimizers, $p<0.01$ after Holm). A 4B probe with a 10-problem acceptance set shows the same:
 validation 92.7 $\to$ 98.7\%, large-graph accuracy 95.0 $\to$ 90.0\%. The most extreme
 case was SkillOpt started from a no-library harness: it switched the prompt to show the
 full edge list, which helped on small graphs and gave 0\% on every 2,000-node graph,
@@ -473,14 +485,14 @@ GEPA (\hB, small val), 1 edit & 98 & 91.8 & 90.7 & 85.7 & 68.7 \\
 \bottomrule
 \end{tabular}}
 \caption{Small-graph validation: validation goes up, test accuracy tends to go down
-(Qwen3-4B, 3 test repeats; ``small'' is the fresh small test split). Individual drops are
+(Qwen3-4B, 3 test repeats; ``small'' is a newer small test split; medium, large and stress are the original splits of Table~\ref{tab:scale}). Individual drops are
 not significant after Holm correction.}
 \label{tab:gepa4b}
 \end{table}
 
 \paragraph{Medium validation: real gains at 2,000 nodes.} With the validation set moved to
 100--300-node graphs, all three optimizers we ran from \hA{} gain 10--13 points on stress30
-in their first seed (Table~\ref{tab:medval}), mostly on maximum clique (29 $\to$ 92--94\%). All three found the
+in their first seed (Table~\ref{tab:medval}, Figure~\ref{fig:optrouter}a), mostly on maximum clique (29 $\to$ 92--94\%). All three found the
 same weakness, which medium graphs are big enough to show. SkillOpt added ``for maximum
 clique, use efficient algorithms and verify that every pair in the proposed clique is
 connected''; RRSI added three clique rules (e.g.\ ``ensure the solution includes all nodes
@@ -508,6 +520,16 @@ Table~\ref{tab:seeds} has all 3 seeds.}
 \label{tab:medval}
 \end{table}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/paper/fig_opt_router.pdf}
+\caption{(a) Optimizers started from \hA{} with medium validation (Qwen3-14B, first seed):
+5-task mean and maximum clique alone on stress30. (b) Routing between specialist harnesses
+vs.\ the single harness \hS{} on stress30 (6 tasks, including reachability). Error bars are
+95\% bootstrap CIs over problems; 3 repeats.}
+\label{fig:optrouter}
+\end{figure*}
+
 \paragraph{Seeds.} The numbers above come from one optimizer run per setting. To separate
 the effect of the validation set from luck, we repeated SkillOpt, GEPA and RRSI with small
 and medium validation for two more seeds on Qwen3-14B. Table~\ref{tab:seeds} gives the mean
@@ -534,8 +556,15 @@ Mistral-Small-24B and gpt-oss-20b, below each model's own \hA{} (83.3 and 85.1\%
 directly on the new models did not give a clear answer. On Mistral, three of four SkillOpt
 runs accepted no edit. On gpt-oss-20b, both small-validation seeds and one medium-validation
 seed reached 81--89\% on stress30, but the other medium-validation seed fell to 36\%: an
-accepted edit that held on 100--300-node graphs broke at 2,000 nodes. Medium validation is
-therefore better than small validation, but it is not a guarantee.
+accepted edit that held on 100--300-node graphs broke at 2,000 nodes. That edit switched
+the graph view from a summary to the full adjacency list, which fits in the prompt for a
+300-node graph but not for a 2,000-node one (diameter fell to 7\%). The same kind of failure
+explains part of SkillOpt's spread on 14B: in one medium-validation seed, the rule ``confirm that the
+path you provide is indeed the longest shortest path'' pushes the model toward checking all
+pairs of nodes. That is cheap at 300 nodes but too slow at 2,000, and stress30 diameter fell
+to 2\% (two small-validation seeds show a similar diameter collapse, 6--9\%). Medium validation is
+therefore better than small validation, but it can only catch failures that already appear
+at medium size.
 
 % ---------------------------------------------------------------------------
 \subsection{Can we predict large-graph accuracy cheaply?}
@@ -569,7 +598,16 @@ by $\Delta\rho=+0.24$ (95\% CI $[+0.12, +0.36]$).}
 \label{tab:proxy}
 \end{table}
 
-A few medium-graph problems are the best cheap signal, at 1/7 of the cost of a full
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/paper/fig_proxies.pdf}
+\caption{Spearman $\rho$ between each cheap signal and accuracy on 500--1,000-node graphs,
+over the 170 candidate harnesses from the 14B optimizers, with 95\% bootstrap CIs. Adding
+the evolved rubric to the medium problems (0.45) does not help.}
+\label{fig:proxies}
+\end{figure}
+
+A few medium-graph problems are the best cheap signal (Figure~\ref{fig:proxies}), at 1/7 of the cost of a full
 large-graph test, which matches \S\ref{sec:res-opt}: validate on medium graphs. The
 SkillLift-style learned rubric (4 folds $\times$ 5 rounds, about 63 labeled candidates per
 fold) did not beat the zero-shot rubric on held-out folds. The LLM judge prefers long,
@@ -584,7 +622,27 @@ negative ($-0.27$, $-0.31$).
 
 Following the instructor feedback, we optimized \emph{specialist} harnesses (SkillOpt) on
 one graph class each (sparse, dense, maximum clique) and routed each problem to one of
-them using cheap features (task and graph class). On stress30 (6 tasks, 14B, 3 repeats):
+them using cheap features (task and graph class).
+
+\paragraph{How the specialists and routers were built.} A graph counts as \emph{sparse}
+if it is a forest or its average degree is below 2.5, and \emph{dense} otherwise. Each
+specialist is a SkillOpt run from \hA{} (10 rounds, 14B as actor and critic) whose train and
+validation problems come from one class only: sparse graphs, dense graphs, or maximum-clique
+problems. Each was run twice, once with small (4--50 nodes) and once with medium (100--300
+nodes) validation. The \emph{rule router} is hand-written: maximum clique goes to the clique
+specialist, every other task to the sparse or dense specialist by graph class. With medium
+validation, the sparse and dense runs accepted no edits (\hA{} already scored 97--100\% on
+them), so that router sends everything except maximum clique to \hA. The \emph{learned router}
+is a lookup table fitted on development splits only (validation, medium validation and a
+500--1,000-node dev split): for each (task, graph class) cell it picks the harness with the
+best dev accuracy from a library of nine (\hA, \hB, \hBv, an older \hS{} (before the check-helper fix, see E018 in \S\ref{sec:errors}), RRSI with medium
+validation, and the four specialists that changed \hA). It sent shortest path, components and
+cycle detection to \hA{}, and maximum clique and sparse-graph diameter to \hS; reachability, which has no
+dev data, goes to the best single dev harness (\hS). Routing needs no extra model calls: for
+each test problem, a routed run uses the result the chosen harness already obtained on that
+problem in the same repeat.
+
+On stress30 (6 tasks, 14B, 3 repeats; Figure~\ref{fig:optrouter}b):
 \hA{} 80.6\%; a rule router over small-val specialists 25.4\%; over medium-val
 specialists 92.0\%; a learned router (best harness per task and class on dev data)
 97.6\%; the single harness \hS{} 100\%. Specialists tuned on small graphs broke at scale:
@@ -594,7 +652,7 @@ but the final \hS{} alone is enough for these tasks.
 
 \emph{Decomposition} solves each connected component separately and combines the
 answers with a fixed rule, without using any exact solution (graphs with 5--20
-components, 400--2,000 nodes). For maximum clique it helps: \hBv{} 37.8 $\to$ 57.8\%,
+components, 400--2,000 nodes; 120 graphs, 14B, 3 repeats). For maximum clique it helps: \hBv{} 37.8 $\to$ 57.8\%,
 the older \hS{} 91.1 $\to$ 100\%. For maximum independent set and minimum vertex cover it
 stays near 0\% (0--3\%), because each 80--100-node component is still NP-hard for the model.
 
@@ -602,10 +660,10 @@ stays near 0\% (0--3\%), because each 80--100-node component is still NP-hard fo
 \subsection{Does the graph library make the tasks trivial?}
 \label{sec:res-tools}
 
-The instructors asked whether NetworkX access makes the tasks easy. Table~\ref{tab:tools}
-shows a tool ladder for \hA{} on 14B. Writing code is the big step (38 $\to$ 77\% on small
+The instructors asked whether NetworkX access makes the tasks easy. Table~\ref{tab:tools} and Figure~\ref{fig:tools}
+show a tool ladder for \hA{} on 14B. Writing code is the big step (38 $\to$ 77\% on small
 graphs); the library adds the rest. Keeping the NetworkX graph object but blocking its
-algorithm functions scores \emph{below} plain Python at every size. The language matters
+algorithm functions scores \emph{below} plain Python at every size (not significant after Holm correction). The language matters
 too: with harness \hBv{}, Python without a library scores 79.6/72.2/71.5\% on
 small/medium/large30, but C without a library only 13.1/13.3/19.1\%. In C, 481 of 1,440
 answers named nodes that do not exist (an array index instead of the node id) and 342
@@ -625,9 +683,17 @@ Python, NetworkX blocked & 77 & 75 & 71 & 61 \\
 full NetworkX & 93 & 88 & 80 & -- \\
 \bottomrule
 \end{tabular}}
-\caption{Tool ladder, accuracy \% (3 repeats).}
+\caption{Tool ladder, accuracy \% (3 repeats; large and stress have only 25 problems each).}
 \label{tab:tools}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/paper/fig_tools.pdf}
+\caption{Tool ladder by graph size (Qwen3-14B, harness \hA, 3 repeats, 95\% CIs). The
+large split has only 25 problems here, hence the wide intervals.}
+\label{fig:tools}
+\end{figure}
 
 \paragraph{Unseen tasks.} On the ten tasks never used during development
 (Table~\ref{tab:unseen}), a harness \emph{without} a graph library matches full NetworkX
@@ -647,7 +713,7 @@ Harness (14B) & small & stress30 & small & large & NP-hard \\
 no-library start & 78 & 71 & 71 & 82 & 24 \\
 hand-written recipes & 99 & \textbf{99} & 77 & \textbf{90} & 21 \\
 SkillOpt output & 98 & 89 & \textbf{86} & 86 & 35 \\
-thinking on (1 run) & 95 & 89 & 85 & 89 & \textbf{40} \\
+no-library, thinking on (1 run) & 95 & 89 & 85 & 89 & \textbf{40} \\
 \emph{full NetworkX + \hS} & 100 & 100 & 75 & 81 & 32 \\
 \bottomrule
 \end{tabular}}
@@ -660,9 +726,9 @@ thinking on (1 run) & 95 & 89 & 85 & 89 & \textbf{40} \\
 \subsection{Other models}
 \label{sec:res-models}
 
-Table~\ref{tab:models} compares models with the same harnesses on 2,000-node graphs. The
+Table~\ref{tab:models} and Figure~\ref{fig:14b32b} compare models with the same harnesses on 2,000-node graphs. The
 harness matters more than model size: 32B is within a few points of 14B with
-the hand-written harnesses. \hS{} is the best harness on every model we tested, although it
+the hand-written harnesses. \hS{} beats \hA, \hB{} and \hBv{} on 14B, 32B, Mistral and gpt-oss-20b (on 32B only without check helpers), although it
 was designed from Qwen3-14B transcripts (Figure~\ref{fig:models}). Its size-aware rules
 transfer; its check helpers do not always: full \hS{} with check helpers scores only 76.2\% on
 32B, against 93.3\% without them, because 32B misuses the helpers (cycles that do not close,
@@ -689,18 +755,36 @@ large30: 14B \hA/\hB/\hBv/\hS$^*$ 84.0/78.9/92.9/99.6; 32B 87.3/76.2/90.9/93.6.}
 \label{tab:models}
 \end{table}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/paper/fig_14b_32b.pdf}
+\caption{Qwen3-14B vs.\ Qwen3-32B with the same harnesses (3 repeats). RRSI was optimized
+on 14B and loses 10--17 points on 32B. $^*$\hS{} without check helpers. Error bars are 95\%
+bootstrap CIs.}
+\label{fig:14b32b}
+\end{figure*}
+
 \begin{figure}[t]
 \centering
-\IfFileExists{figs/fig_models_size.png}{\includegraphics[width=\columnwidth]{figs/fig_models_size.png}}{\pending{figure: accuracy vs.\ graph size for all models with harnesses \hBv{} and \hS{} (figs/fig\_models\_size.png)}}
+\includegraphics[width=\columnwidth]{figs/paper/fig_models_size.pdf}
 \caption{Accuracy by graph size for each model, harnesses \hBv{} and \hS{} (5 tasks, 3
 repeats). For 32B, full \hS{} was run only on the two large splits.}
 \label{fig:models}
 \end{figure}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/paper/fig_gemma.pdf}
+\caption{(a) Harnesses built on Qwen3-14B, run unchanged on Gemma-4-12B-it (stress30).
+``S'' is \hS; hand-written recipes on Gemma is 1 run. (b) The SkillOpt harness tuned on Qwen vs.\ re-tuned on Gemma (Gemma as
+actor and critic), Gemma accuracy by split with 95\% CIs; 3 repeats.}
+\label{fig:gemma}
+\end{figure*}
+
 \paragraph{Gemma.} Harnesses built on Qwen3-14B and run unchanged on Gemma-4-12B-it lose
-17--38 points. Hand-written recipes transfer worst (99 $\to$ 61\% on stress30), the
+17--38 points (Figure~\ref{fig:gemma}a). Hand-written recipes transfer worst (99 $\to$ 61\% on stress30), the
 SkillOpt harness best (89 $\to$ 72\%). Optimizing on Gemma itself (Gemma as actor and
-critic) raises Gemma to 96\% on small and 94\% on medium graphs (+18 and +11 over the
+critic; Figure~\ref{fig:gemma}b) raises Gemma to 96\% on small and 94\% on medium graphs (+18 and +11 over the
 Qwen-tuned harness), but not at 2,000 nodes (72\%, a tie), and it is worse on unseen
 NP-hard tasks (24 vs.\ 42\%). Its validation graphs were small to medium, the same pattern
 as \S\ref{sec:res-opt}.
@@ -719,10 +803,19 @@ having been written for Qwen's failures.
 \subsection{Writing programs instead of answering}
 \label{sec:res-hda}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/paper/fig_hda.pdf}
+\caption{Writing programs: accuracy of the single C++ program per task on the 10
+polynomial tasks (3 seeds, 5 sizes up to 20,000 nodes), with the task statement given or
+hidden.}
+\label{fig:hda}
+\end{figure}
+
 In a second track the model writes \emph{one C++ program per task} from 5 input/output
 examples, with a compile-and-test tool, and the frozen program is then run on every test
 graph with no LLM. On the 10 polynomial tasks (3 seeds, 5 sizes up to 20,000 nodes),
-accuracy with the task statement given is 96\% (4B), 95\% (14B) and 99\% (gpt-oss-120b);
+accuracy (Figure~\ref{fig:hda}) with the task statement given is 96\% (4B), 95\% (14B) and 99\% (gpt-oss-120b);
 when the task must be inferred from the examples, it is 57\%, 41\% and 99\%. Correct
 programs scale: with the statement given, accuracy barely changes from small graphs to
 20,000 nodes. Guessing the task is the hard part for the Qwen models. NP-hard tasks remain
@@ -746,7 +839,7 @@ seeds, 32B rerun; 55 jobs) used 57 GPU-hours on A100, A30 and L40S GPUs.
 (Table~\ref{tab:char}). A logistic regression gives an odds ratio of 0.60 per unit of
 $\log(\text{nodes})$, and 14B loses \emph{more} per size step than 4B. Trees are easy for
 14B (96.5\%); hub-heavy Barab\'asi--Albert graphs and very sparse graphs are harder.
-Maximum clique is the hardest task at scale (14B with \hB: 13\% at 2,000 nodes).
+Maximum clique is the hardest task at scale (14B with \hB: 13\% on the original 2,000-node split).
 
 \begin{table}[t]
 \centering\small
@@ -764,7 +857,7 @@ Barab\'asi--Albert (hubs) & 84.3 & 83.7 \\
 very sparse (density $<0.01$) & 82.7 & 83.9 \\
 \bottomrule
 \end{tabular}
-\caption{Accuracy (\%) by graph characteristics.}
+\caption{Accuracy (\%) by graph characteristics, pooled over \hA, \hB{} and \hBv{} on the original test splits (as in Table~\ref{tab:scale}).}
 \label{tab:char}
 \end{table}
 
@@ -789,7 +882,7 @@ reproduce from the per-problem files; the other four come from runs where one re
 its per-problem data. After Holm correction the main claims are significant: \hS{} beats
 \hBv{} by 23 points on stress30, removing the size-aware rules costs 32 points, and the
 answer file (+2.4) and check helpers (+1.9) are small but real gains, while ``never return
-nothing'' is not. The medium-validation optimizers beat \hA{} by 10--13 points (about 65 on
+nothing'' is not. The medium-validation optimizers beat \hA{} by 10--13 points (about +65 points on
 maximum clique), and ten medium problems beat the optimizer's own validation score as a
 proxy by $+0.24$ Spearman (95\% CI $[+0.12,+0.36]$). The size regression
 (Table~\ref{tab:t_regression_size_slope}) makes the main result precise: for 14B, each doubling of the graph
@@ -809,9 +902,9 @@ are close to the noise level.
 harness (\hA/\hB, \hBv, \hS, \hS{} without size-aware rules, small- and medium-validation
 optimizers), graph size and task, oversampling large graphs: 80 from Qwen3-14B, 10 from
 Qwen3-32B and 10 from Gemma-4-12B (15 small, 10 medium, 29 large, 46 with 2,000 nodes).
-A script pre-labels each failure from its transcript (code, sandbox output, reply) and the
-gold answer. Each team member then checked 25 failures by reading the full transcript.
-\pending{agreement: how many auto-labels the team changed; $\kappa$ if double-labeled}
+Each team member labeled 25 failures by reading the full transcript (code, sandbox output,
+replies) and comparing it with the gold answer. We number the failures E001--E100 and cite
+examples by this id.
 Twenty rows (14B \hA/\hB{} and all 32B runs) have no saved transcript, only the final
 answer, so they can be labeled only from the answer.
 
@@ -847,9 +940,9 @@ change with size. \emph{Long outputs} are the largest single cause at 2,000 node
 path, and each of the next seven replies was cut at the 768-token limit while retyping it.
 \emph{Valid but not optimal} answers (all maximum clique) also appear only on large graphs,
 where the model settles for a heuristic. These are the two failure types that \hS's answer
-file and exact-clique recipe target. \emph{Made-up node ids} come mostly from Gemma (5 of 7).
+file and exact-clique recipe target. \emph{Made-up node ids} come mostly from Gemma (5 of 7). The 26 hand-written-harness failures (\hA, \hB, \hBv) are spread over sub-optimal cliques (5), buggy code (5), long outputs (4) and invalid answers (4); all 15 \hS{} rows come from the older \hS{} (4 are the helper bug), since the final \hS{} failed only once on the main tasks and that run has no transcript.
 Harness code can fail too: in E018 the old \hS{} check helper returned ``ok'' where the model's
-code expected ``VALID'', so a correct cycle became ``no cycle''.
+code expected ``VALID'', so a correct cycle became ``no cycle''. Format errors are mostly cycle answers given as edge tuples (the output of \texttt{nx.find\_cycle}) instead of nodes (7 of 9), and some code errors (e.g.\ E043) assume that variables survive between steps, although each step is a new process.
 
 \paragraph{A surprise: spurious timeouts.} The most common category, tool timeout (22), is
 often not slow code. Each code step starts a new Python process, and its start-up time
@@ -872,7 +965,7 @@ but it likely lowers small-graph scores by a few points (\S\ref{sec:limits}).
 \item \textbf{Samin Rahman Khan}: the Qwen3-4B study (harnesses \hA/\hB/\hBv, scaling,
   tool access, optimizers, overfitting probe, cost); the program-writing (HDA) track with
   4B, including the compiler ablation and HDA optimizers; \pending{writing}.
-\item \textbf{Abdullah Al Noman}: \pending{contribution}.
+\item \textbf{Abdullah Al Noman}: Read about ideas on how to build a harness. Did literature survey on current types of harness, different ways of looping and various optimizers. Also surveyed literature on the use of LLMs with a harness. Wrote and presented the project proposal. Applied various types of graph harness to hypargraph. Wrote most of the Methodology in project proposal. 
 \item \textbf{Bikash Kumar Paul}: merged all branches; Qwen3-32B scaling; dev-only harness
   choice; 4B GEPA rerun; cheap proxies and learned rubric; specialists, routers and
   decomposition; Python vs.\ C; HDA with 14B and gpt-oss-120b; Gemma repeats;

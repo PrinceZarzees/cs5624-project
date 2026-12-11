@@ -66,7 +66,7 @@ def fig_agent_loop():
 
     box(0.5, 9, 18, 18, "Problem", "random graph\n+ question\n(e.g. shortest\npath 3 → 7)")
     box(26, 9, 22, 18, "Harness", "system prompt\n+ rules\n+ graph summary\n(n, m; no edge list)")
-    box(53, 9, 18, 18, "LLM", "Qwen3-14B /\nGemma-4-12B\n(vLLM, temp 0)")
+    box(53, 9, 18, 18, "LLM", "Qwen3 4B–32B,\nGemma, Mistral,\ngpt-oss\n(vLLM, temp 0)")
     box(79, 18.5, 20.5, 14, "Sandbox", "Python + graph G\nno internet\n30 s per call", fc="#fff4e5",
         ec=ORANGE)
     box(79, 0.5, 20.5, 14, "Scorer", "exact solver:\nvalid + optimal?", fc="#e8f7f2", ec=AQUA)

@@ -9,7 +9,6 @@ from our runs, each with a pre-filled error category for the team to confirm or 
 | `claude_checks.json` | The 66 rows Claude checked by reading the trajectory (copied into the sheet) |
 | `table_category_by_{size,harness,model}.{csv,tex}` | Count tables (LaTeX uses `booktabs`) |
 | `fig_error_categories.{pdf,png}` | Stacked bars: error category by graph size and by harness |
-| `agreement.txt` | How often the auto label matches the human label |
 | `timeout_stats.csv` | Tool-timeout rates over *all* problems (right and wrong) in the Qwen3-14B runs |
 | `population_auto.csv` | Auto labels for all 3,425 trajectory-backed failures in the sampled runs (not checked) |
 | `pool_stats.json` | How many failures each pool had and how many were sampled |
