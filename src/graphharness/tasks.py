@@ -998,10 +998,12 @@ SYNTHETIC_TASKS = tuple(
 
 
 def get_task(name: str) -> Task:
-    try:
+    if name in TASKS:
         return TASKS[name]
-    except KeyError:
-        raise KeyError(f"unknown task {name!r}; known tasks: {sorted(TASKS)}") from None
+    from .hypergraph_tasks import HYPERGRAPH_TASKS
+    if name in HYPERGRAPH_TASKS:
+        return HYPERGRAPH_TASKS[name]
+    raise KeyError(f"unknown task {name!r}; known tasks: {sorted(TASKS)}")
 
 
 def as_json_value(x: Any) -> Any:
