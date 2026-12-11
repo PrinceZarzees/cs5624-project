@@ -19,13 +19,19 @@ rules, tools, step and time limits. We ask:
 
 No model is trained. All models are served with vLLM and run at temperature 0.
 
+**To read the harnesses** (the prompts and rules each model received), open
+[`harnesses/README.md`](harnesses/README.md): one page per harness in the report (A, B, B v2,
+S, the S ablations, every optimized harness for each optimizer, validation set and seed, and
+the router specialists), with the full system message and what changed compared with A.
+Regenerate with `PYTHONPATH=src python scripts/export_harnesses.py`.
+
 ## Where things are (report section → code)
 
 | Report part | Code | Results |
 |---|---|---|
 | Data generation, splits, exact solvers, scoring (§ Dataset) | `src/graphharness/generators.py`, `build_data.py`, `tasks.py`, `evaluate_answer.py`; configs in `configs/`; manifests in `data/` | splits are rebuilt, not stored (see below) |
 | Benchmark adapters (GraphArena, GraphQA) | `src/graphharness/grapharena_adapter.py`, `graphqa_adapter.py`, `bench_full.py` | `results/qwen3-14b/harness_study/E6_bench_full` |
-| Agent loop and harnesses A, B, B v2, S (§ Baselines, § Our approach) | `src/graphharness/agent.py` (`BASELINE_A`, `BASELINE_B`, `BASELINE_B_V2`, `BASELINE_C_SCALE` = S) | `results/qwen3-14b/harness_study/E16_scale`, `E18_big_splits`, `E12_ablation` |
+| Agent loop and harnesses A, B, B v2, S (§ Baselines, § Our approach) | `src/graphharness/agent.py` (`BASELINE_A`, `BASELINE_B`, `BASELINE_B_V2`, `BASELINE_C_SCALE` = S); **readable copies of every harness: [`harnesses/`](harnesses/README.md)** | `results/qwen3-14b/harness_study/E16_scale`, `E18_big_splits`, `E12_ablation` |
 | Sandbox (network off, optional NetworkX block, check helpers); C sandbox | `src/graphharness/sandbox.py`, `csandbox.py` | `E15_tool_ladder`, `E22_lang_lib` |
 | Running a harness over a split | `src/graphharness/runner.py` | — |
 | Optimizers | `src/graphharness/optimizer.py` (SkillOpt, RRSI), `gepa.py`, `evoskill.py`, `meta_harness.py` | `E3_optimizers`, `E19_optimizer_seeds`, `E4_evoskill` |
